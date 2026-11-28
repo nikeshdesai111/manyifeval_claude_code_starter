@@ -65,8 +65,12 @@ def _word_split(split: str) -> str:
 
 def instantiate(t: str, level: str, rng: random.Random, split: str, taken_keywords: set[str]) -> dict:
     """Checker kwargs for one rule. Keywords are drawn so the two keyword rules of a pool differ."""
+    return instantiate_value(t, catalog()["types"][t]["levels"][level], rng, split, taken_keywords)
+
+
+def instantiate_value(t: str, v, rng: random.Random, split: str, taken_keywords: set[str]) -> dict:
+    """Checker kwargs for one rule at an explicit parameter value (a level's value or a calibration candidate)."""
     spec = catalog()["types"][t]
-    v = spec["levels"][level]
     if t == "keyword_sentence":
         kw = rng.choice(sorted(set(wordlists()["keywords"][_word_split(split)]) - taken_keywords))
         return {"keyword": kw, "n": int(v)}
@@ -181,6 +185,8 @@ def rule_text(t: str, kw: dict) -> str:
                              "your response.",
                 "first_two_gaps": "Put a divider line (---) on its own line between the first and second paragraphs, "
                                   "and another between the second and third paragraphs of your response.",
+                "first_three_gaps": "Put a divider line (---) on its own line between each of the first four paragraphs "
+                                    "of your response (after paragraphs 1, 2 and 3).",
                 "every_paragraph": "Put a divider line (---) on its own line between every two paragraphs of your "
                                    "response.",
                 "every_sentence": "Put every sentence of your response on its own, with a divider line (---) on its own "
@@ -196,6 +202,8 @@ def rule_text(t: str, kw: dict) -> str:
                 }[kw["scope"]]
     if t == "keyword_line_end":
         where = {"response_end": "the last word of your response",
+                 "first_two_and_last_paragraph": "the last word of each of your first two paragraphs and of your last paragraph",
+                 "first_three_and_last_paragraph": "the last word of each of your first three paragraphs and of your last paragraph",
                  "first_and_last_paragraph": "the last word of your first paragraph and of your last paragraph",
                  "every_paragraph": "the last word of every paragraph of your response"}[kw["scope"]]
         return f"Make the word \"{kw['keyword']}\" {where}."
@@ -206,7 +214,20 @@ def rule_text(t: str, kw: dict) -> str:
     if t == "emoji_paragraph_start":
         return {"first_paragraph": "Start the first paragraph of your response with an emoji.",
                 "first_two_paragraphs": "Start each of the first two paragraphs of your response with an emoji.",
+                "first_three_paragraphs": "Start each of the first three paragraphs of your response with an emoji.",
+                "first_four_paragraphs": "Start each of the first four paragraphs of your response with an emoji.",
                 "every_paragraph": "Start every paragraph of your response with an emoji."}[kw["scope"]]
+    if t == "short_sentences":
+        return f"Include at least {n} short sentence{_s(n)} of at most 6 words in your response."
+    if t == "semicolons":
+        return f"Include at least {n} sentence{_s(n)} containing a semicolon (;) in your response."
+    if t == "inline_code":
+        return f"Include at least {n} words or phrases formatted as inline code with backticks, like `this`, in your response."
+    if t == "markdown_table":
+        return (f"Include a markdown table (a header row, a separator row such as |---|---|, then data rows) with at least "
+                f"{n} data row{_s(n)} in your response.")
+    if t == "distinct_emoji":
+        return f"Use at least {n} different emoji in your response."
     raise KeyError(t)
 
 

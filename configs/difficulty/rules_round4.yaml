@@ -1,5 +1,5 @@
-# DRAFT rule catalog for calibration round 4 (not approved, not built).
-version: rule_levels_v3_draft
+# Rule catalog for calibration round 4 (rule_levels_v3): candidate levels per type + selection rule.
+version: rule_levels_v3
 categories:
 - counting
 - word
@@ -27,6 +27,10 @@ types:
     - 200
     - 240
     - 300
+    candidates:
+    - 100
+    - 160
+    - 200
   conjunctions:
     category: counting
     source: IFBench count:conjunctions (2-6)
@@ -42,6 +46,10 @@ types:
     - 5
     - 6
     - 7
+    candidates:
+    - 2
+    - 4
+    - 6
   word_repeats:
     category: word
     source: IFBench words:repeats (1-5)
@@ -58,6 +66,10 @@ types:
     - 8
     - 5
     - 4
+    candidates:
+    - 20
+    - 10
+    - 5
   longest_word:
     category: word
     source: new
@@ -74,14 +86,18 @@ types:
     - 9
     - 8
     - 7
+    candidates:
+    - 12
+    - 9
+    - 8
   no_consecutive_initial:
     category: word
     source: IFBench words:no_consecutive (whole response)
     param: scope
     levels:
       easy: first_sentence
-      medium: first_two_sentences
-      hard: first_three_sentences
+      medium: first_three_sentences
+      hard: first_four_sentences
     ladder:
     - first_sentence
     - first_two_sentences
@@ -89,13 +105,18 @@ types:
     - first_four_sentences
     - first_paragraph
     - whole
+    candidates:
+    - first_sentence
+    - first_two_sentences
+    - first_three_sentences
+    - first_four_sentences
   questions:
     category: sentence
     source: new
     param: n
     levels:
       easy: 1
-      medium: 3
+      medium: 6
       hard: 8
     ladder:
     - 1
@@ -105,6 +126,11 @@ types:
     - 5
     - 6
     - 8
+    candidates:
+    - 1
+    - 3
+    - 6
+    - 8
   keyword_sentence:
     category: position
     source: IFBench sentence:keyword (n 1-20)
@@ -112,8 +138,8 @@ types:
     needs: keyword
     levels:
       easy: 2
-      medium: 5
-      hard: 5
+      medium: 4
+      hard: 6
     ladder:
     - 1
     - 2
@@ -122,6 +148,12 @@ types:
     - 7
     - 10
     - 12
+    candidates:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
   person_names:
     category: counting
     source: IFBench count:person_names (list of 50 names in the prompt)
@@ -140,6 +172,10 @@ types:
     - 12
     - 15
     reserve: true
+    candidates:
+    - 3
+    - 7
+    - 15
   stopword_share:
     category: word
     source: IFBench words:stop_words (percentage, pinned 179-word list)
@@ -157,14 +193,18 @@ types:
     - 36
     - 33
     reserve: true
+    candidates:
+    - 50
+    - 42
+    - 36
   postscript:
     category: position
     source: IFEval detectable_content:postscript (P.S. length levels added)
     param: n
     levels:
       easy: 10
-      medium: 45
-      hard: 80
+      medium: 70
+      hard: 100
     ladder:
     - 1
     - 10
@@ -174,27 +214,39 @@ types:
     - 60
     - 80
     reserve: true
+    candidates:
+    - 10
+    - 45
+    - 70
+    - 80
+    - 100
   divider_lines:
     category: decoration
     source: new (dividers; scope axis instead of the old 1/2/4 counts)
     param: scope
     levels:
       easy: first_gap
-      medium: first_two_gaps
-      hard: every_paragraph
+      medium: first_three_gaps
+      hard: every_sentence
     ladder:
     - first_gap
     - first_two_gaps
     - every_paragraph
     - every_sentence
     reserve: true
+    candidates:
+    - first_gap
+    - first_two_gaps
+    - first_three_gaps
+    - every_paragraph
+    - every_sentence
   bold_first_word:
     category: markup
     source: new (bold sentence starts; scope axis)
     param: scope
     levels:
       easy: first_sentence
-      medium: first_two_paragraph_firsts
+      medium: paragraph_first
       hard: every_sentence
     ladder:
     - first_sentence
@@ -203,6 +255,11 @@ types:
     - first_two_paragraphs
     - every_sentence
     reserve: true
+    candidates:
+    - first_sentence
+    - first_two_paragraph_firsts
+    - paragraph_first
+    - every_sentence
   keyword_line_end:
     category: position
     source: new (keyword at paragraph ends; nested scope axis)
@@ -210,9 +267,15 @@ types:
     needs: keyword
     levels:
       easy: response_end
-      medium: first_and_last_paragraph
+      medium: first_two_and_last_paragraph
       hard: every_paragraph
     reserve: true
+    candidates:
+    - response_end
+    - first_and_last_paragraph
+    - first_two_and_last_paragraph
+    - first_three_and_last_paragraph
+    - every_paragraph
   exclamations:
     category: sentence
     source: new (same shape as questions, which passed)
@@ -220,7 +283,7 @@ types:
     levels:
       easy: 1
       medium: 3
-      hard: 6
+      hard: 8
     ladder:
     - 1
     - 2
@@ -229,13 +292,19 @@ types:
     - 6
     - 8
     reserve: true
+    candidates:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 8
   parentheticals:
     category: markup
     source: new (count of (...) asides with a word; nested ones count)
     param: n
     levels:
-      easy: 2
-      medium: 5
+      easy: 1
+      medium: 4
       hard: 9
     ladder:
     - 1
@@ -246,14 +315,101 @@ types:
     - 9
     - 12
     reserve: true
+    candidates:
+    - 1
+    - 2
+    - 4
+    - 6
+    - 9
   emoji_paragraph_start:
     category: decoration
     source: new (emoji at paragraph starts; nested scope axis)
     param: scope
     levels:
       easy: first_paragraph
-      medium: first_two_paragraphs
+      medium: first_three_paragraphs
       hard: every_paragraph
+    reserve: true
+    candidates:
+    - first_paragraph
+    - first_two_paragraphs
+    - first_three_paragraphs
+    - first_four_paragraphs
+    - every_paragraph
+  short_sentences:
+    category: sentence
+    source: new (count of sentences of <= 6 words)
+    param: n
+    candidates:
+    - 4
+    - 8
+    - 12
+    - 16
+    - 20
+    levels:
+      easy: 4
+      medium: 12
+      hard: 20
+    reserve: true
+  semicolons:
+    category: sentence
+    source: new (sentences containing a semicolon; ManyIFEval only bans commas)
+    param: n
+    candidates:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 8
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    reserve: true
+  inline_code:
+    category: markup
+    source: new (`inline code` spans)
+    param: n
+    candidates:
+    - 1
+    - 2
+    - 4
+    - 6
+    - 9
+    levels:
+      easy: 1
+      medium: 4
+      hard: 9
+    reserve: true
+  markdown_table:
+    category: markup
+    source: new (data rows in a markdown table)
+    param: n
+    candidates:
+    - 2
+    - 4
+    - 6
+    - 9
+    - 12
+    levels:
+      easy: 2
+      medium: 6
+      hard: 12
+    reserve: true
+  distinct_emoji:
+    category: decoration
+    source: new (number of different emoji)
+    param: n
+    candidates:
+    - 2
+    - 4
+    - 7
+    - 10
+    - 14
+    levels:
+      easy: 2
+      medium: 7
+      hard: 14
     reserve: true
 forbidden_pairs: []
 pair_review_note: 'No pairwise impossibility. keyword_sentence and keyword_line_end always get different keywords. postscript
@@ -269,7 +425,6 @@ scope_nesting: 'Scope types: easy is a subset of medium, and medium a subset of 
   last sentence < last sentence of every paragraph < every sentence; divider_lines first gap < first two gaps < every paragraph
   gap; bold_first_word first sentence < first sentence of every paragraph < every sentence.'
 checker_version: difficulty-checkers-v1
-status: DRAFT for round 4 under noise option (b) 'move them clear'; proposed 2026-11-28, not approved
 frozen_after_round3:
 - conjunctions
 - unique_words
@@ -277,27 +432,6 @@ frozen_after_round3:
 - word_repeats
 - stopword_share
 - longest_word
-round3_moves:
-  keyword_sentence:
-    hard:
-      from: 7
-      to: 5
-  questions:
-    hard:
-      from: 6
-      to: 8
-  bold_first_word:
-    medium:
-      from: paragraph_first
-      to: first_two_paragraph_firsts
-  postscript:
-    hard:
-      from: 60
-      to: 80
-  no_consecutive_initial:
-    hard:
-      from: first_four_sentences
-      to: first_three_sentences
 unchanged_retest:
   divider_lines: easy->medium gap 9.6 pp; the only harder scope (every sentence) measured easier than every paragraph in round
     2, so no clear move; retest as is
@@ -332,3 +466,30 @@ dropped_round3:
       medium: 18
       hard: 14
     why: at the floor for 3 rounds (2.8/6.0/15.6)
+approved_by: Nicky
+approved_on: '2026-11-28'
+decision: 'Round 4 under noise option (b) (frozen criteria kept; borderline types moved clear). Goal: >= 10 passing types
+  spread across categories. Each type is tested at an ordered list of candidate levels (easy -> hard); the easy/medium/hard
+  triple is chosen afterwards by the selection rule below, then confirmed on the 8 fresh confirmation seeds (pf01-pf08) as
+  the plan requires.'
+selection_rule:
+  text: For each type, consider every triple (a, b, c) of its candidate levels taken in list order (a easier than b easier
+    than c, nested scopes or monotone counts). A triple is eligible only if it meets every frozen criterion (pooled order
+    easy < medium < hard and order in >= 2 of 3 models; each adjacent gap >= 10 pp with its 90% task-bootstrap interval excluding
+    0; easy >= 3% violations; hard <= 90%). Among eligible triples choose the one with the largest minimum adjacent gap; ties
+    (within 1 pp) go to the triple closest to the target bands (easy 5-15%, medium 30-50%, hard 60-85%; distance = sum over
+    levels of the distance from the band, 0 inside). A type with no eligible triple fails.
+  target_bands:
+    easy:
+    - 0.05
+    - 0.15
+    medium:
+    - 0.3
+    - 0.5
+    hard:
+    - 0.6
+    - 0.85
+  tie_pp: 1.0
+  decided_before_build: '2026-11-28'
+levels_note: '''levels'' for non-frozen types are placeholders (first, middle, last candidate) until the selection rule sets
+  them from round-4 data.'

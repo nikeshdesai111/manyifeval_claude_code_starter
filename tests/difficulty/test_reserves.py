@@ -201,7 +201,7 @@ def test_round4_scopes_nest():
 
 def test_round4_draft_renders_and_samples():
     from mife.difficulty import sampler as S
-    K.use_catalog(K.CFG / "rules_round4_draft.yaml")
+    K.use_catalog(K.CFG / "rules_round4.yaml")
     try:
         rng = random.Random(0)
         for t in K.types():
@@ -213,3 +213,27 @@ def test_round4_draft_renders_and_samples():
         assert len(kws) == len(set(kws))
     finally:
         K.use_catalog(K.CFG / "rules.yaml")
+
+
+def test_round4_new_candidates():
+    assert C.short_sentences("Go now. Pack the boxes today please now. Rest.", n=2).passed
+    assert not C.short_sentences("Pack the boxes today please now ok.", n=1).passed     # 7 words
+    assert C.semicolons("Pack early; rest later. Fine; done. No.", n=2).passed
+    assert not C.semicolons("Pack early, rest later.", n=1).passed
+    assert C.inline_code("Use `budget` and `plan B` here.", n=2).passed
+    assert not C.inline_code("Use `123` and ```\ncode block\n```.", n=1).passed       # digits only; code blocks excluded
+    tbl = "| Day | Task |\n|---|---|\n| Mon | Pack |\n| Tue | Move |\n\nAfter."
+    assert C.markdown_table(tbl, n=2).passed and not C.markdown_table(tbl, n=3).passed
+    assert not C.markdown_table("| Day | Task |\n| Mon | Pack |", n=1).passed           # no separator row
+    assert C.distinct_emoji("😀 😀 🎉 👍🏽", n=3).passed and not C.distinct_emoji("😀 😀", n=2).passed
+
+
+def test_round4_extended_scopes_nest():
+    t = "One.\n---\nTwo.\n---\nThree.\n---\nFour.\n\nFive."
+    assert C.divider_lines(t, scope="first_three_gaps").passed and not C.divider_lines(t, scope="every_paragraph").passed
+    p = "😀 A.\n\n🎉 B.\n\n👍 C.\n\nD."
+    assert C.emoji_paragraph_start(p, scope="first_three_paragraphs").passed
+    assert not C.emoji_paragraph_start(p, scope="first_four_paragraphs").passed
+    k = "Plan the garden.\n\nSee the garden.\n\nRest now.\n\nEnd in the garden."
+    assert C.keyword_line_end(k, keyword="garden", scope="first_two_and_last_paragraph").passed
+    assert not C.keyword_line_end(k, keyword="garden", scope="first_three_and_last_paragraph").passed

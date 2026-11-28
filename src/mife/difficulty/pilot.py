@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import json
 import random
 import time
@@ -44,12 +45,23 @@ def sha(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def rule_instances(round_: int) -> list[dict]:
+def rule_instances(round_: int, task_texts: list[str] | None = None) -> list[dict]:
+    """One instance per type and level, or per candidate level when the catalog lists 'candidates' (round 4 on).
+    Candidate instances get level 'c1'..'cN' (ordered easy -> hard). Keywords never come from the pilot tasks."""
     rng = random.Random(derive_seed("pilot-rules", round_))
+    from .text import words as _w
+    banned = {w for t in (task_texts or []) for w in _w(t)}
     out = []
     for t in K.types():
-        for lvl in K.LEVELS:
-            out.append(K.rule_record(t, lvl, K.instantiate(t, lvl, rng, "train", set())))
+        spec = K.catalog()["types"][t]
+        if "candidates" in spec:
+            for i, v in enumerate(spec["candidates"]):
+                rec = K.rule_record(t, f"c{i + 1}", K.instantiate_value(t, v, rng, "train", set(banned)))
+                rec["candidate_index"], rec["candidate_value"] = i, v
+                out.append(rec)
+        else:
+            for lvl in K.LEVELS:
+                out.append(K.rule_record(t, lvl, K.instantiate(t, lvl, rng, "train", set(banned))))
     return out
 
 
@@ -74,7 +86,8 @@ def build(round_: int, seed_ids: list[str]) -> None:
     from transformers import AutoTokenizer
     out = PILOT / f"round{round_}" / "inputs"
     out.mkdir(parents=True, exist_ok=True)
-    tasks, rules = load_tasks(seed_ids), rule_instances(round_)
+    tasks = load_tasks(seed_ids)
+    rules = rule_instances(round_, [t["task_text"] for t in tasks])
     rows = []
     for t in tasks:
         for r in rules:
@@ -83,7 +96,8 @@ def build(round_: int, seed_ids: list[str]) -> None:
                          "task_id": t["task_id"], "seed_id": t["task_id"].split("-")[0], "mechanism": t["mechanism"],
                          "task_level": t["level"], "type_id": r["type_id"], "level": r["designed_difficulty"],
                          "kwargs_json": json.dumps(r["kwargs"], sort_keys=True), "rule_text": r["rule_text"],
-                         "rule_instance_id": r["rule_instance_id"], "prompt_text": text, "prompt_sha256": sha(text)})
+                         "rule_instance_id": r["rule_instance_id"], "candidate_index": r.get("candidate_index"),
+                         "prompt_text": text, "prompt_sha256": sha(text)})
     P = pd.DataFrame(rows)
     P.to_parquet(out / "prompts.parquet")
     summ = {"version": f"difficulty-pilot-r{round_}-v0", "run_name": f"difficulty_pilot_r{round_}",
@@ -231,9 +245,68 @@ def analyze(round_: int, n_boot: int = 2000) -> pd.DataFrame:
     return A
 
 
+def _triple_stats(per: pd.DataFrame, g: pd.DataFrame, trip: tuple[str, str, str], rng, n_boot: int) -> dict:
+    a, b, c = trip
+    rate = {lv: float(g[g.level == lv].viol.mean()) for lv in trip}
+    by_model = {m: [float(gm[gm.level == lv].viol.mean()) for lv in trip] for m, gm in g.groupby("model_key")}
+    tasks = per.index.values
+    boots = np.array([(lambda s: (s[b] - s[a], s[c] - s[b]))(per.loc[rng.choice(tasks, len(tasks))].mean())
+                      for _ in range(n_boot)])
+    lo = np.percentile(boots, 5, axis=0)
+    gap = (rate[b] - rate[a], rate[c] - rate[b])
+    ordered = sum(v[0] < v[1] < v[2] for v in by_model.values())
+    crit = {"crit_order_pooled": rate[a] < rate[b] < rate[c], "crit_order_models": ordered >= 2,
+            "crit_gap_em": gap[0] >= 0.10 and lo[0] > 0, "crit_gap_mh": gap[1] >= 0.10 and lo[1] > 0,
+            "crit_easy_floor": rate[a] >= 0.03, "crit_hard_ceiling": rate[c] <= 0.90}
+    return {"triple": list(trip), "viol": [rate[a], rate[b], rate[c]], "gaps": list(gap), "gap_lo90": lo.tolist(),
+            "models_ordered": ordered, **crit, "eligible": all(crit.values())}
+
+
+def _band_distance(v: list[float], bands: dict) -> float:
+    d = 0.0
+    for x, lvl in zip(v, K.LEVELS):
+        lo, hi = bands[lvl]
+        d += max(lo - x, 0.0, x - hi)
+    return d
+
+
+def select_levels(round_: int, n_boot: int = 1000) -> pd.DataFrame:
+    """Apply the selection rule recorded in the rules file (selection_rule) to every type's candidate levels."""
+    base = PILOT / f"round{round_}"
+    V = pd.read_parquet(base / "verification.parquet")
+    V["viol"] = ~V.passed
+    rule = K.catalog()["selection_rule"]
+    bands, tie = rule["target_bands"], rule["tie_pp"] / 100
+    rng = np.random.default_rng(derive_seed("pilot-select", round_) % (1 << 32))
+    rows = []
+    for t, g in V.groupby("type_id"):
+        spec = K.catalog()["types"][t]
+        labels = ([f"c{i + 1}" for i in range(len(spec["candidates"]))] if "candidates" in spec else list(K.LEVELS))
+        values = spec.get("candidates", [spec["levels"][l] for l in K.LEVELS])
+        per = g.groupby(["task_id", "level"]).viol.mean().unstack()
+        stats = [_triple_stats(per, g, trip, rng, n_boot) for trip in itertools.combinations(labels, 3)]
+        el = [x for x in stats if x["eligible"]]
+        if el:
+            best_gap = max(min(x["gaps"]) for x in el)
+            near = [x for x in el if min(x["gaps"]) >= best_gap - tie]
+            pick = min(near, key=lambda x: (_band_distance(x["viol"], bands), -min(x["gaps"])))
+        else:
+            pick = max(stats, key=lambda x: (sum(v for k, v in x.items() if k.startswith("crit_")), min(x["gaps"])))
+        val = dict(zip(labels, values))
+        rows.append({"type_id": t, "category": spec["category"], "passes": bool(el), "n_triples": len(stats),
+                     "n_eligible": len(el), "chosen": [val[l] for l in pick["triple"]], "chosen_labels": pick["triple"],
+                     "viol": [round(v, 4) for v in pick["viol"]], "gaps": [round(v, 4) for v in pick["gaps"]],
+                     "models_ordered": pick["models_ordered"],
+                     "failed_criteria": [k[5:] for k, v in pick.items() if k.startswith("crit_") and not v],
+                     "candidate_viol": {str(val[l]): round(float(g[g.level == l].viol.mean()), 4) for l in labels}})
+    S = pd.DataFrame(rows)
+    S.to_json(base / "selection.json", orient="records", indent=1)
+    return S
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["build", "generate", "verify", "analyze"])
+    ap.add_argument("step", choices=["build", "generate", "verify", "analyze", "select"])
     ap.add_argument("--round", type=int, default=1)
     ap.add_argument("--seeds", nargs="+", default=None, help="default: the current calibration seeds")
     ap.add_argument("--model", choices=list(MODELS))
@@ -247,6 +320,8 @@ def main() -> None:
         build(a.round, a.seeds or calibration_seeds())
     elif a.step == "generate":
         generate_mlx(a.round, a.model, a.batch, a.limit)
+    elif a.step == "select":
+        print(select_levels(a.round).to_string())
     elif a.step == "verify":
         print(verify(a.round).groupby(["model_key", "type_id", "level"]).passed.mean())
     else:

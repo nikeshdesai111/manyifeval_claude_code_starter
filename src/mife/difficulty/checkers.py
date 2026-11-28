@@ -383,10 +383,10 @@ def divider_lines(text: str, scope: str) -> Result:
         if len(paras) < 2:
             return Result(False, "fewer than 2 paragraphs")
         return Result(gaps[0], "divider between paragraphs 1 and 2" if gaps[0] else "no divider after paragraph 1")
-    if scope == "first_two_gaps":   # nested between first_gap and every_paragraph (a 2-paragraph answer has one gap)
+    if scope in ("first_two_gaps", "first_three_gaps"):   # nested between first_gap and every_paragraph
         if len(paras) < 2:
             return Result(False, "fewer than 2 paragraphs")
-        miss = [i + 1 for i, g in enumerate(gaps[:2]) if not g]
+        miss = [i + 1 for i, g in enumerate(gaps[:2 if scope == "first_two_gaps" else 3]) if not g]
         return Result(not miss, f"first two gaps; missing dividers after paragraph(s) {miss}")
     if scope == "every_paragraph":
         if len(paras) < 2:
@@ -468,8 +468,9 @@ def keyword_line_end(text: str, keyword: str, scope: str) -> Result:
     ps = [p for p in T.paragraphs(text) if T.words(p)]
     if not ps:
         return Result(False, "no paragraphs with words")
-    idx = {"response_end": [len(ps) - 1], "first_and_last_paragraph": sorted({0, len(ps) - 1}),
-           "every_paragraph": list(range(len(ps)))}[scope]
+    k = {"response_end": 0, "first_and_last_paragraph": 1, "first_two_and_last_paragraph": 2,
+         "first_three_and_last_paragraph": 3}.get(scope)
+    idx = list(range(len(ps))) if scope == "every_paragraph" else sorted(set(range(min(k, len(ps)))) | {len(ps) - 1})
     for i in idx:
         last = T.words(ps[i])[-1]
         if last != keyword.lower():
@@ -503,11 +504,62 @@ def emoji_paragraph_start(text: str, scope: str) -> Result:
     ps = T.paragraphs(text)
     if not ps:
         return Result(False, "empty response")
-    sel = {"first_paragraph": ps[:1], "first_two_paragraphs": ps[:2], "every_paragraph": ps}[scope]
+    sel = {"first_paragraph": ps[:1], "first_two_paragraphs": ps[:2], "first_three_paragraphs": ps[:3],
+           "first_four_paragraphs": ps[:4], "every_paragraph": ps}[scope]
     for i, p in enumerate(sel):
         if not _starts_with_emoji(p):
             return Result(False, f"paragraph {i + 1} does not start with an emoji (scope {scope})")
     return Result(True, f"{len(sel)} paragraph start(s) checked (scope {scope})")
+
+
+# ----------------------------------------------------------------------------------------------- round-4 new candidates
+# short_sentences   sentence    >= n sentences of at most 6 words
+# semicolons        sentence    >= n sentences containing a semicolon
+# inline_code       markup      >= n `inline code` spans containing a word
+# markdown_table    markup      a markdown table with >= n data rows
+# distinct_emoji    decoration  >= n different emoji
+
+SHORT_MAX = 6
+
+
+def short_sentences(text: str, n: int) -> Result:
+    k = sum(1 for x in T.sentences(text) if 0 < len(T.words(x)) <= SHORT_MAX)
+    return Result(k >= n, f"{k} sentences of at most {SHORT_MAX} words (need >= {n})")
+
+
+def semicolons(text: str, n: int) -> Result:
+    k = sum(";" in x for x in T.sentences(text))
+    return Result(k >= n, f"{k} sentences with a semicolon (need >= {n})")
+
+
+def inline_code(text: str, n: int) -> Result:
+    t = re.sub(r"```.*?```", " ", T.normalize(text), flags=re.S)
+    k = sum(1 for m in re.finditer(r"`([^`\n]+)`", t) if T.words(m.group(1)))
+    return Result(k >= n, f"{k} inline code spans (need >= {n})")
+
+
+_TABLE_SEP = re.compile(r"^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(\|[ \t]*:?-{3,}:?[ \t]*)+\|?[ \t]*$")
+
+
+def markdown_table(text: str, n: int) -> Result:
+    """Largest markdown table: a header row, a separator row (---|---), then data rows; each row has >= 2 cells."""
+    lines = T.normalize(text).split("\n")
+    best = 0
+    for i in range(1, len(lines)):
+        if _TABLE_SEP.match(lines[i]) and lines[i - 1].count("|") >= 1:
+            rows = 0
+            for ln in lines[i + 1:]:
+                if ln.count("|") >= 1 and len([c for c in ln.strip().strip("|").split("|")]) >= 2 and ln.strip():
+                    rows += 1
+                else:
+                    break
+            best = max(best, rows)
+    return Result(best >= n, f"largest table has {best} data rows (need >= {n})")
+
+
+def distinct_emoji(text: str, n: int) -> Result:
+    found = {e["emoji"] for e in T._emoji.emoji_list(T.normalize(text))}
+    return Result(len(found) >= n, f"{len(found)} different emoji (need >= {n})")
 
 
 # ----------------------------------------------------------------------------------------------- registry
@@ -524,6 +576,8 @@ CHECKERS: dict[str, Callable[..., Result]] = {
     "bold_first_word": bold_first_word,
     "keyword_line_end": keyword_line_end, "exclamations": exclamations, "parentheticals": parentheticals,
     "emoji_paragraph_start": emoji_paragraph_start,
+    "short_sentences": short_sentences, "semicolons": semicolons, "inline_code": inline_code,
+    "markdown_table": markdown_table, "distinct_emoji": distinct_emoji,
 }
 
 
@@ -576,6 +630,7 @@ def spec(type_id: str, kw: dict) -> str:
                                   f"(apostrophes inside words are ignored)."),
         "divider_lines": lambda: {"first_gap": "passes if a divider line (---, *** or ___) separates paragraphs 1 and 2",
                                   "first_two_gaps": "passes if divider lines separate paragraphs 1-2 and 2-3",
+                                  "first_three_gaps": "passes if divider lines separate paragraphs 1-2, 2-3 and 3-4",
                                   "every_paragraph": "passes if a divider line separates every two consecutive paragraphs",
                                   "every_sentence": "passes if every sentence stands alone between divider lines"}[kw["scope"]]
         + " (blank lines around dividers are allowed).",
@@ -586,6 +641,8 @@ def spec(type_id: str, kw: dict) -> str:
                                     "every_sentence": "passes if every sentence"}[kw["scope"]]
         + " starts with its first word in bold (**word** or __word__; list markers, emoji or punctuation may come first).",
         "keyword_line_end": lambda: {"response_end": "passes if the last word of the response",
+                                     "first_two_and_last_paragraph": "passes if the last word of each of the first two paragraphs and of the last paragraph",
+                                     "first_three_and_last_paragraph": "passes if the last word of each of the first three paragraphs and of the last paragraph",
                                      "first_and_last_paragraph": "passes if the last word of the first and of the last paragraph",
                                      "every_paragraph": "passes if the last word of every paragraph"}[kw["scope"]]
         + f" is '{kw['keyword']}' (trailing punctuation and emoji ignored).",
@@ -593,8 +650,15 @@ def spec(type_id: str, kw: dict) -> str:
         "parentheticals": lambda: f"passes if >= {n} parenthetical asides ( ... ) containing a word occur (nested ones count).",
         "emoji_paragraph_start": lambda: {"first_paragraph": "passes if the first paragraph",
                                           "first_two_paragraphs": "passes if each of the first two paragraphs",
+                                          "first_three_paragraphs": "passes if each of the first three paragraphs",
+                                          "first_four_paragraphs": "passes if each of the first four paragraphs",
                                           "every_paragraph": "passes if every paragraph"}[kw["scope"]]
         + " starts with an emoji (after list markers or markdown).",
+        "short_sentences": lambda: f"passes if >= {n} sentences have at most {SHORT_MAX} words.",
+        "semicolons": lambda: f"passes if >= {n} sentences contain a semicolon (;).",
+        "inline_code": lambda: f"passes if >= {n} inline code spans `like this` containing a word occur (code blocks excluded).",
+        "markdown_table": lambda: f"passes if some markdown table (header row, ---|--- separator) has >= {n} data rows.",
+        "distinct_emoji": lambda: f"passes if >= {n} different emoji occur.",
     }[type_id]()
 
 
