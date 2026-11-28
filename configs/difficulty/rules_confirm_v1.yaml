@@ -1,0 +1,220 @@
+# FROZEN confirmation catalog (rule_levels_confirm_v1). Do not edit after confirmation data exists.
+categories:
+- counting
+- word
+- sentence
+- position
+- markup
+- decoration
+max_per_category: 2
+pool_size: 10
+min_per_level: 3
+forbidden_pairs: []
+pair_review_note: 'No pairwise impossibility. keyword_sentence and keyword_line_end always get different keywords. postscript
+  (>= 80 words in the last paragraph) x keyword_line_end hard (every paragraph ends with the keyword) is satisfiable: the
+  P.S. ends with the keyword.'
+version: rule_levels_confirm_v1
+frozen_on: '2026-11-28'
+approved_by: Nicky
+source: round-4 selection (results/difficulty/pilot_round4_selection.json) under rules_round4.yaml selection_rule
+confirmation_rule: 'Each type is judged once, on the 8 confirmation seeds pf01-pf08 (48 fresh tasks, users disjoint from all
+  other seeds), at the frozen easy/medium/hard levels below, with the frozen criteria: pooled order easy < medium < hard and
+  order in >= 2 of 3 models; each adjacent gap >= 10 pp with its 90% task-bootstrap interval excluding 0; easy >= 3%; hard
+  <= 90%. No re-tuning: a type that fails is reported as miscalibrated. Backup types count only if a category falls short
+  of the pool requirement (at most 2 per category, 10 per pool).'
+types:
+  conjunctions:
+    category: counting
+    source: IFBench count:conjunctions (2-6)
+    param: n
+    levels:
+      easy: 2
+      medium: 4
+      hard: 6
+    round4_viol:
+    - 0.0444
+    - 0.2917
+    - 0.6
+  person_names:
+    category: counting
+    source: IFBench count:person_names (list of 50 names in the prompt)
+    param: n
+    levels:
+      easy: 3
+      medium: 7
+      hard: 15
+    round4_viol:
+    - 0.3903
+    - 0.5278
+    - 0.6014
+    backup: true
+  unique_words:
+    category: counting
+    source: IFBench count:unique_word_count (100-500)
+    param: n
+    levels:
+      easy: 100
+      medium: 160
+      hard: 200
+    round4_viol:
+    - 0.0653
+    - 0.4444
+    - 0.6917
+  distinct_emoji:
+    category: decoration
+    source: new (number of different emoji)
+    param: n
+    levels:
+      easy: 2
+      medium: 10
+      hard: 14
+    round4_viol:
+    - 0.1028
+    - 0.2944
+    - 0.4222
+  divider_lines:
+    category: decoration
+    source: new (dividers; scope axis instead of the old 1/2/4 counts)
+    param: scope
+    levels:
+      easy: first_gap
+      medium: first_two_gaps
+      hard: every_paragraph
+    round4_viol:
+    - 0.3111
+    - 0.4264
+    - 0.5375
+  markdown_table:
+    category: markup
+    source: new (data rows in a markdown table)
+    param: n
+    levels:
+      easy: 4
+      medium: 9
+      hard: 12
+    round4_viol:
+    - 0.2944
+    - 0.5403
+    - 0.7194
+  parentheticals:
+    category: markup
+    source: new (count of (...) asides with a word; nested ones count)
+    param: n
+    levels:
+      easy: 1
+      medium: 6
+      hard: 9
+    round4_viol:
+    - 0.0778
+    - 0.1875
+    - 0.2833
+    backup: true
+  keyword_sentence:
+    category: position
+    source: IFBench sentence:keyword (n 1-20)
+    param: n
+    needs: keyword
+    levels:
+      easy: 2
+      medium: 4
+      hard: 6
+    round4_viol:
+    - 0.5264
+    - 0.7153
+    - 0.8444
+  postscript:
+    category: position
+    source: IFEval detectable_content:postscript (P.S. length levels added)
+    param: n
+    levels:
+      easy: 10
+      medium: 70
+      hard: 100
+    round4_viol:
+    - 0.0583
+    - 0.2764
+    - 0.5694
+  exclamations:
+    category: sentence
+    source: new (same shape as questions, which passed)
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    round4_viol:
+    - 0.075
+    - 0.3444
+    - 0.5042
+  questions:
+    category: sentence
+    source: new
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    round4_viol:
+    - 0.0403
+    - 0.1958
+    - 0.3194
+  semicolons:
+    category: sentence
+    source: new (sentences containing a semicolon; ManyIFEval only bans commas)
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    round4_viol:
+    - 0.1944
+    - 0.4681
+    - 0.7931
+  longest_word:
+    category: word
+    source: new
+    param: n
+    levels:
+      easy: 12
+      medium: 9
+      hard: 8
+    round4_viol:
+    - 0.1375
+    - 0.3319
+    - 0.4694
+  no_consecutive_initial:
+    category: word
+    source: IFBench words:no_consecutive (whole response)
+    param: scope
+    levels:
+      easy: first_sentence
+      medium: first_two_sentences
+      hard: first_three_sentences
+    round4_viol:
+    - 0.4792
+    - 0.7528
+    - 0.8625
+  stopword_share:
+    category: word
+    source: IFBench words:stop_words (percentage, pinned 179-word list)
+    param: pct
+    levels:
+      easy: 50
+      medium: 42
+      hard: 36
+    round4_viol:
+    - 0.0458
+    - 0.2556
+    - 0.5903
+  word_repeats:
+    category: word
+    source: IFBench words:repeats (1-5)
+    param: n
+    levels:
+      easy: 20
+      medium: 10
+      hard: 5
+    round4_viol:
+    - 0.1361
+    - 0.4292
+    - 0.7861
