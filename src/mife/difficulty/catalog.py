@@ -98,6 +98,7 @@ def _ordinal(n: int) -> str:
 _SCOPE = {"first_sentence": "In the first sentence of your response", "first_two_sentences": "In the first two sentences",
           "paragraph_first": "In the first sentence of every paragraph of your response",
           "first_four_sentences": "In the first four sentences of your response",
+          "first_three_sentences": "In the first three sentences of your response",
           "first_paragraph": "In the first paragraph of your response",
           "first_two_paragraphs": "In the first two paragraphs", "whole": "In your entire response"}
 
@@ -186,6 +187,8 @@ def rule_text(t: str, kw: dict) -> str:
                                   "line between every two sentences."}[kw["scope"]]
     if t == "bold_first_word":
         return {"first_sentence": "Make the first word of your response bold, like **this**.",
+                "first_two_paragraph_firsts": "Make the first word of the first sentence of each of your first two "
+                                              "paragraphs bold, like **this**.",
                 "paragraph_first": "Make the first word of the first sentence of every paragraph bold, like **this**.",
                 "first_two_paragraphs": "Make the first word of every sentence in the first two paragraphs of your "
                                         "response bold, like **this**.",

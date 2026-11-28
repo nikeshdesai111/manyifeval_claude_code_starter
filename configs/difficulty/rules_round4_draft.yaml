@@ -1,0 +1,334 @@
+# DRAFT rule catalog for calibration round 4 (not approved, not built).
+version: rule_levels_v3_draft
+categories:
+- counting
+- word
+- sentence
+- position
+- markup
+- decoration
+max_per_category: 2
+pool_size: 10
+min_per_level: 3
+types:
+  unique_words:
+    category: counting
+    source: IFBench count:unique_word_count (100-500)
+    param: n
+    levels:
+      easy: 100
+      medium: 160
+      hard: 200
+    ladder:
+    - 60
+    - 100
+    - 130
+    - 160
+    - 200
+    - 240
+    - 300
+  conjunctions:
+    category: counting
+    source: IFBench count:conjunctions (2-6)
+    param: n
+    levels:
+      easy: 2
+      medium: 4
+      hard: 6
+    ladder:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  word_repeats:
+    category: word
+    source: IFBench words:repeats (1-5)
+    param: n
+    levels:
+      easy: 20
+      medium: 10
+      hard: 5
+    ladder:
+    - 30
+    - 20
+    - 15
+    - 10
+    - 8
+    - 5
+    - 4
+  longest_word:
+    category: word
+    source: new
+    param: n
+    levels:
+      easy: 12
+      medium: 9
+      hard: 8
+    ladder:
+    - 16
+    - 14
+    - 12
+    - 10
+    - 9
+    - 8
+    - 7
+  no_consecutive_initial:
+    category: word
+    source: IFBench words:no_consecutive (whole response)
+    param: scope
+    levels:
+      easy: first_sentence
+      medium: first_two_sentences
+      hard: first_three_sentences
+    ladder:
+    - first_sentence
+    - first_two_sentences
+    - first_three_sentences
+    - first_four_sentences
+    - first_paragraph
+    - whole
+  questions:
+    category: sentence
+    source: new
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    ladder:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 8
+  keyword_sentence:
+    category: position
+    source: IFBench sentence:keyword (n 1-20)
+    param: n
+    needs: keyword
+    levels:
+      easy: 2
+      medium: 5
+      hard: 5
+    ladder:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 7
+    - 10
+    - 12
+  person_names:
+    category: counting
+    source: IFBench count:person_names (list of 50 names in the prompt)
+    param: n
+    levels:
+      easy: 3
+      medium: 7
+      hard: 15
+    ladder:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 7
+    - 10
+    - 12
+    - 15
+    reserve: true
+  stopword_share:
+    category: word
+    source: IFBench words:stop_words (percentage, pinned 179-word list)
+    param: pct
+    levels:
+      easy: 50
+      medium: 42
+      hard: 36
+    ladder:
+    - 55
+    - 50
+    - 46
+    - 42
+    - 39
+    - 36
+    - 33
+    reserve: true
+  postscript:
+    category: position
+    source: IFEval detectable_content:postscript (P.S. length levels added)
+    param: n
+    levels:
+      easy: 10
+      medium: 45
+      hard: 80
+    ladder:
+    - 1
+    - 10
+    - 20
+    - 30
+    - 45
+    - 60
+    - 80
+    reserve: true
+  divider_lines:
+    category: decoration
+    source: new (dividers; scope axis instead of the old 1/2/4 counts)
+    param: scope
+    levels:
+      easy: first_gap
+      medium: first_two_gaps
+      hard: every_paragraph
+    ladder:
+    - first_gap
+    - first_two_gaps
+    - every_paragraph
+    - every_sentence
+    reserve: true
+  bold_first_word:
+    category: markup
+    source: new (bold sentence starts; scope axis)
+    param: scope
+    levels:
+      easy: first_sentence
+      medium: first_two_paragraph_firsts
+      hard: every_sentence
+    ladder:
+    - first_sentence
+    - first_two_paragraph_firsts
+    - paragraph_first
+    - first_two_paragraphs
+    - every_sentence
+    reserve: true
+  keyword_line_end:
+    category: position
+    source: new (keyword at paragraph ends; nested scope axis)
+    param: scope
+    needs: keyword
+    levels:
+      easy: response_end
+      medium: first_and_last_paragraph
+      hard: every_paragraph
+    reserve: true
+  exclamations:
+    category: sentence
+    source: new (same shape as questions, which passed)
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 6
+    ladder:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 6
+    - 8
+    reserve: true
+  parentheticals:
+    category: markup
+    source: new (count of (...) asides with a word; nested ones count)
+    param: n
+    levels:
+      easy: 2
+      medium: 5
+      hard: 9
+    ladder:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 7
+    - 9
+    - 12
+    reserve: true
+  emoji_paragraph_start:
+    category: decoration
+    source: new (emoji at paragraph starts; nested scope axis)
+    param: scope
+    levels:
+      easy: first_paragraph
+      medium: first_two_paragraphs
+      hard: every_paragraph
+    reserve: true
+forbidden_pairs: []
+pair_review_note: 'No pairwise impossibility. keyword_sentence and keyword_line_end always get different keywords. postscript
+  (>= 80 words in the last paragraph) x keyword_line_end hard (every paragraph ends with the keyword) is satisfiable: the
+  P.S. ends with the keyword.'
+manyifeval_overlap_check: 'Checked 2026-11-28 against src/mife/source.py TYPE_INFO (the 15 ManyIFEval types): no exact overlap.
+  Nearest relatives: nested_quotes vs startend:quotation (wrap the whole response in quotes; different check), keyword_sentence
+  vs keywords:existence (position-specific vs anywhere), sentence_increment/longest_sentence vs length_constraints:number_sentences
+  (sentence lengths vs sentence count). postscript is IFEval detectable_content:postscript, which ManyIFEval does not use.'
+scope_nesting: 'Scope types: easy is a subset of medium, and medium a subset of hard (a response passing hard also passes
+  medium and easy): title_case first sentence < first sentence of every paragraph < whole; no_consecutive_initial first sentence
+  < first two sentences < first four sentences (sentence counts, so nesting never depends on paragraph breaks); emoji_ends
+  last sentence < last sentence of every paragraph < every sentence; divider_lines first gap < first two gaps < every paragraph
+  gap; bold_first_word first sentence < first sentence of every paragraph < every sentence.'
+checker_version: difficulty-checkers-v1
+status: DRAFT for round 4 under noise option (b) 'move them clear'; proposed 2026-11-28, not approved
+frozen_after_round3:
+- conjunctions
+- unique_words
+- person_names
+- word_repeats
+- stopword_share
+- longest_word
+round3_moves:
+  keyword_sentence:
+    hard:
+      from: 7
+      to: 5
+  questions:
+    hard:
+      from: 6
+      to: 8
+  bold_first_word:
+    medium:
+      from: paragraph_first
+      to: first_two_paragraph_firsts
+  postscript:
+    hard:
+      from: 60
+      to: 80
+  no_consecutive_initial:
+    hard:
+      from: first_four_sentences
+      to: first_three_sentences
+unchanged_retest:
+  divider_lines: easy->medium gap 9.6 pp; the only harder scope (every sentence) measured easier than every paragraph in round
+    2, so no clear move; retest as is
+dropped_round3:
+  emoji_ends:
+    levels:
+      easy: last_sentence
+      medium: each_paragraph
+      hard: every_sentence
+    why: medium >= hard in 3 rounds
+  title_case:
+    levels:
+      easy: first_sentence
+      medium: paragraph_first
+      hard: whole
+    why: medium unworkable (98%)
+  sentence_increment:
+    levels:
+      easy: 2
+      medium: 4
+      hard: 5
+    why: ceiling, 6.7 pp gap
+  nested_quotes:
+    levels:
+      easy: 1
+      medium: 2
+      hard: 4
+    why: Gemma 2B at the ceiling from medium
+  longest_sentence:
+    levels:
+      easy: 22
+      medium: 18
+      hard: 14
+    why: at the floor for 3 rounds (2.8/6.0/15.6)

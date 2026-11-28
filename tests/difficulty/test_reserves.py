@@ -189,3 +189,27 @@ def test_round4_backups_render():
                 kw["keyword"] = rng.choice(K.wordlists()["keywords"]["train"])
             assert K.rule_text(t, kw).endswith(".") and C.spec(t, kw)
             assert isinstance(C.check(t, "Some text! More (aside) text?", kw).passed, bool)
+
+
+def test_round4_scopes_nest():
+    t = "**Go** now. Then rest.\n\n**Pack** it. Fine.\n\nLast one here."
+    assert C.bold_first_word(t, scope="first_two_paragraph_firsts").passed
+    assert not C.bold_first_word(t, scope="paragraph_first").passed
+    assert C.no_consecutive_initial("Big cats run. Some dogs hop. Many birds fly. Two tiny toads.", scope="first_three_sentences").passed
+    assert not C.no_consecutive_initial("Big cats run. Some dogs hop. Many birds fly. Two tiny toads.", scope="first_four_sentences").passed
+
+
+def test_round4_draft_renders_and_samples():
+    from mife.difficulty import sampler as S
+    K.use_catalog(K.CFG / "rules_round4_draft.yaml")
+    try:
+        rng = random.Random(0)
+        for t in K.types():
+            for lvl in K.LEVELS:
+                kw = K.instantiate(t, lvl, rng, "train", set())
+                assert K.rule_text(t, kw).endswith(".") and C.spec(t, kw)
+        p = S.PoolSampler(1).sample_pool("x", "train")
+        kws = [r["kwargs"]["keyword"] for r in p["rules"] if "keyword" in r["kwargs"]]
+        assert len(kws) == len(set(kws))
+    finally:
+        K.use_catalog(K.CFG / "rules.yaml")

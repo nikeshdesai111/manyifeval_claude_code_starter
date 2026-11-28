@@ -54,7 +54,7 @@ def _scope_text(text: str, scope: str) -> str:
     if scope in ("first_paragraph", "first_two_paragraphs"):
         ps = T.paragraphs(text)
         return "\n\n".join(ps[: 1 if scope == "first_paragraph" else 2])
-    n_first = {"first_sentence": 1, "first_two_sentences": 2, "first_four_sentences": 4}
+    n_first = {"first_sentence": 1, "first_two_sentences": 2, "first_three_sentences": 3, "first_four_sentences": 4}
     if scope in n_first:   # sentences without words (a leading --- or emoji line) do not count
         ss = [x for x in T.sentences(text) if T.words(x)]
         return " ".join(ss[: n_first[scope]])
@@ -438,6 +438,8 @@ def bold_first_word(text: str, scope: str) -> Result:
         return Result(False, "empty response")
     if scope == "first_sentence":
         sents = [T.sentences_of_paragraph(ps[0])[:1]]
+    elif scope == "first_two_paragraph_firsts":   # first sentence of each of the first two paragraphs
+        sents = [T.sentences_of_paragraph(p)[:1] for p in ps[:2]]
     elif scope == "paragraph_first":
         sents = [T.sentences_of_paragraph(p)[:1] for p in ps]
     elif scope == "first_two_paragraphs":
@@ -527,7 +529,7 @@ CHECKERS: dict[str, Callable[..., Result]] = {
 
 _SCOPE_DESC = {"first_sentence": "the first sentence", "first_two_sentences": "the first two sentences",
                "paragraph_first": "the first sentence of every paragraph",
-               "first_four_sentences": "the first four sentences",
+               "first_four_sentences": "the first four sentences", "first_three_sentences": "the first three sentences",
                "first_paragraph": "the first paragraph", "first_two_paragraphs": "the first two paragraphs",
                "whole": "the whole response (SECTION header lines excluded)"}
 
@@ -578,6 +580,7 @@ def spec(type_id: str, kw: dict) -> str:
                                   "every_sentence": "passes if every sentence stands alone between divider lines"}[kw["scope"]]
         + " (blank lines around dividers are allowed).",
         "bold_first_word": lambda: {"first_sentence": "passes if the first sentence of the response",
+                                    "first_two_paragraph_firsts": "passes if the first sentence of each of the first two paragraphs",
                                     "paragraph_first": "passes if the first sentence of every paragraph",
                                     "first_two_paragraphs": "passes if every sentence of the first two paragraphs",
                                     "every_sentence": "passes if every sentence"}[kw["scope"]]
