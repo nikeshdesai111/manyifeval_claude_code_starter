@@ -123,3 +123,29 @@ def test_task_levels_v1_unchanged():
     TK1 = importlib.reload(TK1)
     assert TK1.DESIGN["distractors"] == {"easy": 0, "medium": 2, "hard": 4} and TK1.length_band() is None
     assert TK1.cross_level_checks({"distractors": []}) == {}
+
+
+def test_v2_replacements_never_touch_the_v1_log(tmp_path, monkeypatch):
+    import importlib
+    import pandas as pd
+    from mife.difficulty import seeds as SD, tasks as TK3
+    SD = importlib.reload(SD)
+    v1_log, v1_seeds = SD.REPLACEMENTS, SD.SEEDS_FILE
+    TK3 = importlib.reload(TK3)
+    TK3.configure_task_levels("v2")
+    try:
+        assert SD.REPLACEMENTS.name == "seed_replacements_v2.yaml" and SD.SEEDS_FILE.name == "seeds_taskstrength_v2.parquet"
+        assert SD.REPLACEMENTS != v1_log and SD.SEEDS_FILE != v1_seeds
+        # a replacement written through step_replace lands only in the (redirected) v2 files
+        log2, seeds2 = tmp_path / "v2.yaml", tmp_path / "v2.parquet"
+        pd.DataFrame([{"seed_id": "pcX", "role": "calibration", "domain": "home", "task_type": "explanation",
+                       "user_hash": "u1", "conversation_hash": "c1", "source": None}]).to_parquet(seeds2)
+        SD.use_replacement_log(log2, seeds2)
+        monkeypatch.setattr(SD, "pick_replacement", lambda out, sid: {"source": "wildchat", "conversation_hash": "c2"})
+        monkeypatch.setattr(SD, "apply_replacements", lambda out: out)
+        before = v1_log.read_text()
+        SD.step_replace("pcX", "test under task_levels_v2")
+        assert log2.exists() and "pcX" in log2.read_text() and v1_log.read_text() == before
+    finally:
+        importlib.reload(SD)
+        importlib.reload(TK3)

@@ -102,6 +102,9 @@ def configure_task_levels(version: str) -> None:
     DESIGN = {m: dict(v) for m, v in cfg["design"].items()}
     if cfg.get("writer"):   # v2 writer limits (max_tokens, reasoning budget); v1 requests stay byte-identical
         WRITER.update(cfg["writer"])
+    if cfg.get("replacement_log"):   # v2 replacements go to their own log and seeds file, never the v1 ones
+        from . import seeds as SD
+        SD.use_replacement_log(CFG / cfg["replacement_log"], K.ROOT / cfg["seeds_file"])
     CHECK_NAMES = CHECK_NAMES + [c for c in cfg.get("extra_judge_checks", []) if c not in CHECK_NAMES]
     TASK_JUDGE_SCHEMA = _judge_schema(CHECK_NAMES)
 
@@ -407,7 +410,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", nargs="+", required=True)
     ap.add_argument("--sampler-seed", type=int, default=2026112701)
-    ap.add_argument("--seeds-file", default=str(K.ROOT / "data" / "difficulty" / "seeds.parquet"))
+    ap.add_argument("--seeds-file", default=None, help="default: the task-level version's seeds file")
     ap.add_argument("--auto-replace", action="store_true",
                     help="replace a seed whose tasks fail after the last round, and run the replacement")
     ap.add_argument("--resume", action="store_true", help="skip seeds with tasks.json; follow logged replacements")
@@ -418,6 +421,8 @@ def main() -> None:
     ap.add_argument("--out", default=None, help="output folder (default data/difficulty/tasks_test_batch)")
     a = ap.parse_args()
     configure_task_levels(a.task_levels)
+    if a.seeds_file is None:   # v1: data/difficulty/seeds.parquet; v2: its own seeds file
+        a.seeds_file = str(K.ROOT / TASK_LEVELS.get("seeds_file", "data/difficulty/seeds.parquet"))
     global OUT
     if a.out:
         OUT = Path(a.out)

@@ -448,7 +448,14 @@ def step_select() -> pd.DataFrame:
     return out
 
 
-REPLACEMENTS = ROOT / "configs" / "difficulty" / "seed_replacements.yaml"
+REPLACEMENTS = ROOT / "configs" / "difficulty" / "seed_replacements.yaml"   # task_levels_v1 log
+SEEDS_FILE = DATA / "seeds.parquet"                                         # v1 seeds (calibration/confirmation mapping)
+
+
+def use_replacement_log(log_path, seeds_path) -> None:
+    """Point step_replace at another log and seeds file (task_levels_v2 uses its own, never the v1 ones)."""
+    global REPLACEMENTS, SEEDS_FILE
+    REPLACEMENTS, SEEDS_FILE = log_path, seeds_path
 
 
 def _replacement_log() -> list[dict]:
@@ -506,7 +513,7 @@ def apply_replacements(out: pd.DataFrame) -> pd.DataFrame:
 
 
 def step_replace(seed_id: str, reason: str) -> dict:
-    out = pd.read_parquet(DATA / "seeds.parquet")
+    out = pd.read_parquet(SEEDS_FILE)
     old = out[out.seed_id == seed_id].iloc[0]
     new = pick_replacement(out, seed_id)
     log = _replacement_log()
@@ -517,10 +524,10 @@ def step_replace(seed_id: str, reason: str) -> dict:
            "new_conversation_hash": new["conversation_hash"], "reason": reason,
            "date": time.strftime("%Y-%m-%d")}
     log.append(rep)
-    REPLACEMENTS.write_text("# Seed replacements (difficulty dataset). Applied by `seeds select` after selection.\n"
+    REPLACEMENTS.write_text(f"# Seed replacements ({REPLACEMENTS.name}); applied to {SEEDS_FILE.name}.\n"
                             + yaml.safe_dump({"replacements": log}, sort_keys=False, width=120))
     out = apply_replacements(out)
-    out.to_parquet(DATA / "seeds.parquet")
+    out.to_parquet(SEEDS_FILE)
     print(json.dumps(rep, indent=1))
     return rep
 

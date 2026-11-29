@@ -14,3 +14,6 @@ extra_judge_checks: [answerability_unchanged, facts_shared_across_levels]
 # Writer limits for v2 (v1 requests unchanged): the 6-step reasoning versions hit the 16k output cap when Sonnet's
 # reasoning used most of it (finish_reason length, 2026-11-28). Cap the writer's reasoning and raise its output limit.
 writer: {max_tokens: 24000, reasoning: {max_tokens: 8000}}
+# v2 seed replacements are kept apart from the v1 pilot/confirmation mapping (fixed 2026-11-29).
+replacement_log: seed_replacements_v2.yaml
+seeds_file: data/difficulty/seeds_taskstrength_v2.parquet
