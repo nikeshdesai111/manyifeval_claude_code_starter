@@ -318,7 +318,7 @@ def main() -> None:
     ap.add_argument("--model", choices=list(MODELS))
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--tasks-dir", default=None, help="tasks folder (default data/difficulty/tasks_pilot)")
-    ap.add_argument("--role", default="calibration", choices=["calibration", "confirmation"])
+    ap.add_argument("--role", default="calibration", choices=["calibration", "confirmation", "taskstrength"])
     ap.add_argument("--rules", default=None, help="rules file in configs/difficulty (round 1: rules.yaml)")
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
