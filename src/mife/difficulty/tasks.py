@@ -408,6 +408,7 @@ def main() -> None:
     ap.add_argument("--seeds-file", default=str(K.ROOT / "data" / "difficulty" / "seeds.parquet"))
     ap.add_argument("--auto-replace", action="store_true",
                     help="replace a seed whose tasks fail after the last round, and run the replacement")
+    ap.add_argument("--max-spend", type=float, default=None, help="stop before any call once this run has spent this many USD")
     ap.add_argument("--task-levels", default="v1", help="task difficulty definitions: v1 (default) or v2")
     ap.add_argument("--tasks-only", action="store_true", help="write and judge tasks, no pool (pilot seeds)")
     ap.add_argument("--rejudge-compat", default=None, help="run dir: re-run only the compatibility judge")
@@ -427,6 +428,8 @@ def main() -> None:
     seeds = pd.read_parquet(a.seeds_file).set_index("seed_id")
     summary = []
     t_start = time.strftime("%Y-%m-%dT%H:%M:%S")
+    if a.max_spend is not None:
+        OR.BUDGET.update(max_usd=a.max_spend, since=t_start)
     queue = list(a.seeds)
     while queue:
         sid = queue.pop(0)
@@ -439,7 +442,8 @@ def main() -> None:
             # replacement rule (configs/difficulty/SEED_SELECTION.md): next-ranked candidate, same cell, unused user
             from . import seeds as SD
             rep = SD.step_replace(sid, f"task judge rejected after {MAX_REWRITES} rewrites "
-                                       f"({summary[-1]['accepted_tasks']}/6 accepted); automatic replacement")
+                                       f"({summary[-1]['accepted_tasks']}/6 accepted) under {TASK_LEVELS['version']}; "
+                                       f"automatic replacement")
             summary[-1]["replaced_by"] = rep["new_seed_id"]
             seeds = pd.read_parquet(a.seeds_file).set_index("seed_id")
             queue.insert(0, rep["new_seed_id"])

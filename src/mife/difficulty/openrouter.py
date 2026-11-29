@@ -33,6 +33,9 @@ def _ssl_context() -> ssl.SSLContext:
         return ssl.create_default_context()
 
 
+BUDGET: dict = {"max_usd": None, "since": None}
+
+
 class OpenRouterError(RuntimeError):
     pass
 
@@ -65,6 +68,10 @@ def chat(model: str, messages: list[dict], *, provider: str | None = None, respo
     if f.exists():
         rec = json.loads(f.read_text())
         return {**rec["result"], "cached": True, "cache_key": key}
+    if BUDGET.get("max_usd") is not None:   # hard spend cap for a run (cached calls above cost nothing)
+        spent = total_cost(since=BUDGET["since"])["cost_usd"]
+        if spent >= BUDGET["max_usd"]:
+            raise OpenRouterError(f"spend cap reached: ${spent:.2f} >= ${BUDGET['max_usd']:.2f} since {BUDGET['since']}")
     data = json.dumps(body).encode()
     last = None
     for i in range(retries):
