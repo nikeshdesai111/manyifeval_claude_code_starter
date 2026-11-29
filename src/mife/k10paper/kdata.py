@@ -17,14 +17,31 @@ PRESPEC = ROOT / "results" / "k10_paper" / "prespec"
 N_TEST_PROMPTS, N_TEST_RULE_ROWS = 775500, 4526940
 
 
-def _check_split(df: pd.DataFrame, split: str) -> pd.DataFrame:
+# Generators added to the TEST scope after the prespec was frozen, each by a hashed addendum (owner, 2026-11-29 16:22 UTC).
+# Their TEST reads need the original prespec AND their addendum; every other generator needs the original prespec only.
+ADDENDA = {"gemma9b": "K10_TEST_PRESPEC_ADDENDUM_gemma9b"}
+
+
+def _sha_ok(stem: str) -> bool:
+    rec = (PRESPEC / f"{stem}.sha256").read_text().split()[0]
+    return hashlib.sha256((PRESPEC / f"{stem}.md").read_bytes()).hexdigest() == rec
+
+
+def check_test_model(model: str | None) -> None:
+    """TEST guard for one generator: the frozen prespec, plus that generator's addendum if it has one."""
+    assert _sha_ok("K10_TEST_PRESPEC"), "TEST prespec changed"
+    if model in ADDENDA:
+        assert (PRESPEC / f"{ADDENDA[model]}.md").exists(), f"no TEST addendum for {model}"
+        assert _sha_ok(ADDENDA[model]), f"TEST addendum for {model} changed"
+
+
+def _check_split(df: pd.DataFrame, split: str, model: str | None = None) -> pd.DataFrame:
     assert df["split"].eq(split).all()
     tg = set(df["group_id"]) & splits.test_groups()
     if split == "train":
         assert not tg, "a TEST group reached a TRAIN loader"
     else:
-        rec = (PRESPEC / "K10_TEST_PRESPEC.sha256").read_text().split()[0]
-        assert hashlib.sha256((PRESPEC / "K10_TEST_PRESPEC.md").read_bytes()).hexdigest() == rec, "TEST prespec changed"
+        check_test_model(model)
         assert set(df["group_id"]) == splits.test_groups()
     return df
 
@@ -78,7 +95,7 @@ def _labels(model: str, split: str) -> pd.DataFrame:
     if split == "train":
         assert not (set(V.group_id) & splits.test_groups())
     else:
-        _check_split(V.assign(split="test"), "test")
+        _check_split(V.assign(split="test"), "test", model)
     assert V["violated"].isin([0, 1]).all()
     L = V.groupby(["prompt_id", "position", "rule_id"], sort=False).agg(v=("violated", "sum"), n=("violated", "size")).reset_index()
     assert (L["n"] == N_SAMPLES).all() and len(L) == len(_prompt_rules(split))

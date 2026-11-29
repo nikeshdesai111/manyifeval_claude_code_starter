@@ -26,6 +26,7 @@ CH = 50_000
 class TestBlocks:
     def __init__(self, model: str):
         self.model = model
+        kdata.check_test_model(model)  # prespec, plus the generator's addendum if it has one
         self.P, self.PR = kdata.prompts("test"), kdata.prompt_rules("test")
         pid = {x: i for i, x in enumerate(self.P["prompt_id"])}
         self.pix = self.PR["prompt_id"].map(pid).values
