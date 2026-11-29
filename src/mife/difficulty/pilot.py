@@ -41,6 +41,11 @@ DECODING = {"temperature": 0.6, "top_p": 0.9, "max_new_tokens": MAX_NEW}
 EOT = "<end_of_turn>"
 
 
+def rdir(round_) -> Path:
+    """data/difficulty/pilot/round<N> for numbered rounds, data/difficulty/pilot/<name> for named runs."""
+    return PILOT / (f"round{round_}" if str(round_).isdigit() else str(round_))
+
+
 def sha(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
 
@@ -48,7 +53,7 @@ def sha(s: str) -> str:
 def rule_instances(round_: int, task_texts: list[str] | None = None) -> list[dict]:
     """One instance per type and level, or per candidate level when the catalog lists 'candidates' (round 4 on).
     Candidate instances get level 'c1'..'cN' (ordered easy -> hard). Keywords never come from the pilot tasks."""
-    rng = random.Random(derive_seed("pilot-rules", round_))
+    rng = random.Random(derive_seed("pilot-rules", round_ if not str(round_).isdigit() else int(round_)))
     from .text import words as _w
     banned = {w for t in (task_texts or []) for w in _w(t)}
     out = []
@@ -84,7 +89,7 @@ def load_tasks(seed_ids: list[str]) -> list[dict]:
 
 def build(round_: int, seed_ids: list[str], purpose: str = "calibration") -> None:
     from transformers import AutoTokenizer
-    out = PILOT / f"round{round_}" / "inputs"
+    out = rdir(round_) / "inputs"
     out.mkdir(parents=True, exist_ok=True)
     tasks = load_tasks(seed_ids)
     rules = rule_instances(round_, [t["task_text"] for t in tasks])
@@ -147,10 +152,10 @@ def generate_mlx(round_: int, model_key: str, batch: int, limit: int | None) -> 
     from mlx_lm import batch_generate, load
     from mlx_lm import generate as mgen
     from mlx_lm.sample_utils import make_sampler
-    inp = PILOT / f"round{round_}" / "inputs"
+    inp = rdir(round_) / "inputs"
     W = pd.read_parquet(inp / f"worklist_{model_key}.parquet")
     T = pd.read_parquet(inp / f"tokenized_{model_key}.parquet").set_index("prompt_id")
-    out = PILOT / f"round{round_}" / "generations" / f"{model_key}_mlx.jsonl"
+    out = rdir(round_) / "generations" / f"{model_key}_mlx.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     have = set()
     if out.exists():
@@ -187,7 +192,7 @@ def generate_mlx(round_: int, model_key: str, batch: int, limit: int | None) -> 
 
 
 def verify(round_: int) -> pd.DataFrame:
-    base = PILOT / f"round{round_}"
+    base = rdir(round_)
     P = pd.read_parquet(base / "inputs" / "prompts.parquet").set_index("prompt_id")
     rows = []
 
@@ -216,7 +221,7 @@ def verify(round_: int) -> pd.DataFrame:
 def analyze(round_: int, n_boot: int = 2000) -> pd.DataFrame:
     """Criteria frozen in the plan: order E<M<H pooled and in >= 2 of 3 models; each adjacent gap >= 10 pp with its
     90% bootstrap interval (over the 48 tasks) excluding 0; easy >= 3% violations, hard <= 90%."""
-    base = PILOT / f"round{round_}"
+    base = rdir(round_)
     V = pd.read_parquet(base / "verification.parquet")
     V["viol"] = ~V.passed
     rng = np.random.default_rng(derive_seed("pilot-boot", round_) % (1 << 32))
@@ -273,7 +278,7 @@ def _band_distance(v: list[float], bands: dict) -> float:
 
 def select_levels(round_: int, n_boot: int = 1000) -> pd.DataFrame:
     """Apply the selection rule recorded in the rules file (selection_rule) to every type's candidate levels."""
-    base = PILOT / f"round{round_}"
+    base = rdir(round_)
     V = pd.read_parquet(base / "verification.parquet")
     V["viol"] = ~V.passed
     rule = K.catalog()["selection_rule"]
@@ -308,7 +313,7 @@ def select_levels(round_: int, n_boot: int = 1000) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["build", "generate", "verify", "analyze", "select"])
-    ap.add_argument("--round", type=int, default=1)
+    ap.add_argument("--round", default="1", help="round number, or a run name such as taskstrength_v2")
     ap.add_argument("--seeds", nargs="+", default=None, help="default: the current calibration seeds")
     ap.add_argument("--model", choices=list(MODELS))
     ap.add_argument("--batch", type=int, default=16)

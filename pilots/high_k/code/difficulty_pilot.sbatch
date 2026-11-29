@@ -25,8 +25,9 @@ export MIFE_REPO="$(pwd)"
 source scripts/betty/env.sh
 mife_activate
 G="${PILOT_GEN:-pilots/difficulty_pilot/code/generate.py}"   # the --inputs-dir version (commit 34143fa)
-IN="data/difficulty/pilot/round${R}/inputs"
-OUT="data/difficulty/pilot/round${R}/betty"
+if [[ "$R" =~ ^[0-9]+$ ]]; then D="round${R}"; else D="$R"; fi   # numbered round or a named run
+IN="data/difficulty/pilot/${D}/inputs"
+OUT="data/difficulty/pilot/${D}/betty"
 [[ -f "$IN/build_summary.json" ]] || { echo "missing $IN/build_summary.json"; exit 3; }
 if [[ -n "${HK_HF_CACHE:-}" ]]; then
   export HF_HUB_CACHE="$HK_HF_CACHE"        # the K10 weights already on non-home storage (same revisions)

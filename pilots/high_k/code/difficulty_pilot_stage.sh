@@ -7,8 +7,9 @@ set -euo pipefail
 B="${BETTY:-desai7@login.betty.parcc.upenn.edu}"
 R="${BETTY_REPO:-mife/repo}"
 N="${2:?round}"
-IN="data/difficulty/pilot/round${N}/inputs"
-OUTB="data/difficulty/pilot/round${N}/betty"
+if [[ "$N" =~ ^[0-9]+$ ]]; then D="round${N}"; else D="$N"; fi   # numbered round or a named run
+IN="data/difficulty/pilot/${D}/inputs"
+OUTB="data/difficulty/pilot/${D}/betty"
 SHA="$(mktemp)"
 case "${1:?push|fetch}" in
 push)

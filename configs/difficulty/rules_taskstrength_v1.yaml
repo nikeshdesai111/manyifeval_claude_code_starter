@@ -1,0 +1,155 @@
+categories:
+- counting
+- word
+- sentence
+- position
+- markup
+- decoration
+max_per_category: 2
+pool_size: 10
+min_per_level: 3
+forbidden_pairs: []
+version: rules_taskstrength_v1
+note: 'task-strength test: the 14 confirmed-candidate types at their MEDIUM level only (task_strength_test.yaml)'
+types:
+  conjunctions:
+    category: counting
+    source: IFBench count:conjunctions (2-6)
+    param: n
+    levels:
+      easy: 2
+      medium: 4
+      hard: 6
+    candidates:
+    - 4
+  unique_words:
+    category: counting
+    source: IFBench count:unique_word_count (100-500)
+    param: n
+    levels:
+      easy: 100
+      medium: 160
+      hard: 200
+    candidates:
+    - 160
+  distinct_emoji:
+    category: decoration
+    source: new (number of different emoji)
+    param: n
+    levels:
+      easy: 2
+      medium: 10
+      hard: 14
+    candidates:
+    - 10
+  divider_lines:
+    category: decoration
+    source: new (dividers; scope axis instead of the old 1/2/4 counts)
+    param: scope
+    levels:
+      easy: first_gap
+      medium: first_two_gaps
+      hard: every_paragraph
+    candidates:
+    - first_two_gaps
+  markdown_table:
+    category: markup
+    source: new (data rows in a markdown table)
+    param: n
+    levels:
+      easy: 4
+      medium: 9
+      hard: 12
+    candidates:
+    - 9
+  keyword_sentence:
+    category: position
+    source: IFBench sentence:keyword (n 1-20)
+    param: n
+    needs: keyword
+    levels:
+      easy: 2
+      medium: 4
+      hard: 6
+    candidates:
+    - 4
+  postscript:
+    category: position
+    source: IFEval detectable_content:postscript (P.S. length levels added)
+    param: n
+    levels:
+      easy: 10
+      medium: 70
+      hard: 100
+    candidates:
+    - 70
+  exclamations:
+    category: sentence
+    source: new (same shape as questions, which passed)
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    candidates:
+    - 3
+  questions:
+    category: sentence
+    source: new
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    candidates:
+    - 3
+  semicolons:
+    category: sentence
+    source: new (sentences containing a semicolon; ManyIFEval only bans commas)
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    candidates:
+    - 3
+  longest_word:
+    category: word
+    source: new
+    param: n
+    levels:
+      easy: 12
+      medium: 9
+      hard: 8
+    candidates:
+    - 9
+  no_consecutive_initial:
+    category: word
+    source: IFBench words:no_consecutive (whole response)
+    param: scope
+    levels:
+      easy: first_sentence
+      medium: first_two_sentences
+      hard: first_three_sentences
+    candidates:
+    - first_two_sentences
+  stopword_share:
+    category: word
+    source: IFBench words:stop_words (percentage, pinned 179-word list)
+    param: pct
+    levels:
+      easy: 50
+      medium: 42
+      hard: 36
+    candidates:
+    - 42
+  word_repeats:
+    category: word
+    source: IFBench words:repeats (1-5)
+    param: n
+    levels:
+      easy: 20
+      medium: 10
+      hard: 5
+    candidates:
+    - 10
