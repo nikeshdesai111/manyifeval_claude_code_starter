@@ -101,11 +101,11 @@ def position():
 
     def lmcell(sp, g, cn):
         x = LM[sp][(LM[sp].generator == g) & (LM[sp].contrast == cn)].iloc[0]
-        return B.ci(x.pp, x.lo, x.hi, d=2) + f' <span class="iv">{pfmt(x.p_holm)}; {int(x.pools_positive)}/{int(x.pools)} pools &gt; 0</span>'
-    head_rows = [["<b>last − middle</b>, test (22 pools)"] + [lmcell("test", g, "last_mid") for g in G],
-                 ["last − middle, train (50 pools)"] + [lmcell("train", g, "last_mid") for g in G],
-                 ["first − middle, test"] + [lmcell("test", g, "first_mid") for g in G],
-                 ["first − middle, train"] + [lmcell("train", g, "first_mid") for g in G]]
+        return B.ci(x.pp, x.lo, x.hi, d=2) + f'<br><span class="iv">{pfmt(x.p_holm)}; {int(x.pools_positive)}/{int(x.pools)} pools &gt; 0</span>'
+    head_rows = [["<b>last − middle</b><br>test, 22 pools"] + [lmcell("test", g, "last_mid") for g in G],
+                 ["last − middle<br>train, 50 pools"] + [lmcell("train", g, "last_mid") for g in G],
+                 ["first − middle<br>test"] + [lmcell("test", g, "first_mid") for g in G],
+                 ["first − middle<br>train"] + [lmcell("train", g, "first_mid") for g in G]]
     headtab = B.table(["Pooled over k = 3–10"] + [GS[g] for g in G], head_rows)
     lab = {"ends_mid": "ends − middle (k = 3–10)", "last_others": "last − mean of all other slots (k = 2–10)",
            "last_prev": "last − second-to-last (k = 2–10)"}
@@ -169,7 +169,10 @@ def position():
            'fraction is the p-value. It needs no distributional assumption and treats the pool, the unit held out, as independent, '
            'not the prompts inside it. The 95% interval comes from resampling the pools (10,000 draws). Contrast chosen after the '
            'test results were seen; the training-group run, which agrees, shows the choice does not depend on the test set.</div>')
-    body = (say + headtab + how
+    defn = ('<p class="note"><b>Definitions.</b> For a rule list of length k: last = slot k; middle = the average of slots 2 to k−1 '
+            '(the first and the last slot are both excluded); first = slot 1. Each slot\'s risk averages the orders that put the '
+            'target rule there, so the same rule, task and companions are compared. Needs k ≥ 3.</p>')
+    body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + say + headtab + defn + '</div>' + how
             + B.fig("A_pos2_ends", "A: ends − middle by k for each model. B–D: which end, per model (first − middle dashed, last − middle solid). 95% pool-bootstrap intervals.")
             + "<h3>By k, per model (test)</h3><p class=\"note\">Pointwise 95% pool-bootstrap intervals; coloured = interval excludes zero. "
               "Middle = slots 2 to k−1 (k ≥ 3). All others = every slot except the last, averaged. Second-to-last = slot k−1.</p>"
@@ -504,7 +507,12 @@ def main():
         assert n == 1, sid
     extra_css = ("h4{font-family:var(--display);font-size:15px;font-weight:600;margin:6px 0 0}"
                  "details{background:var(--sunk);border-radius:10px;padding:10px 14px;display:grid;gap:12px}"
-                 "summary{cursor:pointer;font-weight:600;font-size:14px}")
+                 "summary{cursor:pointer;font-weight:600;font-size:14px}"
+                 ".keybox{border:2.5px solid #dc2626;border-radius:14px;padding:16px;display:grid;gap:12px;position:relative;margin-top:8px}"
+                 ".keylabel{position:absolute;top:-11px;left:14px;background:#dc2626;color:#fff;font:600 11.5px/1 var(--body);"
+                 "letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:6px}"
+                 ".keybox td:first-child{white-space:nowrap}.keybox tbody tr:first-child td{background:#fef2f2}"
+                 "@media (prefers-color-scheme: dark){.keybox tbody tr:first-child td{background:#3a1717}}")
     page = page.replace("</style>", extra_css + "</style>", 1)
     page = page.replace("Generators: Llama-3.1-8B-Instruct and Gemma-2-2B-it, 5 responses per prompt.",
                         "Generators: Llama-3.1-8B-Instruct, Gemma-2-2B-it and Gemma-2-9B-it, 5 responses per prompt. Cards A–D revised 2026-11-29 (pilots/results_page_v2).")

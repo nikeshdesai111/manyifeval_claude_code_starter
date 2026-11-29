@@ -138,3 +138,10 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Page:** card A now leads with last − middle (TEST + TRAIN pooled table, how-the-test-works box, by-k tables with a
   last − middle column). The other three contrasts sit in a smaller "other end contrasts" table with the reason
   each is weaker. Republished: https://claude.ai/artifact/3ivGJVSs7uo7u9SKV6v5rH
+
+### 15:36: Red box around the main position finding; what is "middle"?
+- **Answer:** middle = the average of slots 2 to k−1. It excludes both the first and the last slot, so the first
+  slot plays no part in last − middle (code: `position2.contrasts`, `slot > 1 & slot < k`; needs k ≥ 3).
+- **Done:** card A's main-finding text and the pooled last − middle table (TEST + TRAIN) now sit in a red "Main
+  finding" box with a definitions line (last = slot k, middle = slots 2..k−1, first = slot 1). The TEST row is
+  tinted. Republished.
