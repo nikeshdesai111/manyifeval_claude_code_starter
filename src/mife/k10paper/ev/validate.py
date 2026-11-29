@@ -16,7 +16,10 @@ import pandas as pd
 from scipy.special import expit, logit
 
 
-def _sim(rng, tau, m, jit=0.3, n_pools=50, n_ctx=40, n=5):  # K10: 5 responses per prompt
+from .paths import N_POOLS
+
+
+def _sim(rng, tau, m, jit=0.3, n_pools=N_POOLS, n_ctx=40, n=5):  # K10: 5 responses per prompt
     base = rng.beta(0.6, 1.6, size=(n_pools, n_ctx))
     base = np.clip(base, 0.01, 0.99)
     eff = rng.normal(0, tau, size=(n_pools, n_ctx))
@@ -42,7 +45,7 @@ def run(n_sims: int = 300, b: int = 2000, seed: int = 20261203) -> pd.DataFrame:
                 q = gq.mean()
                 est_sq.append(q); true_sq.append(tq)
                 r = np.sqrt(max(q, 0)); est_rms.append(r); true_rms.append(np.sqrt(tq)); trunc.append(q <= 0)
-                idx = rng.integers(0, 50, size=(b, 50))
+                idx = rng.integers(0, N_POOLS, size=(b, N_POOLS))
                 bq = gq[idx].mean(1)
                 br = np.sqrt(np.maximum(bq, 0))
                 lo, hi = np.quantile(br, [0.025, 0.975])

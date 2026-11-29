@@ -1,0 +1,429 @@
+{
+ "model_key": "gemma2b",
+ "run_name": "pilot_high_k_20261126",
+ "version": "pilot-high-k-2026-11-26",
+ "chunk": 45,
+ "tag": "c45_j11285760",
+ "backend": "vllm",
+ "settings": {
+  "model_key": "gemma2b",
+  "hf_id": "google/gemma-2-2b-it",
+  "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+  "precision": "bfloat16",
+  "quantization": null,
+  "backend": "vllm",
+  "chat_template_kwargs": {},
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "top_k": 0,
+  "min_p": 0.0,
+  "max_new_tokens": 2048,
+  "n_samples": 5,
+  "sampler_semantics": "logits / T, then top_k, then top_p (on tempered, renormalised probs), then min_p"
+ },
+ "settings_hash": "71997eb9845b0273",
+ "weights_sha256": {
+  "model-00001-of-00002.safetensors": "532d792c9178805064170a3ec485b7dedbfccc6fd297b92c31a6091b6c7e41bf",
+  "model-00002-of-00002.safetensors": "6d6d9ce84db398fb6e0191f91542e5da0a73da2cb695e172a24edc2146dc8d20"
+ },
+ "sampling_params": {
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "top_k": -1,
+  "min_p": 0.0,
+  "max_tokens": 2048,
+  "repetition_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "frequency_penalty": 0.0,
+  "stop_token_ids": [
+   1,
+   107
+  ],
+  "n": 1,
+  "seeding": "per-sample"
+ },
+ "engine": {
+  "model_dir": "/tmp/mife_k10_11285760/hub/models--google--gemma-2-2b-it/snapshots/299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+  "vllm_dtype": "torch.bfloat16",
+  "vllm_quantization": null,
+  "max_model_len": 4096,
+  "gpu_memory_utilization": 0.85,
+  "max_num_seqs": 512,
+  "enable_prefix_caching": true
+ },
+ "environment": {
+  "hostname": "dgx019",
+  "platform": "Linux-6.8.0-117-generic-x86_64-with-glibc2.39",
+  "SLURM_JOB_ID": "11285760",
+  "SLURM_ARRAY_JOB_ID": "11275181",
+  "SLURM_ARRAY_TASK_ID": "45",
+  "SLURM_JOB_PARTITION": "dgx-b200",
+  "CUDA_VISIBLE_DEVICES": "0",
+  "HF_HUB_OFFLINE": "1",
+  "torch_version": "2.11.0+cu129",
+  "vllm_version": "0.25.0",
+  "transformers_version": "5.22.2",
+  "tokenizers_version": "0.23.3",
+  "flashinfer_version": "0.6.13",
+  "triton_version": "3.6.0",
+  "torch_cuda_runtime": "12.9",
+  "cudnn": 91701,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA B200",
+  "gpu_total_memory_gb": 191.503138816,
+  "gpu_capability": [
+   10,
+   0
+  ],
+  "nvidia_smi": "NVIDIA B200, 580.95.05, 183359 MiB, Disabled",
+  "nvidia_smi_cuda_version": "13.0",
+  "nvidia_smi_L": "GPU 0: NVIDIA B200 (UUID: GPU-59bd2c59-2dfb-34bd-91eb-06e03a4796eb)"
+ },
+ "max_num_seqs": 512,
+ "worklist_sha256": "0401bde0c3963fe2665f43e4ed66bdf1a46658033b9802dba7231b07d94171f5",
+ "tokenized_sha256": "fcc42d17a2e4f2ebc61ca78ed8f046b54c863b700d0362e5cd00fe32f1694728",
+ "chunk_records": 119845,
+ "records_generated_this_call": 119845,
+ "model_load_s": 53.71431756019592,
+ "generation_wall_s": 917.5460495948792,
+ "output_tokens": 27886945,
+ "aggregate_output_tok_per_s": 30392.96503136036,
+ "batches": [
+  {
+   "shard": "shard_c45_j11285760_00000",
+   "n_records": 2500,
+   "output_tokens": 766540,
+   "generate_s": 21.324618816375732,
+   "peak_gpu_memory_used_gb": 154.775390625
+  },
+  {
+   "shard": "shard_c45_j11285760_00001",
+   "n_records": 2500,
+   "output_tokens": 686076,
+   "generate_s": 20.916099548339844,
+   "peak_gpu_memory_used_gb": 154.77734375
+  },
+  {
+   "shard": "shard_c45_j11285760_00002",
+   "n_records": 2500,
+   "output_tokens": 576405,
+   "generate_s": 19.578357219696045,
+   "peak_gpu_memory_used_gb": 154.77734375
+  },
+  {
+   "shard": "shard_c45_j11285760_00003",
+   "n_records": 2500,
+   "output_tokens": 530930,
+   "generate_s": 18.209392786026,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00004",
+   "n_records": 2500,
+   "output_tokens": 518394,
+   "generate_s": 17.057775497436523,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00005",
+   "n_records": 2500,
+   "output_tokens": 530801,
+   "generate_s": 18.128429174423218,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00006",
+   "n_records": 2500,
+   "output_tokens": 383947,
+   "generate_s": 14.728316307067871,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00007",
+   "n_records": 2500,
+   "output_tokens": 361868,
+   "generate_s": 10.809566259384155,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00008",
+   "n_records": 2500,
+   "output_tokens": 374921,
+   "generate_s": 14.414870500564575,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00009",
+   "n_records": 2500,
+   "output_tokens": 620749,
+   "generate_s": 20.319971084594727,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00010",
+   "n_records": 2500,
+   "output_tokens": 684982,
+   "generate_s": 20.728741884231567,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00011",
+   "n_records": 2500,
+   "output_tokens": 650702,
+   "generate_s": 20.176941871643066,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00012",
+   "n_records": 2500,
+   "output_tokens": 563102,
+   "generate_s": 15.000225305557251,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00013",
+   "n_records": 2500,
+   "output_tokens": 479270,
+   "generate_s": 16.643179416656494,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00014",
+   "n_records": 2500,
+   "output_tokens": 426516,
+   "generate_s": 16.086024045944214,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00015",
+   "n_records": 2500,
+   "output_tokens": 504431,
+   "generate_s": 17.018893241882324,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00016",
+   "n_records": 2500,
+   "output_tokens": 510689,
+   "generate_s": 18.34407114982605,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00017",
+   "n_records": 2500,
+   "output_tokens": 578495,
+   "generate_s": 19.471410989761353,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00018",
+   "n_records": 2500,
+   "output_tokens": 449922,
+   "generate_s": 16.98544931411743,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00019",
+   "n_records": 2500,
+   "output_tokens": 421526,
+   "generate_s": 16.627715349197388,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00020",
+   "n_records": 2500,
+   "output_tokens": 407065,
+   "generate_s": 14.85111403465271,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00021",
+   "n_records": 2500,
+   "output_tokens": 554655,
+   "generate_s": 18.4967200756073,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00022",
+   "n_records": 2500,
+   "output_tokens": 549598,
+   "generate_s": 18.90799355506897,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00023",
+   "n_records": 2500,
+   "output_tokens": 501299,
+   "generate_s": 16.888165950775146,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00024",
+   "n_records": 2500,
+   "output_tokens": 507306,
+   "generate_s": 17.27307939529419,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00025",
+   "n_records": 2500,
+   "output_tokens": 803422,
+   "generate_s": 25.247721910476685,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00026",
+   "n_records": 2500,
+   "output_tokens": 832898,
+   "generate_s": 25.807746648788452,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00027",
+   "n_records": 2500,
+   "output_tokens": 642863,
+   "generate_s": 21.274985551834106,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00028",
+   "n_records": 2500,
+   "output_tokens": 561791,
+   "generate_s": 19.111658573150635,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00029",
+   "n_records": 2500,
+   "output_tokens": 568514,
+   "generate_s": 19.089072704315186,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00030",
+   "n_records": 2500,
+   "output_tokens": 837053,
+   "generate_s": 26.673738479614258,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00031",
+   "n_records": 2500,
+   "output_tokens": 630663,
+   "generate_s": 20.476995944976807,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00032",
+   "n_records": 2500,
+   "output_tokens": 565752,
+   "generate_s": 19.383756399154663,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00033",
+   "n_records": 2500,
+   "output_tokens": 496778,
+   "generate_s": 16.978404760360718,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00034",
+   "n_records": 2500,
+   "output_tokens": 475404,
+   "generate_s": 16.891116857528687,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00035",
+   "n_records": 2500,
+   "output_tokens": 439532,
+   "generate_s": 16.57507824897766,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00036",
+   "n_records": 2500,
+   "output_tokens": 448235,
+   "generate_s": 16.731714248657227,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00037",
+   "n_records": 2500,
+   "output_tokens": 427107,
+   "generate_s": 15.782172441482544,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00038",
+   "n_records": 2500,
+   "output_tokens": 586091,
+   "generate_s": 19.06822943687439,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00039",
+   "n_records": 2500,
+   "output_tokens": 485916,
+   "generate_s": 17.01515507698059,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00040",
+   "n_records": 2500,
+   "output_tokens": 513621,
+   "generate_s": 17.336901664733887,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00041",
+   "n_records": 2500,
+   "output_tokens": 680886,
+   "generate_s": 22.170548915863037,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00042",
+   "n_records": 2500,
+   "output_tokens": 880333,
+   "generate_s": 26.5312762260437,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00043",
+   "n_records": 2500,
+   "output_tokens": 740047,
+   "generate_s": 22.913809776306152,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00044",
+   "n_records": 2500,
+   "output_tokens": 717639,
+   "generate_s": 22.231792449951172,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00045",
+   "n_records": 2500,
+   "output_tokens": 857604,
+   "generate_s": 25.188413381576538,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00046",
+   "n_records": 2500,
+   "output_tokens": 820097,
+   "generate_s": 24.063657999038696,
+   "peak_gpu_memory_used_gb": 155.33984375
+  },
+  {
+   "shard": "shard_c45_j11285760_00047",
+   "n_records": 2345,
+   "output_tokens": 734510,
+   "generate_s": 22.014979124069214,
+   "peak_gpu_memory_used_gb": 155.33984375
+  }
+ ]
+}

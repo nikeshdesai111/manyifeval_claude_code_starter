@@ -1,0 +1,487 @@
+<title>Before the Rule Breaks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column of numbered "slide" sections, each opening with a one-line takeaway, plus a sticky contents rail on wide screens. */
+:root{
+  --bg:#F5F7F8; --surface:#FFFFFF; --ink:#16232B; --muted:#5B6B74; --line:#D8DFE3;
+  --teal:#0C6B6B; --teal-soft:#DCEDEC; --amber:#B86E0A; --amber-soft:#F6E8D2; --plum:#5E4B8B; --plum-soft:#E8E3F3;
+  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F171C; --surface:#16222A; --ink:#E4ECEF; --muted:#97A8B1; --line:#2A3A44;
+  --teal:#5CC2BE; --teal-soft:#16393A; --amber:#E7A54A; --amber-soft:#3A2C17; --plum:#AE9BE0; --plum-soft:#2C2540; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F171C; --surface:#16222A; --ink:#E4ECEF; --muted:#97A8B1; --line:#2A3A44;
+  --teal:#5CC2BE; --teal-soft:#16393A; --amber:#E7A54A; --amber-soft:#3A2C17; --plum:#AE9BE0; --plum-soft:#2C2540; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 4rem}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:3rem}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} nav.toc{display:none}}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 1.5rem);align-self:start;padding-top:2.2rem;font-size:.85rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;counter-reset:t}
+nav.toc a{color:var(--muted);text-decoration:none;display:flex;gap:.55rem}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--teal)}
+nav.toc .n{font-family:var(--mono);color:var(--teal);min-width:1.6rem}
+nav.toc .part{font-family:var(--display);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 .2rem}
+main{min-width:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0;max-width:68ch}
+a{color:var(--teal)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.hero{padding-block:3rem 2rem;border-bottom:1px solid var(--line);display:grid;gap:1.1rem}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.lede{font-size:1.18rem;color:var(--ink);max-width:62ch}
+.note{font-size:.9rem;color:var(--muted)}
+section.slide{padding-block:2.8rem;border-bottom:1px solid var(--line);display:grid;gap:1.15rem;scroll-margin-top:1rem}
+.slide-head{display:grid;gap:.45rem}
+.num{font-family:var(--mono);font-size:.8rem;color:var(--teal);letter-spacing:.05em}
+.takeaway{font-family:var(--display);font-weight:500;font-size:1.08rem;color:var(--teal);max-width:70ch;padding-left:.9rem;border-left:3px solid var(--teal)}
+.part-title{padding-block:2.6rem .2rem;font-family:var(--display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+ul.pts{margin:0;padding-left:1.2rem;display:grid;gap:.4rem;max-width:70ch}
+ul.pts li::marker{color:var(--teal)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;display:grid;gap:.45rem;align-content:start;min-width:0}
+.box h3{font-size:1rem}
+.box p{font-size:.95rem}
+.box.amber{border-color:var(--amber);background:var(--amber-soft)}
+.box.teal{border-color:var(--teal);background:var(--teal-soft)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:.1rem .45rem;border-radius:4px;background:var(--teal-soft);color:var(--teal);white-space:nowrap}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.plum{background:var(--plum-soft);color:var(--plum)}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.03em;color:var(--muted)}
+td.r,th.r{text-align:right}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;display:grid;gap:.6rem;min-width:0}
+figcaption{font-size:.85rem;color:var(--muted)}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:var(--body);fill:var(--ink)}
+svg .mono{font-family:var(--mono)}
+svg .muted{fill:var(--muted)}
+.prompt{font-family:var(--mono);font-size:.86rem;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;white-space:pre-wrap;overflow-x:auto}
+.prompt .t{color:var(--ink)}
+.prompt .h{color:var(--muted)}
+.prompt .r{background:var(--teal-soft);color:var(--ink);border-radius:3px;padding:0 .2rem}
+.prompt .p{color:var(--teal);font-weight:500}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.types ul{margin:0;padding-left:1.1rem;font-size:.92rem;display:grid;gap:.2rem}
+.coa{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:.4rem;max-width:640px}
+.coa div{font-family:var(--mono);font-size:.95rem;text-align:center;padding:.35rem 0;border:1px solid var(--line);border-radius:5px;background:var(--surface);letter-spacing:.15em}
+.coa b{color:var(--amber);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.stat{display:grid;gap:.1rem}
+.stat .v{font-family:var(--display);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .k{font-size:.85rem;color:var(--muted)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="part">Why</div>
+  <ol>
+    <li><a href="#s1"><span class="n">01</span>More rules, more breaks</a></li>
+    <li><a href="#s2"><span class="n">02</span>Checking after is costly</a></li>
+    <li><a href="#s3"><span class="n">03</span>Predict before generating</a></li>
+    <li><a href="#s4"><span class="n">04</span>Toward steering</a></li>
+    <li><a href="#s5"><span class="n">05</span>What we predict</a></li>
+  </ol>
+  <div class="part">How</div>
+  <ol>
+    <li><a href="#s6"><span class="n">06</span>Rule types</a></li>
+    <li><a href="#s7"><span class="n">07</span>Tasks and groups</a></li>
+    <li><a href="#s8"><span class="n">08</span>Anatomy of a prompt</a></li>
+    <li><a href="#s9"><span class="n">09</span>Chains</a></li>
+    <li><a href="#s10"><span class="n">10</span>COA orderings</a></li>
+    <li><a href="#s11"><span class="n">11</span>Train vs test</a></li>
+    <li><a href="#s12"><span class="n">12</span>Generation and labels</a></li>
+    <li><a href="#s13"><span class="n">13</span>What the predictor sees</a></li>
+  </ol>
+  <div class="part">So what</div>
+  <ol>
+    <li><a href="#s14"><span class="n">14</span>Gaps we fill</a></li>
+    <li><a href="#s15"><span class="n">15</span>At a glance</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Project explainer · K10 dataset · motivation and design only</div>
+  <h1>Before the rule breaks</h1>
+  <p class="lede">Language models are asked to follow more and more instructions at once, and the more instructions a prompt carries, the more often any one of them gets broken. We ask whether a model's own internal state, read <em>before it writes anything</em>, can tell us which rules it is about to break.</p>
+  <p class="note">Written as source material for a slide deck: each numbered section is one slide's worth, and the teal line under each heading is the takeaway. Results are deliberately left out.</p>
+</header>
+
+<div class="part-title">Part 1 · Why we are doing this</div>
+
+<section class="slide" id="s1">
+  <div class="slide-head"><span class="num">01</span><h2>More rules in the prompt, more broken rules</h2></div>
+  <p class="takeaway">Each extra instruction in the context makes every other instruction a little more likely to fail.</p>
+  <ul class="pts">
+    <li>Real prompts stack constraints: a format, a length, words to avoid, a tone, a title, a structure. System prompts and agent harnesses add more on top.</li>
+    <li><strong>ManyIFEval</strong> (the "curse of instructions" benchmark) showed that models' chance of following <em>all</em> instructions falls as the number of instructions grows. It uses short, automatically checkable rules such as "no commas" or "exactly 3 bullet points".</li>
+    <li>We replicate that style of test with our own controlled dataset and go further: we track <strong>each rule separately</strong>. The pattern we are building on is that any given rule is more likely to break when more rules sit beside it.</li>
+    <li>More violations means more wasted generations, more repair loops and more user-visible failures. That is the cost we want to cut.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s2">
+  <div class="slide-head"><span class="num">02</span><h2>Today, systems find out after the fact</h2></div>
+  <p class="takeaway">The usual fix is generate, check, repair, regenerate. You pay for the whole response before you learn it was wrong.</p>
+  <figure>
+    <svg viewBox="0 0 860 300" role="img" aria-labelledby="flowT">
+      <title id="flowT">Post-hoc checking loop versus pre-generation prediction</title>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+      </defs>
+      <text x="10" y="24" font-size="14" font-weight="600" style="font-family:var(--display)">Today: post-hoc checking (harnesses, validators, self-repair)</text>
+      <g font-size="13">
+        <rect x="10" y="40" width="120" height="50" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="70" text-anchor="middle">Prompt</text>
+        <rect x="170" y="40" width="160" height="50" rx="6" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="250" y="62" text-anchor="middle">Generate full</text><text x="250" y="79" text-anchor="middle">response ($$$)</text>
+        <rect x="370" y="40" width="140" height="50" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="440" y="62" text-anchor="middle">Check rules</text><text x="440" y="79" text-anchor="middle" class="muted" font-size="12">verifier / judge</text>
+        <rect x="550" y="40" width="140" height="50" rx="6" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="620" y="62" text-anchor="middle">Repair or</text><text x="620" y="79" text-anchor="middle">regenerate ($$$)</text>
+        <rect x="730" y="40" width="120" height="50" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="790" y="70" text-anchor="middle">Output</text>
+        <line x1="130" y1="65" x2="168" y2="65" stroke="var(--muted)" marker-end="url(#ar)"/>
+        <line x1="330" y1="65" x2="368" y2="65" stroke="var(--muted)" marker-end="url(#ar)"/>
+        <line x1="510" y1="65" x2="548" y2="65" stroke="var(--muted)" marker-end="url(#ar)"/>
+        <line x1="690" y1="65" x2="728" y2="65" stroke="var(--muted)" marker-end="url(#ar)"/>
+        <path d="M620,92 C620,130 250,130 250,94" fill="none" stroke="var(--amber)" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+        <text x="435" y="135" text-anchor="middle" font-size="12" class="muted">loop until the check passes</text>
+      </g>
+      <text x="10" y="190" font-size="14" font-weight="600" style="font-family:var(--display)">Our goal: predict the risk before generating</text>
+      <g font-size="13">
+        <rect x="10" y="206" width="120" height="50" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="236" text-anchor="middle">Prompt</text>
+        <rect x="170" y="206" width="190" height="50" rx="6" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="265" y="228" text-anchor="middle">One forward pass</text><text x="265" y="245" text-anchor="middle" class="muted" font-size="12">read the prompt only (cheap)</text>
+        <rect x="400" y="206" width="200" height="50" rx="6" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="500" y="228" text-anchor="middle">P(violate) for each rule</text><text x="500" y="245" text-anchor="middle" class="mono" font-size="11.5">e.g. no_comma 0.4 · title 0.1</text>
+        <rect x="640" y="206" width="210" height="50" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="745" y="228" text-anchor="middle">Act before spending</text><text x="745" y="245" text-anchor="middle" class="muted" font-size="12">reorder, split, route, steer</text>
+        <line x1="130" y1="231" x2="168" y2="231" stroke="var(--muted)" marker-end="url(#ar)"/>
+        <line x1="360" y1="231" x2="398" y2="231" stroke="var(--muted)" marker-end="url(#ar)"/>
+        <line x1="600" y1="231" x2="638" y2="231" stroke="var(--muted)" marker-end="url(#ar)"/>
+      </g>
+    </svg>
+    <figcaption>Post-hoc checking needs at least one full generation per attempt. A pre-generation predictor needs only the prompt pass the model already does before it writes its first token.</figcaption>
+  </figure>
+  <ul class="pts">
+    <li>Checkers are good at telling you <em>that</em> a rule broke. They tell you nothing until the tokens exist, and they say little about <em>why</em>.</li>
+    <li>With long outputs, many rules and many samples, the generate-and-check loop is where the money goes.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <div class="slide-head"><span class="num">03</span><h2>The question: can we tell before generating?</h2></div>
+  <p class="takeaway">We estimate, from the prompt alone, the probability that each rule in it will be violated.</p>
+  <div class="cols">
+    <div class="box teal"><h3>Inside the model</h3><p>Before the model writes anything, it has already read the prompt. Its internal activations at the last prompt token, and how strongly it attends to each rule's text, may already show which rules it is going to drop.</p></div>
+    <div class="box"><h3>Against text-only baselines</h3><p>To show the model's internals add something, we compare against predictors that only see the prompt text and its structure (how many rules, where each sits, what the rules say). A probe has to beat those to matter.</p></div>
+    <div class="box"><h3>Per rule, calibrated</h3><p>The output is a probability per rule, not a yes/no for the whole prompt. Good probabilities let a system decide when a risk is worth acting on.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="slide-head"><span class="num">04</span><h2>From prediction to steering</h2></div>
+  <p class="takeaway">To prevent a violation you first need to know when, where and why it happens. That is why the dataset is built around factors.</p>
+  <ul class="pts">
+    <li><strong>Prediction pays off immediately:</strong> flag risky prompts, split a long instruction list, move a fragile rule to a safer position, or send the prompt to a stronger model, all before paying for a generation.</li>
+    <li><strong>Steering is the longer path.</strong> If a signal inside the model tracks "this rule is about to be dropped", the same direction is a candidate place to intervene and push the model back toward compliance.</li>
+    <li>Steering only works if we know the situations that cause failure. So the dataset is designed to pull apart the factors that could drive a violation:</li>
+  </ul>
+  <div class="cols">
+    <div class="box"><span class="tag">load</span><h3>How many rules (k)</h3><p>1 to 10 rules per prompt, with the rule mix held identical at every k.</p></div>
+    <div class="box"><span class="tag">position</span><h3>Where the rule sits</h3><p>Every rule appears at every position equally often.</p></div>
+    <div class="box"><span class="tag">order</span><h3>What comes before and after</h3><p>Ordered pairs of rules are balanced across position pairs (COA).</p></div>
+    <div class="box"><span class="tag">companions</span><h3>Which other rules are present</h3><p>The test set contains every possible combination of a group's rules.</p></div>
+    <div class="box"><span class="tag">task</span><h3>What the model is asked to write</h3><p>The same rules are applied to three different tasks in each group.</p></div>
+    <div class="box"><span class="tag">type</span><h3>Which kind of rule</h3><p>15 rule types, each with its own official verifier.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="slide-head"><span class="num">05</span><h2>Two prediction targets</h2></div>
+  <p class="takeaway">One target for each rule, and one for the whole prompt.</p>
+  <div class="cols">
+    <div class="box"><span class="tag">Objective 1</span><h3>Will this rule be violated?</h3><p>For every rule in every prompt, the probability that a response breaks it. One predictor per <em>rule type</em> (for example, one for all "no comma" rules), not one per exact rule, so it can generalize to new parameters and new tasks.</p></div>
+    <div class="box"><span class="tag">Objective 2</span><h3>Will every rule be followed?</h3><p>For each prompt, the probability that a response satisfies all of its rules at once. One shared predictor across all prompts.</p></div>
+  </div>
+</section>
+
+<div class="part-title">Part 2 · How the K10 dataset is built</div>
+
+<section class="slide" id="s6">
+  <div class="slide-head"><span class="num">06</span><h2>The rules: 15 checkable types, at most 10 together</h2></div>
+  <p class="takeaway">We use ManyIFEval's 15 rule types and official verifiers. Three families clash internally, so 10 is the most that fit in one prompt.</p>
+  <figure>
+    <div class="types">
+      <div class="box teal"><h3>7 universal types <span class="tag">always in the pool</span></h3>
+        <ul><li>Forbidden words</li><li>Letter frequency</li><li>Placeholders <span class="mono">[like this]</span></li><li>Bullet-point count</li><li>Title <span class="mono">&lt;&lt;like this&gt;&gt;</span></li><li>Wrap in quotation marks</li><li>No commas</li></ul></div>
+      <div class="box"><h3>Keywords <span class="tag amber">pick 1 of 2</span></h3><ul><li>Include keywords</li><li>Keyword frequency</li></ul></div>
+      <div class="box"><h3>Case <span class="tag amber">pick 1 of 3</span></h3><ul><li>All capital letters</li><li>All lowercase</li><li>Count of ALL-CAPS words</li></ul></div>
+      <div class="box"><h3>Length <span class="tag amber">pick 1 of 3</span></h3><ul><li>Word count</li><li>Sentence count</li><li>Paragraph count</li></ul></div>
+    </div>
+    <figcaption>7 universal + 1 keyword + 1 case + 1 length = 10 types. You cannot ask for "all capitals" and "all lowercase" in the same prompt, and two length targets would pin each other, so each clashing family contributes one member. Ten is also ManyIFEval's own maximum.</figcaption>
+  </figure>
+  <ul class="pts">
+    <li>Every rule has a deterministic checker (the official IFEval/ManyIFEval code), so labels need no human or LLM judge.</li>
+    <li>Parameters (which word, how many sentences, "at least" or "less than") are drawn from the released code's own default generators, with fixed seeds.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s7">
+  <div class="slide-head"><span class="num">07</span><h2>Tasks and groups</h2></div>
+  <p class="takeaway">All 216 ManyIFEval tasks, in 72 groups of 3. Each group gets one fixed pool of 10 exact rules shared by its three tasks.</p>
+  <div class="cols">
+    <div class="box"><h3>Tasks</h3><p>216 writing tasks from ManyIFEval: itineraries, résumés, stories, ads, comparisons, rewrites. We sort them into six proposed families (our own grouping, not official labels):</p>
+      <div class="scroll"><table><tbody>
+        <tr><td>Practical / instructional</td><td class="r">59</td></tr>
+        <tr><td>Creative writing</td><td class="r">52</td></tr>
+        <tr><td>Explanation / informational</td><td class="r">35</td></tr>
+        <tr><td>Persuasive</td><td class="r">33</td></tr>
+        <tr><td>Analytical / comparative</td><td class="r">22</td></tr>
+        <tr><td>Transformation / other</td><td class="r">15</td></tr>
+      </tbody></table></div></div>
+    <div class="box"><h3>Groups</h3><p>Tasks are put into 72 groups of three. Each group gets one pool of 10 exact rules, one per compatible type (for example "at least 3 placeholders", "no commas", "fewer than 12 sentences").</p><p>All three tasks see the same rules, so the task is the only thing that differs between them.</p></div>
+    <div class="box"><h3>Feasibility check</h3><p>For every group and task, the build constructs a response that passes all 10 official verifiers. One response satisfying the whole pool proves that every prompt drawn from it is satisfiable.</p><p class="note">Feasibility only: unusual pairings (a tweet with a title) are kept, as in ManyIFEval.</p></div>
+  </div>
+  <p class="note">Which member of each clashing family a group gets is balanced across groups, so each type appears in many groups. Six of each pool's ten rules carry over from the project's earlier pool draw; the other four were added with the same sampler and checks.</p>
+</section>
+
+<section class="slide" id="s8">
+  <div class="slide-head"><span class="num">08</span><h2>Anatomy of a prompt</h2></div>
+  <p class="takeaway">A task, a fixed header, and a bulleted list of k rules. Each rule's exact token span is recorded.</p>
+  <div class="prompt"><span class="t">Write a 2-day itinerary for a trip to Lisbon.</span>
+<span class="h">
+Your response should follow the instructions below:</span>
+<span class="p">1</span> - <span class="r">Your answer must contain a title, wrapped in double angular brackets, such as &lt;&lt;poem of joy&gt;&gt;.</span>
+<span class="p">2</span> - <span class="r">In your entire response, refrain from the use of any commas.</span>
+<span class="p">3</span> - <span class="r">The response must contain at least 3 placeholders represented by square brackets, such as [address].</span>
+<span class="p">4</span> - <span class="r">Your response should contain less than 12 sentences.</span></div>
+  <ul class="pts">
+    <li>The layout is ManyIFEval's own format, reproduced byte for byte. The task text and rule wording above are illustrative; rule wording comes from the official templates.</li>
+    <li><strong>Position</strong> is the rule's line number from the top (1 to k). The character span of each rule is stored so features can look at exactly that rule's tokens.</li>
+    <li>Which rules appear (the subset) is set by the <strong>chains</strong>; the order they appear in is set by the <strong>COA orderings</strong>.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s9">
+  <div class="slide-head"><span class="num">09</span><h2>Chains: which rule subsets appear</h2></div>
+  <p class="takeaway">Put the 10 rules on a ring. Each chain starts at one rule and grows clockwise, one rule at a time, from k = 1 to 9. The full pool is k = 10.</p>
+  <figure>
+    <svg viewBox="0 0 860 340" role="img" aria-labelledby="ringT">
+      <title id="ringT">Ten rules A to J on a ring with two chain windows highlighted</title>
+      <g transform="translate(170,170)">
+        <circle r="120" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <!-- chain 1, k=3: A,B,C  (A at -90deg, step 36deg) -->
+        <path d="M0,-120 A120,120 0 0 1 114.1,-37.1" fill="none" stroke="var(--teal)" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+        <!-- chain 8, k=5: H,I,J,A,B : H at 162deg... angles: idx*36-90 => H(7)=162, B(1)=-54 -->
+        <path d="M-133.1,43.3 A140,140 0 0 1 82.3,-113.3" fill="none" stroke="var(--amber)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+        <g font-size="16" font-weight="600" class="mono" text-anchor="middle">
+          <circle cx="0" cy="-120" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="0" y="-114.5" class="mono">A</text>
+          <circle cx="70.5" cy="-97.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="70.5" y="-91.6" class="mono">B</text>
+          <circle cx="114.1" cy="-37.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="114.1" y="-31.6" class="mono">C</text>
+          <circle cx="114.1" cy="37.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="114.1" y="42.6" class="mono">D</text>
+          <circle cx="70.5" cy="97.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="70.5" y="102.6" class="mono">E</text>
+          <circle cx="0" cy="120" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="0" y="125.5" class="mono">F</text>
+          <circle cx="-70.5" cy="97.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="-70.5" y="102.6" class="mono">G</text>
+          <circle cx="-114.1" cy="37.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="-114.1" y="42.6" class="mono">H</text>
+          <circle cx="-114.1" cy="-37.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="-114.1" y="-31.6" class="mono">I</text>
+          <circle cx="-70.5" cy="-97.1" r="17" fill="var(--surface)" stroke="var(--ink)"/><text x="-70.5" y="-91.6" class="mono">J</text>
+        </g>
+      </g>
+      <g font-size="13">
+        <rect x="360" y="40" width="14" height="14" rx="3" fill="var(--teal)" opacity=".55"/><text x="382" y="52">Chain 1 at k = 3: {A, B, C}</text>
+        <rect x="360" y="66" width="14" height="14" rx="3" fill="var(--amber)" opacity=".55"/><text x="382" y="78">Chain 8 at k = 5: {H, I, J, A, B}</text>
+        <text x="360" y="118" font-weight="600" style="font-family:var(--display)">Chain 1, nested prefixes</text>
+        <g class="mono" font-size="13">
+          <text x="360" y="142">k=1  A</text>
+          <text x="360" y="162">k=2  A B</text>
+          <text x="360" y="182">k=3  A B C</text>
+          <text x="360" y="202">k=4  A B C D</text>
+          <text x="360" y="222">  ⋮</text>
+          <text x="360" y="242">k=9  A B C D E F G H I</text>
+        </g>
+        <text x="620" y="118" font-weight="600" style="font-family:var(--display)">Chain 0</text>
+        <text x="620" y="142" class="mono">k=10  A … J (all)</text>
+        <text x="360" y="285" class="muted">A–J are positions in a random, per-group chain order,</text>
+        <text x="360" y="303" class="muted">so "A" is a different rule in each group.</text>
+      </g>
+    </svg>
+    <figcaption>10 chains × 9 prefixes, plus the full pool. Each group shuffles its 10 rules with a fixed seed before labelling them A–J.</figcaption>
+  </figure>
+  <div class="cols">
+    <div class="box"><h3>Nested</h3><p>Within a chain, each k-rule prompt contains the (k−1)-rule one. Adding one rule is a controlled "append" step.</p></div>
+    <div class="box"><h3>Balanced at every k</h3><p>At each k, every rule appears in exactly k of the 10 subsets. The rule mix is identical at every k, so a k effect is not caused by which rules show up at which k.</p></div>
+    <div class="box"><h3>Limitation</h3><p>Chains are windows on a ring, so at low k a rule only meets its neighbours. Every pair of rules meets from k = 6 up. The test set removes this limit (slide 11).</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s10">
+  <div class="slide-head"><span class="num">10</span><h2>COA orderings: which order the rules appear in</h2></div>
+  <p class="takeaway">Each subset is shown in k(k−1) carefully chosen orders, so that every rule sits at every position and every ordered pair of rules lands in every pair of positions.</p>
+  <ul class="pts">
+    <li>Rule order matters: a rule may be followed less when it sits in the middle, or right after a hard rule. To measure position and order effects without confounding, orders cannot be random.</li>
+    <li>All k! orders would be far too many (3.6 million at k = 10). A <strong>component orthogonal array (COA)</strong> of strength two needs only <strong>k(k−1)</strong> orders and still balances every <em>ordered pair of rules</em> over every <em>ordered pair of positions</em>, exactly once.</li>
+  </ul>
+  <figure>
+    <h3>Example: k = 4 rules → 12 orderings</h3>
+    <div class="coa" aria-label="Twelve COA orderings of rules A to D">
+      <div><b>A</b>BCD</div><div><b>A</b>CDB</div><div><b>A</b>DBC</div><div>BADC</div><div>BCAD</div><div>BDCA</div><div>CABD</div><div>CBDA</div><div>CDAB</div><div>DACB</div><div>DBAC</div><div>DCBA</div>
+    </div>
+    <figcaption>The 12 even permutations of four rules. Rule A is first in exactly 3 of 12 orders (highlighted), as is every rule at every position. Pick any two rules, say A then B, and any two positions, say 1 and 3: exactly one order puts A at 1 and B at 3 (ADBC).</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <thead><tr><th>k</th><th class="r">Orders per subset</th><th>Construction</th><th>Exact COA?</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="r">1</td><td>identity</td><td>yes</td></tr>
+      <tr><td>2</td><td class="r">2</td><td>both orders</td><td>yes</td></tr>
+      <tr><td>3</td><td class="r">6</td><td>all 6 orders</td><td>yes</td></tr>
+      <tr><td>4</td><td class="r">12</td><td>12 even permutations</td><td>yes</td></tr>
+      <tr><td>5</td><td class="r">20</td><td>affine maps i → a·i + b (mod 5)</td><td>yes</td></tr>
+      <tr><td>6</td><td class="r">30</td><td>5 stacked Williams squares</td><td>near (73% of cells ideal)</td></tr>
+      <tr><td>7</td><td class="r">42</td><td>affine maps over GF(7)</td><td>yes</td></tr>
+      <tr><td>8</td><td class="r">56</td><td>affine maps over GF(8)</td><td>yes</td></tr>
+      <tr><td>9</td><td class="r">72</td><td>affine maps over GF(9)</td><td>yes</td></tr>
+      <tr><td>10</td><td class="r">90</td><td>9 stacked Williams squares</td><td>near (59% of cells ideal)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Why k = 6 and 10 are "near": an exact array of that size would be equivalent to a projective plane of order 6 or 10, and neither exists. We stack Williams squares with relabellings found by a one-time search. Position balance and next-neighbour balance are still exact; only the any-two-positions balance is approximate.</p>
+  <p class="note">A useful side effect: a chain's first rule is in every prefix and sits at position 1 in some orders of each. That gives a matched comparison: the same rule at the same position, with more rules after it.</p>
+</section>
+
+<section class="slide" id="s11">
+  <div class="slide-head"><span class="num">11</span><h2>Train and test: unseen tasks, every combination</h2></div>
+  <p class="takeaway">Training uses chains only. The sealed test set adds every other subset of each pool, so companion and task effects can be measured on tasks the predictors never saw.</p>
+  <div class="cols">
+    <div class="box"><span class="tag">TRAIN</span><h3>50 groups · 150 tasks</h3><p>Chain subsets with COA orderings: 2,500 configurations per group, 375,000 prompts. All tuning uses 5-fold cross-validation over whole groups.</p></div>
+    <div class="box amber"><span class="tag amber">TEST (sealed)</span><h3>22 groups · 66 tasks</h3><p>The same chain configurations, plus every subset of the 10-rule pool that no chain holds: all 1,023 non-empty subsets. 775,500 prompts. No test label is read until the analysis plan is frozen.</p></div>
+    <div class="box"><h3>No leakage</h3><p>No task appears on both sides, and near-duplicate tasks (two Japan-trip tasks, say) are kept on the same side.</p></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 860 280" role="img" aria-labelledby="subT">
+      <title id="subT">Number of subsets per pool by k, split into chain subsets and test-only additions</title>
+      <g font-size="12">
+        <line x1="60" y1="230" x2="840" y2="230" stroke="var(--line)"/>
+        <line x1="60" y1="30" x2="840" y2="30" stroke="var(--line)" stroke-dasharray="2 4"/>
+        <line x1="60" y1="130" x2="840" y2="130" stroke="var(--line)" stroke-dasharray="2 4"/>
+        <text x="52" y="234" text-anchor="end" class="muted">0</text>
+        <text x="52" y="134" text-anchor="end" class="muted">126</text>
+        <text x="52" y="34" text-anchor="end" class="muted">252</text>
+      </g>
+      <!-- scale: 200px per 252 => 0.7937 px/unit ; bars at x = 80 + i*76, width 44 -->
+      <g>
+        <!-- k1: 10 chain -->
+        <rect x="80" y="222.1" width="44" height="7.9" fill="var(--teal)"/>
+        <!-- k2: 10 + 35 -->
+        <rect x="156" y="222.1" width="44" height="7.9" fill="var(--teal)"/><rect x="156" y="194.3" width="44" height="27.8" fill="var(--amber)" opacity=".75"/>
+        <rect x="232" y="222.1" width="44" height="7.9" fill="var(--teal)"/><rect x="232" y="134.8" width="44" height="87.3" fill="var(--amber)" opacity=".75"/>
+        <rect x="308" y="222.1" width="44" height="7.9" fill="var(--teal)"/><rect x="308" y="63.4" width="44" height="158.7" fill="var(--amber)" opacity=".75"/>
+        <rect x="384" y="222.1" width="44" height="7.9" fill="var(--teal)"/><rect x="384" y="30" width="44" height="192.1" fill="var(--amber)" opacity=".75"/>
+        <rect x="460" y="222.1" width="44" height="7.9" fill="var(--teal)"/><rect x="460" y="63.4" width="44" height="158.7" fill="var(--amber)" opacity=".75"/>
+        <rect x="536" y="222.1" width="44" height="7.9" fill="var(--teal)"/><rect x="536" y="134.8" width="44" height="87.3" fill="var(--amber)" opacity=".75"/>
+        <rect x="612" y="222.1" width="44" height="7.9" fill="var(--teal)"/><rect x="612" y="194.3" width="44" height="27.8" fill="var(--amber)" opacity=".75"/>
+        <rect x="688" y="222.1" width="44" height="7.9" fill="var(--teal)"/>
+        <rect x="764" y="229.2" width="44" height="0.8" fill="var(--teal)"/>
+      </g>
+      <g font-size="12" text-anchor="middle" class="mono">
+        <text x="102" y="216">10</text><text x="178" y="188">45</text><text x="254" y="128">120</text><text x="330" y="57">210</text><text x="406" y="24">252</text><text x="482" y="57">210</text><text x="558" y="128">120</text><text x="634" y="188">45</text><text x="710" y="216">10</text><text x="786" y="223">1</text>
+      </g>
+      <g font-size="12" text-anchor="middle">
+        <text x="102" y="250">k=1</text><text x="178" y="250">2</text><text x="254" y="250">3</text><text x="330" y="250">4</text><text x="406" y="250">5</text><text x="482" y="250">6</text><text x="558" y="250">7</text><text x="634" y="250">8</text><text x="710" y="250">9</text><text x="786" y="250">10</text>
+      </g>
+      <g font-size="12.5">
+        <rect x="600" y="40" width="12" height="12" fill="var(--teal)"/><text x="618" y="51">chain subsets (TRAIN and TEST)</text>
+        <rect x="600" y="62" width="12" height="12" fill="var(--amber)" opacity=".75"/><text x="618" y="73">added in TEST only</text>
+      </g>
+    </svg>
+    <figcaption>Subsets of one 10-rule pool by k. Chains give 10 subsets at each k (1 at k = 10). The test set adds the rest, reaching all C(10, k). Added subsets are shown in 2k orders (Williams squares) instead of the full COA, to keep the test set affordable; each rule still sits twice at every position.</figcaption>
+  </figure>
+</section>
+
+<section class="slide" id="s12">
+  <div class="slide-head"><span class="num">12</span><h2>Generation and labels</h2></div>
+  <p class="takeaway">Three open models, five sampled responses per prompt, and an official verifier result for every rule in every response.</p>
+  <div class="cols">
+    <div class="box"><h3>Models</h3><ul class="pts">
+      <li>Gemma-2-2B-it</li><li>Llama-3.1-8B-Instruct</li><li>Gemma-2-9B-it</li></ul>
+      <p class="note">Two sizes in one family plus a second family. Every model gets the identical prompt set.</p></div>
+    <div class="box"><h3>Sampling</h3><p>5 completions per prompt, temperature 0.6, top-p 0.9, up to 2,048 new tokens, BF16 with vLLM on NVIDIA B200 GPUs (Penn's Betty cluster). Every sample has its own derived seed.</p></div>
+    <div class="box"><h3>Labels</h3><p>Each response is checked against each of its rules by the official verifier: followed or violated. Per rule, the label is "violated in x of 5 samples". Per prompt, it is "all rules followed in x of 5".</p></div>
+  </div>
+  <p class="note">Five samples per prompt turn each label into a small estimate of a violation probability, not a single coin flip, which is what a calibrated predictor needs.</p>
+</section>
+
+<section class="slide" id="s13">
+  <div class="slide-head"><span class="num">13</span><h2>What the predictor sees</h2></div>
+  <p class="takeaway">One extra forward pass over the prompt, before any generation. Nothing from the response is used.</p>
+  <div class="cols">
+    <div class="box teal"><span class="tag">probe features</span><h3>Hidden state</h3><p>The model's activation at the last prompt token, at five depths through the network (25%, 37.5%, 50%, 75% and 100% of the layers).</p></div>
+    <div class="box teal"><span class="tag">probe features</span><h3>Attention to each rule</h3><p>From the last prompt token, the strongest attention to each rule's tokens, per layer and head. This asks: is the model still "looking at" this rule?</p></div>
+    <div class="box"><span class="tag plum">baselines</span><h3>Text and structure only</h3><p>B1: structure (k, position, which other rule types are present, lengths) plus a frozen text embedding of the prompt. B2: B1 plus an embedding of the rule itself. These predict from what anyone could read off the prompt.</p></div>
+  </div>
+  <p class="note">The comparison that matters is probe versus baseline on the same prompts: does reading the model's internal state predict violations better than reading the prompt text?</p>
+</section>
+
+<div class="part-title">Part 3 · Where this fits</div>
+
+<section class="slide" id="s14">
+  <div class="slide-head"><span class="num">14</span><h2>Gaps we fill</h2></div>
+  <p class="takeaway">Benchmarks measure failure after the fact, checkers catch it after paying for it, and probing work has mostly looked at one or a few instructions. We predict each rule's failure, before generation, under heavy and controlled instruction load.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Existing approach</th><th>What it does</th><th>What this project adds</th></tr></thead>
+    <tbody>
+      <tr><td>Instruction-following benchmarks (IFEval, ManyIFEval)</td><td>Score responses after generation, usually summarized per prompt or per model.</td><td>A <strong>prediction</strong> per rule, made before the response exists.</td></tr>
+      <tr><td>Post-hoc checkers, validators, self-repair harnesses</td><td>Generate, verify, fix. Reliable, but every attempt costs a full generation.</td><td>A cheap early warning that can decide whether to generate, reorder, split or route first.</td></tr>
+      <tr><td>Probing work on instruction following</td><td>Looks for signals in model internals that track compliance, mostly with one or a few instructions per prompt.</td><td>Up to <strong>10 simultaneous rules</strong>, a separate probability for each, and attention to each rule's own tokens.</td></tr>
+      <tr><td>Studies of instruction count or order</td><td>Vary how many rules or where they sit, often with random or partial designs.</td><td>A <strong>balanced factorial design</strong> (chains + COA + every subset in test) that separates load, position, order, companions and task.</td></tr>
+      <tr><td>Evaluations on seen prompts</td><td>Train and test can share tasks or near-duplicates.</td><td>Test tasks are <strong>never seen</strong> in training, tuning is cross-validated by group, and the test set stays sealed until the analysis plan is frozen.</td></tr>
+      <tr><td>Probes reported without a strong reference</td><td>Hard to tell whether the model's internals add anything beyond the prompt text.</td><td>Direct comparison with <strong>text-only baselines</strong> that see the same prompt and its structure.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The row on probing work is a general characterization; a slide that names specific papers should cite them directly.</p>
+</section>
+
+<section class="slide" id="s15">
+  <div class="slide-head"><span class="num">15</span><h2>The K10 dataset at a glance</h2></div>
+  <p class="takeaway">Per model: 1.15 million prompts, 5.75 million responses, 36 million rule checks.</p>
+  <div class="stats">
+    <div class="stat"><span class="v">15</span><span class="k">rule types, official verifiers</span></div>
+    <div class="stat"><span class="v">1–10</span><span class="k">rules per prompt (k)</span></div>
+    <div class="stat"><span class="v">216</span><span class="k">tasks in 72 groups of 3</span></div>
+    <div class="stat"><span class="v">50 / 22</span><span class="k">TRAIN / TEST groups</span></div>
+    <div class="stat"><span class="v">375,000</span><span class="k">TRAIN prompts per model</span></div>
+    <div class="stat"><span class="v">775,500</span><span class="k">TEST prompts per model</span></div>
+    <div class="stat"><span class="v">3</span><span class="k">models (Gemma 2B, Llama 8B, Gemma 9B)</span></div>
+    <div class="stat"><span class="v">5</span><span class="k">sampled responses per prompt</span></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Per model</th><th class="r">Prompts</th><th class="r">Responses (×5)</th><th class="r">Rule-in-prompt rows</th><th class="r">Rule checks</th></tr></thead>
+    <tbody>
+      <tr><td>TRAIN (chains)</td><td class="r">375,000</td><td class="r">1,875,000</td><td class="r">2,746,500</td><td class="r">13.7 M</td></tr>
+      <tr><td>TEST chains</td><td class="r">165,000</td><td class="r">825,000</td><td class="r">1,208,460</td><td class="r">6.0 M</td></tr>
+      <tr><td>TEST added subsets</td><td class="r">610,500</td><td class="r">3,052,500</td><td class="r">3,318,480</td><td class="r">16.6 M</td></tr>
+      <tr><td><strong>All</strong></td><td class="r"><strong>1,150,500</strong></td><td class="r"><strong>5,752,500</strong></td><td class="r"><strong>7,273,440</strong></td><td class="r"><strong>36.4 M</strong></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Glossary</h3>
+  <div class="scroll"><table><tbody>
+    <tr><td><strong>Rule / instruction</strong></td><td>One checkable constraint with exact parameters, such as "at least 3 placeholders".</td></tr>
+    <tr><td><strong>Rule type</strong></td><td>The family a rule belongs to (placeholders, no commas, …). 15 in all.</td></tr>
+    <tr><td><strong>k</strong></td><td>Number of rules in a prompt.</td></tr>
+    <tr><td><strong>Pool</strong></td><td>A group's fixed set of 10 exact rules.</td></tr>
+    <tr><td><strong>Chain</strong></td><td>A sequence of nested subsets that grows one rule at a time around the pool's ring.</td></tr>
+    <tr><td><strong>COA</strong></td><td>Component orthogonal array: a small set of orders that balances every ordered pair of rules over every ordered pair of positions.</td></tr>
+    <tr><td><strong>Williams square</strong></td><td>A set of k orders in which each rule is at each position once and each rule directly follows each other rule once.</td></tr>
+    <tr><td><strong>Probe</strong></td><td>A simple model trained on a language model's internal activations to predict an outcome.</td></tr>
+    <tr><td><strong>Baseline</strong></td><td>A predictor that sees only the prompt text and its structure.</td></tr>
+  </tbody></table></div>
+  <p class="note">Sources: <span class="mono">pilots/high_k/DATASET_DESIGN.md</span>, <span class="mono">PRESPEC.md</span> and the build code (<span class="mono">build.py</span>, <span class="mono">coa.py</span>, <span class="mono">orderings_k6_k10.json</span>). All counts are design counts recomputed from the build code; no outcome numbers appear here.</p>
+</section>
+</main>
+</div>

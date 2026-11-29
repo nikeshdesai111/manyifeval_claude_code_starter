@@ -1,0 +1,51 @@
+{
+ "model_key": "llama",
+ "device": "mps",
+ "backend": "transformers+torch-mps",
+ "attn": "eager",
+ "dtype": "bfloat16",
+ "n_per_level": 10,
+ "seed": 20261126,
+ "model_load_s": 11.908291816711426,
+ "status": {
+  "d0": "ok",
+  "d1k": "ok",
+  "d4k": "ok"
+ },
+ "per_level": {
+  "d0": {
+   "n": 10,
+   "mean_s": 0.207,
+   "median_s": 0.218,
+   "max_s": 0.229,
+   "mean_tokens": 132.5,
+   "peak_driver_gb": 17.436
+  },
+  "d1k": {
+   "n": 10,
+   "mean_s": 1.666,
+   "median_s": 1.643,
+   "max_s": 1.874,
+   "mean_tokens": 1229.4,
+   "peak_driver_gb": 23.777
+  },
+  "d4k": {
+   "n": 10,
+   "mean_s": 78.482,
+   "median_s": 79.882,
+   "max_s": 128.177,
+   "mean_tokens": 4260.7,
+   "peak_driver_gb": 85.675
+  }
+ },
+ "projected_hours_per_level_2460_prompts": {
+  "d0": 0.14135457356770834,
+  "d1k": 1.1387188227971394,
+  "d4k": 53.62907573699951
+ },
+ "projected_hours_total_7380": 54.90914913336436,
+ "torch_version": "2.15.0",
+ "transformers_version": "5.22.2",
+ "platform": "macOS-15.7.3-arm64-arm-64bit",
+ "created_unix": 1795671935.3712409
+}

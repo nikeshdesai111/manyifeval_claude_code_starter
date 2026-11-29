@@ -1,0 +1,16 @@
+{
+  "blocks": [
+    [
+      "S",
+      "S"
+    ]
+  ],
+  "fitted_by": "unitfit",
+  "fixed": [],
+  "spec": "REF_structure",
+  "units_dir": "/Users/nickydesai/Documents/manyifeval_claude_code_starter/results/k10_paper/v2/unitfit/gemma2b/gemma2b__REF_structure__2c72f0c054__c2b2290d/units",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    20
+  ]
+}

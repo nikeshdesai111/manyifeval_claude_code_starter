@@ -1,0 +1,29 @@
+{
+ "request_id": "llama__REF_structure__2c72f0c054__c2b2290d",
+ "model": "llama",
+ "objective": 1,
+ "spec": {
+  "name": "REF_structure",
+  "blocks": [
+   [
+    "S",
+    "S"
+   ]
+  ],
+  "fixed": [],
+  "baseline": null,
+  "key": "REF_structure__2c72f0c054"
+ },
+ "todo": [
+  {}
+ ],
+ "settings_keys": [
+  "none"
+ ],
+ "structure_lambda": 10.0,
+ "fallback_units": [],
+ "widths": [
+  20
+ ],
+ "created": 1795875763.121443
+}

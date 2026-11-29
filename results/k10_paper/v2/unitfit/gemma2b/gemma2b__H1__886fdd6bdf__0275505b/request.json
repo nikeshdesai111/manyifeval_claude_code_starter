@@ -1,0 +1,36 @@
+{
+ "request_id": "gemma2b__H1__886fdd6bdf__0275505b",
+ "model": "gemma2b",
+ "objective": 1,
+ "spec": {
+  "name": "H1",
+  "blocks": [
+   [
+    "H10",
+    "P"
+   ],
+   [
+    "S",
+    "S"
+   ]
+  ],
+  "fixed": [],
+  "baseline": null,
+  "key": "H1__886fdd6bdf"
+ },
+ "todo": [
+  {
+   "P": 100000000.0
+  }
+ ],
+ "settings_keys": [
+  "P=1e+08"
+ ],
+ "structure_lambda": 10.0,
+ "fallback_units": [],
+ "widths": [
+  2304,
+  20
+ ],
+ "created": 1795847902.6253052
+}

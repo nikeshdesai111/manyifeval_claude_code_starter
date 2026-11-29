@@ -1,0 +1,26 @@
+{
+ "model_key": "gemma9b",
+ "chunk": 26,
+ "tag": "c26_j11299643",
+ "backend": "transformers+torch-cuda",
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "n_layers": 42,
+ "n_heads": 16,
+ "hidden_size": 3584,
+ "hidden_rows": [
+  11,
+  16,
+  21,
+  32,
+  43
+ ],
+ "hidden_rows_meaning": "rows of hidden_states (0=embeddings); 43=pre-final-norm last-layer output",
+ "prompts": 23969,
+ "model_load_s": 12.975829601287842,
+ "per_prompt_s_median": 0.025536298751831055,
+ "torch": "2.11.0+cu129",
+ "transformers": "5.22.2",
+ "gpu": "NVIDIA B200",
+ "peak_mem_gb": 18.843262464
+}

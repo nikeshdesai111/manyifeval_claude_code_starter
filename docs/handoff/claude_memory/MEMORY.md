@@ -1,0 +1,10 @@
+- [forgotten-vs-attempted-pilot](forgotten-vs-attempted-pilot.md): 2026-11-25 results: forgotten not special; botched-execution gain small (~+0.03 AUROC), type-specific
+- [pilot-working-rules](pilot-working-rules.md): pilots/<topic>/ folder, within-model framing, ask before Betty, staging tips
+- [rule-task-interaction-pilot](rule-task-interaction-pilot.md): 2026-11-25 planned test: probes know which tasks make a rule fail; Llama confirmed on TEST, Qwen not
+- [letter-freq-check](letter-freq-check.md): 2026-11-25 letter_frequency probe-gain validity check (TRAIN+TEST: rule reading explains the gain)
+- [rule-task-grid-pilot](rule-task-grid-pilot.md): 2026-11-26 rule x task grid dataset (45 rules x allowed tasks + load arm), queued on Betty
+- [failure-first-narrative](failure-first-narrative.md): 2026-11-26 doc ranking all directions; failure-first framing for the professor
+- [high-k-pilot](high-k-pilot.md): k=1..10 MAIN dataset (72 groups, COA orders; Gemma-2-2B first, Llama-8B, Gemma-2-9B), plan pending
+- Betty storage: only ~/ home (50 GB cap); /vast/projects/zives not writable and Nicky says getting group/project storage is NOT possible. Plan runs home-only, streaming outputs to the Mac (1 TB free). Project deadline Dec 7.
+- K10 progress: Nicky asked for a progress bar per model. Coordinator keeps card cmsg_01RChD3TVjDfvEpRi2Y52ydK3u9jcJyPnYQqzobuYa6bgB updated in place (replace_message_id) from the thread's 30-min updates; 96 chunks per model = 48 gen + 48 feature.
+- 2026-11-27 Nicky: only the 10-rule (K10) version matters now. Never compare to the old k<=5 paper results; deliverables show K10 results only (all tables/figures).

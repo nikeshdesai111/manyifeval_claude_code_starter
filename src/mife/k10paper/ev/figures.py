@@ -15,7 +15,9 @@ from .paths import EVAL_DIR
 
 T = EVAL_DIR / "tables"
 FIG = EVAL_DIR / "figures"
-COL = {"llama": "#2a78d6", "gemma2b": "#1baf7a"}
+COL = {"llama": "#2a78d6", "gemma2b": "#1baf7a", "gemma9b": "#7c3aed"}
+NG = len(GENS)
+OFF = lambda k, w=0.34: (k - (NG - 1) / 2) * (w / max(NG - 1, 1)) if NG > 1 else 0.0
 KS = list(range(2, 11))
 TRS = [f"{k}->{k + 1}" for k in range(1, 10)]
 INK, INK2, MUTED, GRID, BASE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
@@ -29,7 +31,12 @@ plt.rcParams.update({"font.size": 9, "axes.edgecolor": BASE, "axes.labelcolor": 
 
 
 def r(name):
-    return pd.read_csv(T / f"{name}.csv")
+    d = pd.read_csv(T / f"{name}.csv")
+    extra = EVAL_DIR.parent / "test_obs9b" / "tables" / f"{name}.csv"  # observed-only tables of generators scored separately
+    if "generator" in d.columns and extra.exists() and extra.parent != T:
+        x = pd.read_csv(extra)
+        d = pd.concat([d, x[~x.generator.isin(d.generator.unique())]], ignore_index=True)
+    return d
 
 
 def _types(df, col="type_id"):
@@ -55,7 +62,7 @@ def dot_types(ax, df, est, lo, hi, types, xlabel, title, zero=True):
     y = np.arange(len(types))
     for k, gen in enumerate(GENS):
         s = df[df.generator == gen].set_index("type_id").reindex(types)
-        off = -0.17 if k == 0 else 0.17
+        off = OFF(k)
         ax.errorbar(s[est], y + off, xerr=[s[est] - s[lo], s[hi] - s[est]], fmt="o", ms=4.5, color=COL[gen],
                     elinewidth=1.4, capsize=0, label=GEN_LABEL[gen])
     ax.set_yticks(y, [short_type(t) for t in types])
@@ -101,10 +108,10 @@ def e1_heatmap():
     types = _types(d, "rule_type")
     cols = [c[0] for c in COMPS]
     vmax = np.nanquantile(np.abs(d.nll_reduction), 0.97)
-    fig, axes = plt.subplots(1, 2, figsize=(13, 6.2), constrained_layout=True)
+    fig, axes = plt.subplots(1, NG, figsize=(6.5 * NG, 6.2), constrained_layout=True)
     for ax, gen in zip(axes, GENS):
         s = d[d.generator == gen].pivot(index="rule_type", columns="comparison", values="nll_reduction").reindex(types)[cols]
-        heat(ax, s.values, types, cols, f"{'AB'[GENS.index(gen)]}. {GEN_LABEL[gen]}", vmax,
+        heat(ax, s.values, types, cols, f"{'ABC'[GENS.index(gen)]}. {GEN_LABEL[gen]}", vmax,
              "NLL reduction, nats (positive favors candidate)", fig, rowlab=[short_type(t) for t in types],
              n_fixed_rows=sum(t in FIXED_TYPES for t in types), fmt="{:+.3f}", fs=6)
         ax.text(-0.5, -0.9, "fixed (5) above the line · parameterized (10) below", fontsize=7, color=MUTED)
@@ -114,7 +121,7 @@ def e1_heatmap():
 def e1_calibration():
     c = r("eval1_calibration")
     keys = ["B1", "B2", "H1", "H2", "RCAP"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), constrained_layout=True, sharey=True)
+    fig, axes = plt.subplots(1, NG, figsize=(5.5 * NG, 4.8), constrained_layout=True, sharey=True)
     for ax, gen in zip(axes, GENS):
         ax.plot([0, 1], [0, 1], color=BASE, lw=1, ls="--")
         for p, colr in zip(keys, SERIES):
@@ -123,7 +130,7 @@ def e1_calibration():
         ax.set_xlim(0, 1); ax.set_ylim(0, 1)
         ax.grid(color=GRID, lw=0.6)
         ax.set_xlabel("mean predicted violation probability (bin)")
-        ax.set_title(f"{'AB'[GENS.index(gen)]}. {GEN_LABEL[gen]}", loc="left")
+        ax.set_title(f"{'ABC'[GENS.index(gen)]}. {GEN_LABEL[gen]}", loc="left")
     axes[0].set_ylabel("observed violation rate (bin)")
     axes[1].legend(loc="upper left", fontsize=8)
     return _save(fig, "e1_A2_reliability")
@@ -134,8 +141,8 @@ def e2_pos():
     a = r("eval2_position_rms_by_type")
     b = r("eval2_position_signed_type_k")
     types = _types(a)
-    fig = plt.figure(figsize=(15, 6.2), constrained_layout=True)
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.15, 1, 1])
+    fig = plt.figure(figsize=(5 + 5 * NG, 6.2), constrained_layout=True)
+    gs = fig.add_gridspec(1, 1 + NG, width_ratios=[1.15] + [1] * NG)
     ax = fig.add_subplot(gs[0])
     dot_types(ax, a, "rms_pp", "rms_lo", "rms_hi", types, "noise-adjusted RMS change (pp)",
               "A. Position sensitivity, all position pairs", zero=False)
@@ -153,7 +160,7 @@ def e2_pos():
 def e2_pos_curves():
     s = r("eval2_position_slot_risk")
     p = r("eval2_position_pair_strata")
-    fig, axes = plt.subplots(2, 9, figsize=(24, 6.4), constrained_layout=True, sharey=True)
+    fig, axes = plt.subplots(NG, 9, figsize=(24, 3.2 * NG), constrained_layout=True, sharey=True)
     for i, gen in enumerate(GENS):
         for j, k in enumerate(KS):
             ax = axes[i, j]
@@ -180,11 +187,14 @@ def e2_append():
     x = np.arange(len(trs))
     for k, gen in enumerate(GENS):
         s = d[d.generator == gen].set_index("transition").reindex(trs)
-        ax.errorbar(x + (-0.1 if k == 0 else 0.1), s.effect_pp, yerr=[s.effect_pp - s.lo, s.hi - s.effect_pp], fmt="o",
-                    ms=6, color=COL[gen], elinewidth=1.6, label=GEN_LABEL[gen])
+        ax.errorbar(x + OFF(k, 0.24), s.effect_pp, yerr=[s.effect_pp - s.lo, s.hi - s.effect_pp], fmt="none",
+                    ecolor=COL[gen], elinewidth=1.6)
+        sig = ((s.lo > 0) | (s.hi < 0)).values
+        ax.scatter((x + OFF(k, 0.24))[sig], s.effect_pp[sig], s=40, color=COL[gen], zorder=3, label=GEN_LABEL[gen])
+        ax.scatter((x + OFF(k, 0.24))[~sig], s.effect_pp[~sig], s=40, facecolor="white", edgecolor=COL[gen], zorder=3)
     ax.axhline(0, color=BASE, lw=1)
     ax.set_xticks(x, [t.replace("->", "→") for t in trs])
-    ax.set_xlabel("strict append transition (k → k+1)")
+    ax.set_xlabel("strict append transition (k → k+1); filled = 95% interval excludes zero, open = not significant")
     ax.set_ylabel("Δ retained-rule violation risk (pp)")
     ax.grid(axis="y", color=GRID, lw=0.6)
     ax.legend(fontsize=8)
@@ -195,8 +205,8 @@ def e2_companion():
     a = r("eval2_companion_rms_by_type")
     m = r("eval2_companion_signed_matrix")
     types = _types(a)
-    fig = plt.figure(figsize=(19, 7.2), constrained_layout=True)
-    gs = fig.add_gridspec(1, 3, width_ratios=[0.9, 1.15, 1.15])
+    fig = plt.figure(figsize=(7 + 6 * NG, 7.2), constrained_layout=True)
+    gs = fig.add_gridspec(1, 1 + NG, width_ratios=[0.9] + [1.15] * NG)
     ax = fig.add_subplot(gs[0])
     dot_types(ax, a, "rms_pp", "rms_lo", "rms_hi", types, "noise-adjusted RMS change (pp)",
               "A. Sensitivity to companion identity", zero=False)
@@ -233,9 +243,9 @@ def e2_task():
     y = np.arange(len(fams))
     for k, gen in enumerate(GENS):
         s = f[f.generator == gen].set_index("family").reindex(fams)
-        ax.errorbar(s.effect_pp, y + (-0.15 if k == 0 else 0.15), xerr=[s.effect_pp - s.lo, s.hi - s.effect_pp], fmt="o",
+        ax.errorbar(s.effect_pp, y + OFF(k, 0.3), xerr=[s.effect_pp - s.lo, s.hi - s.effect_pp], fmt="o",
                     ms=5, color=COL[gen], elinewidth=1.4, label=GEN_LABEL[gen])
-        if k == 1:
+        if k == NG - 1:
             for yy, (fam, rr) in zip(y, s.iterrows()):
                 ax.text(1.01, yy, f"{int(rr.n_pools)} pools", transform=ax.get_yaxis_transform(), fontsize=7, color=MUTED,
                         va="center")
@@ -253,10 +263,10 @@ def e2_task_family_heat():
     types = _types(m)
     fams = sorted(m.family.unique())
     vmax = np.nanquantile(np.abs(m.effect_pp), 0.97)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 6), constrained_layout=True)
+    fig, axes = plt.subplots(1, NG, figsize=(6 * NG, 6), constrained_layout=True)
     for k, (ax, gen) in enumerate(zip(axes, GENS)):
         M = m[m.generator == gen].pivot(index="type_id", columns="family", values="effect_pp").reindex(index=types, columns=fams)
-        heat(ax, M.values, types, fams, f"{'AB'[k]}. {GEN_LABEL[gen]}", vmax, "pp (family task − other two)", fig,
+        heat(ax, M.values, types, fams, f"{'ABC'[k]}. {GEN_LABEL[gen]}", vmax, "pp (family task − other two)", fig,
              rowlab=[short_type(t) for t in types], n_fixed_rows=5, collab=[x[:5] for x in fams])
     return _save(fig, "e2_taskDB_type_family_heatmap")
 

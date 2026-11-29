@@ -47,7 +47,7 @@ def counts_table() -> str:
     tr, te = P[P.split == "train"], P[P.split == "test"]
     ttr, tte = tr.task_key.nunique(), te.task_key.nunique()
     L = [r"\begin{tabular}{lrrrr}", r"\toprule",
-         r" & Train (50 groups) & Test (22 groups, sealed) & Train per task & Test per task \\", r"\midrule",
+         r" & Train (50 groups) & Test (22 groups) & Train per task & Test per task \\", r"\midrule",
          f"Tasks & {ttr} & {tte} & -- & -- \\\\",
          f"Prompts (ordered configurations) & {len(tr):,} & {len(te):,} & {len(tr) // ttr:,} & {len(te) // tte:,} \\\\",
          f"Prompt--rule rows & {tr.rows.sum():,} & {te.rows.sum():,} & {tr.rows.sum() // ttr:,} & {te.rows.sum() // tte:,} \\\\",
@@ -142,20 +142,16 @@ def pair_figure() -> str:
 def types_table() -> str:
     pl = pools()
     test = splits.test_groups()
-    L = [r"\begin{tabular}{lcccc}", r"\toprule", r"Rule type & Train groups (orig.) & Test groups (orig.) & Train groups (K10) & Test groups (K10) \\",
-         r"\midrule"]
-    orig = json.load(open(splits.ROOT / "results/split_s3/proposed_split.json")) if hasattr(splits, "ROOT") else None
+    L = [r"\begin{tabular}{lcc}", r"\toprule", r"Rule type & Train groups & Test groups \\", r"\midrule"]
     for t, name in TYPES:
         k_tr = sum(t in s and g not in test for g, s in pl.items())
         k_te = sum(t in s and g in test for g, s in pl.items())
-        o_tr = orig["type_train_groups"][t] if orig else "--"
-        o_te = orig["type_test_groups"][t] if orig else "--"
-        L.append(f"{name} & {o_tr} & {o_te} & {k_tr} & {k_te} \\\\")
+        L.append(f"{name} & {k_tr} & {k_te} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
-    return wrap_table("K10 rule types: the 15 types and their parameter generators are unchanged (Table~\\ref{tab:types}); "
-                      "each K10 pool keeps its 6 frozen rules and adds 4 (the missing universal types plus one member of each "
-                      "exclusive set it does not use), so every pool holds 10 types. Groups whose pool contains each type, "
-                      "original 6-rule pools vs K10 10-rule pools.", "tab:types-k10", "\n".join(L), size=r"\footnotesize")
+    return wrap_table("The 15 ManyIFEval rule types (parameters from the released code's default generators). Each pool "
+                      "holds 10 pairwise-compatible types: all 8 universal types plus one member of each mutually exclusive "
+                      "set (keyword inclusion vs count; three case types; three length types). Groups whose pool contains "
+                      "each type, 50 training and 22 test groups.", "tab:types-k10", "\n".join(L), size=r"\footnotesize")
 
 
 def cv_table() -> str:

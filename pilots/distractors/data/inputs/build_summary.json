@@ -1,0 +1,223 @@
+{
+ "version": "pilot-distractors-2026-11-25",
+ "run_name": "pilot_distractors_20261125",
+ "seed": 20261125,
+ "groups": [
+  "g08",
+  "g28",
+  "g40",
+  "g42",
+  "g09",
+  "g46",
+  "g34",
+  "g41",
+  "g12",
+  "g31"
+ ],
+ "task_of_group": {
+  "g08": 1531,
+  "g28": 1580,
+  "g40": 251,
+  "g42": 3540,
+  "g09": 3697,
+  "g46": 1203,
+  "g34": 2084,
+  "g41": 1287,
+  "g12": 2943,
+  "g31": 1566
+ },
+ "selection": {
+  "fold0": {
+   "eligible": [
+    "g08",
+    "g13",
+    "g28",
+    "g43",
+    "g45",
+    "g47",
+    "g55",
+    "g60"
+   ],
+   "chosen": [
+    "g08",
+    "g28"
+   ]
+  },
+  "fold1": {
+   "eligible": [
+    "g07",
+    "g18",
+    "g39",
+    "g40",
+    "g42",
+    "g70"
+   ],
+   "chosen": [
+    "g40",
+    "g42"
+   ]
+  },
+  "fold2": {
+   "eligible": [
+    "g09",
+    "g16",
+    "g25",
+    "g46",
+    "g49",
+    "g57",
+    "g67",
+    "g71",
+    "g72"
+   ],
+   "chosen": [
+    "g09",
+    "g46"
+   ]
+  },
+  "fold3": {
+   "eligible": [
+    "g22",
+    "g23",
+    "g26",
+    "g34",
+    "g41",
+    "g52",
+    "g69"
+   ],
+   "chosen": [
+    "g34",
+    "g41"
+   ]
+  },
+  "fold4": {
+   "eligible": [
+    "g06",
+    "g12",
+    "g29",
+    "g31",
+    "g37",
+    "g38"
+   ],
+   "chosen": [
+    "g12",
+    "g31"
+   ]
+  }
+ },
+ "distractor": {
+  "source": "Salesforce/wikitext",
+  "files_sha256": {
+   "wikitext-103-raw-v1/validation-00000-of-00001.parquet": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+   "wikitext-103-raw-v1/test-00000-of-00001.parquet": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+  },
+  "raw_paragraphs": 4024,
+  "kept": 942,
+  "frame": "\n\nThe following passage is unrelated to the task.\n\n",
+  "levels_llama_tokens": {
+   "d0": 0,
+   "d1k": 1000,
+   "d4k": 4000
+  },
+  "excluded_keywords": [
+   "abroad",
+   "advantage",
+   "bat",
+   "beach",
+   "board",
+   "course",
+   "entrance",
+   "fail",
+   "independent",
+   "information",
+   "investment",
+   "ladder",
+   "lead",
+   "media",
+   "mud",
+   "police",
+   "resist",
+   "screw",
+   "simple",
+   "size",
+   "station"
+  ]
+ },
+ "n_prompts": 7380,
+ "n_rule_rows": 30780,
+ "n_format_rule_rows": 11286,
+ "n_samples": 10,
+ "tokens_llama": {
+  "d0": {
+   "count": 2460.0,
+   "mean": 145.1,
+   "std": 28.4,
+   "min": 60.0,
+   "25%": 127.0,
+   "50%": 147.0,
+   "75%": 161.2,
+   "max": 216.0
+  },
+  "d1k": {
+   "count": 2460.0,
+   "mean": 1241.7,
+   "std": 71.5,
+   "min": 1079.0,
+   "25%": 1189.0,
+   "50%": 1231.0,
+   "75%": 1283.0,
+   "max": 1590.0
+  },
+  "d4k": {
+   "count": 2460.0,
+   "mean": 4237.6,
+   "std": 66.8,
+   "min": 4089.0,
+   "25%": 4186.0,
+   "50%": 4230.0,
+   "75%": 4276.0,
+   "max": 4624.0
+  }
+ },
+ "worklist_llama": {
+  "records": 73800,
+  "sha256": "d3ce2cc8dbd4f34c7545f3514001dd763b8ba9a3dc687a30dc9cdf80c3a22b44",
+  "tokenized_sha256": "5c806317ece55febb5de7ce2598102bfa896447f14efe701856d74e8ea704f9d"
+ },
+ "tokens_qwen": {
+  "d0": {
+   "count": 2460.0,
+   "mean": 123.2,
+   "std": 28.6,
+   "min": 38.0,
+   "25%": 105.0,
+   "50%": 125.0,
+   "75%": 140.0,
+   "max": 193.0
+  },
+  "d1k": {
+   "count": 2460.0,
+   "mean": 1260.1,
+   "std": 75.9,
+   "min": 1088.0,
+   "25%": 1205.0,
+   "50%": 1249.5,
+   "75%": 1304.2,
+   "max": 1602.0
+  },
+  "d4k": {
+   "count": 2460.0,
+   "mean": 4367.2,
+   "std": 75.3,
+   "min": 4173.0,
+   "25%": 4313.0,
+   "50%": 4360.5,
+   "75%": 4412.0,
+   "max": 4764.0
+  }
+ },
+ "worklist_qwen": {
+  "records": 73800,
+  "sha256": "263fc9e5a017d6a1b730f63e27c643270439229a09603f178d841b80acc8c3a0",
+  "tokenized_sha256": "9a7bd698e59795d52db0b5960cd74bbffc4d93e0cf5f70d9cae7755488b0e97a"
+ }
+}

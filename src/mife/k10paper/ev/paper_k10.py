@@ -92,7 +92,9 @@ def main_tables():
     rows = []
     for g in GENS:
         o = ob[ob.generator == g]
-        rows.append([GL[g], 50, 150, "375,000", f"{int(o.n_rows.sum()):,}", "1,875,000",
+        from .paths import SPLIT as _SP
+        npr = 375000 if _SP == "train" else 775500
+        rows.append([GL[g], 50 if _SP == "train" else 22, 150 if _SP == "train" else 66, f"{npr:,}", f"{int(o.n_rows.sum()):,}", f"{5 * npr:,}",
                      f"{100 * (o.viol_rate * o.n_rows).sum() / o.n_rows.sum():.1f}\\%"])
     t1 = tab(r"K10 evaluation inventory: the 50 S3 training groups (all 2,500 ordered configurations per task, "
              r"$k=1..10$; the 22 test groups stay sealed). Responses: 5 verified per prompt, all present. Matched target "

@@ -1,0 +1,49 @@
+{
+  "blocks": [
+    [
+      "EP",
+      "F_P"
+    ],
+    [
+      "ER",
+      "F_R"
+    ],
+    [
+      "S",
+      "S"
+    ],
+    [
+      "H21",
+      "F_X"
+    ],
+    [
+      "A1",
+      "X"
+    ]
+  ],
+  "fitted_by": "unitfit",
+  "fixed": [
+    [
+      "F_P",
+      1000000.0
+    ],
+    [
+      "F_R",
+      10000000.0
+    ],
+    [
+      "F_X",
+      1000000.0
+    ]
+  ],
+  "spec": "B2+H1+A1",
+  "units_dir": "/Users/nickydesai/Documents/manyifeval_claude_code_starter/results/k10_paper/v2/unitfit/gemma9b/gemma9b__B2+H1+A1__cad23400fe__2bd20e1d/units",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    1024,
+    1024,
+    20,
+    3584,
+    672
+  ]
+}

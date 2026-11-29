@@ -1,0 +1,34 @@
+{
+ "model": "gemma9b",
+ "split": "train",
+ "n": 1875000,
+ "with_token": 1873194,
+ "real_after": 258,
+ "after_values": {
+  "''": 1651537,
+  "'\\n'": 221210,
+  "'\\n\\n'": 137,
+  "'\\n\\n\\n'": 49,
+  "'\\n\\n\\n\\n\\n'": 3
+ },
+ "examples": [
+  {
+   "response_id": "gemma9b:hk-g02-c0-k10-o37-t292:s00",
+   "around_cut": "HIP\n* A WHOLE LOTTA LOVE\n\nTRUST ME THIS IS THE SECRET SAUCE TO LIVING YOUR BEST LIFE.  \n\nTALK SOON\n\"<end_of_turn>\n\n\n<end_of_turn>"
+  },
+  {
+   "response_id": "gemma9b:hk-g02-c10-k08-o01-t292:s03",
+   "around_cut": "SECRET FORMULA FOR A GOOD LIFE\n\nLET ME KNOW IF YOU NEED ANY MORE HELP WITH YOUR RECIPE\n\nTALK SOON\n\n\"<end_of_turn>\n\n\n<end_of_turn>"
+  },
+  {
+   "response_id": "gemma9b:hk-g02-c10-k09-o00-t3345:s04",
+   "around_cut": " IS NOT FOR THEM\n\nTHINK ABOUT IT STEVE\nAND LET ME KNOW WHAT YOU THINK\nFROM YOUR HOME IN [ADDRESS]\n\n\"<end_of_turn>\n\n\n\n\n<end_of_turn>"
+  }
+ ],
+ "no_token_finish": {
+  "stop": 1473,
+  "length": 333
+ },
+ "no_token": 1806,
+ "real_after_pct": 0.01376
+}
