@@ -145,3 +145,11 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Done:** card A's main-finding text and the pooled last − middle table (TEST + TRAIN) now sit in a red "Main
   finding" box with a definitions line (last = slot k, middle = slots 2..k−1, first = slot 1). The TEST row is
   tinted. Republished.
+
+### 15:41: Put the slot-curves figure back, at the start of position, in red
+- **Asked:** add back the "violation risk at every slot, k = 2–10, with the paired last − first difference" figure
+  (`e2_posA_slot_curves.png`; this was "the image above" from 15:00, not `pos2_ends.png` as I had guessed), at the
+  beginning of the position card, in red.
+- **Done:** the figure now opens the red Main finding box (copied to `figures/A_slot_curves.png`). Its caption notes
+  that the panels show last − first, while the main test is last − middle. `pos2_ends.png` stays further down.
+  Republished.

@@ -172,7 +172,11 @@ def position():
     defn = ('<p class="note"><b>Definitions.</b> For a rule list of length k: last = slot k; middle = the average of slots 2 to k−1 '
             '(the first and the last slot are both excluded); first = slot 1. Each slot\'s risk averages the orders that put the '
             'target rule there, so the same rule, task and companions are compared. Needs k ≥ 3.</p>')
-    body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + say + headtab + defn + '</div>' + how
+    shutil.copy(OLDFIG / "e2_posA_slot_curves.png", FIG / "A_slot_curves.png")
+    curves = B.fig("A_slot_curves", "Violation risk at every slot, k = 2–10, for each model (95% pool-bootstrap intervals). The "
+                   "last point is above the middle points in every panel from k = 3 on; the first point is high for Gemma-9B and, at larger k, Llama, "
+                   "but not for Gemma-2B. Each panel's footnote is last − first; the main test below is last − middle.")
+    body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + curves + say + headtab + defn + '</div>' + how
             + B.fig("A_pos2_ends", "A: ends − middle by k for each model. B–D: which end, per model (first − middle dashed, last − middle solid). 95% pool-bootstrap intervals.")
             + "<h3>By k, per model (test)</h3><p class=\"note\">Pointwise 95% pool-bootstrap intervals; coloured = interval excludes zero. "
               "Middle = slots 2 to k−1 (k ≥ 3). All others = every slot except the last, averaged. Second-to-last = slot k−1.</p>"
