@@ -166,6 +166,10 @@ def generate_mlx(round_: int, model_key: str, batch: int, limit: int | None) -> 
     hf, rev = MODELS[model_key]
     path = next((Path.home() / ".cache/huggingface/hub" / f"models--{hf.replace('/', '--')}" / "snapshots").glob(rev))
     model, tok = load(str(path))
+    summ = json.loads((inp / "build_summary.json").read_text())["models"][model_key]
+    if summ.get("extra_stop_tokens"):   # e.g. Gemma <end_of_turn>: same stop rule as the Betty runs
+        for t in summ["extra_stop_tokens"]:
+            tok.add_eos_token(t)
     t0, n_tok = time.time(), 0
     with out.open("a") as fh:
         for b in range(0, len(todo), batch):
@@ -182,9 +186,11 @@ def generate_mlx(round_: int, model_key: str, batch: int, limit: int | None) -> 
                 mx.random.seed(int(chunk[0].seed))   # one RNG stream per batch; per-sample seeds are recorded
                 texts = batch_generate(model, tok, prompts, max_tokens=MAX_NEW, sampler=sampler).texts
             for r, text in zip(chunk, texts):
-                n_tok += len(tok.encode(text))
+                n_out = len(tok.encode(text, add_special_tokens=False)) if hasattr(tok, "encode") else 0
+                n_tok += n_out
                 fh.write(json.dumps({"prompt_id": r.prompt_id, "sample_index": int(r.sample_index), "seed": int(r.seed),
-                                     "model_key": model_key, "backend": "mlx", "response_text": text}) + "\n")
+                                     "model_key": model_key, "backend": "mlx", "n_output_tokens": n_out,
+                                     "response_text": text}) + "\n")
             fh.flush()
             el = time.time() - t0
             print(f"{model_key} {b + len(chunk)}/{len(todo)} {el:.0f}s {(b + len(chunk)) / el:.2f} resp/s "

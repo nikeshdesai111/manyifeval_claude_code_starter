@@ -77,3 +77,8 @@ deviations:
   reason: "shopping_orders/comparison exhausted under v2b (4 candidates at 4/6), the rotation fallback pc05e (shopping/planning) reached 5/6, and the step's $15 budget was spent; no further OpenRouter calls"
   recorded_before: "any task-strength input is built or any response generated"
   success_rule: "unchanged (adjusted hard-minus-easy >= 5 pp with the 90% seed-cluster bootstrap interval above 0, per mechanism); the cluster bootstrap now has 7 clusters"
+- date: '2026-11-29'
+  approved_by: Nicky ("keep on betty and start running on mac now")
+  change: "a second run of the same taskstrength_v2 inputs on the Mac (data/difficulty/pilot/taskstrength_v2_mac/) while the Betty jobs 11369594-96 stay queued"
+  status: "the Betty (CUDA, vLLM BF16) run is the primary pre-registered result. The Mac run is a secondary replicate on a different backend (MLX on Apple Metal, BF16 weights from the same pinned HF snapshots, no quantization), analysed separately with the same rule and never pooled with Betty."
+  differences: "MLX sampling (temperature 0.6, top-p 0.9, max 2,048 new tokens, 5 responses per prompt, Gemma stops at <end_of_turn>) is not token-identical to vLLM; per-sample seeds are recorded, but MLX batches share one RNG stream (Llama) while Gemma runs one response at a time with its own seed"

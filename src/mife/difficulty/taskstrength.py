@@ -80,8 +80,13 @@ def analyze_run(name: str = "taskstrength_v2", n_boot: int = 2000) -> dict:
     from .catalog import ROOT
     base = ROOT / "data" / "difficulty" / "pilot" / name
     V = pd.read_parquet(base / "verification.parquet")
-    G = pd.concat([pd.read_parquet(f, columns=["prompt_id", "model_key", "sample_index", "n_output_tokens"])
-                   for f in glob.glob(str(base / "betty" / "generations" / "*" / "shard_*.parquet"))])
+    shards = glob.glob(str(base / "betty" / "generations" / "*" / "shard_*.parquet"))
+    if shards:   # Betty vLLM run
+        G = pd.concat([pd.read_parquet(f, columns=["prompt_id", "model_key", "sample_index", "n_output_tokens"])
+                       for f in shards])
+    else:        # Mac MLX run (a separate run folder; backends are never mixed)
+        G = pd.concat([pd.read_json(f, lines=True)[["prompt_id", "model_key", "sample_index", "n_output_tokens"]]
+                       for f in glob.glob(str(base / "generations" / "*_mlx.jsonl"))])
     tok = pd.concat([pd.read_parquet(base / "inputs" / f"tokenized_{m}.parquet", columns=["prompt_id", "n_input_tokens"])
                      .assign(model_key=m) for m in ("gemma2b", "llama", "gemma9b")])
     P = pd.read_parquet(base / "inputs" / "prompts.parquet")[["prompt_id", "seed_id", "mechanism", "task_level"]]
