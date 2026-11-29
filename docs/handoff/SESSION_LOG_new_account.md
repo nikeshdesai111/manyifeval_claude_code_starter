@@ -327,3 +327,28 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   level. A shift is near 0 where risk is near 0, so a predictor that only knows risk levels can still correlate with
   demeaned shifts. Proposed follow-up: control for the predicted risk level (for example a partial correlation, or
   demeaning within risk-level bins).
+
+### 17:55–18:01: What does "prompt-specific" mean, and how do we frame position for the paper? (discussion)
+- **"Prompt-specific":** the leftover after subtracting the type × k × slot-pair average mixes task, exact rule
+  (pool), companions and their combination. Test (b) doesn't say which one the probe uses. It could be split
+  further by also subtracting per exact rule, then per task.
+- **Nicky:** doesn't want to go deep on position. He wants a clear explanation of why probes beat baselines on
+  position for the paper: report ruling out the last slot, and run (b) with a risk-level control.
+- **Proposed paper story for position:** (1) observed: last slot riskiest everywhere, but mostly rule-specific
+  effects; (2) H2 beats B2 on position shifts in every model; (3) not because of the last slot (gain equal across
+  slot pairs); (4) how: (b) with the risk control decides between "encodes rule × prompt position sensitivity" and
+  "better risk levels, which scale the shifts".
+- **Proposed risk control:** repeat (b) but compare only contexts with similar risk. Demean within (type, k, i, j,
+  risk decile), where the risk decile comes from the context's observed mean risk over all its slots. This is the
+  same variable for every predictor, so neither is favoured.
+
+### 18:02: Set up the risk-controlled position test
+- **Done:**
+  - Prespec `pilots/results_page_v2/PRESPEC_position_risk_control.md` (hashed before any run). Primary quantity:
+    #2 correlation difference in the `type_risk` version. The size of the drop from `type` is also reported.
+  - Script `pilots/results_page_v2/position_risk_control.py`. Versions: `type` (as test b) and `type_risk`
+    (demeaned within type × k × slot pair × context risk decile; decile from the context's observed mean slot risk).
+  - Synthetic check (test only): a levels-only probe went +0.23 → +0.11 (n.s.); a position-aware probe went
+    +0.25 → +0.23. The control separates the two, but deciles are coarse, so the size of the drop matters.
+  - `CHANGES.md` entry appended; pushed.
+- **Pending:** Nicky's Mac run.

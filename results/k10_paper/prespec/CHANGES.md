@@ -25,3 +25,9 @@
   `pilots/results_page_v2/PRESPEC_position_decomposition.md` (sha256 35bde2af1664...), written before it was run on TRAIN or
   TEST, after the last-slot shift results were seen; code `pilots/results_page_v2/position_decomposition.py`. No
   frozen predictor, setting, metric or weighting changed.
+
+- 2026-11-29 23:15 UTC. Exploratory addition, not a change to the frozen analysis: Nicky asked to repeat the position
+  direction test (b) with a risk-level control (shifts demeaned within rule type × k × slot pair × context risk
+  decile). Spec `pilots/results_page_v2/PRESPEC_position_risk_control.md` (sha256 2160da850b17...), written before it was
+  run on TRAIN or TEST, after test (b) results were seen; code `pilots/results_page_v2/position_risk_control.py`. No
+  frozen predictor, setting, metric or weighting changed.
