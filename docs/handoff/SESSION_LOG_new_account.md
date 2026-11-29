@@ -374,3 +374,10 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Paper sentence:** "Before generating, the model's hidden state carries information about how a specific rule in
   a specific prompt will react to its placement, beyond the rule's type and its risk level; text-embedding baselines
   capture position mostly through risk level."
+
+### 18:17: Explain the "why probes beat baselines on position" box plainly (discussion)
+- Walked through it with a toy example (illustrative numbers, not data). A shift is one rule in one prompt moved
+  between two slots. The score is how well predicted shifts line up with observed shifts (correlation). The controls
+  compare prompts only within groups of the same rule type, k, slot pair and risk level. Inside such a group the
+  baseline predicts nearly the same shift for everyone (correlation ≈ 0); the probe ranks which prompts go up or
+  down (≈ 0.2–0.27). Also explained rows (a) and the bottom table.
