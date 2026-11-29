@@ -1,0 +1,13 @@
+# Mechanism definitions v2 (task_levels_v2), shown to the writer (Prompt 2 v2) and the judge (Prompt 4 v2).
+reasoning: |
+  Reasoning mechanism (v2).
+  - easy: exactly 1 inference step. The key conclusions are stated outright in the task; the reader only has to apply one of them.
+  - medium: exactly 3 dependent inference steps; each step uses the result of the one before.
+  - hard: exactly 6 dependent inference steps with interacting constraints (later steps must reconcile two or more earlier results); nothing that the answer depends on is stated outright.
+  Every step is necessary and not bypassable; no shorter path reaches the answer; the task never states the number of steps, the chain, or the conclusion (except that easy states the key conclusions). All three versions share the same facts and the same correct answer; to raise the level, replace stated conclusions with facts from which they must be derived. No distractors are added.
+distractors: |
+  Distractor mechanism (v2).
+  - easy: 0 distractors. Any extra sentences needed for length are harmless restatements of facts already given (they add no new information).
+  - medium: exactly 4 distractors.
+  - hard: exactly 8 near-miss distractors: facts of the same kind as the real facts (same units, same entities, similar numbers or dates), interleaved with the real facts, that look relevant but do not change the answer.
+  All three versions have the same number of sentences and share the same real facts, request and correct answer; distractors replace restatement sentences rather than being appended. The answer needs no inference beyond reading the relevant facts.

@@ -1,0 +1,60 @@
+# PRE-REGISTRATION (committed before any task_levels_v2 task or response exists).
+version: task_strength_test_v1
+registered_on: '2026-11-28'
+approved_by: 'Nicky (decision card: ''Yes, run the quick test'')'
+purpose: Test whether the strengthened task levels (task_levels_v2) raise rule violation from easy to hard tasks.
+registered_before: any task_levels_v2 task is written or any response generated
+tasks:
+  task_levels: task_levels_v2 (configs/difficulty/task_levels_v2.yaml)
+  seeds:
+  - pc01
+  - pc02b
+  - pc03
+  - pc04b
+  - pc05
+  - pc06
+  - pc07b
+  - pc08d
+  per_seed: 6 tasks (distractors and reasoning x easy/medium/hard); strict auto-replacement as for the pilot
+rules:
+  source: rules_confirm_v1.yaml (the 14 round-4 passing types), each at its MEDIUM level, alone in the prompt (k = 1)
+  medium_values:
+    conjunctions: 4
+    unique_words: 160
+    distinct_emoji: 10
+    divider_lines: first_two_gaps
+    markdown_table: 9
+    keyword_sentence: 4
+    postscript: 70
+    exclamations: 3
+    questions: 3
+    semicolons: 3
+    longest_word: 9
+    no_consecutive_initial: first_two_sentences
+    stopword_share: 42
+    word_repeats: 10
+generation:
+  models:
+  - gemma2b
+  - llama
+  - gemma9b
+  responses_per_prompt: 5
+  decoding: K10 (vLLM BF16, temperature 0.6, top-p 0.9, max 2,048 new tokens; Gemma stops at <end_of_turn>)
+  size: 14 rules x 48 tasks = 672 prompts, 3,360 responses per model
+analysis:
+  outcome: response-level rule violation (the frozen checkers, checker version difficulty-checkers-v1)
+  estimand: per mechanism, the hard-minus-easy difference in violation probability, pooled over models and rule types, adjusted
+    for length
+  model: 'logistic regression per mechanism: violated ~ task_level (easy/medium/hard) + rule type fixed effects + model fixed
+    effects + prompt_tokens (standardised) + response_tokens (standardised); the hard-minus-easy average marginal effect =
+    mean over the mechanism''s responses of p(level=hard) - p(level=easy), covariates as observed'
+  uncertainty: cluster bootstrap over the 8 seeds (2,000 resamples), 90% percentile interval
+  success_rule: success for a mechanism if the adjusted hard-minus-easy difference is >= 5 percentage points AND its 90% interval
+    lies above 0. Evaluated separately for distractors and reasoning.
+  also_reported:
+  - unadjusted hard-minus-easy and medium-minus-easy differences
+  - the same model fitted per generator model
+  - measured task length per level (mean words; max E/M/H spread per task)
+  comparison: round-4 v1 tasks gave hard-minus-easy of -0.1 pp (distractors) and +1.2 pp (reasoning), unadjusted
+no_tuning: Thresholds and the analysis above are fixed; a mechanism that fails is reported as failing, not re-tuned on this
+  data.

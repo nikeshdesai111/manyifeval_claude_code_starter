@@ -1,0 +1,13 @@
+# Task difficulty definitions v2 (task_levels_v2), approved by Nicky 2026-11-28 for the task-strengthening quick test.
+# v1 (prompts/p2_variants.md, prompts/mechanisms.yaml, prompts/p4_task_judge.md, DESIGN in tasks.py) stays unchanged.
+version: task_levels_v2
+prompts: {writer: p2_variants_v2.md, mechanisms: mechanisms_v2.yaml, judge: p4_task_judge_v2.md}
+design:
+  distractors: {easy: 0, medium: 4, hard: 8}
+  reasoning: {easy: 1, medium: 3, hard: 6}
+length:
+  target_words: 240          # seed-level target, the same for every seed and level (recorded per task)
+  band: 0.10                 # code rejects a task outside [0.9, 1.1] x target words
+distractor_same_sentence_count: true   # all three distractor versions of a seed have the same number of sentences
+hard_contains_medium_distractors: false # v2 hard distractors are near-misses of the facts' own kind, not a superset
+extra_judge_checks: [answerability_unchanged, facts_shared_across_levels]

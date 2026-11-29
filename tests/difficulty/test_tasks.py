@@ -85,3 +85,41 @@ def test_compat_prompt_contains_definitions_and_every_checker_spec():
         assert f"R{i + 1}: {r['rule_text']}" in p
         assert C.spec(r["type_id"], r["kwargs"]) in p
     assert "{" not in p.split("The 10 rules")[0].replace("{ }", "")  # no unfilled template fields
+
+
+def test_task_levels_v2_length_band_and_counts():
+    import importlib
+    from mife.difficulty import tasks as TK2
+    TK2 = importlib.reload(TK2)
+    TK2.configure_task_levels("v2")
+    try:
+        assert TK2.DESIGN == {"distractors": {"easy": 0, "medium": 4, "hard": 8}, "reasoning": {"easy": 1, "medium": 3, "hard": 6}}
+        assert TK2.length_band() == (240, 216, 264)
+        assert "answerability_unchanged" in TK2.CHECK_NAMES
+        checks = {c: {"pass": True, "reason": "n/a"} for c in TK2.CHECK_NAMES}
+        v = {"distractors_found": list("abcdefgh"), "inferences_found": [], "checks": checks}
+        ok_task = {"mechanism": "distractors", "level": "hard", "task_text": "x", "screen_hits": [], "n_words": 240}
+        assert TK2.accept_task(ok_task, v, None)[0]
+        long_task = dict(ok_task, n_words=270)
+        ok, why = TK2.accept_task(long_task, v, None)
+        assert not ok and "outside 216-264" in why[0]
+        short = dict(ok_task, n_words=215)
+        assert not TK2.accept_task(short, v, None)[0]
+        v4 = dict(v, distractors_found=list("abcd"))
+        assert not TK2.accept_task(ok_task, v4, None)[0]        # hard needs 8 in v2
+        # same sentence count across distractor levels
+        mk = lambda lvl, txt: {"task_id": f"x-dis-{lvl}", "level": lvl, "task_text": txt}
+        s3 = "We pay rent. The bill rose. Why did it rise?"
+        tasks = {"distractors": [mk("easy", s3), mk("medium", s3), mk("hard", "The fee is new. " + s3)]}
+        out = TK2.cross_level_checks(tasks)
+        assert list(out) == ["x-dis-hard"] and "4 sentences" in out["x-dis-hard"][0]
+    finally:
+        importlib.reload(TK2)
+
+
+def test_task_levels_v1_unchanged():
+    import importlib
+    from mife.difficulty import tasks as TK1
+    TK1 = importlib.reload(TK1)
+    assert TK1.DESIGN["distractors"] == {"easy": 0, "medium": 2, "hard": 4} and TK1.length_band() is None
+    assert TK1.cross_level_checks({"distractors": []}) == {}

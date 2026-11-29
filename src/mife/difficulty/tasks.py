@@ -78,10 +78,38 @@ VARIANTS_SCHEMA = _obj({"scenario_id": STR, "domain": STR, "task_family": STR, "
 CHECK = _obj({"pass": BOOL, "reason": STR})
 CHECK_NAMES = ["level_matches_definition", "count_correct", "same_concept_and_answer", "only_intended_mechanism",
                "distractors_do_not_change_answer", "steps_dependent_and_not_skippable", "no_rules_or_formatting"]
-TASK_JUDGE_SCHEMA = _obj({"seed_id": STR, "core_objective": STR, "tasks": {"type": "array", "items": _obj({
-    "task_id": STR, "mechanism": {"type": "string", "enum": list(DESIGN)}, "level": {"type": "string", "enum": list(LEVELS)},
-    "distractors_found": STRS, "inferences_found": STRS, "checks": _obj({c: CHECK for c in CHECK_NAMES}),
-    "length_note": STR})}})
+def _judge_schema(check_names: list[str]) -> dict:
+    return _obj({"seed_id": STR, "core_objective": STR, "tasks": {"type": "array", "items": _obj({
+        "task_id": STR, "mechanism": {"type": "string", "enum": list(DESIGN)}, "level": {"type": "string", "enum": list(LEVELS)},
+        "distractors_found": STRS, "inferences_found": STRS, "checks": _obj({c: CHECK for c in check_names}),
+        "length_note": STR})}})
+
+
+TASK_JUDGE_SCHEMA = _judge_schema(CHECK_NAMES)
+# task-level definitions: v1 = the original (module defaults); v2 = configs/difficulty/task_levels_v2.yaml
+TASK_LEVELS = {"version": "task_levels_v1", "prompts": {"writer": "p2_variants.md", "mechanisms": "mechanisms.yaml",
+               "judge": "p4_task_judge.md"}, "length": None, "distractor_same_sentence_count": False,
+               "hard_contains_medium_distractors": True}
+
+
+def configure_task_levels(version: str) -> None:
+    """Switch the writer/judge prompts, designed counts and code checks to another task-level definition."""
+    global DESIGN, CHECK_NAMES, TASK_JUDGE_SCHEMA, TASK_LEVELS
+    if version in ("v1", "task_levels_v1"):
+        return
+    cfg = yaml.safe_load((CFG / f"task_levels_{version.removeprefix('task_levels_')}.yaml").read_text())
+    TASK_LEVELS = cfg
+    DESIGN = {m: dict(v) for m, v in cfg["design"].items()}
+    CHECK_NAMES = CHECK_NAMES + [c for c in cfg.get("extra_judge_checks", []) if c not in CHECK_NAMES]
+    TASK_JUDGE_SCHEMA = _judge_schema(CHECK_NAMES)
+
+
+def length_band() -> tuple[int, int, int] | None:
+    L = TASK_LEVELS.get("length")
+    if not L:
+        return None
+    t = int(L["target_words"])
+    return t, int(round(t * (1 - L["band"]))), int(round(t * (1 + L["band"])))
 VERDICT = _obj({"pass": BOOL, "conflicting_rules": STRS, "reason": STR})
 COMPAT_SCHEMA = _obj({"pool_id": STR, "rules_jointly_satisfiable": VERDICT, "tasks": {"type": "array", "items": _obj({
     "task_id": STR, "reasonably_possible": VERDICT})}})
@@ -118,9 +146,11 @@ def write_scenario(seed: dict) -> tuple[dict, dict]:
 
 
 def write_variants(seed: dict, scen: dict, mechanism: str, attempt: int, feedback: str) -> tuple[list[dict], dict]:
-    mech = yaml.safe_load((PROMPTS / "mechanisms.yaml").read_text())
+    mech = yaml.safe_load((PROMPTS / TASK_LEVELS["prompts"]["mechanisms"]).read_text())
     fb = f"\nA reviewer rejected your previous versions. Fix these problems:\n{feedback}\n" if feedback else ""
-    prompt = (PROMPTS / "p2_variants.md").read_text().format(
+    band = length_band()
+    extra = {"target_words": band[0], "target_lo": band[1], "target_hi": band[2]} if band else {}
+    prompt = (PROMPTS / TASK_LEVELS["prompts"]["writer"]).read_text().format(**extra,
         seed_id=seed["seed_id"], domain=seed["domain"], task_type=seed["task_type"], scenario=scen["scenario"],
         core_objective=scen["core_objective"], correct_answer=scen["correct_answer"], mechanism=mechanism,
         mechanism_definition=mech[mechanism], feedback=fb)
@@ -142,6 +172,8 @@ def write_variants(seed: dict, scen: dict, mechanism: str, attempt: int, feedbac
         x["writer_attempt"] = attempt
         x["screen_hits"] = screen(x["task_text"])
         x["n_words"] = len(x["task_text"].split())
+        x["task_levels"] = TASK_LEVELS["version"]
+        x["target_words"] = length_band()[0] if length_band() else None
     return tasks, meta
 
 
@@ -155,7 +187,7 @@ def rewrite_feedback(prev: list[dict], todo: list[str], res: dict) -> str:
             lines.append(f"- {x['level']} was rejected: " + "; ".join(res[x["task_id"]]["why"]))
     for x in keep:
         lines.append(f"- keep {x['level']} exactly:\n{x['task_text']}")
-    if "hard" in todo and prev[0]["mechanism"] == "distractors":
+    if "hard" in todo and prev[0]["mechanism"] == "distractors" and TASK_LEVELS["hard_contains_medium_distractors"]:
         med = next(x for x in prev if x["level"] == "medium")
         if "medium" not in todo:
             lines.append("- the hard version must contain the medium version's 2 distractors word for word: "
@@ -166,9 +198,9 @@ def rewrite_feedback(prev: list[dict], todo: list[str], res: dict) -> str:
 # ------------------------------------------------------------------------------------------- judges
 
 def judge_tasks(seed: dict, scen: dict, tasks: list[dict], variant: int) -> tuple[dict, dict]:
-    mech = yaml.safe_load((PROMPTS / "mechanisms.yaml").read_text())
+    mech = yaml.safe_load((PROMPTS / TASK_LEVELS["prompts"]["mechanisms"]).read_text())
     tt = "\n\n".join(f"[{x['task_id']}] mechanism={x['mechanism']} level={x['level']}\n{x['task_text']}" for x in tasks)
-    prompt = (PROMPTS / "p4_task_judge.md").read_text().format(
+    prompt = (PROMPTS / TASK_LEVELS["prompts"]["judge"]).read_text().format(
         seed_id=seed["seed_id"], domain=seed["domain"], task_type=seed["task_type"],
         core_objective=scen["core_objective"], correct_answer=scen["correct_answer"],
         mechanisms="\n".join(mech.values()), tasks=tt)
@@ -188,13 +220,27 @@ def accept_task(task: dict, v: dict, medium_distractors: list[str] | None) -> tu
         why.append(f"judge found {len(v[mine])} {mine.split('_')[0]} (designed {want})")
     if v[other]:
         why.append(f"judge found {len(v[other])} {other.split('_')[0]} (must be 0)")
-    if task["mechanism"] == "distractors" and task["level"] == "hard" and medium_distractors is not None:
+    band = length_band()
+    if band and not band[1] <= task["n_words"] <= band[2]:
+        why.append(f"length {task['n_words']} words outside {band[1]}-{band[2]} (target {band[0]})")
+    if (task["mechanism"] == "distractors" and task["level"] == "hard" and medium_distractors is not None
+            and TASK_LEVELS["hard_contains_medium_distractors"]):
         missing = [m for m in medium_distractors if m.strip() not in task["task_text"]]
         if missing:
             why.append(f"hard version is missing medium distractors: {missing}")
     if task["screen_hits"]:
         why.append(f"keyword screen: {task['screen_hits']}")
     return not why, why
+
+
+def cross_level_checks(tasks: dict) -> dict[str, list[str]]:
+    """v2: all three distractor versions must have the same number of sentences (failures go to medium/hard)."""
+    if not TASK_LEVELS.get("distractor_same_sentence_count"):
+        return {}
+    d = {x["level"]: x for x in tasks["distractors"]}
+    n = {lvl: len(T.sentences(x["task_text"])) for lvl, x in d.items()}
+    return {d[lvl]["task_id"]: [f"{n[lvl]} sentences, easy has {n['easy']} (must be equal)"]
+            for lvl in ("medium", "hard") if n[lvl] != n["easy"]}
 
 
 def compat_prompt(pool_id: str, rules: list[dict], tasks: list[dict]) -> str:
@@ -259,10 +305,13 @@ def run_seed(seed: dict, split: str, sampler_seed: int, tasks_only: bool = False
         verdict, jm = judge_tasks(seed, scen, six, variant=rnd)
         by_id = {v["task_id"]: v for v in verdict["tasks"]}
         med = next(x for x in tasks["distractors"] if x["level"] == "medium")["distractors"]
+        cross = cross_level_checks(tasks)
         new_res = {}
         for x in six:
             v = by_id.get(x["task_id"])
             ok, why = (False, ["judge returned no verdict for this task"]) if v is None else accept_task(x, v, med)
+            if cross.get(x["task_id"]):
+                ok, why = False, why + cross[x["task_id"]]
             if x["level"] in ok_lvls[x["mechanism"]]:   # kept from an earlier round: acceptance is not re-decided
                 new_res[x["task_id"]] = {**res[x["task_id"]], "rejudged": {"accepted": ok, "why": why, "verdict": v}}
             else:
@@ -273,8 +322,10 @@ def run_seed(seed: dict, split: str, sampler_seed: int, tasks_only: bool = False
             if res[x["task_id"]]["accepted"]:
                 ok_lvls[x["mechanism"]].add(x["level"])
         # a rewritten medium distractor version changes the distractors the hard version must keep
-        if "medium" not in ok_lvls["distractors"]:
+        if "medium" not in ok_lvls["distractors"] and TASK_LEVELS["hard_contains_medium_distractors"]:
             ok_lvls["distractors"].discard("hard")
+        if "easy" not in ok_lvls["distractors"] and TASK_LEVELS.get("distractor_same_sentence_count"):
+            ok_lvls["distractors"] -= {"medium", "hard"}   # a rewritten easy version can change the sentence count
         accepted = {m: len(ok_lvls[m]) == 3 for m in DESIGN}
         if all(accepted.values()):
             break
@@ -357,10 +408,12 @@ def main() -> None:
     ap.add_argument("--seeds-file", default=str(K.ROOT / "data" / "difficulty" / "seeds.parquet"))
     ap.add_argument("--auto-replace", action="store_true",
                     help="replace a seed whose tasks fail after the last round, and run the replacement")
+    ap.add_argument("--task-levels", default="v1", help="task difficulty definitions: v1 (default) or v2")
     ap.add_argument("--tasks-only", action="store_true", help="write and judge tasks, no pool (pilot seeds)")
     ap.add_argument("--rejudge-compat", default=None, help="run dir: re-run only the compatibility judge")
     ap.add_argument("--out", default=None, help="output folder (default data/difficulty/tasks_test_batch)")
     a = ap.parse_args()
+    configure_task_levels(a.task_levels)
     global OUT
     if a.out:
         OUT = Path(a.out)
