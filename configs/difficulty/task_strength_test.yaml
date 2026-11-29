@@ -71,3 +71,9 @@ deviations:
   change: "pilot slot pc05: shopping_orders/comparison has no usable candidate left (pc05, pc05b, pc05c, pc05d all 4/6 under v2b, cell exhausted); the slot moves to the next task type in the domain's rotation, shopping_orders/planning, by the SEED_SELECTION.md pilot fallback rule, taking that cell's next-ranked usable candidate by code"
   recorded_before: "the replacement seed is written"
   consequence: "task-type mix of the 8 test seeds becomes explanation 3 (pc02e, pc06, pc08d), planning 3 (pc01b, pc07d, the pc05 replacement), comparison 1 (pc03b), troubleshooting 1 (pc04e), prioritization 0; success rule unchanged"
+- date: '2026-11-29'
+  approved_by: Nicky (stop spending on this pilot; run on the complete seeds)
+  change: "the test runs on 7 seeds: pc01b, pc02e, pc03b, pc04e, pc06, pc07d, pc08d (42 tasks); the pc05 slot is dropped, so the shopping_orders domain is absent"
+  reason: "shopping_orders/comparison exhausted under v2b (4 candidates at 4/6), the rotation fallback pc05e (shopping/planning) reached 5/6, and the step's $15 budget was spent; no further OpenRouter calls"
+  recorded_before: "any task-strength input is built or any response generated"
+  success_rule: "unchanged (adjusted hard-minus-easy >= 5 pp with the 90% seed-cluster bootstrap interval above 0, per mechanism); the cluster bootstrap now has 7 clusters"
