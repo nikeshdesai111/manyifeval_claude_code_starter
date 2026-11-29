@@ -1,0 +1,145 @@
+{
+ "label": "pre-registered analysis",
+ "models": [
+  "gemma2b",
+  "gemma9b",
+  "llama"
+ ],
+ "n_rows": 8820,
+ "rows_by_cell": {
+  "distractors-easy": 1470,
+  "distractors-hard": 1470,
+  "distractors-medium": 1470,
+  "reasoning-easy": 1470,
+  "reasoning-hard": 1470,
+  "reasoning-medium": 1470
+ },
+ "distractors": {
+  "adjusted_ame_pp": -2.18,
+  "ci90_pp": [
+   -6.05,
+   1.46
+  ],
+  "se_pp": 2.38,
+  "passes": false,
+  "raw_viol_pp": {
+   "easy": 42.3,
+   "medium": 43.3,
+   "hard": 41.2
+  },
+  "raw_hard_minus_easy_pp": -1.16,
+  "raw_medium_minus_easy_pp": 1.02,
+  "per_model": {
+   "gemma2b": {
+    "ame_pp": -4.96,
+    "ci90_pp": [
+     -8.84,
+     -1.15
+    ],
+    "raw_pp": {
+     "easy": 45.7,
+     "medium": 44.5,
+     "hard": 40.4
+    }
+   },
+   "gemma9b": {
+    "ame_pp": -4.81,
+    "ci90_pp": [
+     -10.29,
+     1.06
+    ],
+    "raw_pp": {
+     "easy": 40.4,
+     "medium": 38.4,
+     "hard": 35.7
+    }
+   },
+   "llama": {
+    "ame_pp": 2.06,
+    "ci90_pp": [
+     -0.9,
+     6.38
+    ],
+    "raw_pp": {
+     "easy": 40.8,
+     "medium": 47.1,
+     "hard": 47.3
+    }
+   }
+  },
+  "mean_prompt_tokens": {
+   "easy": 379.7,
+   "medium": 384.5,
+   "hard": 399.6
+  },
+  "mean_response_tokens": {
+   "easy": 333.1,
+   "medium": 369.0,
+   "hard": 419.6
+  }
+ },
+ "reasoning": {
+  "adjusted_ame_pp": 1.62,
+  "ci90_pp": [
+   -0.38,
+   3.92
+  ],
+  "se_pp": 1.42,
+  "passes": false,
+  "raw_viol_pp": {
+   "easy": 45.2,
+   "medium": 45.6,
+   "hard": 47.3
+  },
+  "raw_hard_minus_easy_pp": 2.11,
+  "raw_medium_minus_easy_pp": 0.34,
+  "per_model": {
+   "gemma2b": {
+    "ame_pp": 4.23,
+    "ci90_pp": [
+     -1.84,
+     9.72
+    ],
+    "raw_pp": {
+     "easy": 45.5,
+     "medium": 46.1,
+     "hard": 49.0
+    }
+   },
+   "gemma9b": {
+    "ame_pp": 0.63,
+    "ci90_pp": [
+     -4.5,
+     8.73
+    ],
+    "raw_pp": {
+     "easy": 40.4,
+     "medium": 44.9,
+     "hard": 41.4
+    }
+   },
+   "llama": {
+    "ame_pp": 1.66,
+    "ci90_pp": [
+     -2.55,
+     5.41
+    ],
+    "raw_pp": {
+     "easy": 49.8,
+     "medium": 45.7,
+     "hard": 51.6
+    }
+   }
+  },
+  "mean_prompt_tokens": {
+   "easy": 355.7,
+   "medium": 352.1,
+   "hard": 353.3
+  },
+  "mean_response_tokens": {
+   "easy": 415.8,
+   "medium": 410.3,
+   "hard": 439.4
+  }
+ }
+}

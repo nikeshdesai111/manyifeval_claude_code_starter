@@ -73,7 +73,7 @@ def evaluate(df: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> dict:
             "passes": bool(est >= 0.05 and lo > 0)}
 
 
-def analyze_run(name: str = "taskstrength_v2", n_boot: int = 2000) -> dict:
+def analyze_run(name: str = "taskstrength_v2", n_boot: int = 2000, label: str = "") -> dict:
     """The pre-registered analysis, run once on the Betty outputs of `name` (after pilot verify)."""
     import glob
     import json
@@ -94,7 +94,7 @@ def analyze_run(name: str = "taskstrength_v2", n_boot: int = 2000) -> dict:
           .merge(P, on="prompt_id"))
     D = D.assign(seed=D.seed_id, tlev=D.task_level, viol=(~D.passed).astype(float),
                  prompt_tokens=D.n_input_tokens, response_tokens=D.n_output_tokens)
-    out = {"n_rows": len(D), "rows_by_cell": {f"{m}-{l}": int(n) for (m, l), n in D.groupby(["mechanism", "tlev"]).size().items()}}
+    out = {"label": label or "pre-registered analysis", "models": sorted(D.model_key.unique()), "n_rows": len(D), "rows_by_cell": {f"{m}-{l}": int(n) for (m, l), n in D.groupby(["mechanism", "tlev"]).size().items()}}
     for mech in ("distractors", "reasoning"):
         d = D[D.mechanism == mech]
         r = evaluate(d, n_boot=n_boot, seed=2026112901)
@@ -112,5 +112,6 @@ def analyze_run(name: str = "taskstrength_v2", n_boot: int = 2000) -> dict:
                      "per_model": per_model,
                      "mean_prompt_tokens": {l: round(float(d[d.tlev == l].prompt_tokens.mean()), 1) for l in LEVELS},
                      "mean_response_tokens": {l: round(float(d[d.tlev == l].response_tokens.mean()), 1) for l in LEVELS}}
-    (ROOT / "results" / "difficulty" / f"{name}_analysis.json").write_text(json.dumps(out, indent=1))
+    tag = f"_{label.split()[0].lower()}" if label else ""
+    (ROOT / "results" / "difficulty" / f"{name}_analysis{tag}.json").write_text(json.dumps(out, indent=1))
     return out
