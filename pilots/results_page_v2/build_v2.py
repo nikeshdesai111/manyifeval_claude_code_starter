@@ -186,10 +186,11 @@ def position():
               "the others (weakest for Gemma-9B); last − second-to-last is inflated by a dip just before the last slot (Gemma-9B at k = 10: "
               "slot 9 is 2.4 pts below its k average).</p>" + pooled
             + "<h3>Which rule types does position move?</h3>"
+            + '<div class="keybox"><div class="keylabel">Main finding</div>'
             + B.fig("A_position_sensitivity_sig", "Position sensitivity by rule type: noise-adjusted RMS change over all slot pairs (95% interval). Filled: a real position effect (permutation test, Benjamini–Hochberg q &lt; 0.05); open: not significant.")
             + f'<p class="note">Permutation test per rule type and model: slot labels are shuffled among each context\'s prompts 1,000 times and the between-slot variance recomputed; q = Benjamini–Hochberg across all {len(PT)} tests. '
               f'Significant: {", ".join(f"{GS[g]} {nsig[g]} of 15" for g in G)}. Not significant: '
-              + "; ".join(f"{GS[g]}: {', '.join(ns_types[g])}" for g in G) + ".</p>"
+              + "; ".join(f"{GS[g]}: {', '.join(ns_types[g])}" for g in G) + ".</p></div>"
             + permtab)
     return B.factor("A", "Position: move the target rule, keep everything else",
                     "Task, k, the exact target rule, the exact set of companion rules.",

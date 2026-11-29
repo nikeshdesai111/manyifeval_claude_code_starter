@@ -153,3 +153,9 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Done:** the figure now opens the red Main finding box (copied to `figures/A_slot_curves.png`). Its caption notes
   that the panels show last − first, while the main test is last − middle. `pos2_ends.png` stays further down.
   Republished.
+
+### 15:43: Red box around the per-type position sensitivity figure
+- **Done:** "Which rule types does position move?" now has the figure and its permutation-test note (significant
+  13 / 13 / 11 of 15 types) in a second red Main finding box. The full permutation table sits below the box.
+  Republished.
+- **Card A's main findings are now:** (1) the slot curves and last − middle; (2) per-type position sensitivity.
