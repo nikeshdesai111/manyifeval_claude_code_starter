@@ -307,3 +307,23 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - The synthetic smoke test (test only) recovered a planted last-slot, context-specific signal.
   - `CHANGES.md` entry appended. Pushed.
 - **Pending:** Nicky runs it on the Mac (TRAIN, then TEST) and pastes the output.
+
+### 17:49: Results of tests (a) and (b): what was found
+- **Saved:** parsed into `pilots/results_page_v2/tables/position_decomposition_{train,test}_printed.csv` (the
+  printed subset: #2–#4; the full CSV is on the Mac in /tmp/tables).
+- **(a) Where (#2 B2 → H2, raw, TEST; % error reduction):** last-slot pairs vs other pairs: Llama 9.0% vs 9.6%,
+  Gemma-2B 12.4% vs 11.8%, Gemma-9B 9.0% vs 11.0%. All significant on both splits. By the prespec rule this is
+  "broader than the last slot"; the gain is not concentrated at the end.
+- **(b) Direction (#2, demeaned, all pairs):**
+  - Correlation gain: TEST Llama +0.118 [0.096, 0.142], Gemma-2B +0.166 [0.145, 0.187], Gemma-9B +0.121
+    [0.096, 0.146]; TRAIN +0.127 / +0.170 / +0.128.
+  - Error reduction on demeaned shifts: 8.6 / 10.3 / 9.3%.
+  - By the prespec rule, the probe predicts the direction of prompt-specific position shifts beyond the rule-type
+    average, in all three models, on last-slot and other pairs alike.
+- **Attention:** #4 (H2 → A2) is worse for Llama and Gemma-2B in every cell. For Gemma-9B it is about equal to H2 on
+  direction (correlation difference ≈ 0). #3 (B2 → A2) shows a small positive correlation gain in all models (+0.04 to
+  +0.15) but mixed error results.
+- **Caveat I raised:** demeaning removes the type × k × slot-pair average but not scaling by each prompt's risk
+  level. A shift is near 0 where risk is near 0, so a predictor that only knows risk levels can still correlate with
+  demeaned shifts. Proposed follow-up: control for the predicted risk level (for example a partial correlation, or
+  demeaning within risk-level bins).
