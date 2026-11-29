@@ -71,3 +71,41 @@ def evaluate(df: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> dict:
     lo, hi = np.percentile(b, [5, 95])
     return {"ame": est, "ci90": [float(lo), float(hi)], "se": float(np.std(b, ddof=1)),
             "passes": bool(est >= 0.05 and lo > 0)}
+
+
+def analyze_run(name: str = "taskstrength_v2", n_boot: int = 2000) -> dict:
+    """The pre-registered analysis, run once on the Betty outputs of `name` (after pilot verify)."""
+    import glob
+    import json
+    from .catalog import ROOT
+    base = ROOT / "data" / "difficulty" / "pilot" / name
+    V = pd.read_parquet(base / "verification.parquet")
+    G = pd.concat([pd.read_parquet(f, columns=["prompt_id", "model_key", "sample_index", "n_output_tokens"])
+                   for f in glob.glob(str(base / "betty" / "generations" / "*" / "shard_*.parquet"))])
+    tok = pd.concat([pd.read_parquet(base / "inputs" / f"tokenized_{m}.parquet", columns=["prompt_id", "n_input_tokens"])
+                     .assign(model_key=m) for m in ("gemma2b", "llama", "gemma9b")])
+    P = pd.read_parquet(base / "inputs" / "prompts.parquet")[["prompt_id", "seed_id", "mechanism", "task_level"]]
+    D = (V.merge(G, on=["prompt_id", "model_key", "sample_index"]).merge(tok, on=["prompt_id", "model_key"])
+          .merge(P, on="prompt_id"))
+    D = D.assign(seed=D.seed_id, tlev=D.task_level, viol=(~D.passed).astype(float),
+                 prompt_tokens=D.n_input_tokens, response_tokens=D.n_output_tokens)
+    out = {"n_rows": len(D), "rows_by_cell": {f"{m}-{l}": int(n) for (m, l), n in D.groupby(["mechanism", "tlev"]).size().items()}}
+    for mech in ("distractors", "reasoning"):
+        d = D[D.mechanism == mech]
+        r = evaluate(d, n_boot=n_boot, seed=2026112901)
+        raw = {l: float(d[d.tlev == l].viol.mean()) for l in LEVELS}
+        per_model = {}
+        for m, dm in d.groupby("model_key"):
+            rm = evaluate(dm, n_boot=n_boot, seed=2026112902)
+            per_model[m] = {"ame_pp": round(100 * rm["ame"], 2), "ci90_pp": [round(100 * x, 2) for x in rm["ci90"]],
+                            "raw_pp": {l: round(100 * float(dm[dm.tlev == l].viol.mean()), 1) for l in LEVELS}}
+        out[mech] = {"adjusted_ame_pp": round(100 * r["ame"], 2), "ci90_pp": [round(100 * x, 2) for x in r["ci90"]],
+                     "se_pp": round(100 * r["se"], 2), "passes": r["passes"],
+                     "raw_viol_pp": {l: round(100 * v, 1) for l, v in raw.items()},
+                     "raw_hard_minus_easy_pp": round(100 * (raw["hard"] - raw["easy"]), 2),
+                     "raw_medium_minus_easy_pp": round(100 * (raw["medium"] - raw["easy"]), 2),
+                     "per_model": per_model,
+                     "mean_prompt_tokens": {l: round(float(d[d.tlev == l].prompt_tokens.mean()), 1) for l in LEVELS},
+                     "mean_response_tokens": {l: round(float(d[d.tlev == l].response_tokens.mean()), 1) for l in LEVELS}}
+    (ROOT / "results" / "difficulty" / f"{name}_analysis.json").write_text(json.dumps(out, indent=1))
+    return out
