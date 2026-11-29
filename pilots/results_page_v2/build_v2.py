@@ -257,7 +257,7 @@ def position():
             + f'<p class="note">Permutation test per rule type and model: slot labels are shuffled among each context\'s prompts 1,000 times and the between-slot variance recomputed; q = Benjamini–Hochberg across all {len(PT)} tests. '
               f'Significant: {", ".join(f"{GS[g]} {nsig[g]} of 15" for g in G)}. Not significant: '
               + "; ".join(f"{GS[g]}: {', '.join(ns_types[g])}" for g in G) + ".</p></div>"
-            + permtab)
+            + permtab + last_slot_section())
     return B.factor("A", "Position: move the target rule, keep everything else",
                     "Task, k, the exact target rule, the exact set of companion rules.",
                     "Only the order. Risk at slot j averages the orders that put the target in slot j, so where the other rules sit is balanced.",
@@ -265,6 +265,50 @@ def position():
                     "Last − middle (main contrast; pooled test on test and train, and by k); first − middle and the other end contrasts; which rule types are position-sensitive.",
                     body)
 
+
+
+def last_slot_section():
+    """Bottom of card A: do probes predict the last-slot shift? (exploratory; PRESPEC_last_slot_shift.md)."""
+    R = {sp: pd.read_csv(TAB / f"last_slot_shift_{sp}.csv") for sp in ("test", "train")}
+    lab = {"#1": "#1 B1 → H1", "#2": "#2 B2 → H2", "#3": "#3 B2 → A2", "#4": "#4 H2 → A2", "#5": "#5 B1 → B1+H",
+           "#6": "#6 B2 → B2+H", "#7": "#7 B2 → B2+A", "#8": "#8 B2+H → B2+H+A"}
+
+    def x(sp, g, c):
+        return R[sp][(R[sp].generator == g) & (R[sp].comparison == c)].iloc[0]
+    rows = []
+    for c in lab:
+        row = [f"<b>{lab[c]}</b>" if c in ("#1", "#2", "#3", "#4") else lab[c]]
+        for g in G:
+            a, b = x("test", g, c), x("train", g, c)
+            row.append(B.ci(a.dmse_x1e3, a.lo_x1e3, a.hi_x1e3, d=2)
+                       + f'<br><span class="iv">train </span>' + B.ci(b.dmse_x1e3, b.lo_x1e3, b.hi_x1e3, d=2))
+        rows.append(row)
+    tab = B.table(["Comparison"] + [f"{GS[g]}: Δ-MSE ×10⁻³ (test; train below)" for g in G], rows, "e2")
+
+    def sig(sp, c, sign):
+        return [GS[g] for g in G if (x(sp, g, c).lo_x1e3 > 0 if sign > 0 else x(sp, g, c).hi_x1e3 < 0)]
+
+    def both(c, sign):
+        return [m for m in sig("test", c, sign) if m in sig("train", c, sign)]
+    obs = " / ".join(f"{x('test', g, '#1').obs_shift_pp:+.1f}" for g in G)
+    say = ('<div class="say"><b>Yes for the hidden-state probe, in every model; attention only for Gemma-9B.</b> '
+           f'The observed last-slot shift these predictors try to track is {obs} pts on test (Llama / Gemma-2B / Gemma-9B; '
+           'the same numbers as the main finding above). '
+           f'H2 predicts the shift better than B2 (#2) in {", ".join(both("#2", 1))} on both test and train, and adding the hidden '
+           f'state to B2 (#6) helps in {", ".join(both("#6", 1))} on both. The attention probe beats B2 (#3) only for '
+           f'{", ".join(both("#3", 1)) or "no model"} on both splits, and against H2 (#4) it is worse for {", ".join(both("#4", -1))} '
+           'on both splits (not different for Gemma-9B). This is the same pattern as Evaluation 2 for position as a whole, now on the '
+           'one shift we call the main position finding. No comparison is significant in opposite directions on train and test; the '
+           'only primary result that is significant on one split and not the other is Gemma-2B B2 → A2 (train +0.42, test n.s.).</div>')
+    note = ('<p class="note">For each context (pool, task, rule subset, target rule; k = 3–10): shift = risk with the target last − '
+            'mean risk in slots 2 to k−1, observed and from each predictor\'s predictions. Δ-MSE = comparator\'s mean squared error '
+            'of the predicted shift minus the candidate\'s (×10⁻³); positive = candidate tracks the shift better. Equal weight per k, '
+            'then pool, task, context; paired pool bootstrap (22 test / 50 train pools, 10,000 draws). Test uses the frozen refits; '
+            'train uses out-of-fold predictions. Green = significantly better, red = significantly worse. Exploratory: written down '
+            'and hashed before it was run (<code>pilots/results_page_v2/PRESPEC_last_slot_shift.md</code>), logged in '
+            '<code>CHANGES.md</code>.</p>')
+    css = "<style>table.e2 td.n{white-space:normal;min-width:190px}table.e2 .pos{color:var(--ok)}table.e2 td .neg{color:#dc2626}</style>"
+    return css + "<h3>Do the probes predict the last-slot shift better than the baselines?</h3>" + say + tab + note
 
 # ---------------------------------------------------------------- B: append
 def append():

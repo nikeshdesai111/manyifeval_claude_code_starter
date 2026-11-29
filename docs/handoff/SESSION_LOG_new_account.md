@@ -238,3 +238,22 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - Pushed to `claude/results-page-v2`.
 - **Pending:** Nicky runs it on the Mac (TRAIN, then TEST) and pastes the output; then I add the result to the bottom
   of card A.
+
+### 17:17: Last-slot shift results: add to the position card and explain
+- **Run:** Nicky ran it on the Mac. Output parsed into `pilots/results_page_v2/tables/last_slot_shift_{train,test}.csv`
+  (source note in `last_slot_shift_SOURCE.txt`).
+- **Results (Δ-MSE ×10⁻³, test [95% CI]; train agrees):**
+  - **#2 B2 → H2:** Llama +1.14 [0.86, 1.45]; Gemma-2B +2.23 [1.74, 2.67]; Gemma-9B +1.36 [0.88, 1.91]. Significant
+    on train too in all 3.
+  - **#1 B1 → H1 and #6 B2 → B2+H:** positive in all 3 models on both splits.
+  - **#3 B2 → A2:** only Gemma-9B +1.02 [0.25, 1.85] (train +1.34). Llama and Gemma-2B are n.s. on test (Gemma-2B
+    train +0.42, the only split disagreement out of 24).
+  - **#4 H2 → A2:** worse for Llama (−1.18) and Gemma-2B (−2.53) on both splits; n.s. for Gemma-9B.
+  - **#7 B2 → B2+A:** Gemma-2B +0.76 and Gemma-9B +2.30; Llama n.s.
+  - **#8:** Llama −0.99, Gemma-2B n.s., Gemma-9B +1.48.
+  - **Observed shift** (should match card A): test +1.71 / +2.08 / +1.30; train +1.23 / +1.93 / +0.70. It matches.
+- **Page:** new section at the bottom of card A, "Do the probes predict the last-slot shift better than the
+  baselines?", with a summary, a table (#1–#8 × models, test with train beneath) and a method note. Republished.
+- **Reading:** the hidden-state probe tracks the last-slot shift better than the embedding baselines in every model,
+  on both splits. Attention helps only for Gemma-9B and is worse than the hidden state for Llama and Gemma-2B. Same
+  pattern as Evaluation 2 for position overall.
