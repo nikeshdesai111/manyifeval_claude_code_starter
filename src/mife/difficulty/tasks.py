@@ -100,6 +100,8 @@ def configure_task_levels(version: str) -> None:
     cfg = yaml.safe_load((CFG / f"task_levels_{version.removeprefix('task_levels_')}.yaml").read_text())
     TASK_LEVELS = cfg
     DESIGN = {m: dict(v) for m, v in cfg["design"].items()}
+    if cfg.get("writer"):   # v2 writer limits (max_tokens, reasoning budget); v1 requests stay byte-identical
+        WRITER.update(cfg["writer"])
     CHECK_NAMES = CHECK_NAMES + [c for c in cfg.get("extra_judge_checks", []) if c not in CHECK_NAMES]
     TASK_JUDGE_SCHEMA = _judge_schema(CHECK_NAMES)
 
@@ -121,7 +123,7 @@ def _call_json(role: dict, prompt: str, schema: dict, name: str, tag: str, varia
     for k in range(MAX_JUDGE_RETRIES):
         r = OR.chat(role["model"], [{"role": "user", "content": prompt}], provider=role.get("provider"),
                     response_format=OR.json_schema_format(name, schema), reasoning=role.get("reasoning"),
-                    max_tokens=16000, variant=variant * 10 + k, tag=tag)
+                    max_tokens=role.get("max_tokens", 16000), variant=variant * 10 + k, tag=tag)
         try:
             d = json.loads(r["content"])
             jsonschema.validate(d, schema)
