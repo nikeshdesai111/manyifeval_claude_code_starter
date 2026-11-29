@@ -352,3 +352,25 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     +0.25 → +0.23. The control separates the two, but deciles are coarse, so the size of the drop matters.
   - `CHANGES.md` entry appended; pushed.
 - **Pending:** Nicky's Mac run.
+
+### 18:09: Risk-control results
+- **Saved:** `pilots/results_page_v2/tables/position_risk_control_{train,test}_printed.csv` (printed subset; risk
+  bins test 7/8/6, train 8/8/7 after ties at 0).
+- **Primary result (prespec rule), #2 B2 → H2 correlation gain with risk control, TEST:**
+  - Llama +0.166 [0.139, 0.192]; Gemma-2B +0.171 [0.151, 0.191]; Gemma-9B +0.155 [0.124, 0.186]. TRAIN +0.172 /
+    +0.160 / +0.153.
+  - It does not drop compared with the type-only version (+0.118 / +0.166 / +0.121). A levels-only probe in the
+    synthetic check lost half.
+  - Conclusion: the probe predicts position shifts beyond rule type and beyond risk level, in all three models.
+- **Telling detail:** under the risk control the baseline's own correlation nearly vanishes (TEST 0.27 → 0.03,
+  0.20 → 0.09, 0.27 → 0.12). What B2 knew about position was mostly risk level. H2 keeps 0.20 / 0.26 / 0.27.
+- **Error reduction (#2) with risk control:** 5.1 / 6.1 / 6.4% (all > 0), down from 8.6 / 10.3 / 9.3%.
+- **Attention under risk control:**
+  - #3 B2 → A2: correlation gain +0.15 / +0.09 / +0.18, but % error is worse than B2 (it misjudges sizes).
+  - #4 H2 → A2: Llama −0.019, Gemma-2B −0.079, Gemma-9B +0.025 (barely > 0).
+- **Page:** a new red "Main finding" box at the bottom of card A, "Why do probes beat baselines on position?", with
+  (a) last vs other pairs, (b) type-only and risk-controlled correlation gains, and the baseline vs probe
+  correlations. Republished.
+- **Paper sentence:** "Before generating, the model's hidden state carries information about how a specific rule in
+  a specific prompt will react to its placement, beyond the rule's type and its risk level; text-embedding baselines
+  capture position mostly through risk level."

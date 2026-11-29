@@ -257,7 +257,7 @@ def position():
             + f'<p class="note">Permutation test per rule type and model: slot labels are shuffled among each context\'s prompts 1,000 times and the between-slot variance recomputed; q = Benjamini–Hochberg across all {len(PT)} tests. '
               f'Significant: {", ".join(f"{GS[g]} {nsig[g]} of 15" for g in G)}. Not significant: '
               + "; ".join(f"{GS[g]}: {', '.join(ns_types[g])}" for g in G) + ".</p></div>"
-            + permtab + last_slot_section())
+            + permtab + last_slot_section() + why_section())
     return B.factor("A", "Position: move the target rule, keep everything else",
                     "Task, k, the exact target rule, the exact set of companion rules.",
                     "Only the order. Risk at slot j averages the orders that put the target in slot j, so where the other rules sit is balanced.",
@@ -309,6 +309,57 @@ def last_slot_section():
             '<code>CHANGES.md</code>.</p>')
     css = "<style>table.e2 td.n{white-space:normal;min-width:190px}table.e2 .pos{color:var(--ok)}table.e2 td .neg{color:#dc2626}</style>"
     return css + "<h3>Do the probes predict the last-slot shift better than the baselines?</h3>" + say + tab + note
+
+
+def why_section():
+    """Bottom of card A: why the hidden-state probe beats the baseline on position (tests a, b, b + risk control)."""
+    Dc = {sp: pd.read_csv(TAB / f"position_decomposition_{sp}_printed.csv") for sp in ("test", "train")}
+    Rc = {sp: pd.read_csv(TAB / f"position_risk_control_{sp}_printed.csv") for sp in ("test", "train")}
+
+    def dv(sp, g, version, subset, metric):
+        x = Dc[sp]
+        return x[(x.generator == g) & (x.version == version) & (x.subset == subset) & (x.comparison == "#2") & (x.metric == metric)].iloc[0]
+
+    def rv(sp, g, version, metric, c="#2"):
+        x = Rc[sp]
+        return x[(x.generator == g) & (x.version == version) & (x.comparison == c) & (x.metric == metric)].iloc[0]
+
+    def cell(a, b, d=1, unit=""):
+        return (B.ci(a.est, a.lo, a.hi, d=d) + unit + f'<br><span class="iv">train </span>' + B.ci(b.est, b.lo, b.hi, d=d) + unit)
+    rows = [
+        ["(a) Error cut on pairs <b>with</b> the last slot"] + [cell(dv("test", g, "raw", "last", "pct_error_reduction"), dv("train", g, "raw", "last", "pct_error_reduction"), unit="%") for g in G],
+        ["(a) Error cut on pairs <b>without</b> the last slot"] + [cell(dv("test", g, "raw", "other", "pct_error_reduction"), dv("train", g, "raw", "other", "pct_error_reduction"), unit="%") for g in G],
+        ["(b) Correlation gain, after removing each rule type's usual shift"] + [cell(rv("test", g, "type", "corr_diff"), rv("train", g, "type", "corr_diff"), d=2) for g in G],
+        ["(b) Same, comparing only prompts of similar risk"] + [cell(rv("test", g, "type_risk", "corr_diff"), rv("train", g, "type_risk", "corr_diff"), d=2) for g in G],
+    ]
+    tab = B.table(["H2 vs B2 (test; train below)"] + [GS[g] for g in G], rows, "e2 why")
+    cc = [["Baseline B2: correlation, type removed → also risk"] + [f'{rv("test", g, "type", "corr_comparator").est:.2f} → {rv("test", g, "type_risk", "corr_comparator").est:.2f}' for g in G],
+          ["Probe H2: correlation, type removed → also risk"] + [f'{rv("test", g, "type", "corr_candidate").est:.2f} → {rv("test", g, "type_risk", "corr_candidate").est:.2f}' for g in G]]
+    ctab = B.table(["How well predicted shifts follow observed shifts (test)"] + [GS[g] for g in G], cc)
+    say = ('<div class="say"><b>Why does the hidden-state probe beat the baseline on position?</b> Three checks, all pre-specified '
+           'before they were run. <b>(a) It is not the last slot:</b> the probe cuts the baseline\'s error by about the same amount on '
+           'slot pairs that involve the last slot as on pairs that don\'t. <b>(b) It knows prompt-specific position effects:</b> after '
+           'removing each rule type\'s usual shift, the probe\'s predicted shifts still follow the observed ones better than the '
+           'baseline\'s. <b>And this is not just knowing how risky the rule is:</b> comparing only prompts where the rule is similarly '
+           'risky, the probe\'s advantage stays as large or grows (' + " / ".join(f"{rv('test', g, 'type_risk', 'corr_diff').est:+.2f}" for g in G)
+           + ' correlation, Llama / Gemma-2B / Gemma-9B, all intervals above 0, same on train). Under that control the baseline\'s '
+           'correlation nearly vanishes (' + " / ".join(f"{rv('test', g, 'type_risk', 'corr_comparator').est:.2f}" for g in G)
+           + '), so what the baseline knew about position was mostly risk level; the probe keeps ' + " / ".join(f"{rv('test', g, 'type_risk', 'corr_candidate').est:.2f}" for g in G)
+           + '. <b>Reading:</b> before generating, the model\'s hidden state carries information about how a specific rule in a '
+           'specific prompt will react to where it is placed, beyond the rule\'s type and beyond its risk level.</div>')
+    note = ('<p class="note">Evaluation 2 position pairs (k ≥ 3), probe H2 vs baseline B2. Error cut = % reduction of the baseline\'s '
+            'mean squared error of predicted vs observed shifts. Correlation gain = probe\'s minus baseline\'s correlation between '
+            'predicted and observed shifts after removing each rule type\'s average shift for that k and slot pair, and in the last row '
+            'also the average within tenths of the prompt\'s observed risk (6–8 bins after ties at zero; the same for every predictor). '
+            'Coarse bins can leave some risk-level information; a probe that only knew risk levels would lose about half its gain '
+            '(synthetic check), whereas here the gain does not drop. Attention probe: under the risk control it is no better than the '
+            'hidden-state probe for Llama and Gemma-2B and slightly better for Gemma-9B. Exploratory; specs '
+            '<code>PRESPEC_position_decomposition.md</code> and <code>PRESPEC_position_risk_control.md</code>, logged in '
+            '<code>CHANGES.md</code>.</p>')
+    css = ("<style>table.why td:first-child{white-space:normal;min-width:170px;max-width:240px}"
+           "table.why td.n{min-width:130px}</style>")
+    return (css + '<div class="keybox"><div class="keylabel">Main finding</div><h3>Why do probes beat baselines on position?</h3>'
+            + say + tab + ctab + note + '</div>')
 
 # ---------------------------------------------------------------- B: append
 def append():
