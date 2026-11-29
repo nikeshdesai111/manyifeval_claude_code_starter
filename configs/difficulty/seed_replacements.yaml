@@ -55,3 +55,39 @@ replacements:
   new_conversation_hash: 3a24f753658b6a19f5446ae470cea380
   reason: task judge rejected after 3 rewrites (3/6 accepted); automatic replacement
   date: '2026-11-27'
+- seed_id: pf01
+  new_seed_id: pf01b
+  cell: event_organizing/explanation
+  role: confirmation
+  old_conversation_hash: 4732d4b9c08cf47b676377db3b4edcd6
+  new_source: wildchat
+  new_conversation_hash: 65691c0ffae944bab5a7b8db4884f105
+  reason: task judge rejected after 3 rewrites (5/6 accepted); automatic replacement
+  date: '2026-11-28'
+- seed_id: pf05
+  new_seed_id: pf05b
+  cell: shopping_orders/troubleshooting
+  role: confirmation
+  old_conversation_hash: 6e9511f15483a47c9566252b31c90640
+  new_source: wildchat
+  new_conversation_hash: 893f10277da36575438ca7bf8992bdf7
+  reason: task judge rejected after 3 rewrites (2/6 accepted); automatic replacement
+  date: '2026-11-28'
+- seed_id: pf05b
+  new_seed_id: pf05c
+  cell: shopping_orders/troubleshooting
+  role: confirmation
+  old_conversation_hash: 893f10277da36575438ca7bf8992bdf7
+  new_source: wildchat
+  new_conversation_hash: 8af8da8b39adb32f1081e9c8f3e1ed8e
+  reason: task judge rejected after 3 rewrites (5/6 accepted); automatic replacement
+  date: '2026-11-28'
+- seed_id: pf07
+  new_seed_id: pf07b
+  cell: travel/prioritization
+  role: confirmation
+  old_conversation_hash: dolly-08214
+  new_source: dolly
+  new_conversation_hash: dolly-07793
+  reason: task judge rejected after 3 rewrites (4/6 accepted); automatic replacement
+  date: '2026-11-28'

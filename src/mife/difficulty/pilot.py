@@ -65,9 +65,9 @@ def rule_instances(round_: int, task_texts: list[str] | None = None) -> list[dic
     return out
 
 
-def calibration_seeds() -> list[str]:
+def calibration_seeds(role: str = "calibration") -> list[str]:
     S = pd.read_parquet(K.ROOT / "data" / "difficulty" / "seeds.parquet")
-    return sorted(S[S.role == "calibration"].seed_id)
+    return sorted(S[S.role == role].seed_id)
 
 
 def load_tasks(seed_ids: list[str]) -> list[dict]:
@@ -82,7 +82,7 @@ def load_tasks(seed_ids: list[str]) -> list[dict]:
     return tasks
 
 
-def build(round_: int, seed_ids: list[str]) -> None:
+def build(round_: int, seed_ids: list[str], purpose: str = "calibration") -> None:
     from transformers import AutoTokenizer
     out = PILOT / f"round{round_}" / "inputs"
     out.mkdir(parents=True, exist_ok=True)
@@ -103,7 +103,8 @@ def build(round_: int, seed_ids: list[str]) -> None:
     summ = {"version": f"difficulty-pilot-r{round_}-v0", "run_name": f"difficulty_pilot_r{round_}",
             "max_model_len": MAX_MODEL_LEN, "n_chunks": 1, "prompts_sha256": hashlib.sha256(
                 (out / "prompts.parquet").read_bytes()).hexdigest(),
-            "round": round_, "n_prompts": len(P), "n_tasks": len(tasks), "n_rules": len(rules),
+            "round": round_, "purpose": purpose, "seeds": seed_ids, "n_prompts": len(P), "n_tasks": len(tasks),
+            "n_rules": len(rules),
             "catalog_sha256": K.catalog_sha256(), "catalog_file": K.RULES_FILE.name,
             "catalog_version": K.catalog()["version"], "checker_version": C.CHECKER_VERSION, "decoding": DECODING,
             "n_samples": N_SAMPLES, "models": {}}
@@ -311,13 +312,18 @@ def main() -> None:
     ap.add_argument("--seeds", nargs="+", default=None, help="default: the current calibration seeds")
     ap.add_argument("--model", choices=list(MODELS))
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--tasks-dir", default=None, help="tasks folder (default data/difficulty/tasks_pilot)")
+    ap.add_argument("--role", default="calibration", choices=["calibration", "confirmation"])
     ap.add_argument("--rules", default=None, help="rules file in configs/difficulty (round 1: rules.yaml)")
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     if a.rules:
         K.use_catalog(K.CFG / a.rules)
+    global TASKS_DIR
+    if a.tasks_dir:
+        TASKS_DIR = K.ROOT / a.tasks_dir
     if a.step == "build":
-        build(a.round, a.seeds or calibration_seeds())
+        build(a.round, a.seeds or calibration_seeds(a.role), purpose=a.role)
     elif a.step == "generate":
         generate_mlx(a.round, a.model, a.batch, a.limit)
     elif a.step == "select":
