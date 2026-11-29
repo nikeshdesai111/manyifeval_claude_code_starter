@@ -168,3 +168,20 @@ def test_task_levels_v2b_definitions():
         assert TKb.TASK_LEVELS["replacement_log"] == "seed_replacements_v2.yaml"
     finally:
         importlib.reload(TKb)
+
+
+def test_replacement_ids_never_collide_with_existing_seed_ids(tmp_path, monkeypatch):
+    import importlib
+    import pandas as pd
+    from mife.difficulty import seeds as SDc
+    SDc = importlib.reload(SDc)
+    log, seeds = tmp_path / "log.yaml", tmp_path / "s.parquet"
+    rows = [{"seed_id": i, "role": "calibration" if i == "pc07b" else "replaced", "domain": "travel",
+             "task_type": "planning", "user_hash": i, "conversation_hash": i, "source": None} for i in ("pc07", "pc07b")]
+    pd.DataFrame(rows).to_parquet(seeds)
+    SDc.use_replacement_log(log, seeds)
+    monkeypatch.setattr(SDc, "pick_replacement", lambda out, sid: {"source": "wildchat", "conversation_hash": "z"})
+    monkeypatch.setattr(SDc, "apply_replacements", lambda out: out)
+    rep = SDc.step_replace("pc07b", "test")     # the log is empty, but pc07b exists: the new id must be pc07c
+    assert rep["new_seed_id"] == "pc07c"
+    importlib.reload(SDc)

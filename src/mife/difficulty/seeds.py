@@ -518,8 +518,10 @@ def step_replace(seed_id: str, reason: str) -> dict:
     new = pick_replacement(out, seed_id)
     log = _replacement_log()
     stem = seed_id.rstrip("bcdefgh") if seed_id[-1] in "bcdefgh" and seed_id[:-1][-1].isdigit() else seed_id
-    n = sum(r["seed_id"].rstrip("bcdefgh") == stem or r["seed_id"] == stem for r in log)
-    rep = {"seed_id": seed_id, "new_seed_id": f"{stem}{'bcdefgh'[n]}", "cell": f"{old.domain}/{old.task_type}",
+    # next free suffix: never an id already in this seeds file (the v1 and v2 logs share stems such as pc07b)
+    taken = set(out.seed_id.dropna())
+    new_id = next(f"{stem}{c}" for c in "bcdefghijklmnopqrstuvwxyz" if f"{stem}{c}" not in taken)
+    rep = {"seed_id": seed_id, "new_seed_id": new_id, "cell": f"{old.domain}/{old.task_type}",
            "role": old.role, "old_conversation_hash": old.conversation_hash, "new_source": new["source"],
            "new_conversation_hash": new["conversation_hash"], "reason": reason,
            "date": time.strftime("%Y-%m-%d")}

@@ -1,5 +1,5 @@
-# Seed replacements made under task_levels_v2 (task-strength test only). Never applied to seeds.parquet;
-# applied to data/difficulty/seeds_taskstrength_v2.parquet.
+# Seed replacements (seed_replacements_v2.yaml); applied to seeds_taskstrength_v2.parquet.
+replacements:
 replacements:
 - seed_id: pc01
   new_seed_id: pc01b
@@ -72,4 +72,60 @@ replacements:
   new_source: wildchat
   new_conversation_hash: 535a616c9b73f7ad501e6c2dddb117cc
   reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-29'
+- seed_id: pc05
+  new_seed_id: pc05b
+  cell: shopping_orders/comparison
+  role: calibration
+  old_conversation_hash: de4a28edba09a394153ac6fec94af375
+  new_source: wildchat
+  new_conversation_hash: 1c7846cd93206ed00793900947feca67
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2b; automatic replacement
+  date: '2026-11-29'
+- seed_id: pc05b
+  new_seed_id: pc05c
+  cell: shopping_orders/comparison
+  role: calibration
+  old_conversation_hash: 1c7846cd93206ed00793900947feca67
+  new_source: wildchat
+  new_conversation_hash: 34d91a0253e1de8dc48d9aa77b38f54c
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2b; automatic replacement
+  date: '2026-11-29'
+- seed_id: pc05c
+  new_seed_id: pc05d
+  cell: shopping_orders/comparison
+  role: calibration
+  old_conversation_hash: 34d91a0253e1de8dc48d9aa77b38f54c
+  new_source: wildchat
+  new_conversation_hash: f71dbf2a2337b59b7b0906fe5de6ff72
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2b; automatic replacement
+  date: '2026-11-29'
+- seed_id: pc07b
+  new_seed_id: pc07b
+  cell: travel/planning
+  role: calibration
+  old_conversation_hash: dcb0b6080407d77829aefcac65e792ed
+  new_source: wildchat
+  new_conversation_hash: 61844f7034e849d9e80fb60975b17cac
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2b; automatic replacement
+  date: '2026-11-29'
+  void: 'id-collision bug (2026-11-29): the new id repeated the v1 suffix; never applied (apply_replacements skips an existing
+    id) and its candidate (61844f70...) became pc07c, so no candidate was skipped'
+- seed_id: pc07b
+  new_seed_id: pc07c
+  cell: travel/planning
+  role: calibration
+  old_conversation_hash: dcb0b6080407d77829aefcac65e792ed
+  new_source: wildchat
+  new_conversation_hash: 61844f7034e849d9e80fb60975b17cac
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2b; automatic replacement
+  date: '2026-11-29'
+- seed_id: pc07c
+  new_seed_id: pc07d
+  cell: travel/planning
+  role: calibration
+  old_conversation_hash: 61844f7034e849d9e80fb60975b17cac
+  new_source: wildchat
+  new_conversation_hash: 66b09f2f5d36ad3550517acd641c8f3f
+  reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2b; automatic replacement
   date: '2026-11-29'
