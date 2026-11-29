@@ -91,3 +91,30 @@ replacements:
   new_conversation_hash: dolly-07793
   reason: task judge rejected after 3 rewrites (4/6 accepted); automatic replacement
   date: '2026-11-28'
+- seed_id: pc01
+  new_seed_id: pc01b
+  cell: event_organizing/planning
+  role: calibration
+  old_conversation_hash: fe5b7fc6b1fa77bdad084eb9759bf268
+  new_source: wildchat
+  new_conversation_hash: 44be4fcc283f1920b6e5563474b5e6e7
+  reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-28'
+- seed_id: pc02b
+  new_seed_id: pc02c
+  cell: home/explanation
+  role: calibration
+  old_conversation_hash: dabc40864e48257bde1ae3ce293e48fe
+  new_source: wildchat
+  new_conversation_hash: 113ad8a33916da519ce156f52f03e819
+  reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-28'
+- seed_id: pc02c
+  new_seed_id: pc02d
+  cell: home/explanation
+  role: calibration
+  old_conversation_hash: 113ad8a33916da519ce156f52f03e819
+  new_source: wildchat
+  new_conversation_hash: 570307ee23365b64e02c71d925ab0cf6
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-28'

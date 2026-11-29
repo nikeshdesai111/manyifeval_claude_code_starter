@@ -410,6 +410,7 @@ def main() -> None:
     ap.add_argument("--seeds-file", default=str(K.ROOT / "data" / "difficulty" / "seeds.parquet"))
     ap.add_argument("--auto-replace", action="store_true",
                     help="replace a seed whose tasks fail after the last round, and run the replacement")
+    ap.add_argument("--resume", action="store_true", help="skip seeds with tasks.json; follow logged replacements")
     ap.add_argument("--max-spend", type=float, default=None, help="stop before any call once this run has spent this many USD")
     ap.add_argument("--task-levels", default="v1", help="task difficulty definitions: v1 (default) or v2")
     ap.add_argument("--tasks-only", action="store_true", help="write and judge tasks, no pool (pilot seeds)")
@@ -433,8 +434,29 @@ def main() -> None:
     if a.max_spend is not None:
         OR.BUDGET.update(max_usd=a.max_spend, since=t_start)
     queue = list(a.seeds)
+    from . import seeds as SD
+    replaced = {r["seed_id"]: r["new_seed_id"] for r in SD._replacement_log()}
     while queue:
         sid = queue.pop(0)
+        done_f = OUT / sid / "tasks.json"
+        if a.resume and done_f.exists():   # finished earlier: accepted -> keep; rejected -> follow its logged replacement
+            final = json.loads(done_f.read_text())
+            ok = all(x["accepted"] for x in final)
+            summary.append({"seed_id": sid, "seed_accepted": ok, "accepted_tasks": sum(x["accepted"] for x in final),
+                            "resumed": True, **({"replaced_by": replaced[sid]} if not ok and sid in replaced else {})})
+            print(json.dumps(summary[-1]), flush=True)
+            if ok:
+                continue
+            if sid in replaced:
+                queue.insert(0, replaced[sid])
+                continue
+            # rejected but never replaced (run stopped in between): fall through to the replacement below
+            rep = SD.step_replace(sid, f"task judge rejected after {MAX_REWRITES} rewrites "
+                                       f"({summary[-1]['accepted_tasks']}/6 accepted) under {TASK_LEVELS['version']}; "
+                                       f"automatic replacement")
+            seeds = pd.read_parquet(a.seeds_file).set_index("seed_id")
+            queue.insert(0, rep["new_seed_id"])
+            continue
         s = seeds.loc[sid].to_dict()
         s["seed_id"] = sid
         split = "test" if s.get("split") == "test" else "train"
@@ -442,7 +464,6 @@ def main() -> None:
         print(json.dumps(summary[-1], indent=1, default=str), flush=True)
         if a.auto_replace and not summary[-1]["seed_accepted"]:
             # replacement rule (configs/difficulty/SEED_SELECTION.md): next-ranked candidate, same cell, unused user
-            from . import seeds as SD
             rep = SD.step_replace(sid, f"task judge rejected after {MAX_REWRITES} rewrites "
                                        f"({summary[-1]['accepted_tasks']}/6 accepted) under {TASK_LEVELS['version']}; "
                                        f"automatic replacement")
