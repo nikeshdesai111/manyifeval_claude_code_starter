@@ -1,6 +1,5 @@
 # Seed replacements (seed_replacements_v2.yaml); applied to seeds_taskstrength_v2.parquet.
 replacements:
-replacements:
 - seed_id: pc01
   new_seed_id: pc01b
   cell: event_organizing/planning
@@ -128,4 +127,15 @@ replacements:
   new_source: wildchat
   new_conversation_hash: 66b09f2f5d36ad3550517acd641c8f3f
   reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2b; automatic replacement
+  date: '2026-11-29'
+- seed_id: pc05d
+  new_seed_id: pc05e
+  cell: shopping_orders/comparison
+  role: calibration
+  old_conversation_hash: f71dbf2a2337b59b7b0906fe5de6ff72
+  new_source: dolly
+  new_conversation_hash: dolly-12596
+  reason: shopping_orders/comparison exhausted under task_levels_v2b (pc05, pc05b, pc05c, pc05d all 4/6); SEED_SELECTION.md
+    pilot fallback to the next task type in the domain's rotation (Nicky, 2026-11-29)
+  new_cell: shopping_orders/planning
   date: '2026-11-29'
