@@ -82,6 +82,51 @@ def sens_plot(ax, rms, sigcol, title, xlabel):
 
 
 # ---------------------------------------------------------------- A: position
+
+def last_mid_heat():
+    """Heatmaps of last − middle by rule type x k (TEST, pos2_ends_type_k.csv); bold = 95% interval excludes 0."""
+    d = rd("pos2_ends_type_k")
+    d = d[d.contrast == "last_mid"].copy()
+    d["sig"] = (d.lo > 0).astype(int) - (d.hi < 0).astype(int)
+    types = types_of(d)
+    ks = sorted(d.k.unique())
+    summ = []
+    for g in G:
+        for t in types:
+            x = d[(d.generator == g) & (d.type_id == t)]
+            summ.append(dict(generator=g, type_id=t, mean_pp=x.pp.mean(), k_sig_pos=int((x.sig > 0).sum()),
+                             k_sig_neg=int((x.sig < 0).sum()), n_k=len(x)))
+    S = pd.DataFrame(summ)
+    S["class"] = np.where(S.k_sig_pos >= 5, "riskier last", np.where(S.k_sig_neg >= 5, "safer last", "mixed / none"))
+    S.to_csv(TAB / "A_last_mid_by_type_summary.csv", index=False)
+    vmax = 15
+    fig, axs = plt.subplots(1, 3, figsize=(17, 6.4), constrained_layout=True)
+    for ax, g in zip(axs, G):
+        x = d[d.generator == g]
+        V = x.pivot(index="type_id", columns="k", values="pp").reindex(index=types, columns=ks)
+        Z = x.pivot(index="type_id", columns="k", values="sig").reindex(index=types, columns=ks)
+        mean = V.mean(axis=1)
+        M = np.column_stack([V.values, mean.values])
+        im = ax.imshow(np.clip(M, -vmax, vmax), cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
+        for i in range(M.shape[0]):
+            for j in range(M.shape[1]):
+                v = M[i, j]
+                if np.isnan(v):
+                    continue
+                sig = j < len(ks) and Z.values[i, j] != 0
+                ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=7.6,
+                        color="white" if abs(v) > 0.6 * vmax else ("#111" if (sig or j == len(ks)) else "#8a8a8a"),
+                        fontweight="bold" if (sig or j == len(ks)) else "normal")
+        ax.axvline(len(ks) - 0.5, color="white", lw=4)
+        ax.axhline(sum(t in FIXED_TYPES for t in types) - 0.5, color="#0b0b0b", lw=1.4)
+        ax.set_xticks(range(len(ks) + 1), [f"k={k}" for k in ks] + ["mean"], rotation=90, fontsize=8.5)
+        ax.set_yticks(range(len(types)), [short_type(t) for t in types] if g == G[0] else [""] * len(types), fontsize=9)
+        ax.set_title(f"last − middle, {GEN_LABEL[g]}", loc="left", fontsize=10.5)
+    cb = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.01)
+    cb.set_label("pts (positive = riskier when last)")
+    save(fig, "A_last_mid_type_k_heat")
+    return S
+
 def position():
     rms = rd("eval2_position_rms_by_type").merge(rd("pos2_perm_test")[["generator", "type_id", "q_bh"]], on=["generator", "type_id"])
     rms["sig"] = rms.q_bh < 0.05
@@ -150,6 +195,25 @@ def position():
     nsig = {g: int((PT[PT.generator == g].q_bh < 0.05).sum()) for g in G}
     ns_types = {g: [B.short(t) for t in PT[(PT.generator == g) & (PT.q_bh >= 0.05)].type_id] for g in G}
 
+    HS = last_mid_heat()
+
+    def cls(g, c):
+        x = HS[(HS.generator == g) & (HS["class"] == c)].sort_values("mean_pp", ascending=c != "riskier last")
+        return [f"{B.short(t)} ({m:+.1f})" for t, m in zip(x.type_id, x.mean_pp)]
+    shared = [t for t in types_of(HS) if all(((HS.generator == g) & (HS.type_id == t) & (HS["class"] == "riskier last")).any() for g in G)]
+    heat_say = ('<div class="say"><b>No: it is broad, with a few rule types pulling the other way.</b> Counting a type as '
+                '"riskier last" when last − middle is significantly positive at 5 or more of the 8 values of k: '
+                + "; ".join(f"{GS[g]} {len(cls(g, 'riskier last'))} of 15 types" for g in G)
+                + '. Riskier last in all three models (mean over k, Llama / Gemma-2B / Gemma-9B): ' + ", ".join(f"<code>{B.short(t)}</code> " + " / ".join(f"{HS[(HS.generator == g) & (HS.type_id == t)].mean_pp.iloc[0]:+.1f}" for g in G) for t in shared) + '. '
+                'Significantly <i>safer</i> last (5+ of 8 k; mean over k in brackets): ' + "; ".join(f"{GS[g]}: {', '.join(cls(g, 'safer last')) or 'none'}" for g in G)
+                + '. The mean over k is positive for ' + " / ".join(f"{int((HS[HS.generator == g].mean_pp > 0).sum())}" for g in G)
+                + ' of 15 types. Averaging the types with equal weight, the effect stays positive after dropping the largest one, '
+                '<code>capital word frequency</code> (' + " / ".join(f"{HS[(HS.generator == g) & (HS.type_id != 'change_case:capital_word_frequency')].mean_pp.mean():+.1f}" for g in G)
+                + ' pts), and after dropping the two largest (' + " / ".join(f"{HS[HS.generator == g].sort_values('mean_pp').iloc[:-2].mean_pp.mean():+.1f}" for g in G)
+                + ' pts). So the average last-slot penalty is not one rule type; it is spread across most types, and it holds even though '
+                '<code>quotation</code> (both Gemmas) and <code>title</code> (Llama) work strongly against it. <code>quotation</code> '
+                'is the clearest model-specific type: riskier last for Llama, much safer last for both Gemmas.</div>')
+
     def lm(sp, g, cn="last_mid", c="pp"):
         return LM[sp][(LM[sp].generator == g) & (LM[sp].contrast == cn)][c].iloc[0]
     say = ('<div class="say"><b>Main finding: the last rule in the list is the riskiest, in every model.</b> Averaged over k = 3–10, '
@@ -177,6 +241,8 @@ def position():
                    "last point is above the middle points in every panel from k = 3 on; the first point is high for Gemma-9B and, at larger k, Llama, "
                    "but not for Gemma-2B. Each panel's footnote is last − first; the main test below is last − middle.")
     body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + curves + say + headtab + defn + '</div>' + how
+            + "<h3>Is last − middle driven by a few rule types?</h3>" + heat_say
+            + B.fig("A_last_mid_type_k_heat", "last − middle by rule type and k, per model (test). Bold: 95% pool-bootstrap interval excludes zero; grey: not significant. Last column: mean over k. Colours clipped at ±15 pts; numbers are exact.")
             + B.fig("A_pos2_ends", "A: ends − middle by k for each model. B–D: which end, per model (first − middle dashed, last − middle solid). 95% pool-bootstrap intervals.")
             + "<h3>By k, per model (test)</h3><p class=\"note\">Pointwise 95% pool-bootstrap intervals; coloured = interval excludes zero. "
               "Middle = slots 2 to k−1 (k ≥ 3). All others = every slot except the last, averaged. Second-to-last = slot k−1.</p>"

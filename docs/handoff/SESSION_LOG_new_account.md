@@ -159,3 +159,20 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   13 / 13 / 11 of 15 types) in a second red Main finding box. The full permutation table sits below the box.
   Republished.
 - **Card A's main findings are now:** (1) the slot curves and last − middle; (2) per-type position sensitivity.
+
+### 15:56: Heatmaps of last − middle by rule type × k
+- **Asked:** heatmaps like the old ends − middle ones (types × k, per model), but for last − middle, to see whether
+  the effect comes from specific rule types.
+- **Done:** new figure `A_last_mid_type_k_heat.png` (from `pos2_ends_type_k.csv`, TEST): bold = interval excludes 0,
+  plus a mean-over-k column. Summary table: `pilots/results_page_v2/tables/A_last_mid_by_type_summary.csv`. It sits in
+  card A right after the first red box, under "Is last − middle driven by a few rule types?". Republished.
+- **Answer:** it is broad, not one type.
+  - "Riskier last" (significantly positive at 5+ of 8 k): Llama 9, Gemma-2B 8, Gemma-9B 8 of 15 types. The mean over
+    k is positive for 10 / 13 / 12 types.
+  - Riskier last in all 3 models: english capital, capital word frequency (largest, +12 to +20), number
+    placeholders.
+  - Safer last: Llama title (−6.1), no comma (−0.8), forbidden words (−0.2); Gemma-2B and Gemma-9B quotation (−11.8,
+    −18.3).
+  - Robustness (types weighted equally): still positive after dropping capital word frequency (+1.4 / +2.3 / +1.4)
+    and after dropping the two largest types (+0.9 / +1.4 / +0.8).
+  - Quotation is the clearest model-specific type: riskier last for Llama, much safer last for both Gemmas.

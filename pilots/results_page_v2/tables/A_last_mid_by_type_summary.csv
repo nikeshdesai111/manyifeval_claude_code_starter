@@ -1,0 +1,46 @@
+generator,type_id,mean_pp,k_sig_pos,k_sig_neg,n_k,class
+llama,change_case:english_capital,4.799024470899472,8,0,8,riskier last
+llama,change_case:english_lowercase,0.5504643408289241,5,0,8,riskier last
+llama,detectable_format:title,-6.061437790604457,0,8,8,safer last
+llama,punctuation:no_comma,-0.8493240941157607,1,6,8,safer last
+llama,startend:quotation,7.563870350328683,8,0,8,riskier last
+llama,change_case:capital_word_frequency,12.577840241034686,8,0,8,riskier last
+llama,detectable_content:number_placeholders,6.1693096641013305,8,0,8,riskier last
+llama,detectable_format:number_bullet_lists,2.178821949655283,8,0,8,riskier last
+llama,keywords:existence,2.3656204906204907,8,0,8,riskier last
+llama,keywords:forbidden_words,-0.1866407126823793,0,7,8,safer last
+llama,keywords:frequency,5.472582972582973,7,0,8,riskier last
+llama,keywords:letter_frequency,-0.05412508016674675,0,1,8,mixed / none
+llama,length_constraints:number_paragraphs,-4.921385857583775,0,2,8,mixed / none
+llama,length_constraints:number_sentences,1.9263668430335097,7,0,8,riskier last
+llama,length_constraints:number_words,0.41865997942386823,0,0,8,mixed / none
+gemma2b,change_case:english_capital,4.520874669312169,7,0,8,riskier last
+gemma2b,change_case:english_lowercase,0.8192515432098766,2,1,8,mixed / none
+gemma2b,detectable_format:title,2.1489372895622894,5,0,8,riskier last
+gemma2b,punctuation:no_comma,13.810713784672117,8,0,8,riskier last
+gemma2b,startend:quotation,-11.814228595478596,0,8,8,safer last
+gemma2b,change_case:capital_word_frequency,12.234788359788359,8,0,8,riskier last
+gemma2b,detectable_content:number_placeholders,1.9182449494949498,6,0,8,riskier last
+gemma2b,detectable_format:number_bullet_lists,0.4261138167388169,0,0,8,mixed / none
+gemma2b,keywords:existence,7.498406685906685,8,0,8,riskier last
+gemma2b,keywords:forbidden_words,0.14531976511143177,3,0,8,mixed / none
+gemma2b,keywords:frequency,7.039998196248197,8,0,8,riskier last
+gemma2b,keywords:letter_frequency,0.037277537277537354,0,0,8,mixed / none
+gemma2b,length_constraints:number_paragraphs,-1.942749669312169,0,2,8,mixed / none
+gemma2b,length_constraints:number_sentences,3.316289131393298,4,0,8,mixed / none
+gemma2b,length_constraints:number_words,3.763447971781305,8,0,8,riskier last
+gemma9b,change_case:english_capital,3.045827821869489,5,0,8,riskier last
+gemma9b,change_case:english_lowercase,1.1811135912698414,8,0,8,riskier last
+gemma9b,detectable_format:title,0.026447510822510775,0,0,8,mixed / none
+gemma9b,punctuation:no_comma,6.7034156044572715,8,0,8,riskier last
+gemma9b,startend:quotation,-18.278313892897227,0,8,8,safer last
+gemma9b,change_case:capital_word_frequency,19.938253233392125,8,0,8,riskier last
+gemma9b,detectable_content:number_placeholders,6.544171877505211,8,0,8,riskier last
+gemma9b,detectable_format:number_bullet_lists,3.6084881553631556,8,0,8,riskier last
+gemma9b,keywords:existence,1.0114989177489175,0,0,8,mixed / none
+gemma9b,keywords:forbidden_words,-0.0864247635080968,0,0,8,mixed / none
+gemma9b,keywords:frequency,4.019024571107905,4,0,8,mixed / none
+gemma9b,keywords:letter_frequency,0.9102082331248998,5,0,8,riskier last
+gemma9b,length_constraints:number_paragraphs,8.975432649911816,7,0,8,riskier last
+gemma9b,length_constraints:number_sentences,2.8913552689594355,4,0,8,mixed / none
+gemma9b,length_constraints:number_words,-0.9036596119929453,0,3,8,mixed / none
