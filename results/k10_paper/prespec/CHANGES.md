@@ -1,0 +1,12 @@
+# Changes after the K10 TEST pre-specification was frozen (2026-11-27, sha256 a42cbbd9...)
+
+- 2026-11-27 22:55 UTC. Scope addition, not a change prompted by any TEST result: Nicky asked to add Gemma-2-9B-it to the
+  observed-effect results ("can you add these results to the html now then"). Gemma-2-9B's TEST responses are verified with
+  the same official verifiers (`pilots/high_k/code/verify.py --split test`, which cuts each response at the first
+  `<end_of_turn>` because that model's stop token did not end sampling; raw shards unchanged) and scored with the same
+  observed-effect estimands, weights and bootstrap as the other two generators. Its predictors are not fitted yet.
+- 2026-11-29 18:35 UTC. Code fix after TEST predictions were read, not prompted by any TEST result:
+  `mife.k10paper.ev.common.oof` always requested a `fold` column, which only the TRAIN out-of-fold files have, so
+  TEST Evaluation 1/2 stopped with "No match for FieldRef.Name(fold)" before computing anything. It now requests
+  `fold` on TRAIN only. The TEST branch of `data()` already used no folds; no predictor, setting, metric or weighting
+  changed. TRAIN results are unaffected (same columns read).

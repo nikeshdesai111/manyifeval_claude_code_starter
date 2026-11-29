@@ -8,7 +8,7 @@ from .matches import FIXED_TYPES
 
 import os
 GENS = tuple(os.environ.get("MIFE_K10_GENS", "llama,gemma2b").split(","))
-GEN_LABEL = {"llama": "Llama-3.1-8B-Instruct", "gemma2b": "Gemma-2-2B-it"}
+GEN_LABEL = {"llama": "Llama-3.1-8B-Instruct", "gemma2b": "Gemma-2-2B-it", "gemma9b": "Gemma-2-9B-it"}
 # (id, comparator, candidate, label, primary)
 COMPS = [
     ("#1", "B1", "H1", "#1 B1 → H1 + structure", True),
@@ -48,7 +48,8 @@ def oof(gen: str, obj: int = 1) -> pd.DataFrame:
     keys = ["prompt_id", "position", "rule_id"] if obj == 1 else ["prompt_id"]
     out = None
     for p in PREDS + ["REF_structure"]:
-        x = pd.read_parquet(OOF_DIR / gen / f"obj{obj}" / f"{p}.parquet", columns=keys + ["fold", "selected"])
+        fold = ["fold"] if SPLIT == "train" else []  # TEST predictions come from the 50-group refits: no fold column
+        x = pd.read_parquet(OOF_DIR / gen / f"obj{obj}" / f"{p}.parquet", columns=keys + fold + ["selected"])
         assert set(x.prompt_id) <= allowed, "OOF file contains a non-TRAIN prompt"
         x = x.rename(columns={"selected": p, "fold": f"fold_{p}"})
         out = x if out is None else out.merge(x, on=keys, how="inner", validate="one_to_one")
@@ -63,7 +64,7 @@ def data(gen: str) -> pd.DataFrame:
     P = kdata.prompts(SPLIT)[["prompt_id", "group_id", "k", "split"]]
     NR = 2746500 if SPLIT == "train" else kdata.N_TEST_RULE_ROWS
     assert P.split.eq(SPLIT).all() and P.group_id.nunique() == N_POOLS
-    assert not (set(P.group_id) & splits.test_groups())
+    assert (not (set(P.group_id) & splits.test_groups())) if SPLIT == "train" else set(P.group_id) == splits.test_groups()
     L = L.merge(P[["prompt_id", "group_id", "k"]], on="prompt_id", validate="many_to_one")
     if OBSERVED_ONLY:
         d = L.copy()
