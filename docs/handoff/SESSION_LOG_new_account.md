@@ -1,0 +1,124 @@
+# Session log: new Claude account (K10 ManyIFEval)
+
+A running record of every request Nicky makes in the new Claude account and what was done about it. It exists so that
+another Claude session or account can pick up the context. Newest entries go at the bottom. Times are US Eastern.
+
+Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, `pilots/high_k/PRESPEC.md`,
+`results/k10_paper/prespec/`, `project_files/high_k/K10_TEST_RESULTS.md` and `docs/handoff/claude_memory/`.
+
+---
+
+## 2026-11-29
+
+### 14:38: Connect the GitHub repo
+- **Asked:** connect `nikeshdesai111/manyifeval_claude_code_starter`.
+- **Done:** the first attempt failed because GitHub wasn't linked yet. Nicky linked it, then I attached the repo and
+  cloned it to `/home/claude/manyifeval_claude_code_starter` in the cloud workspace.
+
+### 14:43: Pull the latest from the repo
+- **Done:** updated to `main` @ `4ec3016` (PR #15, the handoff branch `claude/project-thread-qq295r`, merged
+  14:42 ET). It adds the K10 code (`src/mife/k10paper/`), `results/k10_paper/` (tables, figures, PDFs), `pilots/`,
+  `project_files/`, `artifacts_export/` and `docs/handoff/claude_memory/`. `CLAUDE.md` and `AGENTS.md` are unchanged.
+- **Note:** large data (parquet, npy, frozen heads, features) is not in git. It lives only on the Mac at
+  `~/Documents/manyifeval_claude_code_starter`. The cloud workspace has the saved tables, figures and code only.
+
+### 14:46: Read the handoff in depth; keep this log
+- **Asked:** read HANDOFF.md thoroughly (presenting the TEST results and some investigation come next), and keep
+  a document that records every instruction, for use as context in the other account.
+- **Read:**
+  - HANDOFF.md
+  - `CLAUDE.md`
+  - `pilots/high_k/PRESPEC.md`
+  - `K10_TEST_PRESPEC.md`, its Gemma-9B addendum and `CHANGES.md`
+  - `K10_TEST_RESULTS.md`
+  - the memory notes: MEMORY, high-k-pilot, failure-first-narrative, pilot-working-rules, project-explainer,
+    k10-fit-on-betty
+  - the section outline of the results page (`artifacts_export/results_page/index.html`)
+- **Created:** this log (`docs/handoff/SESSION_LOG_new_account.md`).
+- **State understood (as of handoff):**
+  - Only K10 matters. Never compare with the old k ≤ 5 results.
+  - TEST is unsealed and scored for all 3 models (Gemma-2-2B, Llama-3.1-8B, Gemma-2-9B).
+  - Probes beat the embedding baselines in every model (comparisons 1–3 and 5–8 have CIs above 0). Attention on top of
+    hidden states (comparison 4) adds little.
+  - In Evaluation 2, H2 beats B2 on every contrast in every model.
+  - Observed effects: violation rises with k in every model. Task is the largest factor, then companions, then
+    position (ends riskier than the middle).
+- **Open items from the handoff:**
+  1. Nicky's notes on the results-page companion section (factor C) were cut off. Waiting for them.
+  2. Add the Evaluation 1/2 predictor results to the results page (the "pending" section) when asked.
+  3. Suggested: a BH-FDR list of target × companion pairs; exploratory Evaluation 2 subsets logged in `CHANGES.md`.
+  4. A paper or write-up for the professor, and slides (the explainer is their source).
+  5. The live pages belong to the old account. Republish from `artifacts_export/` if needed.
+- **Standing rules to follow:**
+  - Put exploration in `pilots/<topic>/` and don't modify frozen files.
+  - Every number must come from a saved table.
+  - Analyse within each model; a claim is general only if it holds in all three.
+  - Ask before using Betty.
+  - Replies are plain, outcome first and short.
+
+### 15:00: Revise the results page (cards A–D) to Nicky's notes
+- **Asked:** make the HTML results page contain only the analysis Nicky wants for the paper.
+  - **A Position:** bring "the image above" back. Keep the per-type sensitivity panel with significance. Keep the 3
+    per-model ends − middle tables, plus last − all others and last − second-to-last. Keep the permutation table. Drop
+    the other graphs. Can the end effects be proven significant?
+  - **B Append:** is each k → k+1 step significant? Is rise-then-plateau real? Add any other important analysis.
+  - **C Companion:** add significance to panel A. Move the matrices to an appendix. List the pairs that are
+    significant and agree in direction in all models.
+  - **D Task:** drop the many-lines strip and the heatmaps. Keep the sensitivity panel with significance and the
+    family panel. Add the distribution of violation by rule type.
+- **Done:**
+  - New folder `pilots/results_page_v2/` (`build_v2.py`, `README.md`, `figures/`, `tables/`, `page/`). No frozen files
+    were changed.
+  - Published at https://claude.ai/artifact/3ivGJVSs7uo7u9SKV6v5rH (new account; the old page is untouched).
+  - Assumed "the image above" = `pos2_ends.png` (ends − middle by k). Asked Nicky to confirm.
+  - **Bug fixed:** the old position-sensitivity panel was missing Gemma-9B (`MIFE_K10_GENS` defaulted to two models).
+- **Key answers:**
+  - **Position:** all three end contrasts are significant in all 3 models (sign-flip permutation on the 22 pools, Holm
+    p < 0.001, except Gemma-9B last − all others p = 0.012).
+  - **Append:** significant from 3 → 4 onward in all models; 1 → 2 is not significant (and 2 → 3 not for Llama).
+    Rise-then-plateau is significant only for Gemma-2B. Llama keeps rising and Gemma-9B is flat.
+  - **New append finding:** the rule pushed out of last place does not rise; for Gemma-9B it gets safer.
+  - **Companion:** 13 target × companion pairs are significant and same-signed in all 3 models (exploratory).
+  - **Task:** significant for every type by the bootstrap test. Letter frequency is decided by the exact rule, not
+    the task.
+- **Caveat:** the C/D significance uses the bootstrap test of the noise-corrected squared effect, which is less strict
+  than a permutation test. A strict permutation test needs the raw TEST data on the Mac.
+
+### 15:15: Which position contrast best consolidates the finding? (discussion only, no files changed)
+- **Asked:** of ends − middle, last − all others and last − second-to-last, which is the most substantive and
+  consolidating effect, and which should guide the probe-vs-baseline sub-analysis? Nicky's own view: last −
+  second-to-last is significant but not the true finding.
+- **My answer:**
+  - Agreed on last − second-to-last. It is inflated by a dip just before the last slot. At k = 10, Gemma-9B's slot 9
+    sits at −2.4 pts against +0.8 for slot 10 (`pos2_slot_deviation.csv`).
+  - Last − all others is diluted by the first slot, which is high for Llama and Gemma-9B. That is why Gemma-9B is weak
+    (7/9 k significant, 16/22 pools).
+  - Of the three, ends − middle is the best (8/8 k significant in every model). But it mixes a shared part (the last
+    slot) with a model-specific part (the first slot: Gemma-2B −0.77, Gemma-9B +1.94, Llama +1.08).
+  - Recommended headline: **last − middle**. It is the one end effect that is positive at every k in all 3 models
+    (24/24 intervals above 0; mean +1.71 / +2.07 / +1.30). The first slot should be reported as model-specific.
+  - For probes: baselines already include position in S, so a uniform 1–2 pt end effect is learnable without
+    internals. The probe test should target last-vs-middle shifts by rule type (large and sign-flipping across
+    models: quotation, title, no comma), as an Evaluation 2 subset.
+  - Process: the contrast is being chosen after seeing TEST. Confirm the choice on TRAIN observed effects and log it
+    as exploratory in `CHANGES.md` before scoring probes on it.
+
+### 15:17: Can we prove last > middle is significant?
+- **Answer:** yes, three ways.
+  1. **Every k, every model (from saved tables):** all 24 per-k 95% intervals are above 0. For the joint claim "last >
+     middle at every k in every model", requiring each test to pass at 5% is a valid test on its own (an
+     intersection–union test); no multiplicity correction is needed.
+  2. **Holm across all 24 per-k tests** (p approximated from each interval): largest adjusted p = 0.021 (Gemma-9B,
+     k = 8 and 10). Every other cell is ≤ 0.002, most < 0.001. Saved to
+     `pilots/results_page_v2/tables/A_last_mid_by_k_holm.csv`.
+  3. **Pooled over k, the same test as the other three contrasts** (sign-flip on the 22 pool values, 100,000 flips,
+     Holm across models): needs the Mac. Script: `pilots/results_page_v2/sig_last_mid.py`. Run with
+     `MIFE_K10_SPLIT=train`, then `=test`. The TRAIN run confirms the contrast wasn't chosen because of TEST.
+
+### 15:19: Use the most powerful explainable test
+- **Nicky:** use whichever method is the most statistically powerful, as long as it is explainable.
+- **Decision:** the headline test for last > middle is #3, the pooled sign-flip permutation test on the 22 pool-level
+  values (one test per model, Holm across the 3 models). It is the same test used for the other position contrasts,
+  makes no distributional assumption, and pooling over k makes it the most powerful of the three. #1 and #2 (per-k
+  intervals, Holm across 24) go in as supporting evidence. Pending: Nicky runs `sig_last_mid.py` on the Mac (TRAIN,
+  then TEST) after the script is pushed.

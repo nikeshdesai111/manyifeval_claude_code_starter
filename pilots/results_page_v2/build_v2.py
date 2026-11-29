@@ -1,0 +1,503 @@
+"""Results page v2 (Nicky's 2026-11-29 15:00 ET notes): trims and extends cards A-D of the K10 observed-effects page.
+
+Inputs: results/k10_paper/test/tables/*.csv (saved TEST tables, read-only) and the exported live page
+artifacts_export/results_page/index.html (everything outside cards A-D is kept verbatim).
+Outputs (this folder): figures/*.png, tables/*.csv (derived, exploratory), page/index.html + page/figures/.
+Exploratory additions (not in the frozen TEST prespec): companion-pair BH-FDR list, task distribution summary,
+append former-last split. Significance for companion/task per-type RMS uses the saved pool-bootstrap interval of the
+noise-corrected squared effect (lower bound > 0); no permutation test was saved for those two factors.
+Run: MIFE_K10_GENS=llama,gemma2b,gemma9b PYTHONPATH=src python3 pilots/results_page_v2/build_v2.py
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+from pathlib import Path
+
+os.environ.setdefault("MIFE_K10_GENS", "llama,gemma2b,gemma9b")
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from scipy.stats import norm  # noqa: E402
+
+from mife.k10paper.ev import build_html as B  # noqa: E402
+from mife.k10paper.ev.common import GEN_LABEL, short_type  # noqa: E402
+from mife.k10paper.ev.figures import BASE, COL, GRID, INK2, MUTED  # noqa: E402
+from mife.k10paper.ev.matches import FIXED_TYPES  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+T = ROOT / "results/k10_paper/test/tables"
+OLDFIG = ROOT / "results/k10_paper/test/figures"
+SRC_PAGE = ROOT / "artifacts_export/results_page/index.html"
+HERE = Path(__file__).resolve().parent
+FIG, TAB, PAGE = HERE / "figures", HERE / "tables", HERE / "page"
+G = ("llama", "gemma2b", "gemma9b")
+GS = B.GS
+for d in (FIG, TAB, PAGE / "figures"):
+    d.mkdir(parents=True, exist_ok=True)
+
+
+def rd(n):
+    return pd.read_csv(T / f"{n}.csv")
+
+
+def types_of(df):
+    ts = sorted(df.type_id.unique())
+    return [t for t in ts if t in FIXED_TYPES] + [t for t in ts if t not in FIXED_TYPES]
+
+
+def save(fig, name):
+    fig.savefig(FIG / f"{name}.png", dpi=170, bbox_inches="tight")
+    plt.close(fig)
+
+
+def pstr(p):
+    return "p &lt; 0.001" if p < 0.001 else f"p = {p:.3f}"
+
+
+# ---------------------------------------------------------------- shared: per-type sensitivity dot plot
+def sens_plot(ax, rms, sigcol, title, xlabel):
+    types = types_of(rms)
+    y = np.arange(len(types))
+    for i, g in enumerate(G):
+        s = rms[rms.generator == g].set_index("type_id").reindex(types)
+        sig = s[sigcol].astype(bool).values
+        off = (i - 1) * 0.26
+        ax.errorbar(s.rms_pp, y + off, xerr=[s.rms_pp - s.rms_lo, s.rms_hi - s.rms_pp], fmt="none", ecolor=COL[g], elinewidth=1.3)
+        ax.scatter(s.rms_pp[sig], (y + off)[sig], s=30, color=COL[g], zorder=3, label=GEN_LABEL[g])
+        ax.scatter(s.rms_pp[~sig], (y + off)[~sig], s=30, facecolor="white", edgecolor=COL[g], zorder=3)
+    ax.set_yticks(y, [short_type(t) for t in types])
+    ax.invert_yaxis()
+    ax.axhline(sum(t in FIXED_TYPES for t in types) - 0.5, color="#0b0b0b", lw=1.2)
+    ax.set_xlim(left=0)
+    ax.grid(axis="x", color=GRID, lw=0.6)
+    ax.set_xlabel(xlabel)
+    ax.set_title(title, loc="left", fontsize=10)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+
+
+# ---------------------------------------------------------------- A: position
+def position():
+    rms = rd("eval2_position_rms_by_type").merge(rd("pos2_perm_test")[["generator", "type_id", "q_bh"]], on=["generator", "type_id"])
+    rms["sig"] = rms.q_bh < 0.05
+    fig, ax = plt.subplots(figsize=(8, 6.6), constrained_layout=True)
+    sens_plot(ax, rms, "sig", "Position sensitivity by rule type (filled: permutation test BH q < 0.05; open: not)",
+              "noise-adjusted RMS change over all slot pairs (pts)")
+    ax.legend(loc="lower right", fontsize=8)
+    save(fig, "A_position_sensitivity_sig")
+    shutil.copy(OLDFIG / "pos2_ends.png", FIG / "A_pos2_ends.png")
+
+    K2, SP, PT = rd("pos2_ends_by_k"), rd("sig_position_pooled"), rd("pos2_perm_test")
+    lab = {"ends_mid": "ends − middle (k = 3–10)", "last_others": "last − mean of all other slots (k = 2–10)",
+           "last_prev": "last − second-to-last (k = 2–10)"}
+    rows = []
+    for cn in lab:
+        row = [lab[cn]]
+        for g in G:
+            x = SP[(SP.generator == g) & (SP.contrast == cn)].iloc[0]
+            row.append(B.ci(x.pp, x.lo, x.hi, d=2) + f' <span class="iv">{pstr(x.p_holm)}; {int(x.pools_positive)}/{int(x.pools)} pools &gt; 0</span>')
+        rows.append(row)
+    pooled = B.table(["Contrast, averaged over k"] + [GS[g] for g in G], rows)
+    # how many k have an interval excluding zero (pointwise), per contrast
+    cnt = []
+    for cn in lab:
+        row = [lab[cn].split(" (")[0]]
+        for g in G:
+            s = K2[(K2.generator == g) & (K2.contrast == cn)]
+            row.append(f"{int((s.lo > 0).sum())} of {len(s)}")
+        cnt.append(row)
+    cnttab = B.table(["k values with interval above 0"] + [GS[g] for g in G], cnt)
+    CN = [("ends_mid", "ends − middle"), ("last_others", "last − all others"), ("last_prev", "last − second-to-last")]
+    per = ""
+    for g in G:
+        pr = []
+        for k in range(2, 11):
+            row = [k]
+            for cn, _ in CN:
+                x = K2[(K2.generator == g) & (K2.contrast == cn) & (K2.k == k)]
+                row.append(B.ci(x.pp.iloc[0], x.lo.iloc[0], x.hi.iloc[0]) if len(x) else "–")
+            pr.append(row)
+        per += f"<h4>{B.GL[g]}</h4>" + B.table(["k"] + [l + " (pts)" for _, l in CN], pr)
+    prms = rd("eval2_position_rms_by_type")
+    perm = []
+    for t in types_of(PT):
+        row = [f"<code>{B.short(t)}</code>"]
+        for g in G:
+            x = PT[(PT.generator == g) & (PT.type_id == t)].iloc[0]
+            rr = prms[(prms.generator == g) & (prms.type_id == t)].iloc[0]
+            row.append(f'<span class="{"sig" if x.q_bh < 0.05 else "ns"}">{rr.rms_pp:.1f}</span> <span class="iv">p={x.p_perm:.3f}, q={x.q_bh:.3f}</span>')
+        perm.append(row)
+    permtab = B.table(["Rule type"] + [f"{GS[g]}: RMS (pts), perm. p, BH q" for g in G], perm)
+    nsig = {g: int((PT[PT.generator == g].q_bh < 0.05).sum()) for g in G}
+    ns_types = {g: [B.short(t) for t in PT[(PT.generator == g) & (PT.q_bh >= 0.05)].type_id] for g in G}
+
+    def v(cn, g, c="pp"):
+        return SP[(SP.generator == g) & (SP.contrast == cn)][c].iloc[0]
+    say = ('<div class="say"><b>Answer: yes, all three end effects are real in every model.</b> Averaged over k, each contrast is '
+           'positive and significant in all three models: ends − middle ' + " / ".join(f"{v('ends_mid', g):+.2f}" for g in G)
+           + ' pts, last − all others ' + " / ".join(f"{v('last_others', g):+.2f}" for g in G)
+           + ' pts, last − second-to-last ' + " / ".join(f"{v('last_prev', g):+.2f}" for g in G)
+           + ' pts (Llama / Gemma-2B / Gemma-9B). Every Holm-adjusted p is below 0.001 except Gemma-9B last − all others '
+           f"(p = {v('last_others', 'gemma9b', 'p_holm'):.3f}). <b>Size:</b> these shared end effects are 1–3 pts; "
+           'the rule-specific position effects behind them are much larger (RMS 5–30 pts for most types), and their direction '
+           'can differ between models (see the per-type sensitivity).</div>')
+    how = ('<div class="say"><b>How we know it is not noise.</b> Two independent checks, both at the level of the 22 test pools '
+           '(the unit that was held out, so prompts from the same pool are never treated as independent). (1) A sign-flip '
+           'permutation test: under "no end effect" each pool\'s average contrast is equally likely to be positive or negative, '
+           'so we flip the signs of the 22 pool values at random 100,000 times and ask how often the mean is as large as observed. '
+           'This makes no distributional assumption. p-values are Holm-adjusted across the 9 tests (3 contrasts × 3 models). '
+           '(2) A 95% interval from resampling the 22 pools (10,000 draws). The pool counts show the effect is not driven by a '
+           'few pools: for example, ends − middle is positive in every one of the 22 pools for Llama and Gemma-9B.</div>')
+    body = (say
+            + B.fig("A_pos2_ends", "A: ends − middle by k for each model. B–D: which end, per model (first − middle dashed, last − middle solid). 95% pool-bootstrap intervals.").replace("figures/A_pos2_ends", "figures/A_pos2_ends")
+            + "<h3>Is the end effect significant? Pooled over k</h3>" + how + pooled + cnttab
+            + "<h3>By k, per model</h3><p class=\"note\">Pointwise 95% pool-bootstrap intervals; coloured = interval excludes zero. "
+              "Middle = slots 2 to k−1 (k ≥ 3). All others = every slot except the last, averaged. Second-to-last = slot k−1.</p>"
+            + per
+            + "<h3>Which rule types does position move?</h3>"
+            + B.fig("A_position_sensitivity_sig", "Position sensitivity by rule type: noise-adjusted RMS change over all slot pairs (95% interval). Filled: a real position effect (permutation test, Benjamini–Hochberg q &lt; 0.05); open: not significant.")
+            + f'<p class="note">Permutation test per rule type and model: slot labels are shuffled among each context\'s prompts 1,000 times and the between-slot variance recomputed; q = Benjamini–Hochberg across all {len(PT)} tests. '
+              f'Significant: {", ".join(f"{GS[g]} {nsig[g]} of 15" for g in G)}. Not significant: '
+              + "; ".join(f"{GS[g]}: {', '.join(ns_types[g])}" for g in G) + ".</p>"
+            + permtab)
+    return B.factor("A", "Position: move the target rule, keep everything else",
+                    "Task, k, the exact target rule, the exact set of companion rules.",
+                    "Only the order. Risk at slot j averages the orders that put the target in slot j, so where the other rules sit is balanced.",
+                    "337,260 contexts (task × subset × target), k = 2–10; 4,561,920 slot-pair contrasts.",
+                    "Ends vs middle, last vs all others, last vs second-to-last (pooled tests and by k); which rule types are position-sensitive (permutation test).",
+                    body)
+
+
+# ---------------------------------------------------------------- B: append
+def append():
+    ap, AS, sl = rd("eval2_append_by_transition"), rd("sig_append_shape"), rd("eval2_append_by_slot")
+    trs = [f"{k}->{k + 1}" for k in range(1, 9)]
+    rows = []
+    for tr in trs:
+        row = [tr.replace("->", " → ")]
+        for g in G:
+            x = ap[(ap.generator == g) & (ap.transition == tr)].iloc[0]
+            sig = x.lo > 0 or x.hi < 0
+            row.append(B.ci(x.effect_pp, x.lo, x.hi) + (" ✓" if sig else ' <span class="iv">n.s.</span>'))
+        row.append(f"{int(ap[(ap.generator == 'llama') & (ap.transition == tr)].n_prompt_pairs.iloc[0]):,}")
+        rows.append(row)
+    atab = B.table(["Transition"] + [f"{GS[g]}: Δ risk of rules already there (pts)" for g in G] + ["Prompt pairs"], rows)
+    sigtr = {g: [t for t in trs if ap[(ap.generator == g) & (ap.transition == t)].lo.iloc[0] > 0] for g in G}
+    ns = {g: [t.replace("->", "→") for t in trs if t not in sigtr[g]] for g in G}
+    qlab = {"early_slope_1to5": "early slope, 1→2 … 4→5", "late_slope_4to9": "late slope, 4→5 … 8→9",
+            "early_minus_late": "early − late (levelling off)"}
+    srows = []
+    for qn in qlab:
+        row = [qlab[qn]]
+        for g in G:
+            x = AS[(AS.generator == g) & (AS.quantity == qn)].iloc[0]
+            row.append(B.ci(x.pp_per_step, x.lo, x.hi, d=2) + f' <span class="iv">{pstr(x.p_boot)}</span>')
+        srows.append(row)
+    stab = B.table(["Change in the append effect per step (pts)"] + [GS[g] for g in G], srows)
+    shutil.copy(OLDFIG / "e2_append_figure.png", FIG / "B_append_by_transition.png")
+
+    # former-last split: in k -> k+1 the retained rule at slot k was last and is now second-to-last
+    sl["k"] = sl.transition.str.split("->").str[0].astype(int)
+    sl["former_last"] = sl.slot == sl.k
+    sl.to_csv(TAB / "B_append_by_slot_with_former_last.csv", index=False)
+    summ = []
+    for g in G:
+        for tr in trs[1:]:
+            s = sl[(sl.generator == g) & (sl.transition == tr)]
+            fl, ot = s[s.former_last].iloc[0], s[~s.former_last]
+            summ.append(dict(generator=g, transition=tr, former_last_pp=fl.effect_pp, former_last_lo=fl.lo, former_last_hi=fl.hi,
+                             other_slots_mean_pp=ot.effect_pp.mean(), other_slots_min_pp=ot.effect_pp.min(),
+                             other_slots_max_pp=ot.effect_pp.max(), other_slots_sig_pos=int((ot.lo > 0).sum()), other_slots_n=len(ot)))
+    S = pd.DataFrame(summ)
+    S.to_csv(TAB / "B_append_former_last_summary.csv", index=False)
+    fig, axs = plt.subplots(1, 3, figsize=(13, 3.8), sharey=True, constrained_layout=True)
+    for ax, g in zip(axs, G):
+        s = sl[sl.generator == g]
+        x = {t: i for i, t in enumerate(trs)}
+        o = s[~s.former_last]
+        ax.scatter([x[t] - 0.12 for t in o.transition], o.effect_pp, s=14, color=COL[g], alpha=0.35, label="each earlier rule (by slot)")
+        f = s[s.former_last].sort_values("k")
+        xs = [x[t] + 0.12 for t in f.transition]
+        ax.errorbar(xs, f.effect_pp, yerr=[f.effect_pp - f.lo, f.hi - f.effect_pp], fmt="o", color="#c2410c", ms=5, lw=1.5,
+                    label="the rule that was last (now second-to-last)")
+        ax.axhline(0, color=BASE, lw=1)
+        ax.set_xticks(range(len(trs)), [t.replace("->", "→") for t in trs])
+        ax.set_title(GEN_LABEL[g], loc="left", fontsize=10)
+        ax.grid(axis="y", color=GRID, lw=0.6)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+    axs[0].set_ylabel("Δ violation risk (pts)")
+    axs[0].legend(fontsize=7.5, loc="upper left")
+    save(fig, "B_append_former_last")
+    fl_mean = {g: S[S.generator == g].former_last_pp.mean() for g in G}
+    fl_sig = {g: int((S[S.generator == g].former_last_lo > 0).sum()) for g in G}
+    fl_neg = {g: int((S[S.generator == g].former_last_hi < 0).sum()) for g in G}
+    ot_mean = {g: S[S.generator == g].other_slots_mean_pp.mean() for g in G}
+
+    def q(g, n, c):
+        return AS[(AS.generator == g) & (AS.quantity == n)][c].iloc[0]
+    say1 = ('<div class="say"><b>Is each step significant?</b> Adding one rule raises the violation risk of the rules already '
+            'in the prompt at ' + "; ".join(f"{len(sigtr[g])} of 8 steps for {GS[g]}" + (f" (not significant: {', '.join(ns[g])})" if ns[g] else "") for g in G)
+            + '. From 3 → 4 onward every step is significant in all three models; only the first one or two steps are unclear, '
+              'and those are also the steps with the fewest prompt pairs (5,940 at 1 → 2).</div>')
+    say2 = ('<div class="say"><b>Rise, then level off? It depends on the model, and only Gemma-2B shows it significantly.</b> '
+            f"Gemma-2B: the per-step effect grows early (+{q('gemma2b', 'early_slope_1to5', 'pp_per_step'):.2f} pts per step, {pstr(q('gemma2b', 'early_slope_1to5', 'p_boot'))}), "
+            f"is flat late ({q('gemma2b', 'late_slope_4to9', 'pp_per_step'):+.2f}), and the difference is significant ({pstr(q('gemma2b', 'early_minus_late', 'p_boot'))}). "
+            f"Llama: still rising late (+{q('llama', 'late_slope_4to9', 'pp_per_step'):.2f}, {pstr(q('llama', 'late_slope_4to9', 'p_boot'))}), so no plateau. "
+            f"Gemma-9B: flat throughout (about +1.3 pts per added rule at every step from 2 → 3; neither slope is significant). "
+            'Note what this means for the failure curve: a constant per-step effect means risk rises in a straight line with k, '
+            'and a growing one means it accelerates. So "levelling off" here is levelling off of the <i>increment</i>, not of the '
+            'violation rate itself, which keeps rising to k = 10 in all three models.</div>')
+    say3 = ('<div class="say"><b>Extra finding: the new rule hurts every earlier rule except the one it pushes out of last place.</b> '
+            'When a rule is appended, the rule that used to be last becomes second-to-last. Its risk does not rise (mean '
+            + " / ".join(f"{fl_mean[g]:+.1f}" for g in G) + ' pts over 2 → 3 … 8 → 9; interval above zero at '
+            + " / ".join(f"{fl_sig[g]}" for g in G) + ' of 7 steps and below zero at '
+            + " / ".join(f"{fl_neg[g]}" for g in G) + ' of 7: for Gemma-9B it gets significantly safer from 5 → 6 on), while the other earlier rules rise by '
+            + " / ".join(f"{ot_mean[g]:+.1f}" for g in G) + ' pts on average (Llama / Gemma-2B / Gemma-9B). This fits card A: '
+            'that rule loses the extra risk of the last slot at the same time as it gains the load of one more rule, and the two '
+            'roughly cancel. Exploratory (not in the TEST pre-specification).</div>')
+    body = (say1 + B.fig("B_append_by_transition", "Mean change in the violation risk of the rules already in the prompt when one rule is appended, by step. Filled: 95% pool-bootstrap interval excludes zero; open: not significant.")
+            + atab + "<h3>Does the effect rise early and then level off?</h3>"
+            + '<p class="note">Slope of the append effect across steps (points per step), fitted separately to the early steps (1→2 to 4→5) and the late ones (4→5 to 8→9); intervals and two-sided p-values from the 22-pool bootstrap. Rise-then-plateau = positive early slope, flat late slope and a positive early − late difference.</p>'
+            + stab + say2
+            + "<h3>Which earlier rules pay for the new one?</h3>" + say3
+            + B.fig("B_append_former_last", "Change in each earlier rule's violation risk when one rule is appended, split by slot. Orange: the rule that was last before the append (95% interval). Faint dots: every other earlier slot."))
+    return B.factor("B", "Append: add one more rule at the end",
+                    "Task and the exact ordered prefix of k rules; the new rule itself is excluded from the score.",
+                    "One rule appended (k → k+1).",
+                    "625,680 strict prefix pairs; 2,750,880 retained-rule contrasts.",
+                    "Change in the risk of the rules already there: per step (with significance), shape over k, and by slot.",
+                    body)
+
+
+# ---------------------------------------------------------------- C: companion
+def companion():
+    rms = rd("eval2_companion_rms_by_type")
+    rms["sig"] = rms.corrected_sq_lo > 0
+    fig, ax = plt.subplots(figsize=(8, 6.6), constrained_layout=True)
+    sens_plot(ax, rms, "sig", "Companion sensitivity by rule type (filled: significant; open: not)",
+              "noise-adjusted RMS change when one companion is swapped (pts)")
+    ax.legend(loc="lower right", fontsize=8)
+    save(fig, "C_companion_sensitivity_sig")
+    nsig = {g: int(rms[rms.generator == g].sig.sum()) for g in G}
+
+    m = rd("eval2_companion_signed_matrix").copy()
+    se = (m.hi - m.lo) / (2 * 1.959964)
+    m["p_approx"] = 2 * norm.sf(np.abs(m.effect_pp / se))
+    m["eligible"] = m.n_pools >= 5
+    m["q_bh"] = np.nan
+    for g in G:
+        idx = m.index[(m.generator == g) & m.eligible]
+        p = m.loc[idx, "p_approx"].values
+        o = np.argsort(p)
+        qv = np.empty_like(p)
+        qv[o] = np.minimum.accumulate((p[o] * len(p) / np.arange(1, len(p) + 1))[::-1])[::-1]
+        m.loc[idx, "q_bh"] = np.minimum(qv, 1)
+    m.to_csv(TAB / "C_companion_pairs_fdr.csv", index=False)
+    w = m.pivot_table(index=["target_type", "companion_type"], columns="generator", values=["effect_pp", "lo", "hi", "q_bh", "n_pools"])
+    rows, keep = [], []
+    for (tt, ct), r in w.iterrows():
+        qs = [r[("q_bh", g)] for g in G]
+        es = [r[("effect_pp", g)] for g in G]
+        if all(pd.notna(q) and q < 0.05 for q in qs) and (all(e > 0 for e in es) or all(e < 0 for e in es)):
+            keep.append(dict(target_type=tt, companion_type=ct, direction="raises" if es[0] > 0 else "lowers",
+                             **{f"{g}_pp": r[("effect_pp", g)] for g in G}, **{f"{g}_lo": r[("lo", g)] for g in G},
+                             **{f"{g}_hi": r[("hi", g)] for g in G}, **{f"{g}_q": r[("q_bh", g)] for g in G},
+                             min_pools=int(min(r[("n_pools", g)] for g in G))))
+    K = pd.DataFrame(keep)
+    K["mean_abs"] = K[[f"{g}_pp" for g in G]].abs().mean(axis=1)
+    K = K.sort_values(["direction", "mean_abs"], ascending=[False, False])
+    K.to_csv(TAB / "C_companion_pairs_agree_all3.csv", index=False)
+    n_elig = int(m[m.generator == "llama"].eligible.sum())
+    n_sig = {g: int((m[(m.generator == g)].q_bh < 0.05).sum()) for g in G}
+    for _, x in K.iterrows():
+        rows.append([f"<code>{B.short(x.target_type)}</code>", f"<code>{B.short(x.companion_type)}</code>",
+                     x.direction] + [B.ci(x[f"{g}_pp"], x[f"{g}_lo"], x[f"{g}_hi"]) for g in G])
+    ptab = B.table(["Target rule", "Companion present", "Effect"] + [f"{GS[g]} (pts)" for g in G], rows)
+    n_up, n_dn = int((K.direction == "raises").sum()), int((K.direction == "lowers").sum())
+    co = rd("eval2_companion_rms_k_order")
+    crows = []
+    for k in [str(k) for k in range(2, 9)] + ["macro"]:
+        row = [k if k != "macro" else "all k"]
+        for g in G:
+            for ro in ("earlier", "later"):
+                x = co[(co.generator == g) & (co.k.astype(str) == k) & (co.relative_order == ro)]
+                row.append(B.ci(x.rms_pp.iloc[0], x.lo.iloc[0], x.hi.iloc[0], signed=False) if len(x) else "–")
+        crows.append(row)
+    ctab = B.table(["k"] + [f"{GS[g]}: swap {o}" for g in G for o in ("earlier", "later")], crows)
+    shutil.copy(OLDFIG / "e2_companion_figure.png", FIG / "C_companion_matrices.png")
+    say = ('<div class="say"><b>Which neighbouring rules are present changes a rule\'s risk, for every rule type, in all three models.</b> '
+           'Swapping a single companion moves the target\'s violation risk by a noise-adjusted RMS of about '
+           + " / ".join(f"{rms[rms.generator == g].rms_pp.median():.0f}" for g in G)
+           + ' pts (median over types, Llama / Gemma-2B / Gemma-9B). The effect is significant for '
+           + ", ".join(f"{nsig[g]} of 15 types ({GS[g]})" for g in G) + '. It is about the same whether the swapped rule sits '
+           'before or after the target, and at every k (table below).</div>')
+    signote = ('<p class="note">Significance per type: the 95% pool-bootstrap interval of the noise-corrected squared effect '
+               '(observed squared change minus its binomial sampling floor) lies above zero. This is a different test from the '
+               'position card\'s permutation test, and a less strict one: applied to position it agreed with the permutation test for '
+               '38 of 45 type × model cells and called the other 7 significant where the permutation test did not. Companion effects '
+               'are large (most RMS values 10–35 pts against noise floors of a few pts), so the conclusion is unlikely to change, '
+               'but a permutation test for companions can be run on the Mac for a strict match.</p>')
+    pairsay = (f'<div class="say"><b>Specific pairs that agree across all three models.</b> Of the {n_elig} target × companion pairs '
+               f'with data in at least 5 test pools, {n_sig["llama"]} / {n_sig["gemma2b"]} / {n_sig["gemma9b"]} are significant '
+               f'within each model (Benjamini–Hochberg q &lt; 0.05). <b>{len(K)} pairs are significant in all three models with the same '
+               f'sign</b>: {n_up} where the companion raises the target\'s risk and {n_dn} where it lowers it. These are the companion '
+               'effects that look like general properties of the rules rather than of one model. Exploratory (not in the TEST '
+               'pre-specification); p-values are approximated from each pair\'s bootstrap interval (normal approximation).</div>')
+    body = (say + B.fig("C_companion_sensitivity_sig", "Companion sensitivity by rule type: noise-adjusted RMS change when exactly one companion is replaced (95% interval). Filled: significant; open: not significant (see note).")
+            + signote + "<h3>Which companion pairs matter in every model?</h3>" + pairsay + ptab
+            + '<p class="note">Effect = the target\'s violation risk when the named companion is present minus its risk with the other eligible companions in the same slot, same task, k and other slots. Positive = the companion makes the target more likely to break. Sorted by average size within each direction.</p>'
+            + "<details><summary>Appendix: RMS by k and side, and the full target × companion matrices</summary>"
+            + ctab + B.fig("C_companion_matrices", "A: noise-adjusted RMS change by target type. B: signed target × companion effects for each model (named companion minus the other eligible companions, pts).")
+            + "</details>")
+    return B.factor("C", "Companion: swap one neighbouring rule",
+                    "Task, k, the target rule and its slot, every other slot.",
+                    "Exactly one companion rule (earlier or later than the target) is replaced by another.",
+                    "11,857,560 retained-target contrasts at k = 2–8.",
+                    "Which rule types are companion-sensitive (with significance); the target × companion pairs significant and same-signed in all three models.",
+                    body)
+
+
+# ---------------------------------------------------------------- D: task
+
+def _spread_sentence(D):
+    def sp(t):
+        return " / ".join(f"{D[(D.generator == g) & (D.type_id == t)].median_task_spread.iloc[0]:.0f}" for g in G)
+    w = D.groupby("type_id").median_task_spread.mean().sort_values()
+    big = list(w.index[-2:][::-1])
+    return ("<b>Two kinds of spread.</b> Some types are spread out because the task matters: "
+            + "; ".join(f"<code>{B.short(t)}</code> task spread {sp(t)} pts" for t in big)
+            + " (Llama / Gemma-2B / Gemma-9B). Others are spread out because the exact rule matters: <code>letter frequency</code> "
+            f"runs from 0% to 100% within each model, yet its task spread is only {sp('keywords:letter_frequency')} pts, so each "
+            "exact letter-frequency rule is broken almost always or almost never whatever the task (its parameters decide). "
+            f"<code>forbidden words</code> is near 0% with almost no task spread ({sp('keywords:forbidden_words')} pts).")
+
+
+def task():
+    rms = rd("eval2_task_rms_by_type")
+    rms["sig"] = rms.corrected_sq_lo > 0
+    tf = rd("eval2_task_family")
+    fams = sorted(tf.family.unique())
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6.4), gridspec_kw=dict(width_ratios=[1.35, 1]), constrained_layout=True)
+    sens_plot(a1, rms, "sig", "A. Task sensitivity by rule type (filled: significant; open: not)",
+              "noise-adjusted RMS change, same exact rules, another task (pts)")
+    y = np.arange(len(fams))
+    for i, g in enumerate(G):
+        s = tf[tf.generator == g].set_index("family").reindex(fams)
+        sig = ((s.lo > 0) | (s.hi < 0)).values
+        off = (i - 1) * 0.22
+        a2.errorbar(s.effect_pp, y + off, xerr=[s.effect_pp - s.lo, s.hi - s.effect_pp], fmt="none", ecolor=COL[g], elinewidth=1.3)
+        a2.scatter(s.effect_pp[sig], (y + off)[sig], s=30, color=COL[g], zorder=3, label=GEN_LABEL[g])
+        a2.scatter(s.effect_pp[~sig], (y + off)[~sig], s=30, facecolor="white", edgecolor=COL[g], zorder=3)
+    for j, fam in enumerate(fams):
+        a2.text(1.01, j, f"{int(tf[tf.family == fam].n_pools.iloc[0])} pools", transform=a2.get_yaxis_transform(), fontsize=8, color=MUTED, va="center")
+    a2.axvline(0, color=BASE, lw=1)
+    a2.set_yticks(y, [f.title() for f in fams])
+    a2.invert_yaxis()
+    a2.grid(axis="x", color=GRID, lw=0.6)
+    a2.set_xlabel("family task − mean of the other two matched tasks (pts)")
+    a2.set_title("B. Task family (filled: interval excludes 0)", loc="left", fontsize=10)
+    for sp in ("top", "right"):
+        a2.spines[sp].set_visible(False)
+    a1.legend(loc="lower right", fontsize=8)
+    save(fig, "D_task_sensitivity_family")
+    nsig = {g: int(rms[rms.generator == g].sig.sum()) for g in G}
+
+    tr = rd("task_rule_rates")
+    tr["pct"] = tr.rate  # already in percent (task_strip.py)
+    rows = []
+    for (g, t), s in tr.groupby(["generator", "type_id"]):
+        spread = s.groupby("rule_id").pct.agg(lambda v: v.max() - v.min())
+        rows.append(dict(generator=g, type_id=t, n_rule_task=len(s), n_pools=s.group_id.nunique(), median=s.pct.median(),
+                         p10=s.pct.quantile(.1), q1=s.pct.quantile(.25), q3=s.pct.quantile(.75), p90=s.pct.quantile(.9),
+                         min=s.pct.min(), max=s.pct.max(), median_task_spread=spread.median()))
+    D = pd.DataFrame(rows)
+    D.to_csv(TAB / "D_task_distribution_by_type.csv", index=False)
+    types = types_of(tr)
+    fig, axs = plt.subplots(1, 3, figsize=(14, 6.6), sharey=True, constrained_layout=True)
+    rng = np.random.default_rng(0)
+    for ax, g in zip(axs, G):
+        s = tr[tr.generator == g]
+        for j, t in enumerate(types):
+            d = s[s.type_id == t].pct.values
+            q1, med, q3 = np.percentile(d, [25, 50, 75])
+            ax.add_patch(plt.Rectangle((q1, j - 0.3), q3 - q1, 0.6, facecolor=COL[g], alpha=0.18, edgecolor=COL[g], lw=1))
+            ax.plot([d.min(), q1], [j, j], color=COL[g], lw=1)
+            ax.plot([q3, d.max()], [j, j], color=COL[g], lw=1)
+            ax.plot([med, med], [j - 0.3, j + 0.3], color=INK2, lw=1.8)
+            ax.scatter(d, j + rng.uniform(-0.22, 0.22, len(d)), s=8, color=COL[g], alpha=0.55, lw=0, zorder=3)
+        ax.set_yticks(range(len(types)), [short_type(t) for t in types])
+        ax.axhline(sum(t in FIXED_TYPES for t in types) - 0.5, color="#0b0b0b", lw=1.2)
+        ax.set_xlim(-2, 102)
+        ax.grid(axis="x", color=GRID, lw=0.6)
+        ax.set_title(GEN_LABEL[g], loc="left", fontsize=10)
+        ax.set_xlabel("violation rate of one exact rule under one task (%)")
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+    axs[0].invert_yaxis()
+    save(fig, "D_task_distribution")
+    drows = []
+    for t in types:
+        row = [f"<code>{B.short(t)}</code>"]
+        for g in G:
+            x = D[(D.generator == g) & (D.type_id == t)].iloc[0]
+            row.append(f'{x["median"]:.0f}% <span class="iv">[{x.q1:.0f}–{x.q3:.0f}]; spread {x.median_task_spread:.0f}</span>')
+        drows.append(row)
+    dtab = B.table(["Rule type"] + [f"{GS[g]}: median [IQR]; task spread" for g in G], drows)
+    tf_sig = [f"{f.title()} ({', '.join(f'{GS[g]} {tf[(tf.generator == g) & (tf.family == f)].effect_pp.iloc[0]:+.1f}' for g in G if (tf[(tf.generator == g) & (tf.family == f)].lo.iloc[0] > 0) or (tf[(tf.generator == g) & (tf.family == f)].hi.iloc[0] < 0))})"
+              for f in fams if any((tf[(tf.generator == g) & (tf.family == f)].lo.iloc[0] > 0) or (tf[(tf.generator == g) & (tf.family == f)].hi.iloc[0] < 0) for g in G)]
+    say = ('<div class="say"><b>Task is the largest factor.</b> Attaching the same exact rules to a different task moves a rule\'s '
+           'violation risk by a noise-adjusted RMS of about ' + " / ".join(f"{rms[rms.generator == g].rms_pp.median():.0f}" for g in G)
+           + ' pts (median over types, Llama / Gemma-2B / Gemma-9B), and the effect is significant for '
+           + ", ".join(f"{nsig[g]} of 15 types ({GS[g]})" for g in G) + '. <b>Family explains little of it:</b> most family '
+           'averages are within a few pts of zero; the intervals that exclude zero are '
+           + "; ".join(tf_sig) + '. Family is confounded with the particular task texts (5–18 pools each), so read B as descriptive.</div>')
+    distsay = ('<div class="say"><b>What the risk of one rule looks like across tasks.</b> Each dot is one exact rule (same wording and '
+               'parameters) under one task, averaged over every test prompt that contains it. A wide spread inside a type means the '
+               'task, not the rule type, decides whether that rule breaks. "Task spread" in the table is the median, over exact rules, '
+               'of the gap between a rule\'s worst and best task in its pool. '
+               + _spread_sentence(D) + '</div>')
+    signote = ('<p class="note">Significance per type in A uses the same test as card C (pool-bootstrap interval of the '
+               'noise-corrected squared effect above zero), not a permutation test.</p>')
+    body = (say + B.fig("D_task_sensitivity_family", "A: noise-adjusted RMS change when the same exact rule configuration is attached to another task, by rule type (95% interval; filled = significant). B: family task minus the mean of the other two matched tasks (95% interval; filled = excludes 0).")
+            + signote + "<h3>Distribution of violation by rule type across tasks</h3>" + distsay
+            + B.fig("D_task_distribution", "Violation rate of each exact rule under each of its pool's tasks (one dot per rule × task; box = interquartile range, dark tick = median, line = full range).")
+            + dtab)
+    return B.factor("D", "Task: same rules, different task",
+                    "The exact ordered rule configuration.",
+                    "The task text (three tasks per pool, from three different families).",
+                    "4,526,940 exact-rule task-pair contrasts.",
+                    "Task sensitivity by rule type (with significance); family differences; the distribution of each rule type's violation rate across tasks.",
+                    body)
+
+
+def main():
+    page = SRC_PAGE.read_text()
+    new = {"pos": position(), "app": append(), "comp": companion(), "task": task()}
+    for sid, body in new.items():
+        pat = re.compile(rf'<section id="{sid}"><div class="wrap">.*?</div></div></section>', re.S)
+        page, n = pat.subn(lambda _m: f'<section id="{sid}"><div class="wrap">{body}</div></section>', page, count=1)
+        assert n == 1, sid
+    extra_css = ("h4{font-family:var(--display);font-size:15px;font-weight:600;margin:6px 0 0}"
+                 "details{background:var(--sunk);border-radius:10px;padding:10px 14px;display:grid;gap:12px}"
+                 "summary{cursor:pointer;font-weight:600;font-size:14px}")
+    page = page.replace("</style>", extra_css + "</style>", 1)
+    page = page.replace("Generators: Llama-3.1-8B-Instruct and Gemma-2-2B-it, 5 responses per prompt.",
+                        "Generators: Llama-3.1-8B-Instruct, Gemma-2-2B-it and Gemma-2-9B-it, 5 responses per prompt. Cards A–D revised 2026-11-29 (pilots/results_page_v2).")
+    (PAGE / "index.html").write_text(page)
+    for p in PAGE.joinpath("figures").glob("*.png"):
+        p.unlink()
+    used = set(re.findall(r'src="figures/([^"]+)"', page))
+    for name in used:
+        src = FIG / name if (FIG / name).exists() else OLDFIG / name
+        shutil.copy(src, PAGE / "figures" / name)
+    print("figures used:", sorted(used))
+
+
+if __name__ == "__main__":
+    main()
