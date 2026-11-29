@@ -569,9 +569,115 @@ def task():
                     body)
 
 
+# ---------------------------------------------------------------- predictors: Evaluation 1 and 2 (TEST)
+COMPS = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8"]
+CLAB = {"#1": "#1 B1 → H1", "#2": "#2 B2 → H2", "#3": "#3 B2 → A2", "#4": "#4 H2 → A2", "#5": "#5 B1 → B1+H",
+        "#6": "#6 B2 → B2+H", "#7": "#7 B2 → B2+A", "#8": "#8 B2+H → B2+H+A"}
+
+
+def predictors():
+    C, M = rd("eval1_contrasts"), rd("eval1_a1_metrics")
+    rows = []
+    for c in COMPS:
+        row = [f"<b>{CLAB[c]}</b>" if c in ("#1", "#2", "#3", "#4") else CLAB[c]]
+        for g in G:
+            x = C[(C.generator == g) & (C.comparison == c)].iloc[0]
+            row.append(B.ci(x.nll_reduction, x.nll_reduction_lo, x.nll_reduction_hi, d=3)
+                       + f'<br><span class="iv">AUROC {x.auroc_gain:+.3f} [{x.auroc_gain_lo:+.3f}, {x.auroc_gain_hi:+.3f}]; '
+                         f'{int(x.types_improved)}/15 types</span>')
+        rows.append(row)
+    e1 = B.table(["Comparison"] + [f"{GS[g]}: NLL reduction [95% CI]" for g in G], rows, "e1")
+    PL = [("REF_structure", "Structure only"), ("B1", "B1 = S+P (prompt embedding)"), ("B2", "B2 = S+P+R (+ rule embedding)"),
+          ("H1", "H1 = S+P+H (hidden state)"), ("H2", "H2 = S+P+R+H"), ("RCAP", "A2 = S+R+A (attention)"),
+          ("B2+H1+A1", "B2+H+A (everything)")]
+    mrows = []
+    for pr, lab in PL:
+        row = [lab]
+        for g in G:
+            x = M[(M.generator == g) & (M.predictor == pr)].iloc[0]
+            row.append(f"{x.nll:.3f} / {x.auroc:.3f}")
+        mrows.append(row)
+    mtab = B.table(["Predictor (test)"] + [f"{GS[g]}: NLL / AUROC" for g in G], mrows)
+    win = {g: [c for c in ("#1", "#2", "#3", "#5", "#6", "#7", "#8") if C[(C.generator == g) & (C.comparison == c)].nll_reduction_lo.iloc[0] > 0] for g in G}
+    c4 = {g: C[(C.generator == g) & (C.comparison == "#4")].iloc[0] for g in G}
+    best = {g: M[(M.generator == g) & (M.predictor == "B2+H1+A1")].iloc[0] for g in G}
+    b1 = {g: M[(M.generator == g) & (M.predictor == "B1")].iloc[0] for g in G}
+    say1 = ('<div class="say"><b>Yes: the model\'s own pre-generation state predicts which rules it will break, better than '
+            'strong text embeddings, in every model.</b> Hidden-state and attention probes beat the embedding baselines on every '
+            'comparison that adds model internals (#1–3 and #5–8: ' + "; ".join(f"{GS[g]} {len(win[g])} of 7 with the interval above 0" for g in G)
+            + '). Adding attention on top of the hidden state (#4) helps only a little: '
+            + "; ".join(f"{GS[g]} {c4[g].nll_reduction:+.3f} [{c4[g].nll_reduction_lo:+.3f}, {c4[g].nll_reduction_hi:+.3f}]" for g in G)
+            + '. The best predictor reaches AUROC ' + " / ".join(f"{best[g].auroc:.3f}" for g in G) + ' against '
+            + " / ".join(f"{b1[g].auroc:.3f}" for g in G) + ' for B1 (Llama / Gemma-2B / Gemma-9B).</div>')
+    note1 = ('<p class="note">NLL reduction per response-rule outcome (positive = the candidate is better), with paired 95% intervals '
+             'from resampling the 22 test pools (10,000 draws, seed 20261203), as in the frozen test pre-specification. Below each: '
+             'AUROC gain and the number of the 15 rule types on which the candidate has lower NLL. Bold rows are the primary '
+             'comparisons. Green = candidate significantly better; red = significantly worse. Predictors were selected on the 50 training groups and frozen before the test set was scored.</p>')
+
+    FAC = [("position", "Position"), ("append", "Append"), ("companion", "Companion"), ("task", "Task")]
+    SK = {f: rd(f"eval2_{f}_skill") for f, _ in FAC}
+    rows2 = []
+    for c in COMPS:
+        row = [f"<b>{CLAB[c]}</b>" if c in ("#1", "#2", "#3", "#4") else CLAB[c]]
+        for f, _ in FAC:
+            S = SK[f]
+            cell = []
+            for g in G:
+                x = S[(S.generator == g) & (S.stratum == "macro") & (S.quantity == f"dmse_{c}")].iloc[0]
+                cell.append(f'<span class="iv">{GS[g]}</span> ' + B.ci(1e3 * x.est, 1e3 * x["lo"], 1e3 * x["hi"]))
+            row.append("<br>".join(cell))
+        rows2.append(row)
+    e2 = B.table(["Comparison"] + [l + " (Δ-MSE ×10⁻³)" for _, l in FAC], rows2, "e2")
+
+    def allpos(c, f):
+        S = SK[f]
+        return all(S[(S.generator == g) & (S.stratum == "macro") & (S.quantity == f"dmse_{c}")]["lo"].iloc[0] > 0 for g in G)
+
+    def allneg(c, f):
+        S = SK[f]
+        return all(S[(S.generator == g) & (S.stratum == "macro") & (S.quantity == f"dmse_{c}")]["hi"].iloc[0] < 0 for g in G)
+    def c3txt():
+        better, worse = [], []
+        for f, l in FAC:
+            S = SK[f]
+            x = S[(S.stratum == "macro") & (S.quantity == "dmse_#3")].set_index("generator")
+            b = [GS[g] for g in G if x.loc[g, "lo"] > 0]
+            w = [GS[g] for g in G if x.loc[g, "hi"] < 0]
+            if b:
+                better.append(f"{l.lower()} ({', '.join(b)})")
+            if w:
+                worse.append(f"{l.lower()} ({', '.join(w)})")
+        return ("better on " + ("; ".join(better) or "nothing") + ", worse on " + ("; ".join(worse) or "nothing")
+                + ", no clear difference elsewhere")
+    h2 = [l for f, l in FAC if allpos("#2", f)]
+    a4 = [l for f, l in FAC if allneg("#4", f)]
+    say2 = ('<div class="say"><b>For forecasting how risk shifts between matched prompts, the hidden-state probe is the one that '
+            'helps.</b> H2 beats B2 (#2) on ' + (", ".join(h2) if h2 else "no") + ' in all three models (every interval above 0). '
+            'The attention probe does not: A2 tracks the shifts worse than H2 (#4) for ' + (", ".join(a4) if a4 else "no factor")
+            + ' in all three models. A2 against B2 (#3): ' + c3txt() + '. So attention helps rank who will break which '
+              'rule (Evaluation 1) but not how risk moves when one thing about the prompt changes.</div>')
+    note2 = ('<p class="note">Δ-MSE skill on matched contrasts (cards A–D): the candidate\'s reduction in squared error between predicted '
+             'and observed changes in violation risk, relative to the comparator, ×10⁻³; positive = the candidate tracks the observed '
+             'changes better. Macro average with the paper\'s weights (equal per k or transition, then pool, task, context); paired '
+             '22-pool bootstrap intervals. Green = candidate significantly better; red = significantly worse; grey = interval includes 0.</p>')
+    css = ("<style>table.e1 td.n,table.e2 td.n{white-space:normal;min-width:190px}"
+           "table.e1 .pos,table.e2 .pos{color:var(--ok)}table.e1 td .neg,table.e2 td .neg{color:#dc2626}</style>")
+    return (f'<section id="pred"><div class="wrap">{css}'
+            '<h2>Can a probe tell which rules will break?</h2>'
+            '<h3>Evaluation 1: who will break which rule</h3>' + say1 + e1 + note1 + mtab
+            + '<h3>Evaluation 2: does the predictor forecast how risk changes under A–D?</h3>' + say2 + e2 + note2
+            + '</div></section>')
+
+
 def main():
     page = SRC_PAGE.read_text()
     new = {"pos": position(), "app": append(), "comp": companion(), "task": task()}
+    pat = re.compile(r'<section id="pred"><div class="wrap">.*?</div></section>', re.S)
+    page, n = pat.subn(lambda _m: predictors(), page, count=1)
+    assert n == 1, "pred"
+    page = page.replace('href="#pred">Predictors (pending)', 'href="#pred">Predictors')
+    page = page.replace("Which rules a probe could have flagged in advance comes next, once the predictors are fitted.",
+                        "The last section shows how well probes on the model\'s own pre-generation state could have flagged, in advance, which rules would break.".replace("\\'", "'"))
     for sid, body in new.items():
         pat = re.compile(rf'<section id="{sid}"><div class="wrap">.*?</div></div></section>', re.S)
         page, n = pat.subn(lambda _m: f'<section id="{sid}"><div class="wrap">{body}</div></section>', page, count=1)

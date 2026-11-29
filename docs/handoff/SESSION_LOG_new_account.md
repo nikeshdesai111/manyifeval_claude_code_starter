@@ -176,3 +176,53 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - Robustness (types weighted equally): still positive after dropping capital word frequency (+1.4 / +2.3 / +1.4)
     and after dropping the two largest types (+0.9 / +1.4 / +0.8).
   - Quotation is the clearest model-specific type: riskier last for Llama, much safer last for both Gemmas.
+
+### 16:28: Does rule-type heterogeneity invalidate last − middle? What position sub-analysis for probes? (discussion)
+- **My answer:**
+  - It does not invalidate it. Last − middle is a real average effect (pooled test significant in all 3 models on
+    TEST and TRAIN, at every k, positive for most types, survives dropping the top types). It is an average over very
+    different rule-level effects, like an average treatment effect with heterogeneity.
+  - The paper should say both: a small, general last-slot penalty (1–2 pts), and much larger rule-specific position
+    effects (5–30 pts) that can flip sign between models. Not "every rule is riskier last".
+  - The heterogeneity is the motivation for a per-rule, per-prompt, pre-generation predictor.
+- **Proposed probe sub-analysis ("last-slot shift"):**
+  - For each context (task, subset, target rule), take the observed shift = risk when last − mean risk in the middle
+    slots, and the same shift from each predictor's predictions.
+  - Score with the Evaluation 2 Δ-MSE skill (B2 → H2, B2 → A2, H2 → A2) and the 22-pool bootstrap, at three levels:
+    (a) all contexts; (b) the deviation from each type × k average, which is the real test, since baselines carry
+    position and type and can learn the average; (c) the sign-flip and large-effect types (quotation, title, number
+    paragraphs, no comma).
+  - Pre-specify on TRAIN out-of-fold predictions, freeze, then score TEST; log as exploratory in `CHANGES.md`.
+  - Caution: in the existing Evaluation 2, A2 tracked position shifts worse than H2. The hypothesis that attention
+    helps most here is not supported yet.
+
+### 16:34: The position sub-analysis is a single thing
+- **Nicky:** the sub-analysis is just one quantity: risk when the target is last minus its average risk in the middle
+  slots.
+- **Agreed definition (one analysis, no strata):**
+  - Per context (pool, task, rule subset, target rule, k ≥ 3): observed shift = mean observed violation rate over the
+    orders that put the target last − mean over its middle slots (2..k−1).
+  - Predicted shift = the same, computed from a predictor's predicted probabilities.
+  - Metric: Δ-MSE skill between predicted and observed shifts (as in Evaluation 2). Weights: equal per k, then pool,
+    task and context. Positive = the candidate tracks the shift better. 22-pool bootstrap (B = 10,000, seed 20261203).
+  - Comparisons 1–4 (B1 → H1, B2 → H2, B2 → A2, H2 → A2).
+  - Fixed on TRAIN out-of-fold predictions first, then TEST; logged as exploratory.
+- **Next, on Nicky's go:** write the prespec, the script and the run commands.
+
+### 16:36: Fill in the Evaluation 1 and 2 tables on the page (before the last-slot shift analysis)
+- **Done:** the "Can a probe tell which rules will break?" section is no longer pending (heading and nav updated).
+  Republished. All numbers come from the saved TEST tables (`eval1_contrasts.csv`, `eval1_a1_metrics.csv`,
+  `eval2_{position,append,companion,task}_skill.csv`, macro rows).
+  - **Evaluation 1:** comparisons #1–#8 × 3 models. Each cell shows the NLL reduction [95% CI], the AUROC gain and
+    the number of types where the candidate wins. Also a per-predictor NLL/AUROC table (structure only, B1, B2, H1,
+    H2, A2, B2+H+A).
+  - **Evaluation 2:** #1–#8 × position / append / companion / task, Δ-MSE ×10⁻³, one line per model.
+  - Green = candidate significantly better; red = significantly worse.
+  - The header line that said the predictor results were coming later is updated.
+- **Summary text on the page:**
+  - **Evaluation 1:** internals beat embeddings on all 7 comparisons that add them (#1–3, #5–8) in every model; #4
+    (attention over hidden state) is small: Llama +0.008, Gemma-2B +0.001 (n.s.), Gemma-9B +0.015. Best AUROC
+    0.886 / 0.879 / 0.890 vs B1 0.814 / 0.794 / 0.814.
+  - **Evaluation 2:** H2 beats B2 on all four factors in all three models. A2 is worse than H2 for position, append
+    and companion in all three. A2 vs B2: better on task (Llama, Gemma-9B), worse on append (Gemma-2B, Gemma-9B) and
+    companion (Gemma-2B).
