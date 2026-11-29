@@ -226,3 +226,15 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - **Evaluation 2:** H2 beats B2 on all four factors in all three models. A2 is worse than H2 for position, append
     and companion in all three. A2 vs B2: better on task (Llama, Gemma-9B), worse on append (Gemma-2B, Gemma-9B) and
     companion (Gemma-2B).
+
+### 16:44: Run the last-slot shift test; put it at the bottom of the position card
+- **Done so far:**
+  - Prespec `pilots/results_page_v2/PRESPEC_last_slot_shift.md`, written before any run (sha256 e5328b03771c...,
+    in `PRESPEC_last_slot_shift.sha256`).
+  - Script `pilots/results_page_v2/last_slot_shift.py`. It reuses `mife.k10paper.ev` (data, matches, eval2.skill,
+    stats) unchanged and passed a smoke test on synthetic data (test only).
+  - Dated entry appended to `results/k10_paper/prespec/CHANGES.md` (exploratory; contrast chosen after TEST observed
+    effects and confirmed on TRAIN).
+  - Pushed to `claude/results-page-v2`.
+- **Pending:** Nicky runs it on the Mac (TRAIN, then TEST) and pastes the output; then I add the result to the bottom
+  of card A.
