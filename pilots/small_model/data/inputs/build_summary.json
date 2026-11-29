@@ -1,0 +1,114 @@
+{
+ "version": "pilot-small-model-2026-11-25",
+ "run_name": "pilot_small_model_20261125",
+ "seed": 20261126,
+ "train_groups": [
+  "g05",
+  "g43",
+  "g55",
+  "g68",
+  "g18",
+  "g40",
+  "g42",
+  "g50",
+  "g16",
+  "g46",
+  "g49",
+  "g72",
+  "g22",
+  "g23",
+  "g26",
+  "g34",
+  "g37",
+  "g38",
+  "g59",
+  "g66"
+ ],
+ "test_groups": [
+  "g10",
+  "g11",
+  "g17",
+  "g19",
+  "g20",
+  "g24",
+  "g30",
+  "g54",
+  "g63",
+  "g65"
+ ],
+ "selection": {
+  "fold0": [
+   "g05",
+   "g43",
+   "g55",
+   "g68"
+  ],
+  "fold1": [
+   "g18",
+   "g40",
+   "g42",
+   "g50"
+  ],
+  "fold2": [
+   "g16",
+   "g46",
+   "g49",
+   "g72"
+  ],
+  "fold3": [
+   "g22",
+   "g23",
+   "g26",
+   "g34"
+  ],
+  "fold4": [
+   "g37",
+   "g38",
+   "g59",
+   "g66"
+  ],
+  "test_draw_attempt": 0
+ },
+ "n_prompts": 22140,
+ "n_prompts_train": 14760,
+ "n_prompts_test": 7380,
+ "n_rule_rows": 92340,
+ "n_samples": 20,
+ "n_chunks": 12,
+ "max_model_len": 4096,
+ "prompts_sha256": "8b9c93446a657bc7c14dd1f8c97af89448fbb7d40222d00d577fcc7179c1b51c",
+ "models": {
+  "qwen1b": {
+   "hf_id": "Qwen/Qwen3-1.7B",
+   "family": "qwen",
+   "gated": false,
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   },
+   "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+   "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+   "tokenizer_class": "Qwen2Tokenizer",
+   "example_rendered": "<|im_start|>user\nX<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "n_input_tokens": {
+    "count": 22140.0,
+    "mean": 110.5,
+    "std": 23.9,
+    "min": 37.0,
+    "25%": 95.0,
+    "50%": 111.0,
+    "75%": 126.0,
+    "max": 193.0
+   },
+   "records": 442800,
+   "worklist_sha256": "9e7f44ca48e2f0630a42b7a6a46920f748dec594c36a507ef0c912045d76743b",
+   "tokenized_sha256": "410fc7995ea172ec1a8001e39b4eef9b4fad21dd61eb24ac9c8af8bc78d12823"
+  }
+ }
+}

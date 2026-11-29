@@ -1,0 +1,2 @@
+a9235026c874738c9ea340bdde003830ed6a8c15423718a4c6990cb0425d85d3  PRESPEC.md
+# frozen 2026-11-26T15:36Z, before any generation (adds secondary 3x3 analysis)

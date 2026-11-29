@@ -1,0 +1,74 @@
+{
+  "baseline": "B2+H1",
+  "baseline_setting": "X=1e+06",
+  "blocks": [
+    [
+      "EP",
+      "F_P"
+    ],
+    [
+      "ER",
+      "F_R"
+    ],
+    [
+      "S",
+      "S"
+    ],
+    [
+      "H16",
+      "F_X"
+    ],
+    [
+      "A1",
+      "X"
+    ]
+  ],
+  "cv_loss": 0.3770972305384911,
+  "fixed": {
+    "F_P": 1000000.0,
+    "F_R": 10000000.0,
+    "F_X": 1000000.0
+  },
+  "fold_losses": [
+    0.372758935095079,
+    0.3605021368013166,
+    0.3659815173637059,
+    0.39997352763647753,
+    0.38627003579587643
+  ],
+  "grid": [
+    {
+      "cv_loss": 0.4005412829191546,
+      "setting": "X=100"
+    },
+    {
+      "cv_loss": 0.3884163772306589,
+      "setting": "X=1000"
+    },
+    {
+      "cv_loss": 0.3770972305384911,
+      "setting": "X=10000"
+    },
+    {
+      "cv_loss": 0.37770201034462725,
+      "setting": "X=100000"
+    },
+    {
+      "cv_loss": 0.38782145394209544,
+      "setting": "X=1e+06"
+    },
+    {
+      "cv_loss": 0.3945537082412369,
+      "setting": "X=1e+07"
+    },
+    {
+      "cv_loss": 0.3959625869968839,
+      "setting": null
+    }
+  ],
+  "label": "B2+H+A",
+  "predictor": "B2+H1+A1",
+  "requested": "project owner, 2026-11-24 (added after the evaluation plan; not part of the original seven)",
+  "setting": "X=10000",
+  "version": "k10-v2-2026-11-27"
+}

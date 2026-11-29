@@ -1,0 +1,23 @@
+{
+  "blocks": [
+    [
+      "EP",
+      "P"
+    ],
+    [
+      "S",
+      "S"
+    ]
+  ],
+  "fallback_types": [],
+  "fitted_as": "B1",
+  "fixed": {},
+  "n_fitting_groups": 50,
+  "predictor": "B1",
+  "setting": "P=1e+06",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    1024,
+    20
+  ]
+}

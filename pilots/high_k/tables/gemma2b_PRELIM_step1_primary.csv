@@ -1,0 +1,2 @@
+model,status,delta_pp_high_minus_low,lo,hi,slope_pp_per_rule,slope_lo,slope_hi,pass_rule_lo_gt0_and_ge3pp,bootstrap_draws,n_groups,n_checks,n_responses,missing_train_responses
+gemma2b,PRELIMINARY (chunk 0 redo pending),14.598990354259907,13.270889706953751,16.226160715786442,2.399905311632785,2.1460424174848733,2.6566776291900354,True,200,50,13258400,1810000,65000

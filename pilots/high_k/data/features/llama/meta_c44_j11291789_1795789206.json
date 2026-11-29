@@ -1,0 +1,26 @@
+{
+ "model_key": "llama",
+ "chunk": 44,
+ "tag": "c44_j11291789",
+ "backend": "transformers+torch-cuda",
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "n_layers": 32,
+ "n_heads": 32,
+ "hidden_size": 4096,
+ "hidden_rows": [
+  8,
+  12,
+  16,
+  24,
+  33
+ ],
+ "hidden_rows_meaning": "rows of hidden_states (0=embeddings); 33=pre-final-norm last-layer output",
+ "prompts": 23969,
+ "model_load_s": 21.155951738357544,
+ "per_prompt_s_median": 0.01609206199645996,
+ "torch": "2.11.0+cu129",
+ "transformers": "5.22.2",
+ "gpu": "NVIDIA B200",
+ "peak_mem_gb": 16.343974912
+}

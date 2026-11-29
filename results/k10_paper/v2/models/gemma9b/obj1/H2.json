@@ -1,0 +1,28 @@
+{
+  "blocks": [
+    [
+      "H21",
+      "P"
+    ],
+    [
+      "ER",
+      "R"
+    ],
+    [
+      "S",
+      "S"
+    ]
+  ],
+  "fallback_types": [],
+  "fitted_as": "H2",
+  "fixed": {},
+  "n_fitting_groups": 50,
+  "predictor": "H2",
+  "setting": "P=1e+06,R=1e+07",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    3584,
+    1024,
+    20
+  ]
+}

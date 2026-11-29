@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering\small
+\caption{K10 data per generator under the adopted split ($k=1..10$, 5 responses per prompt). The test set contains every rule subset of its 22 pools (1,023 per pool; extra subsets with $2k$ Williams orders) and stays sealed: every K10 result in this document uses the training groups only.}
+\label{tab:counts-k10}
+\begin{tabular}{lrrrr}
+\toprule
+ & Train (50 groups) & Test (22 groups) & Train per task & Test per task \\
+\midrule
+Tasks & 150 & 66 & -- & -- \\
+Prompts (ordered configurations) & 375,000 & 775,500 & 2,500 & 11,750 \\
+Prompt--rule rows & 2,746,500 & 4,526,940 & 18,310 & 68,590 \\
+Verified responses & 1,875,000 & 3,877,500 & 12,500 & 58,750 \\
+\bottomrule
+\end{tabular}
+\end{table}

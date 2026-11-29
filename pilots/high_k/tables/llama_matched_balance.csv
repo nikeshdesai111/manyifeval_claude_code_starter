@@ -1,0 +1,2 @@
+model,group_task_k_cells,cells_where_every_rule_has_equal_prompts,rules_present_per_group_task_k_min,rules_present_per_group_task_k_max
+llama,1500,1500,10,10

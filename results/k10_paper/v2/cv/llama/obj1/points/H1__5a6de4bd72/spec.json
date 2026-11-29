@@ -1,0 +1,21 @@
+{
+  "blocks": [
+    [
+      "H12",
+      "P"
+    ],
+    [
+      "S",
+      "S"
+    ]
+  ],
+  "fitted_by": "unitfit",
+  "fixed": [],
+  "spec": "H1",
+  "units_dir": "/Users/nickydesai/Documents/manyifeval_claude_code_starter/results/k10_paper/v2/unitfit/llama/llama__H1__5a6de4bd72__b84f760a/units",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    4096,
+    20
+  ]
+}

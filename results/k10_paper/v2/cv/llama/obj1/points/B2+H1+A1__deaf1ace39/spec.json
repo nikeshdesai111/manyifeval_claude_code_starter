@@ -1,0 +1,49 @@
+{
+  "blocks": [
+    [
+      "EP",
+      "F_P"
+    ],
+    [
+      "ER",
+      "F_R"
+    ],
+    [
+      "S",
+      "S"
+    ],
+    [
+      "H16",
+      "F_X"
+    ],
+    [
+      "A1",
+      "X"
+    ]
+  ],
+  "fitted_by": "unitfit",
+  "fixed": [
+    [
+      "F_P",
+      1000000.0
+    ],
+    [
+      "F_R",
+      10000000.0
+    ],
+    [
+      "F_X",
+      1000000.0
+    ]
+  ],
+  "spec": "B2+H1+A1",
+  "units_dir": "/Users/nickydesai/Documents/manyifeval_claude_code_starter/results/k10_paper/v2/unitfit/llama/llama__B2+H1+A1__deaf1ace39__f3a1536f/units",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    1024,
+    1024,
+    20,
+    4096,
+    1024
+  ]
+}

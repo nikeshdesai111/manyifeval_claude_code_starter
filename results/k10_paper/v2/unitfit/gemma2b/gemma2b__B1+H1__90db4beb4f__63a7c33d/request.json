@@ -1,0 +1,46 @@
+{
+ "request_id": "gemma2b__B1+H1__90db4beb4f__63a7c33d",
+ "model": "gemma2b",
+ "objective": 1,
+ "spec": {
+  "name": "B1+H1",
+  "blocks": [
+   [
+    "EP",
+    "F_P"
+   ],
+   [
+    "S",
+    "S"
+   ],
+   [
+    "H27",
+    "X"
+   ]
+  ],
+  "fixed": [
+   [
+    "F_P",
+    10000000.0
+   ]
+  ],
+  "baseline": "B1",
+  "key": "B1+H1__90db4beb4f"
+ },
+ "todo": [
+  {
+   "X": 100000000.0
+  }
+ ],
+ "settings_keys": [
+  "X=1e+08"
+ ],
+ "structure_lambda": 10.0,
+ "fallback_units": [],
+ "widths": [
+  1024,
+  20,
+  2304
+ ],
+ "created": 1795852806.476078
+}

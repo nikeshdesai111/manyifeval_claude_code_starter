@@ -1,0 +1,48 @@
+{'B2': array([0.0645]), 'H2': array([0.6231]), 'RCAP': array([0.4643]), 'B2+H2': array([-0.526 ,  0.7768]), 'B2+RCAP': array([-0.3289,  0.5544]), 'B2+task': array([0.0811, 0.1691]), 'H2+task': array([0.6173, 0.0894]), 'RCAP+task': array([0.4619, 0.1497])}
+TEST rows 75078 groups 22 strata 25026 informative 18867 [    0     0     0 25026]
+model split           comparison metric             note    gain      lo      hi  boot_p   base   cand  perm_p confirmed
+llama  TEST             B2 -> H2    nll          PRIMARY  1.0530  0.2039  2.0762  0.0142 8.4074 7.3544  0.0271      True
+llama  TEST           B2 -> RCAP    nll                   1.0372  0.5416  1.6756  0.0001 8.4074 7.3702     NaN       NaN
+llama  TEST     B2_raw -> H2_raw    nll       raw beta=1  0.6312 -0.4301  1.5018  0.2190 8.0033 7.3721     NaN       NaN
+llama  TEST   B2_raw -> RCAP_raw    nll       raw beta=1  0.8924  0.0501  1.6461  0.0374 8.0033 7.1109     NaN       NaN
+llama  TEST          B2 -> B2+H2    nll       adds to B2  0.7459 -0.2452  1.7806  0.1342 8.4074 7.6616     NaN       NaN
+llama  TEST        B2 -> B2+RCAP    nll       adds to B2  0.8183  0.2430  1.4258  0.0040 8.4074 7.5892     NaN       NaN
+llama  TEST   B2+task -> H2+task    nll interaction only  0.9342  0.1591  1.8330  0.0198 8.2257 7.2914     NaN       NaN
+llama  TEST B2+task -> RCAP+task    nll interaction only  0.9726  0.5008  1.5511  0.0001 8.2257 7.2531     NaN       NaN
+llama  TEST             B2 -> H2  brier                   0.0076  0.0017  0.0149  0.0076 0.0398 0.0322     NaN       NaN
+llama  TEST           B2 -> RCAP  brier                   0.0071  0.0033  0.0120  0.0001 0.0398 0.0327     NaN       NaN
+llama  TEST             B2 -> H2    ece                  -0.0128 -0.0241 -0.0056  0.0001 0.0023 0.0151     NaN       NaN
+llama  TEST           B2 -> RCAP    ece                  -0.0113 -0.0221 -0.0031  0.0032 0.0023 0.0136     NaN       NaN
+llama  TEST             B2 -> H2    auc                   0.0343 -0.0224  0.0763  0.2128 0.6263 0.6606     NaN       NaN
+llama  TEST           B2 -> RCAP    auc                   0.0599 -0.0017  0.1100  0.0572 0.6263 0.6862     NaN       NaN
+                                model_name     nll   brier     ece     auc  auc_lo  auc_hi   slope
+0                                       B2  8.4074  0.0398  0.0023     NaN     NaN     NaN     NaN
+1                                       H2  7.3544  0.0322  0.0151     NaN     NaN     NaN     NaN
+2                                     RCAP  7.3702  0.0327  0.0136     NaN     NaN     NaN     NaN
+3                                    B2+H2  7.6616  0.0344  0.0123     NaN     NaN     NaN     NaN
+4                                  B2+RCAP  7.5892  0.0344  0.0087     NaN     NaN     NaN     NaN
+5                                  B2+task  8.2257  0.0385  0.0080     NaN     NaN     NaN     NaN
+6                                  H2+task  7.2914  0.0319  0.0153     NaN     NaN     NaN     NaN
+7                                RCAP+task  7.2531  0.0319  0.0152     NaN     NaN     NaN     NaN
+8                                   B2_raw  8.0033  0.0350  0.0190     NaN     NaN     NaN     NaN
+9                                   H2_raw  7.3721  0.0314  0.0145     NaN     NaN     NaN     NaN
+10                                RCAP_raw  7.1109  0.0301  0.0138     NaN     NaN     NaN     NaN
+11                                    null  8.4904  0.0404  0.0004     NaN     NaN     NaN     NaN
+12                                B2 (auc)     NaN     NaN     NaN  0.6263  0.5696  0.6902     NaN
+13                                H2 (auc)     NaN     NaN     NaN  0.6606  0.5953  0.7216     NaN
+14                              RCAP (auc)     NaN     NaN     NaN  0.6862  0.6335  0.7356     NaN
+15                     REF_structure (auc)     NaN     NaN     NaN  0.5348  0.4730  0.5973     NaN
+16    B2 slope refit on TEST (descriptive)     NaN     NaN     NaN     NaN     NaN     NaN  0.7931
+17    H2 slope refit on TEST (descriptive)     NaN     NaN     NaN     NaN     NaN     NaN  0.7917
+18  RCAP slope refit on TEST (descriptive)     NaN     NaN     NaN     NaN     NaN     NaN  0.8784
+   model                                 type_id  informative_strata  groups  nll_B2  nll_H2  nll_RCAP  nll_null  auc_B2  auc_H2  auc_RCAP  auc_REF_structure
+0  llama      change_case:capital_word_frequency                1215       6   7.944   8.739     7.793     7.723   0.315   0.408     0.587              0.832
+1  llama             change_case:english_capital                2240       8   7.887   5.601     6.080     8.049   0.693   0.747     0.753              0.760
+2  llama  detectable_content:number_placeholders                2579      10   6.919   5.214     5.355     7.051   0.708   0.734     0.746              0.587
+3  llama   detectable_format:number_bullet_lists                2964      11  11.316   8.319     9.547    11.524   0.714   0.772     0.751              0.484
+4  llama                      keywords:existence                1850       7   3.278   3.127     3.147     3.294   0.524   0.601     0.576              0.555
+5  llama               keywords:letter_frequency                1204      12   6.894  10.281     7.179     6.940   0.533   0.378     0.519              0.371
+6  llama    length_constraints:number_paragraphs                2212       8   9.883  10.813     9.507     9.845   0.436   0.455     0.573              0.469
+7  llama     length_constraints:number_sentences                1736       7  15.822  12.649    14.568    16.017   0.742   0.779     0.687              0.430
+8  llama         length_constraints:number_words                 895       6   4.077   3.726     3.527     4.099   0.726   0.671     0.730              0.435
+9  llama                    punctuation:no_comma                1972      11   6.377   5.128     5.029     6.457   0.665   0.763     0.805              0.507

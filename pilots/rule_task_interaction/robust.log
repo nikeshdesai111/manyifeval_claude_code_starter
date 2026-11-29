@@ -1,0 +1,33 @@
+llama cleanup types changed: ['change_case:capital_word_frequency', 'change_case:english_capital', 'change_case:english_lowercase', 'detectable_format:number_bullet_lists']
+llama change_case:capital_word_frequency
+llama change_case:english_capital
+llama change_case:english_lowercase
+llama detectable_content:number_placeholders
+llama detectable_format:number_bullet_lists
+llama detectable_format:title
+llama keywords:existence
+llama keywords:forbidden_words
+llama keywords:frequency
+llama keywords:letter_frequency
+llama length_constraints:number_paragraphs
+llama length_constraints:number_sentences
+llama length_constraints:number_words
+llama punctuation:no_comma
+llama startend:quotation
+llama S on cleaned labels: {'change_case:capital_word_frequency': 0.175, 'change_case:english_capital': 0.158, 'detectable_content:number_placeholders': 0.175, 'detectable_format:number_bullet_lists': 0.231, 'keywords:existence': 0.113, 'keywords:letter_frequency': 0.117, 'length_constraints:number_paragraphs': 0.136, 'length_constraints:number_sentences': 0.226, 'length_constraints:number_words': 0.113, 'punctuation:no_comma': 0.115}
+qwen cleanup types changed: ['change_case:capital_word_frequency', 'change_case:english_capital', 'change_case:english_lowercase', 'detectable_format:number_bullet_lists']
+qwen change_case:capital_word_frequency
+qwen change_case:english_capital
+qwen change_case:english_lowercase
+qwen detectable_content:number_placeholders
+qwen detectable_format:number_bullet_lists
+qwen keywords:existence
+qwen keywords:forbidden_words
+qwen keywords:frequency
+qwen keywords:letter_frequency
+qwen length_constraints:number_paragraphs
+qwen length_constraints:number_sentences
+qwen length_constraints:number_words
+qwen startend:quotation
+qwen S on cleaned labels: {'change_case:capital_word_frequency': 0.201, 'change_case:english_capital': 0.105, 'keywords:letter_frequency': 0.118, 'length_constraints:number_sentences': 0.134, 'length_constraints:number_words': 0.102}
+done

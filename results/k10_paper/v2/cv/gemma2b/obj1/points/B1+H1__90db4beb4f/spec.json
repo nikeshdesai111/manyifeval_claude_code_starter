@@ -1,0 +1,31 @@
+{
+  "blocks": [
+    [
+      "EP",
+      "F_P"
+    ],
+    [
+      "S",
+      "S"
+    ],
+    [
+      "H27",
+      "X"
+    ]
+  ],
+  "fitted_by": "unitfit",
+  "fixed": [
+    [
+      "F_P",
+      10000000.0
+    ]
+  ],
+  "spec": "B1+H1",
+  "units_dir": "/Users/nickydesai/Documents/manyifeval_claude_code_starter/results/k10_paper/v2/unitfit/gemma2b/gemma2b__B1+H1__90db4beb4f__63a7c33d/units",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    1024,
+    20,
+    2304
+  ]
+}

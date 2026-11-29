@@ -1,0 +1,238 @@
+2026-11-27 16:00:41 stager stopped: RuntimeError: type 3 alone exceeds the cap for blocks ['H11', 'S']
+Traceback (most recent call last):
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 327, in <module>
+    main()
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 321, in main
+    run_request(m, Path(r["request"]), a.dev, a.time)
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 229, in run_request
+    gs = groups(model, blocks, cap)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 130, in groups
+    raise RuntimeError(f"type {t} alone exceeds the cap for blocks {list(blocks)}")
+RuntimeError: type 3 alone exceeds the cap for blocks ['H11', 'S']
+2026-11-27 16:02:24 stager stopped: RuntimeError: type 3 alone exceeds the cap for blocks ['H11', 'S']
+Traceback (most recent call last):
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 327, in <module>
+    main()
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 321, in main
+    run_request(m, Path(r["request"]), a.dev, a.time)
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 229, in run_request
+    gs = groups(model, blocks, cap)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 130, in groups
+    raise RuntimeError(f"type {t} alone exceeds the cap for blocks {list(blocks)}")
+RuntimeError: type 3 alone exceeds the cap for blocks ['H11', 'S']
+2026-11-27 17:52:27 stager stopped: RuntimeError: type 3 alone exceeds the cap for blocks ['H11', 'S']
+Traceback (most recent call last):
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 327, in <module>
+    main()
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 321, in main
+    run_request(m, Path(r["request"]), a.dev, a.time)
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 229, in run_request
+    gs = groups(model, blocks, cap)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 130, in groups
+    raise RuntimeError(f"type {t} alone exceeds the cap for blocks {list(blocks)}")
+RuntimeError: type 3 alone exceeds the cap for blocks ['H11', 'S']
+2026-11-27 19:23:06 waiting: Betty home 41.45 GB + pack 5.7 GB > 46.0 GB
+2026-11-27 19:33:31 request gemma9b__H1__d619a6832c__2cc9e7ed: spec H1 blocks ['H11', 'S'] settings 6 -> 10 pack(s) [[3], [4], [5], [7], [9], [13], [14], [6, 8], [1, 2, 12], [0, 10, 11]]
+2026-11-27 19:34:49 exported gemma9b__H11+S__t03 3.97 GB in 43s
+2026-11-27 19:41:52 pushed gemma9b__H11+S__t03 3.97 GB in 420s (9.5 MB/s), md5 OK
+2026-11-27 19:42:00 submitted arrays {'cuda': '11304348', 'cpu': '11304351'} on gemma9b__H11+S__t03: 1 task(s), types [3]
+2026-11-27 20:04:58 request gemma9b__H1__d619a6832c__2cc9e7ed: spec H1 blocks ['H11', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-27 20:05:40 exported gemma9b__H11+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 34s
+2026-11-27 20:17:11 pushed gemma9b__H11+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 688s (8.4 MB/s), md5 OK
+2026-11-27 20:17:17 submitted arrays {'cuda': '11305072', 'cpu': '11305073'} on gemma9b__H11+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-27 21:08:52 request gemma9b__H1__d619a6832c__2cc9e7ed: spec H1 blocks ['H11', 'S'] settings 6 -> 11 pack(s) [[3], [4], [5], [7], [9], [13], [14], [6, 8], [1, 12], [0, 2, 10], [11]]
+2026-11-27 21:19:31 waiting: Betty home 44.87 GB leaves under 1.5 GB below 46.0 GB
+2026-11-27 21:28:04 reusing pack gemma9b__H11+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 already on Betty
+2026-11-27 21:28:04 request gemma9b__H1__d619a6832c__2cc9e7ed: spec H1 blocks ['H11', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-27 21:30:03 submitted arrays {'cuda': '11306563', 'cpu': '11306564'} on gemma9b__H11+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 00:36:16 pack gemma9b__H11+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 00:38:53 request gemma9b__H1__57d395ba5f__e5df881c: spec H1 blocks ['H16', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 00:39:34 exported gemma9b__H16+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 32s
+2026-11-28 00:54:59 pushed gemma9b__H16+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 922s (6.2 MB/s), md5 OK
+2026-11-28 00:55:04 submitted arrays {'cuda': '11311897', 'cpu': '11311900'} on gemma9b__H16+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 01:20:32 pack gemma9b__H16+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 01:22:08 request gemma9b__H1__cb6365725f__56b3ccfe: spec H1 blocks ['H21', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 01:22:49 exported gemma9b__H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 32s
+2026-11-28 01:57:11 pushed gemma9b__H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 2059s (2.8 MB/s), md5 OK
+2026-11-28 01:57:17 submitted arrays {'cuda': '11313479', 'cpu': '11313482'} on gemma9b__H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 02:33:50 pack gemma9b__H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 02:35:09 request gemma9b__H1__909c43ab45__44c81cf5: spec H1 blocks ['H32', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 02:35:51 exported gemma9b__H32+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 33s
+2026-11-28 02:55:43 pushed gemma9b__H32+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 1189s (4.8 MB/s), md5 OK
+2026-11-28 02:55:48 submitted arrays {'cuda': '11314773', 'cpu': '11314774'} on gemma9b__H32+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 03:16:42 pack gemma9b__H32+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 03:17:57 request gemma9b__H1__4b95c347db__f13abe7c: spec H1 blocks ['H43', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 03:18:38 exported gemma9b__H43+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 33s
+2026-11-28 03:34:46 pushed gemma9b__H43+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 965s (6.0 MB/s), md5 OK
+2026-11-28 03:34:52 submitted arrays {'cuda': '11315522', 'cpu': '11315523'} on gemma9b__H43+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 04:48:25 pack gemma9b__H43+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 04:50:34 request gemma9b__REF_structure__2c72f0c054__c2b2290d: spec REF_structure blocks ['S'] settings 1 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 04:50:56 exported gemma9b__S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 0.37 GB in 14s
+2026-11-28 04:52:05 pushed gemma9b__S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 0.37 GB in 66s (5.7 MB/s), md5 OK
+2026-11-28 04:52:10 submitted arrays {'cuda': '11316932', 'cpu': '11316934'} on gemma9b__S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 04:55:07 pack gemma9b__S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 04:56:57 request gemma9b__B1__77aba608fb__d77df43e: spec B1 blocks ['EP', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 04:57:24 exported gemma9b__EP+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 1.91 GB in 19s
+2026-11-28 05:02:42 pushed gemma9b__EP+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 1.91 GB in 315s (6.1 MB/s), md5 OK
+2026-11-28 05:02:47 submitted arrays {'cuda': '11317096', 'cpu': '11317097'} on gemma9b__EP+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 05:12:31 pack gemma9b__EP+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 05:14:13 request gemma9b__B2__d9e97efdb1__3b3114af: spec B2 blocks ['EP', 'ER', 'S'] settings 36 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 05:14:41 exported gemma9b__EP+ER+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 1.91 GB in 20s
+2026-11-28 05:19:59 pushed gemma9b__EP+ER+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 1.91 GB in 315s (6.1 MB/s), md5 OK
+2026-11-28 05:20:04 submitted arrays {'cuda': '11317352', 'cpu': '11317356'} on gemma9b__EP+ER+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 05:41:51 pack gemma9b__EP+ER+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 05:43:39 request gemma9b__H2__6179272db1__0c0303a6: spec H2 blocks ['H21', 'ER', 'S'] settings 36 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 05:44:19 exported gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 32s
+2026-11-28 05:59:54 pushed gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 932s (6.2 MB/s), md5 OK
+2026-11-28 05:59:59 submitted arrays {'cuda': '11317946', 'cpu': '11317947'} on gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 06:47:51 gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 type 3 TIMEOUT; resubmitted on cpu as 11318609 (units resume)
+2026-11-28 06:47:56 gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 type 5 TIMEOUT; resubmitted on cpu as 11318612 (units resume)
+2026-11-28 06:48:01 gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 type 7 TIMEOUT; resubmitted on cpu as 11318618 (units resume)
+2026-11-28 06:48:06 gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 type 9 TIMEOUT; resubmitted on cpu as 11318619 (units resume)
+2026-11-28 06:48:11 gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 type 13 TIMEOUT; resubmitted on cpu as 11318620 (units resume)
+2026-11-28 06:50:19 gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 type 3 TIMEOUT twice - stopping
+2026-11-28 08:31:34 reusing pack gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 already on Betty
+2026-11-28 08:31:34 request gemma9b__H2__6179272db1__0c0303a6: spec H2 blocks ['H21', 'ER', 'S'] settings 36 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 08:33:55 submitted arrays {'cuda': '11320016', 'cpu': '11320017'} on gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 09:36:55 pack gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 09:39:14 request gemma9b__RCAP__2006a46403__dbf9c14f: spec RCAP blocks ['A1', 'ER', 'S'] settings 36 -> 2 pack(s) [[0, 1, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14], [2, 10, 11]]
+2026-11-28 09:40:00 exported gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 7.03 GB in 38s
+2026-11-28 10:00:11 pushed gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 7.03 GB in 1208s (5.8 MB/s), md5 OK
+2026-11-28 10:00:17 submitted arrays {'cuda': '11321833', 'cpu': '11321834'} on gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14: 12 task(s), types [0, 1, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14]
+2026-11-28 10:20:45 pack gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 10:21:10 exported gemma9b__A1+ER+S__t02-10-11 0.73 GB in 19s
+2026-11-28 10:23:22 pushed gemma9b__A1+ER+S__t02-10-11 0.73 GB in 130s (5.6 MB/s), md5 OK
+2026-11-28 10:23:28 submitted arrays {'cuda': '11322257', 'cpu': '11322258'} on gemma9b__A1+ER+S__t02-10-11: 3 task(s), types [2, 10, 11]
+2026-11-28 10:25:32 both twins started for gemma9b__A1+ER+S__t02-10-11 type 2; unit locks keep one fitter per unit
+2026-11-28 10:25:35 both twins started for gemma9b__A1+ER+S__t02-10-11 type 10; unit locks keep one fitter per unit
+2026-11-28 10:25:37 both twins started for gemma9b__A1+ER+S__t02-10-11 type 11; unit locks keep one fitter per unit
+2026-11-28 10:28:06 pack gemma9b__A1+ER+S__t02-10-11 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 10:29:50 request gemma9b__RCAP__2006a46403__dbf9c14f: spec RCAP blocks ['A1', 'ER', 'S'] settings 36 -> 2 pack(s) [[0, 1, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14], [2, 10, 11]]
+2026-11-28 10:47:44 pushed gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 7.03 GB in 1064s (6.6 MB/s), md5 OK
+2026-11-28 10:47:50 submitted arrays {'cuda': '11322635', 'cpu': '11322638'} on gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14: 12 task(s), types [0, 1, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14]
+2026-11-28 10:51:37 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 0; unit locks keep one fitter per unit
+2026-11-28 10:51:37 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 1; unit locks keep one fitter per unit
+2026-11-28 10:51:37 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 3; unit locks keep one fitter per unit
+2026-11-28 10:51:37 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 4; unit locks keep one fitter per unit
+2026-11-28 10:51:40 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 5; unit locks keep one fitter per unit
+2026-11-28 10:51:42 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 6; unit locks keep one fitter per unit
+2026-11-28 10:51:45 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 7; unit locks keep one fitter per unit
+2026-11-28 10:54:32 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 12; unit locks keep one fitter per unit
+2026-11-28 10:54:35 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 13; unit locks keep one fitter per unit
+2026-11-28 10:54:37 both twins started for gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 type 14; unit locks keep one fitter per unit
+2026-11-28 10:59:44 pack gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 11:03:56 pushed gemma9b__A1+ER+S__t02-10-11 0.73 GB in 152s (4.8 MB/s), md5 OK
+2026-11-28 11:04:02 submitted arrays {'cuda': '11322943', 'cpu': '11322946'} on gemma9b__A1+ER+S__t02-10-11: 3 task(s), types [2, 10, 11]
+2026-11-28 11:06:28 pack gemma9b__A1+ER+S__t02-10-11 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 11:08:19 request gemma9b__B1+H1__c666fbf31d__22cf5de7: spec B1+H1 blocks ['EP', 'S', 'H21'] settings 6 -> 2 pack(s) [[3, 4, 5, 6, 7, 9, 13, 14], [0, 1, 2, 8, 10, 11, 12]]
+2026-11-28 11:09:05 exported gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 7.18 GB in 37s
+2026-11-28 11:31:24 pushed gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 7.18 GB in 1336s (5.4 MB/s), md5 OK
+2026-11-28 11:31:29 submitted arrays {'cuda': '11323639', 'cpu': '11323643'} on gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14: 8 task(s), types [3, 4, 5, 6, 7, 9, 13, 14]
+2026-11-28 11:39:13 both twins started for gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 type 3; unit locks keep one fitter per unit
+2026-11-28 11:41:23 both twins started for gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 type 5; unit locks keep one fitter per unit
+2026-11-28 11:41:25 both twins started for gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 type 6; unit locks keep one fitter per unit
+2026-11-28 11:43:47 both twins started for gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 type 13; unit locks keep one fitter per unit
+2026-11-28 11:43:49 both twins started for gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 type 14; unit locks keep one fitter per unit
+2026-11-28 12:05:04 pack gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 12:11:17 exported gemma9b__EP+H21+S__t00-01-02-08-10-11-12 6.55 GB in 34s
+2026-11-28 12:29:57 stager stopped: RuntimeError: ['rsync', '-a', '/Users/nickydesai/Documents/manyifeval_claude_code_starter/data/k10_paper/packs/gemma9b/gemma9b__EP+H21+S__t00-01-02-08-10-11-12/']... rc=255: rsync(85402): error: unexpected end of file
+Traceback (most recent call last):
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 369, in <module>
+    main()
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 363, in main
+    run_request(m, Path(r["request"]), a.dev, a.time)
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 297, in run_request
+    push_pack(name, local)
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 181, in push_pack
+    sh(["rsync", "-a", f"{local}/", f"{B}:{RK}/in/{name}/"], timeout=None)
+  File "/Users/nickydesai/Documents/manyifeval_claude_code_starter/pilots/high_k/code/k10fit/stager.py", line 50, in sh
+    raise RuntimeError(f"{cmd[:3]}... rc={p.returncode}: {p.stderr.strip()[-400:]}")
+RuntimeError: ['rsync', '-a', '/Users/nickydesai/Documents/manyifeval_claude_code_starter/data/k10_paper/packs/gemma9b/gemma9b__EP+H21+S__t00-01-02-08-10-11-12/']... rc=255: rsync(85402): error: unexpected end of file
+2026-11-28 16:52:48 request gemma9b__B1+H1__c666fbf31d__22cf5de7: spec B1+H1 blocks ['EP', 'S', 'H21'] settings 6 -> 2 pack(s) [[3, 4, 5, 6, 7, 9, 13, 14], [0, 1, 2, 8, 10, 11, 12]]
+2026-11-28 16:54:25 request gemma9b__B1+H1__c666fbf31d__22cf5de7: spec B1+H1 blocks ['EP', 'S', 'H21'] settings 6 -> 2 pack(s) [[3, 4, 5, 6, 7, 9, 13, 14], [0, 1, 2, 8, 10, 11, 12]]
+2026-11-28 17:05:02 pushed gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 7.18 GB in 720s (10.0 MB/s), md5 OK
+2026-11-28 17:05:08 submitted arrays {'cuda': '11331904', 'cpu': '11331909'} on gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14: 8 task(s), types [3, 4, 5, 6, 7, 9, 13, 14]
+2026-11-28 17:37:54 pack gemma9b__EP+H21+S__t03-04-05-06-07-09-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 17:54:05 pushed gemma9b__EP+H21+S__t00-01-02-08-10-11-12 6.55 GB in 338s (19.4 MB/s), md5 OK
+2026-11-28 17:54:12 submitted arrays {'cuda': '11333435', 'cpu': '11333436'} on gemma9b__EP+H21+S__t00-01-02-08-10-11-12: 7 task(s), types [0, 1, 2, 8, 10, 11, 12]
+2026-11-28 18:10:31 pack gemma9b__EP+H21+S__t00-01-02-08-10-11-12 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 18:13:09 request gemma9b__B2+H1__2b6b205461__dc4b639a: spec B2+H1 blocks ['EP', 'ER', 'S', 'H21'] settings 6 -> 2 pack(s) [[3, 4, 5, 6, 7, 9, 13, 14], [0, 1, 2, 8, 10, 11, 12]]
+2026-11-28 18:13:58 exported gemma9b__EP+ER+H21+S__t03-04-05-06-07-09-13-14 7.18 GB in 41s
+2026-11-28 18:23:25 pushed gemma9b__EP+ER+H21+S__t03-04-05-06-07-09-13-14 7.18 GB in 564s (12.7 MB/s), md5 OK
+2026-11-28 18:23:31 submitted arrays {'cuda': '11334517', 'cpu': '11334521'} on gemma9b__EP+ER+H21+S__t03-04-05-06-07-09-13-14: 8 task(s), types [3, 4, 5, 6, 7, 9, 13, 14]
+2026-11-28 19:02:26 pack gemma9b__EP+ER+H21+S__t03-04-05-06-07-09-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 19:07:25 exported gemma9b__EP+ER+H21+S__t00-01-02-08-10-11-12 6.55 GB in 35s
+2026-11-28 19:14:32 pushed gemma9b__EP+ER+H21+S__t00-01-02-08-10-11-12 6.55 GB in 424s (15.5 MB/s), md5 OK
+2026-11-28 19:14:38 submitted arrays {'cuda': '11336469', 'cpu': '11336471'} on gemma9b__EP+ER+H21+S__t00-01-02-08-10-11-12: 7 task(s), types [0, 1, 2, 8, 10, 11, 12]
+2026-11-28 20:12:33 pack gemma9b__EP+ER+H21+S__t00-01-02-08-10-11-12 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 20:15:18 request gemma9b__B2+A1__b1a6093773__b8bd2059: spec B2+A1 blocks ['EP', 'ER', 'S', 'A1'] settings 6 -> 2 pack(s) [[3, 4, 5, 7, 9, 13, 14], [0, 1, 2, 6, 8, 10, 11, 12]]
+2026-11-28 20:16:08 exported gemma9b__A1+EP+ER+S__t03-04-05-07-09-13-14 6.96 GB in 40s
+2026-11-28 20:26:07 pushed gemma9b__A1+EP+ER+S__t03-04-05-07-09-13-14 6.96 GB in 596s (11.7 MB/s), md5 OK
+2026-11-28 20:26:13 submitted arrays {'cuda': '11338964', 'cpu': '11338969'} on gemma9b__A1+EP+ER+S__t03-04-05-07-09-13-14: 7 task(s), types [3, 4, 5, 7, 9, 13, 14]
+2026-11-28 20:35:44 pack gemma9b__A1+EP+ER+S__t03-04-05-07-09-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 20:42:33 exported gemma9b__A1+EP+ER+S__t00-01-02-06-08-10-11-12 3.80 GB in 34s
+2026-11-28 20:47:36 pushed gemma9b__A1+EP+ER+S__t00-01-02-06-08-10-11-12 3.80 GB in 300s (12.7 MB/s), md5 OK
+2026-11-28 20:47:42 submitted arrays {'cuda': '11339777', 'cpu': '11339781'} on gemma9b__A1+EP+ER+S__t00-01-02-06-08-10-11-12: 8 task(s), types [0, 1, 2, 6, 8, 10, 11, 12]
+2026-11-28 20:52:52 pack gemma9b__A1+EP+ER+S__t00-01-02-06-08-10-11-12 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 20:55:52 request gemma9b__B2__d9e97efdb1__d3bdeb9a: spec B2 blocks ['EP', 'ER', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 20:58:23 pushed gemma9b__EP+ER+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 1.91 GB in 137s (13.9 MB/s), md5 OK
+2026-11-28 20:58:30 submitted arrays {'cuda': '11340110', 'cpu': '11340115'} on gemma9b__EP+ER+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 21:06:19 pack gemma9b__EP+ER+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 21:09:09 request gemma9b__H2__6179272db1__3f805fb2: spec H2 blocks ['H21', 'ER', 'S'] settings 6 -> 1 pack(s) [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+2026-11-28 21:16:38 pushed gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 5.75 GB in 437s (13.2 MB/s), md5 OK
+2026-11-28 21:16:44 submitted arrays {'cuda': '11340771', 'cpu': '11340772'} on gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14: 15 task(s), types [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+2026-11-28 21:51:15 pack gemma9b__ER+H21+S__t00-01-02-03-04-05-06-07-08-09-10-11-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 21:54:02 request gemma9b__RCAP__2006a46403__23771d60: spec RCAP blocks ['A1', 'ER', 'S'] settings 6 -> 2 pack(s) [[0, 1, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14], [2, 10, 11]]
+2026-11-28 22:02:21 pushed gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 7.03 GB in 487s (14.4 MB/s), md5 OK
+2026-11-28 22:02:27 submitted arrays {'cuda': '11342477', 'cpu': '11342478'} on gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14: 12 task(s), types [0, 1, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14]
+2026-11-28 22:22:08 pack gemma9b__A1+ER+S__t00-01-03-04-05-06-07-08-09-12-13-14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 22:23:15 pushed gemma9b__A1+ER+S__t02-10-11 0.73 GB in 58s (12.6 MB/s), md5 OK
+2026-11-28 22:23:22 submitted arrays {'cuda': '11343453', 'cpu': '11343457'} on gemma9b__A1+ER+S__t02-10-11: 3 task(s), types [2, 10, 11]
+2026-11-28 22:30:19 pack gemma9b__A1+ER+S__t02-10-11 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 22:33:35 request gemma9b__B2+H1+A1__cad23400fe__2bd20e1d: spec B2+H1+A1 blocks ['EP', 'ER', 'S', 'H21', 'A1'] settings 6 -> 10 pack(s) [[3], [4], [5], [7], [9], [13], [14], [6, 8], [0, 1, 12], [2, 10, 11]]
+2026-11-28 22:34:26 exported gemma9b__A1+EP+ER+H21+S__t03 5.84 GB in 41s
+2026-11-28 22:41:22 pushed gemma9b__A1+EP+ER+H21+S__t03 5.84 GB in 412s (14.2 MB/s), md5 OK
+2026-11-28 22:41:28 submitted arrays {'cuda': '11344403', 'cpu': '11344407'} on gemma9b__A1+EP+ER+H21+S__t03: 1 task(s), types [3]
+2026-11-28 22:52:45 pack gemma9b__A1+EP+ER+H21+S__t03 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 22:57:54 exported gemma9b__A1+EP+ER+H21+S__t04 5.84 GB in 43s
+2026-11-28 23:05:10 pushed gemma9b__A1+EP+ER+H21+S__t04 5.84 GB in 432s (13.5 MB/s), md5 OK
+2026-11-28 23:05:16 submitted arrays {'cuda': '11345590', 'cpu': '11345593'} on gemma9b__A1+EP+ER+H21+S__t04: 1 task(s), types [4]
+2026-11-28 23:16:39 pack gemma9b__A1+EP+ER+H21+S__t04 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 23:21:32 exported gemma9b__A1+EP+ER+H21+S__t05 5.84 GB in 43s
+2026-11-28 23:28:05 pushed gemma9b__A1+EP+ER+H21+S__t05 5.84 GB in 390s (15.0 MB/s), md5 OK
+2026-11-28 23:28:11 submitted arrays {'cuda': '11346530', 'cpu': '11346532'} on gemma9b__A1+EP+ER+H21+S__t05: 1 task(s), types [5]
+2026-11-28 23:45:52 pack gemma9b__A1+EP+ER+H21+S__t05 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-28 23:56:59 exported gemma9b__A1+EP+ER+H21+S__t07 5.84 GB in 56s
+2026-11-29 00:05:32 pushed gemma9b__A1+EP+ER+H21+S__t07 5.84 GB in 510s (11.5 MB/s), md5 OK
+2026-11-29 00:05:38 submitted arrays {'cuda': '11347906', 'cpu': '11347908'} on gemma9b__A1+EP+ER+H21+S__t07: 1 task(s), types [7]
+2026-11-29 00:36:23 pack gemma9b__A1+EP+ER+H21+S__t07 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-29 00:47:23 exported gemma9b__A1+EP+ER+H21+S__t09 5.84 GB in 44s
+2026-11-29 00:52:32 pushed gemma9b__A1+EP+ER+H21+S__t09 5.84 GB in 306s (19.1 MB/s), md5 OK
+2026-11-29 00:52:39 submitted arrays {'cuda': '11349419', 'cpu': '11349422'} on gemma9b__A1+EP+ER+H21+S__t09: 1 task(s), types [9]
+2026-11-29 01:09:52 pack gemma9b__A1+EP+ER+H21+S__t09 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-29 01:20:34 exported gemma9b__A1+EP+ER+H21+S__t13 5.84 GB in 42s
+2026-11-29 01:25:38 pushed gemma9b__A1+EP+ER+H21+S__t13 5.84 GB in 301s (19.4 MB/s), md5 OK
+2026-11-29 01:25:45 submitted arrays {'cuda': '11350436', 'cpu': '11350437'} on gemma9b__A1+EP+ER+H21+S__t13: 1 task(s), types [13]
+2026-11-29 01:37:27 pack gemma9b__A1+EP+ER+H21+S__t13 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-29 01:42:30 exported gemma9b__A1+EP+ER+H21+S__t14 5.84 GB in 43s
+2026-11-29 01:47:27 pushed gemma9b__A1+EP+ER+H21+S__t14 5.84 GB in 294s (19.9 MB/s), md5 OK
+2026-11-29 01:47:34 submitted arrays {'cuda': '11351017', 'cpu': '11351020'} on gemma9b__A1+EP+ER+H21+S__t14: 1 task(s), types [14]
+2026-11-29 02:00:49 pack gemma9b__A1+EP+ER+H21+S__t14 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-29 02:03:35 exported gemma9b__A1+EP+ER+H21+S__t06-08 5.84 GB in 41s
+2026-11-29 02:08:00 pushed gemma9b__A1+EP+ER+H21+S__t06-08 5.84 GB in 262s (22.3 MB/s), md5 OK
+2026-11-29 02:08:06 submitted arrays {'cuda': '11351689', 'cpu': '11351700'} on gemma9b__A1+EP+ER+H21+S__t06-08: 2 task(s), types [6, 8]
+2026-11-29 02:19:19 pack gemma9b__A1+EP+ER+H21+S__t06-08 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-29 02:23:48 exported gemma9b__A1+EP+ER+H21+S__t00-01-12 5.05 GB in 37s
+2026-11-29 02:27:54 pushed gemma9b__A1+EP+ER+H21+S__t00-01-12 5.05 GB in 243s (20.7 MB/s), md5 OK
+2026-11-29 02:28:01 submitted arrays {'cuda': '11352254', 'cpu': '11352255'} on gemma9b__A1+EP+ER+H21+S__t00-01-12: 3 task(s), types [0, 1, 12]
+2026-11-29 02:39:26 pack gemma9b__A1+EP+ER+H21+S__t00-01-12 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-29 02:40:07 exported gemma9b__A1+EP+ER+H21+S__t02-10-11 4.57 GB in 35s
+2026-11-29 02:44:22 pushed gemma9b__A1+EP+ER+H21+S__t02-10-11 4.57 GB in 253s (18.1 MB/s), md5 OK
+2026-11-29 02:44:28 submitted arrays {'cuda': '11352716', 'cpu': '11352717'} on gemma9b__A1+EP+ER+H21+S__t02-10-11: 3 task(s), types [2, 10, 11]
+2026-11-29 02:53:44 pack gemma9b__A1+EP+ER+H21+S__t02-10-11 finished; units pulled (md5 OK); Betty pack deleted
+2026-11-29 03:03:41 gemma9b: cv.run and extra.run complete (all points cached); freezing on the Mac
+2026-11-29 03:38:39 gemma9b: DONE (cv.run, extra.run, freeze)
+2026-11-29 03:38:39 stager finished
