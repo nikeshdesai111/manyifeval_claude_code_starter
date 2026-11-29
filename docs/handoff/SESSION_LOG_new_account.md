@@ -122,3 +122,19 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   makes no distributional assumption, and pooling over k makes it the most powerful of the three. #1 and #2 (per-k
   intervals, Holm across 24) go in as supporting evidence. Pending: Nicky runs `sig_last_mid.py` on the Mac (TRAIN,
   then TEST) after the script is pushed.
+
+### 15:20–15:27: Run the last − middle test and put it in the HTML
+- **Branch:** pushed `claude/results-page-v2` (v2 page, script, log), with Nicky's go-ahead. `main` is untouched.
+- **Mac:** computer use can't type into Terminal (terminals are click-only), so Nicky ran the script himself (read via
+  `git show` into /tmp; working copy untouched).
+- **Results** (pooled over k = 3–10; sign-flip, Holm across models), saved to
+  `pilots/results_page_v2/tables/sig_position_last_mid_{train,test}.csv` (transcribed from his printout):
+  - **last − middle, TEST:** Llama +1.71 [1.18, 2.22] p < 0.001 (20/22 pools); Gemma-2B +2.07 [1.52, 2.61] p < 0.001
+    (21/22); Gemma-9B +1.30 [0.64, 1.97] p = 0.001 (17/22).
+  - **last − middle, TRAIN:** Llama +1.23 p < 0.001 (39/50); Gemma-2B +1.93 p < 0.001 (46/50); Gemma-9B +0.70
+    p = 0.0005 (37/50). This confirms the contrast was not chosen because of TEST.
+  - **first − middle is model-specific:** Llama + (TEST p = 0.006, TRAIN p = 0.022); Gemma-9B + (p < 0.001 both);
+    Gemma-2B −0.77 on TEST (p = 0.025), not significant on TRAIN.
+- **Page:** card A now leads with last − middle (TEST + TRAIN pooled table, how-the-test-works box, by-k tables with a
+  last − middle column). The other three contrasts sit in a smaller "other end contrasts" table with the reason
+  each is weaker. Republished: https://claude.ai/artifact/3ivGJVSs7uo7u9SKV6v5rH

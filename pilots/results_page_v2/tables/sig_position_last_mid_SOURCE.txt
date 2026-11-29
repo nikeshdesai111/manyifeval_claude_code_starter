@@ -1,0 +1,1 @@
+# Transcribed from Nicky's Mac run of pilots/results_page_v2/sig_last_mid.py (2026-11-29 15:26 ET); printed to 4 decimals, p = 0.0000 means < 0.0001.

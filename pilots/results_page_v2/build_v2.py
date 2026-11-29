@@ -93,6 +93,20 @@ def position():
     shutil.copy(OLDFIG / "pos2_ends.png", FIG / "A_pos2_ends.png")
 
     K2, SP, PT = rd("pos2_ends_by_k"), rd("sig_position_pooled"), rd("pos2_perm_test")
+    LM = {sp: pd.read_csv(TAB / f"sig_position_last_mid_{sp}.csv") for sp in ("train", "test")}
+    HK = pd.read_csv(TAB / "A_last_mid_by_k_holm.csv")
+
+    def pfmt(p):
+        return "p &lt; 0.001" if p < 0.001 else f"p = {p:.3f}"
+
+    def lmcell(sp, g, cn):
+        x = LM[sp][(LM[sp].generator == g) & (LM[sp].contrast == cn)].iloc[0]
+        return B.ci(x.pp, x.lo, x.hi, d=2) + f' <span class="iv">{pfmt(x.p_holm)}; {int(x.pools_positive)}/{int(x.pools)} pools &gt; 0</span>'
+    head_rows = [["<b>last − middle</b>, test (22 pools)"] + [lmcell("test", g, "last_mid") for g in G],
+                 ["last − middle, train (50 pools)"] + [lmcell("train", g, "last_mid") for g in G],
+                 ["first − middle, test"] + [lmcell("test", g, "first_mid") for g in G],
+                 ["first − middle, train"] + [lmcell("train", g, "first_mid") for g in G]]
+    headtab = B.table(["Pooled over k = 3–10"] + [GS[g] for g in G], head_rows)
     lab = {"ends_mid": "ends − middle (k = 3–10)", "last_others": "last − mean of all other slots (k = 2–10)",
            "last_prev": "last − second-to-last (k = 2–10)"}
     rows = []
@@ -102,17 +116,17 @@ def position():
             x = SP[(SP.generator == g) & (SP.contrast == cn)].iloc[0]
             row.append(B.ci(x.pp, x.lo, x.hi, d=2) + f' <span class="iv">{pstr(x.p_holm)}; {int(x.pools_positive)}/{int(x.pools)} pools &gt; 0</span>')
         rows.append(row)
-    pooled = B.table(["Contrast, averaged over k"] + [GS[g] for g in G], rows)
-    # how many k have an interval excluding zero (pointwise), per contrast
+    pooled = B.table(["Other contrasts, test, pooled over k"] + [GS[g] for g in G], rows)
+    CN = [("last_mid", "last − middle"), ("ends_mid", "ends − middle"), ("last_others", "last − all others"),
+          ("last_prev", "last − second-to-last")]
     cnt = []
-    for cn in lab:
-        row = [lab[cn].split(" (")[0]]
+    for cn, l in CN:
+        row = [l]
         for g in G:
-            s = K2[(K2.generator == g) & (K2.contrast == cn)]
-            row.append(f"{int((s.lo > 0).sum())} of {len(s)}")
+            s_ = K2[(K2.generator == g) & (K2.contrast == cn)]
+            row.append(f"{int((s_.lo > 0).sum())} of {len(s_)}")
         cnt.append(row)
-    cnttab = B.table(["k values with interval above 0"] + [GS[g] for g in G], cnt)
-    CN = [("ends_mid", "ends − middle"), ("last_others", "last − all others"), ("last_prev", "last − second-to-last")]
+    cnttab = B.table(["Test: k values with interval above 0"] + [GS[g] for g in G], cnt)
     per = ""
     for g in G:
         pr = []
@@ -136,29 +150,34 @@ def position():
     nsig = {g: int((PT[PT.generator == g].q_bh < 0.05).sum()) for g in G}
     ns_types = {g: [B.short(t) for t in PT[(PT.generator == g) & (PT.q_bh >= 0.05)].type_id] for g in G}
 
-    def v(cn, g, c="pp"):
-        return SP[(SP.generator == g) & (SP.contrast == cn)][c].iloc[0]
-    say = ('<div class="say"><b>Answer: yes, all three end effects are real in every model.</b> Averaged over k, each contrast is '
-           'positive and significant in all three models: ends − middle ' + " / ".join(f"{v('ends_mid', g):+.2f}" for g in G)
-           + ' pts, last − all others ' + " / ".join(f"{v('last_others', g):+.2f}" for g in G)
-           + ' pts, last − second-to-last ' + " / ".join(f"{v('last_prev', g):+.2f}" for g in G)
-           + ' pts (Llama / Gemma-2B / Gemma-9B). Every Holm-adjusted p is below 0.001 except Gemma-9B last − all others '
-           f"(p = {v('last_others', 'gemma9b', 'p_holm'):.3f}). <b>Size:</b> these shared end effects are 1–3 pts; "
-           'the rule-specific position effects behind them are much larger (RMS 5–30 pts for most types), and their direction '
-           'can differ between models (see the per-type sensitivity).</div>')
-    how = ('<div class="say"><b>How we know it is not noise.</b> Two independent checks, both at the level of the 22 test pools '
-           '(the unit that was held out, so prompts from the same pool are never treated as independent). (1) A sign-flip '
-           'permutation test: under "no end effect" each pool\'s average contrast is equally likely to be positive or negative, '
-           'so we flip the signs of the 22 pool values at random 100,000 times and ask how often the mean is as large as observed. '
-           'This makes no distributional assumption. p-values are Holm-adjusted across the 9 tests (3 contrasts × 3 models). '
-           '(2) A 95% interval from resampling the 22 pools (10,000 draws). The pool counts show the effect is not driven by a '
-           'few pools: for example, ends − middle is positive in every one of the 22 pools for Llama and Gemma-9B.</div>')
-    body = (say
-            + B.fig("A_pos2_ends", "A: ends − middle by k for each model. B–D: which end, per model (first − middle dashed, last − middle solid). 95% pool-bootstrap intervals.").replace("figures/A_pos2_ends", "figures/A_pos2_ends")
-            + "<h3>Is the end effect significant? Pooled over k</h3>" + how + pooled + cnttab
-            + "<h3>By k, per model</h3><p class=\"note\">Pointwise 95% pool-bootstrap intervals; coloured = interval excludes zero. "
+    def lm(sp, g, cn="last_mid", c="pp"):
+        return LM[sp][(LM[sp].generator == g) & (LM[sp].contrast == cn)][c].iloc[0]
+    say = ('<div class="say"><b>Main finding: the last rule in the list is the riskiest, in every model.</b> Averaged over k = 3–10, '
+           'a rule placed last is more likely to be broken than the same rule in the middle slots by '
+           + " / ".join(f"{lm('test', g):+.1f}" for g in G) + ' pts on the test groups (Llama / Gemma-2B / Gemma-9B; '
+           'sign-flip permutation test on the pools, Holm-adjusted across models: ' + ", ".join(pfmt(lm('test', g, c='p_holm')) for g in G)
+           + '). The same holds on the 50 training groups (' + " / ".join(f"{lm('train', g):+.1f}" for g in G)
+           + ' pts, ' + ", ".join(pfmt(lm('train', g, c='p_holm')) for g in G) + '), and at every single k from 3 to 10 in all '
+           f'three models (24 of 24 intervals above zero; after Holm correction across all 24, the largest p is {HK.p_holm_24.max():.3f}). '
+           '<b>The first slot is model-specific:</b> riskier than the middle for Llama and Gemma-9B, slightly safer for Gemma-2B '
+           f"(test {lm('test', 'gemma2b', 'first_mid'):+.2f}, {pfmt(lm('test', 'gemma2b', 'first_mid', 'p_holm'))}; train not significant). "
+           'So "the ends are riskier" is true on average, but only the last-slot part is general. <b>Size:</b> 1–2 pts overall; '
+           'per rule type, position effects are much larger (RMS 5–30 pts) and can flip direction between models (below).</div>')
+    how = ('<div class="say"><b>How the test works.</b> Each test pool gives one number: last − middle, averaged over k. If position '
+           'did not matter, each pool\'s number would be equally likely to be positive or negative. We flip the signs of the pool '
+           'values at random 100,000 times and count how often the average is at least as large as the observed one; that '
+           'fraction is the p-value. It needs no distributional assumption and treats the pool, the unit held out, as independent, '
+           'not the prompts inside it. The 95% interval comes from resampling the pools (10,000 draws). Contrast chosen after the '
+           'test results were seen; the training-group run, which agrees, shows the choice does not depend on the test set.</div>')
+    body = (say + headtab + how
+            + B.fig("A_pos2_ends", "A: ends − middle by k for each model. B–D: which end, per model (first − middle dashed, last − middle solid). 95% pool-bootstrap intervals.")
+            + "<h3>By k, per model (test)</h3><p class=\"note\">Pointwise 95% pool-bootstrap intervals; coloured = interval excludes zero. "
               "Middle = slots 2 to k−1 (k ≥ 3). All others = every slot except the last, averaged. Second-to-last = slot k−1.</p>"
-            + per
+            + cnttab + per
+            + "<h3>Other end contrasts</h3><p class=\"note\">Also significant in all three models, but each mixes the shared last-slot effect "
+              "with something model-specific: ends − middle includes the first slot; last − all others counts the risky first slot among "
+              "the others (weakest for Gemma-9B); last − second-to-last is inflated by a dip just before the last slot (Gemma-9B at k = 10: "
+              "slot 9 is 2.4 pts below its k average).</p>" + pooled
             + "<h3>Which rule types does position move?</h3>"
             + B.fig("A_position_sensitivity_sig", "Position sensitivity by rule type: noise-adjusted RMS change over all slot pairs (95% interval). Filled: a real position effect (permutation test, Benjamini–Hochberg q &lt; 0.05); open: not significant.")
             + f'<p class="note">Permutation test per rule type and model: slot labels are shuffled among each context\'s prompts 1,000 times and the between-slot variance recomputed; q = Benjamini–Hochberg across all {len(PT)} tests. '
@@ -169,7 +188,7 @@ def position():
                     "Task, k, the exact target rule, the exact set of companion rules.",
                     "Only the order. Risk at slot j averages the orders that put the target in slot j, so where the other rules sit is balanced.",
                     "337,260 contexts (task × subset × target), k = 2–10; 4,561,920 slot-pair contrasts.",
-                    "Ends vs middle, last vs all others, last vs second-to-last (pooled tests and by k); which rule types are position-sensitive (permutation test).",
+                    "Last − middle (main contrast; pooled test on test and train, and by k); first − middle and the other end contrasts; which rule types are position-sensitive.",
                     body)
 
 
