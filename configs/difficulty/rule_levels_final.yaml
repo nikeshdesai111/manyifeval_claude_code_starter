@@ -1,0 +1,205 @@
+# FROZEN final rule catalog (rule_levels_final). Do not edit; any change needs a new version.
+categories:
+- counting
+- word
+- sentence
+- position
+- markup
+- decoration
+max_per_category: 2
+pool_size: 10
+min_per_level: 3
+version: rule_levels_final
+frozen_on: '2026-11-29'
+approved_by: Nicky ('Lock in 11 + parentheticals')
+derived_from: rules_confirm_v1.yaml (sha256 in rules_confirm_v1.sha256), judged once on confirmation seeds pf01b, pf02, pf03,
+  pf04, pf05c, pf06, pf07b, pf08
+evidence:
+  selection: results/difficulty/pilot_round4_selection.json
+  confirmation: results/difficulty/confirmation_round_judgement.json
+  calibration_rounds:
+  - results/difficulty/pilot_round1_calibration.json
+  - results/difficulty/pilot_round2_calibration.json
+  - results/difficulty/pilot_round3_calibration.json
+excluded_miscalibrated:
+  keyword_sentence:
+  - hard_ceiling
+  stopword_share:
+  - easy_floor
+  word_repeats:
+  - hard_ceiling
+forbidden_pairs: []
+checker_version: difficulty-checkers-v1
+types:
+  conjunctions:
+    category: counting
+    source: IFBench count:conjunctions (2-6)
+    param: n
+    levels:
+      easy: 2
+      medium: 4
+      hard: 6
+    confirmation_viol:
+    - 0.0389
+    - 0.3264
+    - 0.6194
+    designed_difficulty_v0:
+      easy: 2
+      medium: 4
+      hard: 6
+  distinct_emoji:
+    category: decoration
+    source: new (number of different emoji)
+    param: n
+    levels:
+      easy: 2
+      medium: 10
+      hard: 14
+    confirmation_viol:
+    - 0.1569
+    - 0.4278
+    - 0.5361
+    designed_difficulty_v0: not in rule_levels_v0 (first designed for round 4)
+  divider_lines:
+    category: decoration
+    source: new (dividers; scope axis instead of the old 1/2/4 counts)
+    param: scope
+    levels:
+      easy: first_gap
+      medium: first_two_gaps
+      hard: every_paragraph
+    confirmation_viol:
+    - 0.3333
+    - 0.4986
+    - 0.6139
+    designed_difficulty_v0: not in rule_levels_v0 (first designed for round 2)
+  exclamations:
+    category: sentence
+    source: new (same shape as questions, which passed)
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    confirmation_viol:
+    - 0.1222
+    - 0.4111
+    - 0.5278
+    designed_difficulty_v0: not in rule_levels_v0 (first designed for round 4)
+  longest_word:
+    category: word
+    source: new
+    param: n
+    levels:
+      easy: 12
+      medium: 9
+      hard: 8
+    confirmation_viol:
+    - 0.0569
+    - 0.3764
+    - 0.5208
+    designed_difficulty_v0:
+      easy: 14
+      medium: 10
+      hard: 8
+  markdown_table:
+    category: markup
+    source: new (data rows in a markdown table)
+    param: n
+    levels:
+      easy: 4
+      medium: 9
+      hard: 12
+    confirmation_viol:
+    - 0.1722
+    - 0.6597
+    - 0.8431
+    designed_difficulty_v0: not in rule_levels_v0 (first designed for round 4)
+  no_consecutive_initial:
+    category: word
+    source: IFBench words:no_consecutive (whole response)
+    param: scope
+    levels:
+      easy: first_sentence
+      medium: first_two_sentences
+      hard: first_three_sentences
+    confirmation_viol:
+    - 0.3931
+    - 0.6736
+    - 0.8153
+    designed_difficulty_v0:
+      easy: first_sentence
+      medium: first_paragraph
+      hard: whole
+  postscript:
+    category: position
+    source: IFEval detectable_content:postscript (P.S. length levels added)
+    param: n
+    levels:
+      easy: 10
+      medium: 70
+      hard: 100
+    confirmation_viol:
+    - 0.0667
+    - 0.2847
+    - 0.5653
+    designed_difficulty_v0: not in rule_levels_v0 (first designed for round 2)
+  questions:
+    category: sentence
+    source: new
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    confirmation_viol:
+    - 0.0625
+    - 0.2611
+    - 0.4431
+    designed_difficulty_v0:
+      easy: 1
+      medium: 3
+      hard: 5
+  semicolons:
+    category: sentence
+    source: new (sentences containing a semicolon; ManyIFEval only bans commas)
+    param: n
+    levels:
+      easy: 1
+      medium: 3
+      hard: 8
+    confirmation_viol:
+    - 0.1944
+    - 0.4083
+    - 0.8361
+    designed_difficulty_v0: not in rule_levels_v0 (first designed for round 4)
+  unique_words:
+    category: counting
+    source: IFBench count:unique_word_count (100-500)
+    param: n
+    levels:
+      easy: 100
+      medium: 160
+      hard: 200
+    confirmation_viol:
+    - 0.0653
+    - 0.6333
+    - 0.7722
+    designed_difficulty_v0:
+      easy: 100
+      medium: 160
+      hard: 240
+  parentheticals:
+    category: markup
+    source: new (count of (...) asides with a word; nested ones count)
+    param: n
+    levels:
+      easy: 1
+      medium: 6
+      hard: 9
+    confirmation_viol:
+    - 0.1
+    - 0.2319
+    - 0.3347
+    designed_difficulty_v0: not in rule_levels_v0 (first designed for round 4)
+    included_as: pre-registered markup backup (markup had 1 confirmed type)
