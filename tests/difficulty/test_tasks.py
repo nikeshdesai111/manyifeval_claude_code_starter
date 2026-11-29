@@ -141,7 +141,7 @@ def test_v2_replacements_never_touch_the_v1_log(tmp_path, monkeypatch):
         pd.DataFrame([{"seed_id": "pcX", "role": "calibration", "domain": "home", "task_type": "explanation",
                        "user_hash": "u1", "conversation_hash": "c1", "source": None}]).to_parquet(seeds2)
         SD.use_replacement_log(log2, seeds2)
-        monkeypatch.setattr(SD, "pick_replacement", lambda out, sid: {"source": "wildchat", "conversation_hash": "c2"})
+        monkeypatch.setattr(SD, "pick_replacement", lambda out, sid, cell=None: {"source": "wildchat", "conversation_hash": "c2"})
         monkeypatch.setattr(SD, "apply_replacements", lambda out: out)
         before = v1_log.read_text()
         SD.step_replace("pcX", "test under task_levels_v2")
@@ -180,7 +180,7 @@ def test_replacement_ids_never_collide_with_existing_seed_ids(tmp_path, monkeypa
              "task_type": "planning", "user_hash": i, "conversation_hash": i, "source": None} for i in ("pc07", "pc07b")]
     pd.DataFrame(rows).to_parquet(seeds)
     SDc.use_replacement_log(log, seeds)
-    monkeypatch.setattr(SDc, "pick_replacement", lambda out, sid: {"source": "wildchat", "conversation_hash": "z"})
+    monkeypatch.setattr(SDc, "pick_replacement", lambda out, sid, cell=None: {"source": "wildchat", "conversation_hash": "z"})
     monkeypatch.setattr(SDc, "apply_replacements", lambda out: out)
     rep = SDc.step_replace("pc07b", "test")     # the log is empty, but pc07b exists: the new id must be pc07c
     assert rep["new_seed_id"] == "pc07c"

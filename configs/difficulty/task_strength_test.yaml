@@ -66,3 +66,8 @@ deviations:
   recorded_before: "any task_levels_v2b task is written or any response generated"
   application: "all 8 seeds use v2b: for pc01b, pc02e and pc03b (accepted under v2) only the hard reasoning task is rewritten under v2b, their other 5 tasks are kept; pc04e and pc05-pc08d are written under v2b with the same strict auto-replacement (v2 replacement log)"
   success_rule: "unchanged (adjusted hard-minus-easy >= 5 pp with the 90% seed-cluster bootstrap interval above 0, per mechanism)"
+- date: '2026-11-29'
+  approved_by: Nicky (decision card "Next task type in rotation")
+  change: "pilot slot pc05: shopping_orders/comparison has no usable candidate left (pc05, pc05b, pc05c, pc05d all 4/6 under v2b, cell exhausted); the slot moves to the next task type in the domain's rotation, shopping_orders/planning, by the SEED_SELECTION.md pilot fallback rule, taking that cell's next-ranked usable candidate by code"
+  recorded_before: "the replacement seed is written"
+  consequence: "task-type mix of the 8 test seeds becomes explanation 3 (pc02e, pc06, pc08d), planning 3 (pc01b, pc07d, the pc05 replacement), comparison 1 (pc03b), troubleshooting 1 (pc04e), prioritization 0; success rule unchanged"

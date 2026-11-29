@@ -469,11 +469,11 @@ def _row_vec(r) -> np.ndarray:
     return np.load(WORK / f"emb_{name}.npy")[i]
 
 
-def pick_replacement(out: pd.DataFrame, seed_id: str) -> dict:
-    """Next-best accepted candidate for the replaced seed's cell: a user and conversation not used by any seed row
-    (including replaced ones) and cosine < threshold to every seed row."""
+def pick_replacement(out: pd.DataFrame, seed_id: str, cell: str | None = None) -> dict:
+    """Next-best accepted candidate for the replaced seed's cell (or `cell`, 'domain|task_type'): a user and
+    conversation not used by any seed row (including replaced ones) and cosine < threshold to every seed row."""
     old = out[out.seed_id == seed_id].iloc[0]
-    cell = f"{old.domain}|{old.task_type}"
+    cell = cell or f"{old.domain}|{old.task_type}"
     used_u, used_c = set(out.user_hash.dropna()), set(out.conversation_hash.dropna())
     vecs = np.stack([_row_vec(r) for r in out[out.source.notna()].to_dict("records")])
     for name in ("wildchat", "dolly"):
@@ -500,22 +500,42 @@ def apply_replacements(out: pd.DataFrame) -> pd.DataFrame:
         old = out[m].iloc[0].to_dict()
         out.loc[m, "role"] = "replaced"
         name = rep["new_source"]
+        if rep.get("void"):
+            continue
         acc = _accepted("wildchat" if name == "wildchat" else "dolly")
         r = acc[acc.conversation_hash == rep["new_conversation_hash"]].iloc[0]
         new = {**old, **{k: r[k] for k in ("source", "conversation_hash", "user_hash", "model", "timestamp", "country",
                                             "text", "text_hash", "cell_cos", "cls_raw")},
                "seed_id": rep["new_seed_id"], "role": old["role"], "dolly_fill": name == "dolly", "missing": False,
                "replaces": rep["seed_id"]}
+        if rep.get("new_cell"):   # rotation fallback: the replacement belongs to the next cell in the rotation
+            new["domain"], new["task_type"] = rep["new_cell"].split("/")
         new["provenance"] = (f"WildChat-1M@{CFG['wildchat']['revision'][:12]} conversation_hash={new['conversation_hash']}"
                              if name == "wildchat" else f"Dolly-15k@{CFG['dolly']['revision'][:12]} {new['conversation_hash']}")
         out = pd.concat([out, pd.DataFrame([new])], ignore_index=True)
     return out
 
 
-def step_replace(seed_id: str, reason: str) -> dict:
+def rotation_fallback_cell(seed_id: str, out: pd.DataFrame) -> str:
+    """SEED_SELECTION.md pilot rule: the next task type in the domain's rotation (calibration offset 0, confirmation
+    offset 2) after the seed's own type that still has a usable candidate."""
+    old = out[out.seed_id == seed_id].iloc[0]
+    i, k = DOMAINS.index(old.domain), (0 if old.role in ("calibration", "replaced") and seed_id.startswith("pc") else 2)
+    order = [TYPES[(i + k + s) % len(TYPES)] for s in range(len(TYPES))]
+    for t in order[order.index(old.task_type) + 1:] + order[:order.index(old.task_type)]:
+        try:
+            pick_replacement(out, seed_id, f"{old.domain}|{t}")
+            return f"{old.domain}|{t}"
+        except RuntimeError:
+            continue
+    raise RuntimeError(f"no usable fallback cell for {seed_id}")
+
+
+def step_replace(seed_id: str, reason: str, fallback_cell: bool = False) -> dict:
     out = pd.read_parquet(SEEDS_FILE)
     old = out[out.seed_id == seed_id].iloc[0]
-    new = pick_replacement(out, seed_id)
+    new_cell = rotation_fallback_cell(seed_id, out) if fallback_cell else None
+    new = pick_replacement(out, seed_id, new_cell)
     log = _replacement_log()
     stem = seed_id.rstrip("bcdefgh") if seed_id[-1] in "bcdefgh" and seed_id[:-1][-1].isdigit() else seed_id
     # next free suffix: never an id already in this seeds file (the v1 and v2 logs share stems such as pc07b)
@@ -524,6 +544,7 @@ def step_replace(seed_id: str, reason: str) -> dict:
     rep = {"seed_id": seed_id, "new_seed_id": new_id, "cell": f"{old.domain}/{old.task_type}",
            "role": old.role, "old_conversation_hash": old.conversation_hash, "new_source": new["source"],
            "new_conversation_hash": new["conversation_hash"], "reason": reason,
+           **({"new_cell": new_cell.replace("|", "/")} if new_cell else {}),
            "date": time.strftime("%Y-%m-%d")}
     log.append(rep)
     REPLACEMENTS.write_text(f"# Seed replacements ({REPLACEMENTS.name}); applied to {SEEDS_FILE.name}.\n"
@@ -539,6 +560,8 @@ def main() -> None:
     ap.add_argument("step", choices=["filter", "embed", "classify", "expand", "select", "replace", "all"])
     ap.add_argument("--seed-id")
     ap.add_argument("--reason")
+    ap.add_argument("--fallback-cell", action="store_true", help="pilot rotation fallback: next task type in the domain")
+    ap.add_argument("--tasks-v2", action="store_true", help="use the task_levels_v2 replacement log and seeds file")
     a = ap.parse_args()
     if a.step in ("filter", "all"):
         step_filter()
@@ -547,7 +570,10 @@ def main() -> None:
     if a.step in ("classify", "all"):
         step_classify()
     if a.step == "replace":
-        step_replace(a.seed_id, a.reason)
+        if a.tasks_v2:
+            use_replacement_log(ROOT / "configs" / "difficulty" / "seed_replacements_v2.yaml",
+                                DATA / "seeds_taskstrength_v2.parquet")
+        step_replace(a.seed_id, a.reason, fallback_cell=a.fallback_cell)
     if a.step == "expand":
         step_expand()
     if a.step in ("select", "all"):
