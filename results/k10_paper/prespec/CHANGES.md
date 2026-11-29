@@ -10,3 +10,11 @@
   TEST Evaluation 1/2 stopped with "No match for FieldRef.Name(fold)" before computing anything. It now requests
   `fold` on TRAIN only. The TEST branch of `data()` already used no folds; no predictor, setting, metric or weighting
   changed. TRAIN results are unaffected (same columns read).
+
+- 2026-11-29 21:55 UTC. Exploratory addition, not a change to the frozen analysis: Nicky asked for a position
+  sub-analysis on whether probes predict the last-slot shift (risk at the last slot minus mean risk over slots 2..k-1)
+  better than baselines. Spec `pilots/results_page_v2/PRESPEC_last_slot_shift.md` (sha256 e5328b03771c...), written before
+  it was run on TRAIN or TEST; code `pilots/results_page_v2/last_slot_shift.py`. The contrast (last - middle) was
+  chosen after TEST observed effects were read, and was confirmed on TRAIN observed effects
+  (`pilots/results_page_v2/tables/sig_position_last_mid_train.csv`). No frozen predictor, setting, metric or weighting
+  changed.
