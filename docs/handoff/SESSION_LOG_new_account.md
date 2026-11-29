@@ -257,3 +257,53 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Reading:** the hidden-state probe tracks the last-slot shift better than the embedding baselines in every model,
   on both splits. Attention helps only for Gemma-9B and is worse than the hidden state for Llama and Gemma-2B. Same
   pattern as Evaluation 2 for position overall.
+
+### 17:21: Is the last-slot shift the reason the probe is better for position? (discussion)
+- **My answer: not yet.**
+  - We showed two separate facts: H2 beats B2 on all slot-pair position contrasts (Evaluation 2), and H2 beats B2 on
+    the last-slot shift.
+  - Neither shows the second explains the first. The overall position score includes many pairs that don't involve
+    the last slot (first vs middle, middle vs middle).
+  - The two scores are on different scales (pairwise differences vs last minus the middle mean), so their sizes
+    can't be compared directly.
+  - Probes are correlational, so "the reason" in a causal sense needs an intervention (steering), not more scoring.
+- **Proposed test that could support it (decomposition):**
+  - Split the existing Evaluation 2 position pairs into pairs that involve the last slot (j = k) and pairs that don't
+    (j < k). Score the Δ-MSE skill separately on each set, with the same weights and bootstrap.
+  - If the gain sits mainly in last-slot pairs and is near zero elsewhere, the paper can say the probe's position
+    advantage is concentrated at the last slot.
+  - If it is similar in both sets, the probe's position advantage is broader than the last slot.
+  - Needs a short Mac run; prespec it before running, as before.
+
+### 17:36: Would the decomposition show the last slot drives the probe gain? If not, what does? (discussion)
+- **My expectation: probably not "near zero elsewhere"; most likely a gain in both groups.**
+  - **Card A shows position effects run along the whole list, not only at the end:** a first-slot effect for Llama
+    and Gemma-9B, a steady fall down the list for Gemma-9B, and type-specific trends that grow gradually with slot
+    and k (title and paragraphs for Llama, quotation for the Gemmas).
+  - **Last-slot pairs are only part of the pairs:** k − 1 of k(k−1)/2 per context, about 43% of the macro weight
+    over k = 2–10.
+  - **The shared last-slot penalty is small:** 1–2 pts, against 5–30 pts per type.
+- **Candidate drivers of the probe's position gain:**
+  1. **Rule- and context-specific position sensitivity.** The hidden state encodes how this rule in this prompt
+     responds to its slot, at every slot, not just the last.
+  2. **Better risk levels.** H2 predicts each prompt's risk level better (Evaluation 1). Shift sizes scale with risk
+     level (shifts are larger where risk is mid-range), so better levels alone could improve predicted shifts without
+     the probe knowing anything about position.
+- **Tests to tell them apart (one Mac run, prespec first):**
+  - (a) Where: score last-slot pairs vs other pairs separately.
+  - (b) Level vs direction: score shifts after removing each type × k average, and check whether the probe gets the
+    direction of each shift right (sign agreement or within-type correlation), not just its size.
+  - If (b) shows the probe gets directions right beyond the type average, the probe knows something about position
+    itself. If not, the gain mostly comes from better risk levels.
+
+### 17:39: Run tests (a) where and (b) size vs direction
+- **Done:**
+  - Prespec `pilots/results_page_v2/PRESPEC_position_decomposition.md` (sha256 in `.sha256`, written before any run;
+    interpretation rules fixed in advance).
+  - Script `pilots/results_page_v2/position_decomposition.py`. It uses the Evaluation 2 position pairs at k ≥ 3 and
+    covers subsets all / last-slot (j = k) / other (j < k) × versions raw / demeaned within (type, k, i, j).
+    Metrics: Δ-MSE ×10⁻³, % error reduction, and on demeaned shifts the correlation of predicted vs observed (with
+    candidate − comparator).
+  - The synthetic smoke test (test only) recovered a planted last-slot, context-specific signal.
+  - `CHANGES.md` entry appended. Pushed.
+- **Pending:** Nicky runs it on the Mac (TRAIN, then TEST) and pastes the output.

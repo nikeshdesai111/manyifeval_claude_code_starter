@@ -18,3 +18,10 @@
   chosen after TEST observed effects were read, and was confirmed on TRAIN observed effects
   (`pilots/results_page_v2/tables/sig_position_last_mid_train.csv`). No frozen predictor, setting, metric or weighting
   changed.
+
+- 2026-11-29 22:50 UTC. Exploratory addition, not a change to the frozen analysis: Nicky asked where and how the
+  probes win on position: (a) Evaluation 2 position pairs split into last-slot pairs vs other pairs; (b) the same after
+  demeaning shifts within (rule type, k, slot pair), plus the correlation of predicted vs observed shifts. Spec
+  `pilots/results_page_v2/PRESPEC_position_decomposition.md` (sha256 35bde2af1664...), written before it was run on TRAIN or
+  TEST, after the last-slot shift results were seen; code `pilots/results_page_v2/position_decomposition.py`. No
+  frozen predictor, setting, metric or weighting changed.
