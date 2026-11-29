@@ -82,3 +82,8 @@ deviations:
   change: "a second run of the same taskstrength_v2 inputs on the Mac (data/difficulty/pilot/taskstrength_v2_mac/) while the Betty jobs 11369594-96 stay queued"
   status: "the Betty (CUDA, vLLM BF16) run is the primary pre-registered result. The Mac run is a secondary replicate on a different backend (MLX on Apple Metal, BF16 weights from the same pinned HF snapshots, no quantization), analysed separately with the same rule and never pooled with Betty."
   differences: "MLX sampling (temperature 0.6, top-p 0.9, max 2,048 new tokens, 5 responses per prompt, Gemma stops at <end_of_turn>) is not token-identical to vLLM; per-sample seeds are recorded, but MLX batches share one RNG stream (Llama) while Gemma runs one response at a time with its own seed"
+- date: '2026-11-29'
+  approved_by: Nicky ("stop run on mac then")
+  change: "the Mac (MLX) secondary replicate was stopped after the primary Betty result (both mechanisms fail the rule) was reported"
+  state_at_stop: "Llama 1,376 of 2,940 responses (data/difficulty/pilot/taskstrength_v2_mac/generations/llama_mlx.jsonl, kept); Gemma 2B and 9B not started; no Mac analysis was run"
+  primary_result: "results/difficulty/taskstrength_v2_analysis.json (Betty jobs 11369594-96), unchanged"
