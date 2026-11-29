@@ -283,15 +283,32 @@ def compat_judge(pool_id: str, rules: list[dict], tasks: list[dict], attempt: in
 
 # ------------------------------------------------------------------------------------------- per seed
 
-def run_seed(seed: dict, split: str, sampler_seed: int, tasks_only: bool = False) -> dict:
+def run_seed(seed: dict, split: str, sampler_seed: int, tasks_only: bool = False,
+             reuse_dir: Path | None = None, reopen: list[tuple[str, str]] | None = None) -> dict:
+    """reuse_dir: an earlier run's folder for this seed; its scenario and accepted tasks are kept, and only the
+    (mechanism, level) pairs in `reopen` are rewritten (e.g. hard reasoning after a definition change)."""
     out = OUT / seed["seed_id"]
     out.mkdir(parents=True, exist_ok=True)
-    scen, m1 = write_scenario(seed)
-    (out / "scenario.json").write_text(json.dumps({"seed": seed, "scenario": scen, "meta": m1}, indent=1, default=str))
     tasks = {m: None for m in DESIGN}
     history = []
     ok_lvls = {m: set() for m in DESIGN}      # accepted variants stay fixed (sticky) in later rounds
     res: dict = {}
+    if reuse_dir is not None:
+        prev = json.loads((reuse_dir / seed["seed_id"] / "scenario.json").read_text())
+        scen, m1 = prev["scenario"], {**prev["meta"], "reused_from": str(reuse_dir)}
+        old = json.loads((reuse_dir / seed["seed_id"] / "tasks.json").read_text())
+        for m in DESIGN:
+            tasks[m] = [x for x in old if x["mechanism"] == m]
+            tasks[m] = sorted(tasks[m], key=lambda x: LEVELS.index(x["level"]))
+            for x in tasks[m]:
+                if x["accepted"] and (m, x["level"]) not in set(reopen or []):
+                    ok_lvls[m].add(x["level"])
+                    res[x["task_id"]] = {"accepted": True, "why": [], "verdict": x["judge_verdict"],
+                                         "round": f"reused from {reuse_dir.name}"}
+        history.append({"reused_from": str(reuse_dir), "reopened": reopen, "kept": {m: sorted(v) for m, v in ok_lvls.items()}})
+    else:
+        scen, m1 = write_scenario(seed)
+    (out / "scenario.json").write_text(json.dumps({"seed": seed, "scenario": scen, "meta": m1}, indent=1, default=str))
     for rnd in range(MAX_REWRITES + 1):
         for m in DESIGN:
             todo = [lvl for lvl in LEVELS if lvl not in ok_lvls[m]]
@@ -301,6 +318,9 @@ def run_seed(seed: dict, split: str, sampler_seed: int, tasks_only: bool = False
                 tasks[m], meta = write_variants(seed, scen, m, rnd, "")
             else:
                 fb = rewrite_feedback(tasks[m], todo, res)
+                if reuse_dir is not None and rnd == 0:
+                    fb += (f"\n- The definition of the {', '.join(todo)} level(s) changed: follow the mechanism "
+                           f"definition above exactly (counts as stated there).")
                 new, meta = write_variants(seed, scen, m, rnd, fb)
                 tasks[m] = [x if x["level"] in ok_lvls[m] else next(y for y in new if y["level"] == x["level"])
                             for x in tasks[m]]
@@ -413,6 +433,8 @@ def main() -> None:
     ap.add_argument("--seeds-file", default=None, help="default: the task-level version's seeds file")
     ap.add_argument("--auto-replace", action="store_true",
                     help="replace a seed whose tasks fail after the last round, and run the replacement")
+    ap.add_argument("--reuse-from", default=None, help="earlier run folder: keep its scenario and accepted tasks")
+    ap.add_argument("--reopen", nargs="*", default=[], help="mechanism:level pairs to rewrite, e.g. reasoning:hard")
     ap.add_argument("--resume", action="store_true", help="skip seeds with tasks.json; follow logged replacements")
     ap.add_argument("--max-spend", type=float, default=None, help="stop before any call once this run has spent this many USD")
     ap.add_argument("--task-levels", default="v1", help="task difficulty definitions: v1 (default) or v2")
@@ -465,7 +487,9 @@ def main() -> None:
         s = seeds.loc[sid].to_dict()
         s["seed_id"] = sid
         split = "test" if s.get("split") == "test" else "train"
-        summary.append(run_seed(s, split, a.sampler_seed, tasks_only=a.tasks_only))
+        reuse = Path(a.reuse_from) if a.reuse_from and (Path(a.reuse_from) / sid / "tasks.json").exists() else None
+        summary.append(run_seed(s, split, a.sampler_seed, tasks_only=a.tasks_only, reuse_dir=reuse,
+                                reopen=[tuple(x.split(":")) for x in a.reopen] if reuse else None))
         print(json.dumps(summary[-1], indent=1, default=str), flush=True)
         if a.auto_replace and not summary[-1]["seed_accepted"]:
             # replacement rule (configs/difficulty/SEED_SELECTION.md): next-ranked candidate, same cell, unused user

@@ -149,3 +149,22 @@ def test_v2_replacements_never_touch_the_v1_log(tmp_path, monkeypatch):
     finally:
         importlib.reload(SD)
         importlib.reload(TK3)
+
+
+def test_task_levels_v2b_definitions():
+    import importlib
+    from mife.difficulty import tasks as TKb
+    TKb = importlib.reload(TKb)
+    TKb.configure_task_levels("v2b")
+    try:
+        assert TKb.TASK_LEVELS["version"] == "task_levels_v2b"
+        assert TKb.DESIGN["reasoning"] == {"easy": 1, "medium": 3, "hard": 5}
+        assert TKb.DESIGN["distractors"] == {"easy": 0, "medium": 4, "hard": 8}
+        assert TKb.length_band() == (240, 216, 264)
+        import yaml
+        m = yaml.safe_load((TKb.PROMPTS / TKb.TASK_LEVELS["prompts"]["mechanisms"]).read_text())
+        assert "exactly 5 dependent" in m["reasoning"] and "exactly 8 near-miss" in m["distractors"]
+        assert "1/3/5" in (TKb.PROMPTS / TKb.TASK_LEVELS["prompts"]["judge"]).read_text()
+        assert TKb.TASK_LEVELS["replacement_log"] == "seed_replacements_v2.yaml"
+    finally:
+        importlib.reload(TKb)

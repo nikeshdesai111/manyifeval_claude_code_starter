@@ -58,3 +58,11 @@ analysis:
   comparison: round-4 v1 tasks gave hard-minus-easy of -0.1 pp (distractors) and +1.2 pp (reasoning), unadjusted
 no_tuning: Thresholds and the analysis above are fixed; a mechanism that fails is reported as failing, not re-tuned on this
   data.
+deviations:
+- date: '2026-11-29'
+  approved_by: Nicky (decision card "Hard reasoning = 5 steps")
+  change: "task levels task_levels_v2 -> task_levels_v2b: hard reasoning = 5 dependent steps (was 6); medium 3, easy 1, distractors 0/4/8 and the length band unchanged"
+  reason: "under v2 the task judge accepted only 4 of 11 final-round hard reasoning tasks (steps skippable / miscounted); 3 of 8 seeds completed before the $15 cap"
+  recorded_before: "any task_levels_v2b task is written or any response generated"
+  application: "all 8 seeds use v2b: for pc01b, pc02e and pc03b (accepted under v2) only the hard reasoning task is rewritten under v2b, their other 5 tasks are kept; pc04e and pc05-pc08d are written under v2b with the same strict auto-replacement (v2 replacement log)"
+  success_rule: "unchanged (adjusted hard-minus-easy >= 5 pp with the 90% seed-cluster bootstrap interval above 0, per mechanism)"
