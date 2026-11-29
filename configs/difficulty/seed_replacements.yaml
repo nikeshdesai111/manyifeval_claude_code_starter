@@ -118,3 +118,48 @@ replacements:
   new_conversation_hash: 570307ee23365b64e02c71d925ab0cf6
   reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2; automatic replacement
   date: '2026-11-28'
+- seed_id: pc02d
+  new_seed_id: pc02e
+  cell: home/explanation
+  role: calibration
+  old_conversation_hash: 570307ee23365b64e02c71d925ab0cf6
+  new_source: wildchat
+  new_conversation_hash: 2086708148aaeff579c041e3abec246d
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-28'
+- seed_id: pc03
+  new_seed_id: pc03b
+  cell: personal_finance/comparison
+  role: calibration
+  old_conversation_hash: d77a818f805518c89155e0032ea22247
+  new_source: wildchat
+  new_conversation_hash: ca4ecdc1563e9bb3420df53ed93ae554
+  reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-28'
+- seed_id: pc04b
+  new_seed_id: pc04c
+  cell: school/troubleshooting
+  role: calibration
+  old_conversation_hash: 3cb651c9a52ab67c3e9aa4011a28de2e
+  new_source: wildchat
+  new_conversation_hash: 6c1dd125023f8ffde256a4f1f567f132
+  reason: task judge rejected after 3 rewrites (4/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-28'
+- seed_id: pc04c
+  new_seed_id: pc04d
+  cell: school/troubleshooting
+  role: calibration
+  old_conversation_hash: 6c1dd125023f8ffde256a4f1f567f132
+  new_source: wildchat
+  new_conversation_hash: 073351f081707763706f298b1d79be4e
+  reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-28'
+- seed_id: pc04d
+  new_seed_id: pc04e
+  cell: school/troubleshooting
+  role: calibration
+  old_conversation_hash: 073351f081707763706f298b1d79be4e
+  new_source: wildchat
+  new_conversation_hash: 535a616c9b73f7ad501e6c2dddb117cc
+  reason: task judge rejected after 3 rewrites (5/6 accepted) under task_levels_v2; automatic replacement
+  date: '2026-11-29'
