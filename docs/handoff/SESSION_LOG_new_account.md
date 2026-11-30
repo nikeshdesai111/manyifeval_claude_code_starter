@@ -602,3 +602,17 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - (3) Probes: where (high vs low task-sensitivity types, split on TRAIN) and beyond rule type, slot and risk.
   - (4) A limitation box framing the open question for dataset 2.
   - Family panel kept; rule-type distribution kept.
+
+### 22:39: Difference-in-differences for task × rule interaction? (discussion)
+- **My answer:** yes, it fits the "set up the question" narrative.
+  - DiD = (rule 1 under task B − rule 1 under task A) − (rule 2 under task B − rule 2 under task A), within the same
+    pool and configuration. Overall task hardness and overall rule difficulty both cancel, so a non-zero DiD means the
+    task affects rules differently: an interaction exists. It does not explain why, which is left to dataset 2.
+- **Caveats:**
+  - Noise (5 responses each): report a noise-corrected size with a bootstrap interval.
+  - Floor and ceiling: a rule near 0% or 100% cannot move much, which creates "interaction" on the probability
+    scale. Report it on the logit scale too, and restrict to cells away from the floor as a check.
+- **Probe:** score the predicted DiD against the observed DiD (Δ-MSE, correlation). This is the cleanest
+  task × rule test.
+- **Proposal:** add it to the task Mac script (strict per-type significance + DiD + probe where/beyond). Waiting for
+  go.
