@@ -1,0 +1,91 @@
+{
+ "version": "difficulty-main-a-2026-11-30",
+ "seed": 2026113001,
+ "rule": "domain-stratified 20/12: 4 domains 3/1, 4 domains 2/2; each task type 5 TRAIN / 3 TEST; seeded rejection search",
+ "split": {
+  "sc01": "train",
+  "sc03": "test",
+  "sc04": "test",
+  "sc05": "train",
+  "sc06": "train",
+  "sc08": "test",
+  "sc09": "train",
+  "sc10": "train",
+  "sc11": "test",
+  "sc13": "train",
+  "sc14": "train",
+  "sc15": "test",
+  "sc16": "train",
+  "sc18": "train",
+  "sc19": "train",
+  "sc20": "test",
+  "sc21": "train",
+  "sc23": "train",
+  "sc24": "test",
+  "sc25": "train",
+  "sc26": "train",
+  "sc28": "train",
+  "sc29": "train",
+  "sc30": "test",
+  "sc31": "test",
+  "sc33": "train",
+  "sc34": "test",
+  "sc35": "train",
+  "sc36": "test",
+  "sc38": "test",
+  "sc39": "train",
+  "sc40": "train"
+ },
+ "by_domain": {
+  "event_organizing": {
+   "test": 2,
+   "train": 2
+  },
+  "home": {
+   "train": 3,
+   "test": 1
+  },
+  "personal_finance": {
+   "train": 3,
+   "test": 1
+  },
+  "school": {
+   "train": 3,
+   "test": 1
+  },
+  "shopping_orders": {
+   "test": 2,
+   "train": 2
+  },
+  "small_business": {
+   "train": 3,
+   "test": 1
+  },
+  "travel": {
+   "test": 2,
+   "train": 2
+  },
+  "workplace": {
+   "train": 2,
+   "test": 2
+  }
+ },
+ "by_task_type": {
+  "explanation": {
+   "train": 5,
+   "test": 3
+  },
+  "planning": {
+   "train": 5,
+   "test": 3
+  },
+  "prioritization": {
+   "train": 5,
+   "test": 3
+  },
+  "troubleshooting": {
+   "train": 5,
+   "test": 3
+  }
+ }
+}

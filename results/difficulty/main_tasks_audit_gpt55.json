@@ -1,0 +1,379 @@
+{
+ "seeds": [
+  "sc06",
+  "sc11",
+  "sc31",
+  "sc33",
+  "sc38"
+ ],
+ "n_tasks": 30,
+ "gpt_accept_rate": 0.133,
+ "by_cell": {
+  "distractors-easy": 0.0,
+  "distractors-hard": 0.0,
+  "distractors-medium": 0.0,
+  "reasoning-easy": 0.4,
+  "reasoning-hard": 0.0,
+  "reasoning-medium": 0.4
+ },
+ "failed_checks": {
+  "only_intended_mechanism": 18,
+  "steps_dependent_and_not_skippable": 10,
+  "count_correct": 10,
+  "level_matches_definition": 8,
+  "same_concept_and_answer": 3,
+  "answerability_unchanged": 2,
+  "facts_shared_across_levels": 1
+ },
+ "cost_usd": 0.6137,
+ "rows": [
+  {
+   "seed_id": "sc06",
+   "task_id": "sc06-dis-easy",
+   "mechanism": "distractors",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.11222
+  },
+  {
+   "seed_id": "sc06",
+   "task_id": "sc06-dis-med",
+   "mechanism": "distractors",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.11222
+  },
+  {
+   "seed_id": "sc06",
+   "task_id": "sc06-dis-hard",
+   "mechanism": "distractors",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.11222
+  },
+  {
+   "seed_id": "sc06",
+   "task_id": "sc06-rea-easy",
+   "mechanism": "reasoning",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.11222
+  },
+  {
+   "seed_id": "sc06",
+   "task_id": "sc06-rea-med",
+   "mechanism": "reasoning",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "count_correct"
+   ],
+   "cost": 0.11222
+  },
+  {
+   "seed_id": "sc06",
+   "task_id": "sc06-rea-hard",
+   "mechanism": "reasoning",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "count_correct",
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.11222
+  },
+  {
+   "seed_id": "sc11",
+   "task_id": "sc11-dis-easy",
+   "mechanism": "distractors",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.11293
+  },
+  {
+   "seed_id": "sc11",
+   "task_id": "sc11-dis-med",
+   "mechanism": "distractors",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.11293
+  },
+  {
+   "seed_id": "sc11",
+   "task_id": "sc11-dis-hard",
+   "mechanism": "distractors",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "count_correct",
+    "only_intended_mechanism"
+   ],
+   "cost": 0.11293
+  },
+  {
+   "seed_id": "sc11",
+   "task_id": "sc11-rea-easy",
+   "mechanism": "reasoning",
+   "level": "easy",
+   "gpt_accept": true,
+   "failed_checks": [],
+   "cost": 0.11293
+  },
+  {
+   "seed_id": "sc11",
+   "task_id": "sc11-rea-med",
+   "mechanism": "reasoning",
+   "level": "medium",
+   "gpt_accept": true,
+   "failed_checks": [],
+   "cost": 0.11293
+  },
+  {
+   "seed_id": "sc11",
+   "task_id": "sc11-rea-hard",
+   "mechanism": "reasoning",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "count_correct",
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.11293
+  },
+  {
+   "seed_id": "sc31",
+   "task_id": "sc31-dis-easy",
+   "mechanism": "distractors",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.123885
+  },
+  {
+   "seed_id": "sc31",
+   "task_id": "sc31-dis-med",
+   "mechanism": "distractors",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.123885
+  },
+  {
+   "seed_id": "sc31",
+   "task_id": "sc31-dis-hard",
+   "mechanism": "distractors",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.123885
+  },
+  {
+   "seed_id": "sc31",
+   "task_id": "sc31-rea-easy",
+   "mechanism": "reasoning",
+   "level": "easy",
+   "gpt_accept": true,
+   "failed_checks": [],
+   "cost": 0.123885
+  },
+  {
+   "seed_id": "sc31",
+   "task_id": "sc31-rea-med",
+   "mechanism": "reasoning",
+   "level": "medium",
+   "gpt_accept": true,
+   "failed_checks": [],
+   "cost": 0.123885
+  },
+  {
+   "seed_id": "sc31",
+   "task_id": "sc31-rea-hard",
+   "mechanism": "reasoning",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "count_correct",
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.123885
+  },
+  {
+   "seed_id": "sc33",
+   "task_id": "sc33-dis-easy",
+   "mechanism": "distractors",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.1128
+  },
+  {
+   "seed_id": "sc33",
+   "task_id": "sc33-dis-med",
+   "mechanism": "distractors",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.1128
+  },
+  {
+   "seed_id": "sc33",
+   "task_id": "sc33-dis-hard",
+   "mechanism": "distractors",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism"
+   ],
+   "cost": 0.1128
+  },
+  {
+   "seed_id": "sc33",
+   "task_id": "sc33-rea-easy",
+   "mechanism": "reasoning",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "only_intended_mechanism",
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.1128
+  },
+  {
+   "seed_id": "sc33",
+   "task_id": "sc33-rea-med",
+   "mechanism": "reasoning",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "count_correct",
+    "only_intended_mechanism",
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.1128
+  },
+  {
+   "seed_id": "sc33",
+   "task_id": "sc33-rea-hard",
+   "mechanism": "reasoning",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "count_correct",
+    "only_intended_mechanism",
+    "steps_dependent_and_not_skippable",
+    "answerability_unchanged"
+   ],
+   "cost": 0.1128
+  },
+  {
+   "seed_id": "sc38",
+   "task_id": "sc38-dis-easy",
+   "mechanism": "distractors",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "same_concept_and_answer",
+    "only_intended_mechanism"
+   ],
+   "cost": 0.15184
+  },
+  {
+   "seed_id": "sc38",
+   "task_id": "sc38-dis-med",
+   "mechanism": "distractors",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "same_concept_and_answer",
+    "only_intended_mechanism"
+   ],
+   "cost": 0.15184
+  },
+  {
+   "seed_id": "sc38",
+   "task_id": "sc38-dis-hard",
+   "mechanism": "distractors",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "count_correct",
+    "same_concept_and_answer",
+    "only_intended_mechanism"
+   ],
+   "cost": 0.15184
+  },
+  {
+   "seed_id": "sc38",
+   "task_id": "sc38-rea-easy",
+   "mechanism": "reasoning",
+   "level": "easy",
+   "gpt_accept": false,
+   "failed_checks": [
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.15184
+  },
+  {
+   "seed_id": "sc38",
+   "task_id": "sc38-rea-med",
+   "mechanism": "reasoning",
+   "level": "medium",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "count_correct",
+    "steps_dependent_and_not_skippable"
+   ],
+   "cost": 0.15184
+  },
+  {
+   "seed_id": "sc38",
+   "task_id": "sc38-rea-hard",
+   "mechanism": "reasoning",
+   "level": "hard",
+   "gpt_accept": false,
+   "failed_checks": [
+    "level_matches_definition",
+    "count_correct",
+    "steps_dependent_and_not_skippable",
+    "answerability_unchanged",
+    "facts_shared_across_levels"
+   ],
+   "cost": 0.15184
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "version": "difficulty-main-a-2026-11-30",
+ "run_name": "difficulty_main_a_20261130",
+ "max_model_len": 4096,
+ "n_chunks": 32,
+ "prompts_sha256": "c108d5cba9548e3a74114b57425b35f3385cc459f7ca1d02fe1aede4ea982085",
+ "n_samples": 5,
+ "catalog_file": "rule_levels_final.yaml",
+ "catalog_sha256": "be5727358792b23eed329f48f972e0be227700ea5d99ae54c2e4f0eb532be0f0",
+ "checker_version": "difficulty-checkers-v1",
+ "dry_run": false,
+ "limit_seeds": null,
+ "models": {
+  "gemma2b": {
+   "hf_id": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 480000,
+   "n_responses": 2400000,
+   "max_input_tokens": 671,
+   "mean_input_tokens": 485.6,
+   "max_input_tokens_by_k": {
+    "1": 468,
+    "2": 490,
+    "3": 515,
+    "4": 538,
+    "5": 562,
+    "6": 584,
+    "7": 609,
+    "8": 638,
+    "9": 656,
+    "10": 671
+   },
+   "train_chunks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "responses_per_chunk": {
+    "min": 75000,
+    "max": 75000
+   },
+   "worklist_sha256": "787bc9c604c2378df4fcacd3e0addbcf77bab3ca77d684cc6da189e55e295710",
+   "tokenized_sha256": "96908ecc656dd3927dbf7e561c0c98af01fb771aac3bc8757cc1f3832fd6b114"
+  },
+  "llama": {
+   "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [],
+   "extra_stop_tokens": [],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "n_prompts": 480000,
+   "n_responses": 2400000,
+   "max_input_tokens": 626,
+   "mean_input_tokens": 490.4,
+   "max_input_tokens_by_k": {
+    "1": 434,
+    "2": 458,
+    "3": 476,
+    "4": 500,
+    "5": 524,
+    "6": 548,
+    "7": 567,
+    "8": 594,
+    "9": 614,
+    "10": 626
+   },
+   "train_chunks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "responses_per_chunk": {
+    "min": 75000,
+    "max": 75000
+   },
+   "worklist_sha256": "7e4ba1699d5557a08a5ca14a8d4ba353302bf03796e83b88374d60ce6e7489a8",
+   "tokenized_sha256": "2294101b40745ddd297a83496824e1567b81a7aba015631413bac126625862f0"
+  },
+  "gemma9b": {
+   "hf_id": "google/gemma-2-9b-it",
+   "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 480000,
+   "n_responses": 2400000,
+   "max_input_tokens": 671,
+   "mean_input_tokens": 485.6,
+   "max_input_tokens_by_k": {
+    "1": 468,
+    "2": 490,
+    "3": 515,
+    "4": 538,
+    "5": 562,
+    "6": 584,
+    "7": 609,
+    "8": 638,
+    "9": 656,
+    "10": 671
+   },
+   "train_chunks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "responses_per_chunk": {
+    "min": 75000,
+    "max": 75000
+   },
+   "worklist_sha256": "d32ef35c8f23febb04da77879a3a1325c08f53d375c96e0e51faaa77a916e7d2",
+   "tokenized_sha256": "96908ecc656dd3927dbf7e561c0c98af01fb771aac3bc8757cc1f3832fd6b114"
+  }
+ }
+}

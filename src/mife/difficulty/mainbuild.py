@@ -229,6 +229,11 @@ def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None) -> dict:
     texts = {s: [t["task_text"] for t in tasks[s]] for s in tasks}
     pools, sampler, sampler_seed = sample_pools(order, texts)   # coverage search without the judge (free)
     if compat_judge:   # then the judge on that sampler seed (and the next ones only if redraws break coverage)
+        # pre-warm: judge the 32 first-attempt pools in parallel; the sequential pass below re-sends the identical
+        # requests and gets them from the request cache, so only redraws cost time
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(8) as ex:
+            list(ex.map(lambda p: compat_judge(p["seed_id"], prewarm=True)(p["rules"], 0), pools))
         pools, sampler, sampler_seed = sample_pools(order, texts, compat_judge, n_tries=20, start=sampler_seed - SEED)
     prompts, rules = [], []
     pool_rows = []
@@ -446,9 +451,9 @@ def make_compat_judge(tasks_dir: Path, max_spend: float):
     OR.BUDGET.update(max_usd=max_spend, since=time.strftime("%Y-%m-%dT%H:%M:%S"), tag_prefix="p5:")
     logs: dict[str, list] = {}
 
-    def for_seed(sid: str):
+    def for_seed(sid: str, prewarm: bool = False):
         six = json.loads((tasks_dir / sid / "tasks.json").read_text())
-        log = logs.setdefault(sid, [])
+        log = [] if prewarm else logs.setdefault(sid, [])
         return lambda rules, attempt: TK.compat_judge(sid, rules, six, attempt, log)
     for_seed.logs = logs
     return for_seed
