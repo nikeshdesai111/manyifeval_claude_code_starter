@@ -57,3 +57,14 @@
   Spec `pilots/results_page_v2/PRESPEC_companion_decomposition.md` (sha256 ae62a89dd367...), written before it was run,
   after the TEST companion tables were seen; code `pilots/results_page_v2/companion_decomposition.py`. No frozen
   predictor, setting, metric or weighting changed.
+
+- 2026-11-30 04:05 UTC. Exploratory addition, not a change to the frozen analysis: Nicky asked to set up the task
+  card for the paper narrative (no difficulty attribution in this dataset).
+  - A1: a strict per-type response-level permutation test.
+  - A2: a noise-corrected task x rule interaction (difference in differences via double-centred 3 x k tables) on the
+    probability scale, the logit scale and away from the floor/ceiling.
+  - B / C: probe gain for high vs low task-sensitivity types (TRAIN median split), beyond type / family / risk, and
+    on interaction residuals.
+  Spec `pilots/results_page_v2/PRESPEC_task_decomposition.md` (sha256 df71663b9710...), written before it was run, after the
+  TEST task tables were seen; code `pilots/results_page_v2/task_decomposition.py`. No frozen predictor, setting,
+  metric or weighting changed.

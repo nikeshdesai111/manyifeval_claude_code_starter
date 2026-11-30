@@ -616,3 +616,20 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   task × rule test.
 - **Proposal:** add it to the task Mac script (strict per-type significance + DiD + probe where/beyond). Waiting for
   go.
+
+### 22:41: "If this is right for this dataset, go ahead": task script set up
+- **Done:**
+  - Prespec `pilots/results_page_v2/PRESPEC_task_decomposition.md` (hashed) and script
+    `pilots/results_page_v2/task_decomposition.py`.
+  - A1: strict per-type permutation (3 tasks per pool × config × rule).
+  - A2: task × rule interaction. A difference in differences over all task and rule pairs equals the double-centred
+    residual of the 3 × k table, with an exact noise correction (2/3)(1−1/k)Σσ². Reported on the probability scale,
+    the logit scale (binomial-exact variance) and 10–90% rules only, with task RMS for scale (not attribution).
+  - B: high vs low task-sensitivity types (TRAIN median split of the A1 excess).
+  - C: beyond type / family / risk, and the interaction residuals (probe DiD vs observed).
+- **Synthetic checks (test only):**
+  - The probability-scale interaction recovers a planted 10-pt interaction (10.6) and gives 0 under the null.
+  - The textbook logit noise formulas over-corrected to 0, so I switched to binomial-exact variance, which detects a
+    planted logit interaction (0.50 vs 0.6 planted, attenuated) and gives a null interval including 0.
+  - Permutation and probe checks are OK.
+- **Next:** build the task-dots chart for card D; then Nicky runs the script after companion finishes.
