@@ -1,0 +1,22 @@
+# Task difficulty definitions v2c (task_levels_v2c) = v2b except comparison-type reasoning (sequential elimination).
+# 2026-11-29, main-build design delegated by Nicky; v2b files unchanged.
+# v1 (prompts/p2_variants.md, prompts/mechanisms.yaml, prompts/p4_task_judge.md, DESIGN in tasks.py) stays unchanged.
+version: task_levels_v2c
+prompts: {writer: p2_variants_v2.md, mechanisms: mechanisms_v2c.yaml, judge: p4_task_judge_v2b.md}
+design:
+  distractors: {easy: 0, medium: 4, hard: 8}
+  reasoning: {easy: 1, medium: 3, hard: 5}
+length:
+  target_words: 240          # seed-level target, the same for every seed and level (recorded per task)
+  band: 0.10                 # code rejects a task outside [0.9, 1.1] x target words
+distractor_same_sentence_count: true   # all three distractor versions of a seed have the same number of sentences
+hard_contains_medium_distractors: false # v2 hard distractors are near-misses of the facts' own kind, not a superset
+extra_judge_checks: [answerability_unchanged, facts_shared_across_levels]
+# Writer limits for v2 (v1 requests unchanged): the 6-step reasoning versions hit the 16k output cap when Sonnet's
+# reasoning used most of it (finish_reason length, 2026-11-28). Cap the writer's reasoning and raise its output limit.
+writer: {max_tokens: 24000, reasoning: {max_tokens: 8000}}
+# v2 seed replacements are kept apart from the v1 pilot/confirmation mapping (fixed 2026-11-29).
+replacement_log: seed_replacements_v2.yaml
+seeds_file: data/difficulty/seeds_taskstrength_v2.parquet
+# Comparison seeds use mechanisms_v2c.yaml["reasoning_comparison"] instead of ["reasoning"]; counts unchanged (1/3/5).
+comparison_reasoning_key: reasoning_comparison

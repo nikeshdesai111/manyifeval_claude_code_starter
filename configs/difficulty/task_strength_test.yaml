@@ -87,3 +87,11 @@ deviations:
   change: "the Mac (MLX) secondary replicate was stopped after the primary Betty result (both mechanisms fail the rule) was reported"
   state_at_stop: "Llama 1,376 of 2,940 responses (data/difficulty/pilot/taskstrength_v2_mac/generations/llama_mlx.jsonl, kept); Gemma 2B and 9B not started; no Mac analysis was run"
   primary_result: "results/difficulty/taskstrength_v2_analysis.json (Betty jobs 11369594-96), unchanged"
+comparison_v2c_test:
+  date: '2026-11-29'
+  decided_by: "Nicky delegated the main-build design; coordinator-approved quick test, cap $3.50"
+  definition: "task_levels_v2c: v2b except comparison-type reasoning uses sequential elimination over 4-5 options (prompts/mechanisms_v2c.yaml reasoning_comparison); counts 1/3/5"
+  seeds: [pc03b, pc05d]
+  procedure: "reuse each seed's v2b scenario and accepted tasks; rewrite only reasoning medium and hard under v2c; the usual 1 write + 3 rewrites; the judge re-checks all 6 tasks"
+  pass_rule: "PASS if both pc03b and pc05d get reasoning medium AND hard accepted by the judge within 1 write + 3 rewrites; otherwise FAIL (the main build then uses 32 seeds without comparison)"
+  recorded_before: "any v2c task is written"

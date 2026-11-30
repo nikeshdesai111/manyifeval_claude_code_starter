@@ -152,6 +152,9 @@ def write_scenario(seed: dict) -> tuple[dict, dict]:
 
 def write_variants(seed: dict, scen: dict, mechanism: str, attempt: int, feedback: str) -> tuple[list[dict], dict]:
     mech = yaml.safe_load((PROMPTS / TASK_LEVELS["prompts"]["mechanisms"]).read_text())
+    ck = TASK_LEVELS.get("comparison_reasoning_key")
+    if ck and mechanism == "reasoning" and seed.get("task_type") == "comparison":
+        mech = dict(mech, reasoning=mech[ck])   # v2c: sequential elimination for comparison seeds
     fb = f"\nA reviewer rejected your previous versions. Fix these problems:\n{feedback}\n" if feedback else ""
     band = length_band()
     extra = {"target_words": band[0], "target_lo": band[1], "target_hi": band[2]} if band else {}
@@ -204,6 +207,10 @@ def rewrite_feedback(prev: list[dict], todo: list[str], res: dict) -> str:
 
 def judge_tasks(seed: dict, scen: dict, tasks: list[dict], variant: int) -> tuple[dict, dict]:
     mech = yaml.safe_load((PROMPTS / TASK_LEVELS["prompts"]["mechanisms"]).read_text())
+    ck = TASK_LEVELS.get("comparison_reasoning_key")
+    if ck and seed.get("task_type") == "comparison":
+        mech = dict(mech, reasoning=mech[ck])
+    mech.pop(ck, None) if ck else None
     tt = "\n\n".join(f"[{x['task_id']}] mechanism={x['mechanism']} level={x['level']}\n{x['task_text']}" for x in tasks)
     prompt = (PROMPTS / TASK_LEVELS["prompts"]["judge"]).read_text().format(
         seed_id=seed["seed_id"], domain=seed["domain"], task_type=seed["task_type"],

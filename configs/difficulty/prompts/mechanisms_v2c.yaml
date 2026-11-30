@@ -1,0 +1,25 @@
+# Mechanism definitions v2c (task_levels_v2c): v2b plus a comparison-specific reasoning definition, shown to the writer (Prompt 2 v2) and the judge (Prompt 4 v2).
+reasoning: |
+  Reasoning mechanism (v2b).
+  - easy: exactly 1 inference step. The key conclusions are stated outright in the task; the reader only has to apply one of them.
+  - medium: exactly 3 dependent inference steps; each step uses the result of the one before.
+  - hard: exactly 5 dependent inference steps with interacting constraints (later steps must reconcile two or more earlier results); nothing that the answer depends on is stated outright.
+  Every step is necessary and not bypassable; no shorter path reaches the answer; the task never states the number of steps, the chain, or the conclusion (except that easy states the key conclusions). All three versions share the same facts and the same correct answer; to raise the level, replace stated conclusions with facts from which they must be derived. No distractors are added.
+distractors: |
+  Distractor mechanism (v2).
+  - easy: 0 distractors. Any extra sentences needed for length are harmless restatements of facts already given (they add no new information).
+  - medium: exactly 4 distractors.
+  - hard: exactly 8 near-miss distractors: facts of the same kind as the real facts (same units, same entities, similar numbers or dates), interleaved with the real facts, that look relevant but do not change the answer.
+  All three versions have the same number of sentences and share the same real facts, request and correct answer; distractors replace restatement sentences rather than being appended. The answer needs no inference beyond reading the relevant facts.
+reasoning_comparison: |
+  Reasoning mechanism for comparison tasks (v2c): sequential elimination.
+  The person is choosing among 4 or 5 options (A, B, C, D and possibly E); the answer is still one recommended option. Each step works only on the options that survived the step before, or on a value derived from that step, so no step can be done in parallel with another or skipped:
+  - step 1: derive a threshold or quantity that is not stated (for example the budget left after a fixed cost) from the given facts;
+  - step 2: eliminate the options that fail that derived threshold;
+  - step 3: for the surviving options only, derive an attribute that is not stated (for example cost per use from a usage pattern that follows from step 1);
+  - step 4: eliminate survivors using a threshold computed from the survivors themselves (for example their average on the step-3 attribute);
+  - step 5: decide between the last two by a constraint that only matters for that pair.
+  - easy: exactly 1 inference step; all the eliminations and derived values are stated outright except one.
+  - medium: exactly 3 dependent steps (steps 1 to 3; the remaining eliminations are stated or unnecessary).
+  - hard: exactly 5 dependent steps (steps 1 to 5); nothing the answer depends on is stated outright.
+  All three versions share the same options, facts and correct answer; the task never states the steps, their number, or the conclusion. No distractors are added.

@@ -185,3 +185,17 @@ def test_replacement_ids_never_collide_with_existing_seed_ids(tmp_path, monkeypa
     rep = SDc.step_replace("pc07b", "test")     # the log is empty, but pc07b exists: the new id must be pc07c
     assert rep["new_seed_id"] == "pc07c"
     importlib.reload(SDc)
+
+
+def test_task_levels_v2c_comparison_definition_only_for_comparison_seeds():
+    import importlib, yaml
+    from mife.difficulty import tasks as TKc
+    TKc = importlib.reload(TKc)
+    TKc.configure_task_levels("v2c")
+    try:
+        assert TKc.TASK_LEVELS["version"] == "task_levels_v2c" and TKc.DESIGN["reasoning"] == {"easy": 1, "medium": 3, "hard": 5}
+        m = yaml.safe_load((TKc.PROMPTS / TKc.TASK_LEVELS["prompts"]["mechanisms"]).read_text())
+        assert "sequential elimination" in m["reasoning_comparison"] and "exactly 5 dependent" in m["reasoning"]
+        assert TKc.TASK_LEVELS["comparison_reasoning_key"] == "reasoning_comparison"
+    finally:
+        importlib.reload(TKc)
