@@ -668,3 +668,11 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - The exact pair table (with an "also in all 3 on train" column).
   - Red box 2: "Where and why do probes beat baselines on companion swaps?".
   - Appendix heatmaps kept; their note says bold is the approximate test.
+
+### 23:02: Task run crashed on the Mac; fixed
+- **Error:** `R["cell"] = R.task_key + "|" + R.rule_id` failed because task_key is an integer in the real data; my
+  synthetic test used strings. TRAIN stopped after Llama part A, and TEST refused to start (no TRAIN split file),
+  as designed.
+- **Fix:** cast both columns to str. This is a code bug fix only; the analysis and prespec are unchanged (the prespec
+  hash still applies). Re-tested the full pipeline end to end with integer task keys. Pushed. Nicky needs to rerun
+  the same commands.

@@ -248,7 +248,7 @@ def analyse(gen, split, t, lab, x, strong_split=None, do_a=True):
         R["dobs"] = double_center(R, "po")
         for p in PREDS:
             R[f"d_{p}"] = double_center(R, f"q_{p}")
-        R["cell"] = R.task_key + "|" + R.rule_id
+        R["cell"] = R.task_key.astype(str) + "|" + R.rule_id.astype(str)
         probe += score(R, "interaction", "all", "residual", boot, gen, split, ["config_id", "cell"], with_corr=True)
     return perm, inter, probe
 
