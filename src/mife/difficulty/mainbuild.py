@@ -568,6 +568,8 @@ def check_stage(dry: bool) -> dict:
         T = pd.read_parquet(out / f"tokenized_{m}.parquet", columns=["prompt_id", "n_input_tokens", "rule_token_spans"])
         tr = set(P[P.split == "train"].prompt_id)
         first_test = W[~W.prompt_id.isin(tr)].chunk.min() if (~W.prompt_id.isin(tr)).any() else None
+        if not W.prompt_id.isin(tr).any():   # TEST-only input set (expansion): ordering holds vacuously
+            first_test = None
         res[m] = {"worklist_sha_ok": fsha(out / f"worklist_{m}.parquet") == s["worklist_sha256"],
                   "tokenized_sha_ok": fsha(out / f"tokenized_{m}.parquet") == s["tokenized_sha256"],
                   "records": len(W), "expected_records": (len(P) if not lim else T.prompt_id.nunique()) * N_SAMPLES,
