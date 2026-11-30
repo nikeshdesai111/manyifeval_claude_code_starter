@@ -61,3 +61,9 @@ designed factor and reported, with length matched by design.
   pilot seeds; for main seeds a hand-written seed marked "authored", as in the plan).
 - Betty queue delays dominate the timeline.
 - position has a single type (postscript) in rule_levels_final, so it appears in most pools (36 of 40 at 24/16).
+
+## Addendum 2026-11-30: TEST all-subsets expansion restored
+Nicky asked for K10's extra TEST pairings ("I want the extra pairings for test in the dataset here too"). Added as a
+separate input set (`data/difficulty/main/inputs_testexp/`, `mainbuild expand`), built from the frozen pools with K10's
+code (932 extra subsets per TEST pool, 2k Williams orderings): 666,000 TEST prompts, 3.33M records per model. The frozen
+main inputs (b317022) are unchanged. Commands: `docs/main_build_betty_runbook.md`, "TEST all-subsets expansion".

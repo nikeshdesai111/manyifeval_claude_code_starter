@@ -15,6 +15,17 @@ with --inputs-dir/--outputs-dir) and features.py run on them unchanged. TRAIN pr
     PYTHONPATH=src:.pydeps python -m mife.difficulty.mainbuild check
 Dry run on synthetic tasks (tests only; never staged): --dry-run writes data/difficulty/main_dryrun/.
 Reads no response, label or feature.
+
+TEST all-subsets expansion (added 2026-11-30 at Nicky's request, K10 parity; pilots/high_k/PRESPEC.md "TEST
+expansion"): a SEPARATE input set, data/difficulty/main/inputs_testexp/, built only from the frozen main
+inputs/pools.jsonl (same pools, chain orders and tasks; no sampling, no judge, no API spend). The frozen main inputs are
+not touched. Each TEST pool gets every size-k subset the chains miss (k = 2..8: 35, 110, 200, 242, 200, 110, 35 = 932),
+so with the chains all C(10, k) subsets exist at every k (1,023 per pool), with K10's adopted orderings (2k Williams rows;
+--test-orderings full|one also available). 9,250 prompts per TEST task, 72 tasks = 666,000 prompts.
+
+    PYTHONPATH=src:.pydeps python -m mife.difficulty.mainbuild expand                              # williams
+    PYTHONPATH=src:.pydeps python -m mife.difficulty.mainbuild tokenize --test-expansion --model gemma2b   # + llama, gemma9b
+    PYTHONPATH=src:.pydeps python -m mife.difficulty.mainbuild check --test-expansion
 """
 from __future__ import annotations
 
@@ -54,8 +65,20 @@ N_TRAIN, N_TEST = 20, 12
 COVERAGE_SEEDS = 400   # sampler seeds tried for pair coverage
 
 
-def out_dir(dry: bool) -> Path:
-    return ROOT / "data" / "difficulty" / ("main_dryrun" if dry else "main") / "inputs"
+INPUTS_NAME = "inputs"            # "inputs_testexp" after use_expansion()
+EXP_VERSION = "difficulty-main-a-testexp-2026-11-30"
+EXP_RUN_NAME = "difficulty_main_a_testexp_20261130"   # distinct run name -> distinct engine and sample seeds
+EXP_CHUNKS = 45                   # 666,000 x 5 = 3,330,000 records -> 74,000 per chunk (main: 75,000)
+
+
+def out_dir(dry: bool, name: str | None = None) -> Path:
+    return ROOT / "data" / "difficulty" / ("main_dryrun" if dry else "main") / (name or INPUTS_NAME)
+
+
+def use_expansion() -> None:
+    """Switch tokenize/check to the TEST expansion input set (own version, run name and chunk count)."""
+    global INPUTS_NAME, VERSION, RUN_NAME, N_CHUNKS
+    INPUTS_NAME, VERSION, RUN_NAME, N_CHUNKS = "inputs_testexp", EXP_VERSION, EXP_RUN_NAME, EXP_CHUNKS
 
 
 def sha(s: str) -> str:
@@ -315,6 +338,120 @@ def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None, reuse_poo
     return summary
 
 
+# ----------------------------------------------------------------------------------------------- TEST expansion
+
+def williams_rows(k: int) -> list[tuple[int, ...]]:
+    """= pilots/high_k/code/build.py williams_rows() (Nicky 2026-11-26 18:59): 2k rows per subset with exact position
+    balance (each rule twice per position) and exact immediate-neighbour balance (each ordered pair adjacent twice).
+    Odd k: a Williams square plus its mirror; even k: plus its negated-label twin. k = 2, 3: the full COA."""
+    if k <= 3:
+        return [tuple(r) for r in COA.coa_rows(k)]
+    base = [0]
+    for j in range(1, k):
+        base.append((j + 1) // 2 if j % 2 else (k - j // 2) % k)
+    sq = [tuple((b + i) % k for b in base) for i in range(k)]
+    twin = [tuple(r[::-1]) for r in sq] if k % 2 else [tuple((-b + i) % k for b in base) for i in range(k)]
+    rows = sq + twin
+    assert len(set(rows)) == 2 * k
+    for p in range(k):
+        assert sorted(r[p] for r in rows) == sorted(list(range(k)) * 2)
+    adj = Counter((a, b) for r in rows for a, b in zip(r, r[1:]))
+    assert len(adj) == k * (k - 1) and set(adj.values()) == {2}
+    return rows
+
+
+def test_expansion(order: list[str], mode: str = "williams") -> list[dict]:
+    """= pilots/high_k/code/build.py test_expansion(): every size-k subset of the pool that no chain holds, k = 2..8
+    (k = 1, 9, 10 are already complete). A new subset keeps chain-order rank as its base order; labels A..J follow the
+    chain order. mode williams (K10's adopted choice): 2k rows; full: the k(k-1) COA rows; one: COA row 0."""
+    import math
+    n = len(order)
+    chain_sets = {frozenset(order[(c + i) % n] for i in range(k)) for c in range(n) for k in range(1, n)}
+    label = {r: "ABCDEFGHIJ"[i] for i, r in enumerate(order)}
+    out = []
+    for k in range(2, n - 1):
+        new = [list(sub) for sub in itertools.combinations(order, k) if frozenset(sub) not in chain_sets]
+        assert len(new) == math.comb(n, k) - n, (k, len(new))
+        rows = {"full": COA.coa_rows(k), "one": COA.coa_rows(k)[:1], "williams": williams_rows(k)}[mode]
+        for sub in new:
+            lab = "".join(label[r] for r in sub)
+            for row, sigma in enumerate(rows):
+                out.append({"chain_index": -1, "k": k, "subset": sub, "coa_row": row, "ordered": [sub[s] for s in sigma],
+                            "subset_label": lab, "is_original": False})
+    return out
+
+
+def expand_stage(dry: bool, mode: str = "williams") -> dict:
+    """Build inputs_testexp/ from the frozen main pools.jsonl (TEST pools only). Same prompt schema as design_stage plus
+    is_original / subset_label; the frozen main inputs are only read, and their checksums are verified first."""
+    use_final_catalog()
+    main = out_dir(dry, "inputs")
+    D = json.loads((main / "design_summary.json").read_text())
+    assert fsha(main / "pools.jsonl") == D["pools_sha256"], "frozen pools.jsonl changed"
+    assert fsha(main / "prompts.parquet") == D["prompts_sha256"], "frozen prompts.parquet changed"
+    pools = [json.loads(l) for l in (main / "pools.jsonl").read_text().splitlines() if l.strip()]
+    tests = sorted((p for p in pools if p["split"] == "test"), key=lambda p: p["seed_id"])
+    assert len(tests) == N_TEST, len(tests)
+    use_expansion()
+    out = out_dir(dry)
+    out.mkdir(parents=True, exist_ok=True)
+    prompts, rules = [], []
+    for pool in tests:
+        sid, order = pool["seed_id"], pool["chain_order"]
+        rmap = {r["rule_id"]: r for r in pool["rules"]}
+        assert sorted(order) == sorted(rmap) and len(order) == N_POOL
+        cfgs = test_expansion(order, mode)
+        chain = {frozenset(c["subset"]) for c in configurations(order)}
+        assert len(chain | {frozenset(c["subset"]) for c in cfgs}) == 2 ** N_POOL - 1   # all 1,023 subsets
+        for c in cfgs:
+            subset_id = f"{sid}-s{c['subset_label']}-k{c['k']:02d}"
+            cid = f"{subset_id}-o{c['coa_row']:02d}"
+            texts = [rmap[r]["rule_text"] for r in c["ordered"]]
+            for t in pool["tasks"]:
+                text, spans = serialize(t["task_text"], texts)
+                pid = f"dm-{cid}-{t['mechanism'][:3]}-{t['level']}"
+                prompts.append({"prompt_id": pid, "seed_id": sid, "group_id": sid, "split": "test",
+                                "domain": pool["domain"], "task_type": pool["task_type"],
+                                "task_id": t["task_id"], "mechanism": t["mechanism"], "task_level": t["level"],
+                                "config_id": cid, "subset_id": subset_id, "subset_label": c["subset_label"],
+                                "is_original": False, "chain_index": -1, "k": c["k"], "coa_row": c["coa_row"],
+                                "ordered_rule_ids": c["ordered"],
+                                "ordered_type_ids": [rmap[r]["type_id"] for r in c["ordered"]],
+                                "ordered_levels": [rmap[r]["designed_difficulty"] for r in c["ordered"]],
+                                "task_text": t["task_text"], "task_char_span": [0, len(t["task_text"])],
+                                "prompt_text": text, "prompt_sha256": sha(text), "n_chars": len(text), "version": VERSION})
+                for p, ((a, b), r) in enumerate(zip(spans, c["ordered"])):
+                    rr = rmap[r]
+                    rules.append({"prompt_id": pid, "position": p + 1, "k": c["k"], "rule_id": r, "type_id": rr["type_id"],
+                                  "category": rr["category"], "level": rr["designed_difficulty"],
+                                  "kwargs_json": json.dumps(rr["kwargs"], sort_keys=True), "rule_text": rr["rule_text"],
+                                  "rule_instance_id": rr["rule_instance_id"], "checker_id": rr["checker_id"],
+                                  "char_start": a, "char_end": b, "seed_id": sid, "split": "test",
+                                  "task_id": t["task_id"], "version": VERSION})
+    P, R = pd.DataFrame(prompts), pd.DataFrame(rules)
+    assert P.prompt_id.is_unique and P.prompt_sha256.is_unique
+    M = pd.read_parquet(main / "prompts.parquet", columns=["prompt_id", "prompt_sha256"])
+    assert not set(P.prompt_id) & set(M.prompt_id) and not set(P.prompt_sha256) & set(M.prompt_sha256)
+    per_task = P.groupby("task_id").size()
+    assert per_task.nunique() == 1, per_task.describe()
+    P.to_parquet(out / "prompts.parquet")
+    R.to_parquet(out / "prompt_rules.parquet")
+    summary = {"version": VERSION, "run_name": RUN_NAME, "seed": SEED, "dry_run": dry, "test_orderings": mode,
+               "source_inputs": str(main.relative_to(ROOT)), "source_pools_sha256": D["pools_sha256"],
+               "source_prompts_sha256": D["prompts_sha256"], "source_version": D["version"],
+               "catalog_file": RULES_FINAL.name, "catalog_sha256": K.catalog_sha256(), "checker_version": C.CHECKER_VERSION,
+               "coa_sha256": fsha(Path(COA.__file__)), "split": D["split"], "test_seeds": [p["seed_id"] for p in tests],
+               "n_prompts": len(P), "n_rule_rows": len(R), "prompts_per_task": int(per_task.iloc[0]),
+               "prompts_per_k": P.k.value_counts().sort_index().to_dict(),
+               "new_subsets_per_pool_by_k": P[P.task_id == P.task_id.iloc[0]].groupby("k").subset_id.nunique().to_dict(),
+               "pair_coverage": D["pair_coverage"],
+               "prompts_sha256": fsha(out / "prompts.parquet"), "prompt_rules_sha256": fsha(out / "prompt_rules.parquet")}
+    (out / "design_summary.json").write_text(json.dumps(summary, indent=1, default=str))
+    print(json.dumps({k: summary[k] for k in ("n_prompts", "prompts_per_task", "prompts_per_k",
+                                              "new_subsets_per_pool_by_k")}, default=str))
+    return summary
+
+
 # ----------------------------------------------------------------------------------------------- tokenize stage
 
 def encode_with(tok, prompt_text: str, rule_char_spans, task_char_span) -> dict:
@@ -469,7 +606,10 @@ def make_compat_judge(tasks_dir: Path, max_spend: float):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["split", "design", "tokenize", "check"])
+    ap.add_argument("stage", choices=["split", "design", "expand", "tokenize", "check"])
+    ap.add_argument("--test-expansion", action="store_true", help="tokenize/check the inputs_testexp set")
+    ap.add_argument("--test-orderings", choices=["williams", "full", "one"], default="williams",
+                    help="expand: orderings of the extra TEST subsets (K10 adopted williams)")
     ap.add_argument("--tasks-dir", default="data/difficulty/tasks_main")
     ap.add_argument("--model", choices=list(MODELS))
     ap.add_argument("--dry-run", action="store_true")
@@ -480,7 +620,11 @@ def main() -> None:
     a = ap.parse_args()
     if a.limit_seeds and not a.dry_run:
         raise SystemExit("--limit-seeds is for dry runs only")
-    if a.stage == "split":
+    if a.test_expansion and a.stage in ("tokenize", "check"):
+        use_expansion()
+    if a.stage == "expand":
+        expand_stage(a.dry_run, a.test_orderings)
+    elif a.stage == "split":
         print(json.dumps(split_stage(a.dry_run), indent=1))
     elif a.stage == "design":
         design_stage(ROOT / a.tasks_dir, a.dry_run, make_compat_judge(ROOT / a.tasks_dir, a.max_spend) if a.compat else None,

@@ -7,6 +7,10 @@
 #   (features: replace gen by feat)
 # Smoke: sbatch --export=ALL,HK_HF_CACHE=<dir>,MAXREC=200 --array=0 ... gen gemma2b
 # Writes only data/difficulty/main/betty/. Resumable: resubmit a chunk (check squeue first).
+# TEST all-subsets expansion (45 chunks, all TEST): add DM_INPUTS/DM_OUT, e.g.
+#   sbatch --export=ALL,DM_INPUTS=data/difficulty/main/inputs_testexp,DM_OUT=data/difficulty/main/betty_testexp \
+#     --array=0-44%8 pilots/difficulty_main/code/difficulty_main.sbatch gen gemma2b
+# Defaults are unchanged, so the main-build commands above behave exactly as before.
 #SBATCH --job-name=mife-diffmain
 #SBATCH --account=zives-cis-academic-curri
 #SBATCH --partition=dgx-b200
@@ -24,8 +28,8 @@ export MIFE_REPO="$(pwd)"
 source scripts/betty/env.sh
 mife_activate
 D=pilots/difficulty_main/code
-IN=data/difficulty/main/inputs
-OUT=data/difficulty/main/betty
+IN="${DM_INPUTS:-data/difficulty/main/inputs}"
+OUT="${DM_OUT:-data/difficulty/main/betty}"
 [[ -f "$IN/build_summary.json" ]] || { echo "missing $IN/build_summary.json"; exit 3; }
 if [[ -n "${HK_HF_CACHE:-}" ]]; then
   export HF_HUB_CACHE="$HK_HF_CACHE"        # llama: ~/mife/hf/hub (same revision as K10)

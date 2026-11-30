@@ -23,6 +23,33 @@ Inputs: data/difficulty/main/inputs (frozen; sha256 in results/difficulty/main_b
 6. Fetch: bash pilots/high_k/code/difficulty_main_stage.sh fetch (sha256-checked). Timed-out chunks: resubmit that
    array index (ledgers resume).
 
+## TEST all-subsets expansion (added 2026-11-30 ~12:00 ET, Nicky: "I want the extra pairings for test")
+
+K10 parity (pilots/high_k/PRESPEC.md, "TEST expansion"). A separate input set; the frozen main inputs, their sha256 and
+the queued/smoke-tested main jobs are untouched, so the main arrays can be submitted independently.
+- What: each of the 12 TEST pools gets every size-k subset its chains miss (k = 2..8: 35, 110, 200, 242, 200, 110, 35 =
+  932), so with the chains all 1,023 subsets exist. Orderings: K10's adopted 2k Williams rows (2, 6, 8, 10, 12, 14, 16).
+  Code is identical to K10 build.py (test_expansion / williams_rows checked equal on 5 random orders, all 3 modes).
+- Size: 9,250 prompts per TEST task x 72 tasks = 666,000 prompts; x 5 = 3,330,000 records per model (about 1.4x the
+  main build), 45 chunks of 74,000. Run name difficulty_main_a_testexp_20261130 (own seeds). No API spend (built from
+  the frozen pools.jsonl; subsets of a judge-accepted pool need no new judging).
+- Build on the Mac (worktree root; reads data/difficulty/main/inputs/pools.jsonl, verifies its sha256 first):
+    PYTHONPATH=src:.pydeps python -m mife.difficulty.mainbuild expand
+    PYTHONPATH=src:.pydeps python -m mife.difficulty.mainbuild tokenize --test-expansion --model gemma2b   # + llama, gemma9b
+    PYTHONPATH=src:.pydeps python -m mife.difficulty.mainbuild check --test-expansion                      # all_pass
+    (cd data/difficulty/main/inputs_testexp && shasum -a 256 *) > results/difficulty/main_build/testexp_inputs_sha256.txt
+- Stage: DM_INPUTS=data/difficulty/main/inputs_testexp DM_OUT=data/difficulty/main/betty_testexp \
+    bash pilots/high_k/code/difficulty_main_stage.sh push
+  then on Betty: mkdir -p ~/mife/repo/data/difficulty/main/betty_testexp/env and set its max_gb (the space guard sees
+  only its own output dir, so keep main + expansion caps under the free quota, e.g. 4 + 4).
+- Generate (needs Nicky's direct approval in the Betty thread, like the main arrays):
+    sbatch --export=ALL,DM_INPUTS=data/difficulty/main/inputs_testexp,DM_OUT=data/difficulty/main/betty_testexp \
+      --array=0-44%8 pilots/difficulty_main/code/difficulty_main.sbatch gen gemma2b
+  (llama: add HK_HF_CACHE=$HOME/mife/hf/hub; then gemma9b). Fetch with the same DM_* prefix on the stage script.
+- Features for these prompts (~80 KB/prompt/model, ~53 GB per model) only in fetch-and-clear waves, as for the main set.
+- All expansion prompts are TEST: generating them is allowed (as in K10); reading their labels/features is not, until a
+  TEST prespec is frozen and Nicky says go.
+
 ## HANDOFF (2026-11-30 ~06:30 ET) - for anyone resuming
 
 - Repo / branch: github.com/nikeshdesai111/manyifeval_claude_code_starter, branch `difficulty-dataset`

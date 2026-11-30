@@ -3,11 +3,12 @@
 # Touches only ~/mife/repo/pilots/difficulty_main/ and ~/mife/repo/data/difficulty/main/ on Betty.
 #   bash pilots/high_k/code/difficulty_main_stage.sh push      # code + inputs, sha256-checked on Betty
 #   bash pilots/high_k/code/difficulty_main_stage.sh fetch     # generations (and features) back, sha256-checked
+# TEST all-subsets expansion: prefix with DM_INPUTS=data/difficulty/main/inputs_testexp DM_OUT=data/difficulty/main/betty_testexp
 set -euo pipefail
 B="${BETTY:-desai7@login.betty.parcc.upenn.edu}"
 R="${BETTY_REPO:-mife/repo}"
-IN="data/difficulty/main/inputs"
-OUTB="data/difficulty/main/betty"
+IN="${DM_INPUTS:-data/difficulty/main/inputs}"
+OUTB="${DM_OUT:-data/difficulty/main/betty}"
 CODE="pilots/high_k/code"
 SHA="$(mktemp)"
 case "${1:?push|fetch}" in
