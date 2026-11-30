@@ -1,0 +1,13 @@
+split,generator,quantity,pp_per_step,lo,hi,p_boot
+test,llama,overall_slope_2to9,0.263,0.175,0.365,0.0
+test,llama,early_slope_2to6,0.362,0.215,0.52,0.0
+test,llama,late_slope_5to9,0.184,0.065,0.307,0.002
+test,llama,early_minus_late,0.178,-0.005,0.362,0.058
+test,gemma2b,overall_slope_2to9,-0.101,-0.232,0.035,0.148
+test,gemma2b,early_slope_2to6,-0.002,-0.242,0.253,0.995
+test,gemma2b,late_slope_5to9,-0.219,-0.356,-0.086,0.001
+test,gemma2b,early_minus_late,0.217,-0.062,0.512,0.13
+test,gemma9b,overall_slope_2to9,-0.012,-0.103,0.079,0.805
+test,gemma9b,early_slope_2to6,0.08,-0.036,0.196,0.177
+test,gemma9b,late_slope_5to9,-0.084,-0.221,0.041,0.21
+test,gemma9b,early_minus_late,0.164,0.047,0.281,0.005

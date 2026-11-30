@@ -415,3 +415,22 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - The noise-free synthetic check (test only) reproduces the artifact exactly.
   - `CHANGES.md` entry; pushed.
 - **Pending:** Nicky's Mac run.
+
+### 20:42–20:44: Append results in; why are TRAIN 5 → 6 and 6 → 7 missing?
+- **Results parsed:** `pilots/results_page_v2/tables/append_{curve,slopes}_{train,test}.csv` and
+  `append_probe_{train,test}_printed.csv`. I started rebuilding card B; Nicky interrupted to ask about the missing
+  steps.
+- **Cause (checked in `results/k10_paper/tables/match_coverage.json` and `DATASET_DESIGN.md`):** it is design, not a
+  bug.
+  - A strict append needs a k+1 prompt whose first k rules are exactly a k prompt's order.
+  - k = 6 uses stacked Williams squares (no exact COA exists at 6), and their orders never extend a k = 5 COA order or
+    get extended by a k = 7 one.
+  - So TRAIN has 0 pairs at 5 → 6 and 6 → 7. TRAIN append pairs by step: 3000 / 6000 / 9000 / 6000 / 0 / 0 / 3000 /
+    3000.
+  - TEST has them only because of the expansion subsets' Williams orderings: 157,740 and 100,320 pairs. Test 8 → 9
+    has just 1,320.
+- **They can't be added under the strict definition without new prompts** (frozen data; generation would need Betty).
+- **Option offered:** a "subset append" that works in TRAIN at every step. For each chain, compare a retained rule's
+  average risk over all orders of the k-rule prefix with its average over all orders of the k+1 prefix. The orders
+  are balanced on both sides, so position is averaged out and the former-last issue does not arise. It would be a new
+  exploratory analysis (prespec first). Waiting for Nicky's choice.
