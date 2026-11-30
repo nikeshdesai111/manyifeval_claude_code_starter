@@ -676,3 +676,25 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Fix:** cast both columns to str. This is a code bug fix only; the analysis and prespec are unchanged (the prespec
   hash still applies). Re-tested the full pipeline end to end with integer task keys. Pushed. Nicky needs to rerun
   the same commands.
+
+### 23:11: Methods guide for the Tuesday slides
+- **Request:** go through the whole chat and the HTML and write one Markdown file that explains every experiment,
+  calculation, figure, panel, confidence interval and test, understandably, missing nothing.
+- **Done:** `pilots/results_page_v2/METHODS_EXPLAINED.md`. It has seven parts:
+  1. data design;
+  2. predictors and the eight comparisons;
+  3. the statistical toolkit (hierarchical weights, paired pool bootstrap, bootstrap p, sign-flip, permutation tests,
+     Holm / BH, noise-adjusted RMS, Δ-MSE, demeaning and correlation gain, Evaluation 1 metrics, frozen vs
+     exploratory);
+  4. every page section and figure in order;
+  5. caveats;
+  6. likely questions;
+  7. a file map.
+- Written from the code (`src/mife/k10paper/ev/`, the pilot scripts and the prespecs), not from memory.
+- **Found:** the page and HANDOFF.md label H1 = S+P+H and H2 = S+P+R+H. The code (`k10paper/cv.py make_specs`)
+  has H1 = S+H and H2 = S+R+H: the hidden state replaces the prompt embedding. B1+H = S+P+H and B2+H = S+P+R+H.
+  Flagged at the top of the guide; the page label is not yet changed (asked Nicky).
+- **Also flagged** the three places where significance is approximate:
+  - per-k Holm p from bootstrap intervals;
+  - bold cells in the companion heatmaps;
+  - card D panel A, pending the task permutation run.

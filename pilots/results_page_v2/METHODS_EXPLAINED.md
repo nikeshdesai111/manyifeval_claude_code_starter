@@ -1,0 +1,895 @@
+# How every number on the K10 results page was made
+
+A guide to every experiment, figure, panel, table, interval and test on the K10 results page (`pilots/results_page_v2/page/index.html`), written for the Tuesday slides. Status as of 2026-11-29, 23:30 ET.
+
+How to use it:
+- **Part 1:** the data.
+- **Part 2:** the predictors.
+- **Part 3:** the statistical toolkit. Every test on the page is built from about ten tools, and each is explained once here.
+- **Part 4:** the page section by section: what each figure or table shows, how it was computed, how to read it, and its caveats.
+- **Part 5:** caveats you should know before presenting.
+- **Part 6:** questions you are likely to get, with answers.
+- **Part 7:** where everything lives in the repo.
+
+> **Fix needed before the slides: predictor labels.** The page (and HANDOFF.md) say **H1 = S+P+H** and **H2 = S+P+R+H**. The code says otherwise (`src/mife/k10paper/cv.py`, `make_specs`). There, the hidden state **takes the place of** the prompt embedding:
+> - **H1 = S + H**
+> - **H2 = S + R + H**
+> - The predictors that *add* H on top of the prompt embedding are **B1+H = S+P+H** (#5) and **B2+H = S+P+R+H** (#6).
+> - So #2 (B2 → H2) asks "replace the text embedding of the prompt with the model's hidden state", and #6 asks "add the hidden state to the text embedding". Use the code's definitions on the slides. I can correct the page label if you want.
+
+---
+
+## Part 0. The story in one paragraph
+
+Three models (Llama-3.1-8B-Instruct, Gemma-2-2B-it, Gemma-2-9B-it) each answered prompts made of one task plus 1–10 automatically checkable formatting rules, 5 responses per prompt. Every rule in every response was checked by its official verifier. We then measured four effects, each on **matched prompt pairs that differ in exactly one thing**:
+
+- **A. Position:** move the rule.
+- **B. Increasing k:** add one more rule.
+- **C. Companion:** swap one neighbouring rule.
+- **D. Task:** same rules, different task.
+
+All four effects are real in all three models. For each one we asked whether probes on the model's own pre-generation state (hidden state H, attention A) predict the *change in risk* better than strong text-embedding baselines, and if so where and why. In short, the hidden-state probe (H2) beats the baseline (B2) on all four in every model:
+
+- **Position:** the advantage is prompt-specific and survives controls for rule type and risk level.
+- **Increasing k:** the advantage is modest and mostly about which type of rule is added.
+- **Companion:** the advantage is concentrated in rule pairs that really interact.
+- **Task:** the decomposition is still running.
+
+---
+
+## Part 1. The data
+
+### 1.1 Ingredients
+
+- **Rule types (15).** These are ManyIFEval's instruction types with official verifiers, e.g. `startend:quotation`, `detectable_format:title`, `punctuation:no_comma`, `keywords:letter_frequency`, `length_constraints:number_sentences`.
+  - Five are "fixed" (no parameters): english capital, english lowercase, title, no comma, quotation. On the figures they sit above a black line.
+  - The other ten are "parameterised", e.g. "at least 3 placeholders".
+  - Some types exclude each other:
+    - keywords: existence / frequency
+    - case: capital / lowercase / capital word frequency
+    - length: words / sentences / paragraphs
+
+    The largest compatible set is 7 universal types + 1 from each exclusive set = **10 rules**. That is why k stops at 10.
+- **Exact rule.** A type plus its parameters, e.g. "use the letter 'q' at least 4 times". There are 291 distinct exact rules: 213 in TRAIN, 103 in TEST, 25 in both (the parameter-free ones).
+- **Tasks (216).** These are ManyIFEval's task texts, in **72 groups ("pools") of 3 tasks**. Each pool's 3 tasks come from three different task families (a proposed taxonomy, not official labels).
+- **Rule pool.** Each pool has one fixed set of **10 exact rules**, shared by its 3 tasks. A constructed witness response passes all 10 verifiers on each task, so every prompt is satisfiable.
+
+### 1.2 Prompts
+
+The prompt text is:
+
+```
+<task text>
+
+Your response should follow the instructions below:
+- <rule 1>
+...
+- <rule k>
+```
+
+Slots (positions) are numbered 1..k from the top.
+
+**Which subsets.** Each pool's 10 rules are put in a random chain order A..J.
+- Chains 1–10 walk around that order cyclically. Their nested prefixes give subsets of size k = 1..9.
+- Chain 0 is the full pool, k = 10.
+- At every k, each rule appears in exactly k of the 10 subsets, so rule composition does not drift with k.
+
+**Which orders.** Each subset is shown in **k(k−1) orders** from a strength-two component orthogonal array (COA): every ordered pair of rules occupies every ordered pair of slots exactly once.
+- That gives 1, 2, 6, 12, 20, 30, 42, 56, 72 and 90 orders for k = 1..10.
+- At k = 6 and 10 an exact COA cannot exist, so stacked **Williams squares** are used. These are still exactly position-balanced (every rule in every slot equally often) and neighbour-balanced, but only approximately pairwise-balanced.
+
+**TEST expansion.** TEST also contains **every other subset** of each pool (all 1,023 non-empty subsets). Each added subset is shown in 2k Williams orders, so every rule sits twice in every slot.
+
+**Configuration.** One ordered rule list. Every configuration in a pool appears with **all 3 of the pool's tasks**. This is what makes the task comparison (card D) clean.
+
+### 1.3 Split, scale and responses
+
+| | TRAIN | TEST |
+|---|---|---|
+| Pools (groups) | 50 | 22 |
+| Tasks | 150 | 66 |
+| Prompts per model | 375,000 | 775,500 (165,000 chain + 610,500 expansion) |
+| Prompt–rule rows per model | 2,746,500 | 4,526,940 |
+
+- **Split.** Split S3, a fixed grouped split: no task appears in both.
+- **TRAIN CV.** TRAIN is divided into 5 cross-validation folds of 10 pools each.
+- **Responses.** 5 per prompt per model, sampled. A rule's **observed violation rate** in a prompt is p = v/n, with v violations out of n = 5 responses.
+- **When TEST was opened.** On 2026-11-27, under a frozen, hashed pre-specification (`results/k10_paper/prespec/K10_TEST_PRESPEC.md`). Gemma-9B was added via a hashed addendum.
+
+### 1.4 Why the pool is the unit of everything
+
+The 3 tasks of a pool share the same 10 exact rules, and everything inside a pool is correlated. Pools are what was randomly split into TRAIN and TEST. So **every interval and every test on the page treats the pool as the independent unit** (22 on TEST, 50 on TRAIN), never the individual prompt or response. This is conservative: with millions of responses, treating prompts as independent would give intervals that are far too narrow.
+
+---
+
+## Part 2. The predictors (what is being compared)
+
+### 2.1 Feature blocks
+
+| Letter | What it is |
+|---|---|
+| **S** | Structure: k, the target's slot, one-hot companion types (15), prompt length in tokens, the target rule's span length, and its distance to the final prompt token. Every predictor has S. |
+| **P** | Prompt embedding: frozen BGE-M3 text encoder applied to the whole prompt. |
+| **R** | Rule embedding: frozen BGE-M3 embedding of the exact target rule's text. |
+| **H** | Hidden state: the generator's own hidden state at the **final prompt token**, before it writes anything, at one layer chosen by cross-validation. Candidate layers: Llama 8/12/16/24/33, Gemma-2B 7/10/13/20/27, Gemma-9B 11/16/21/32/43. |
+| **A** | Attention: for every layer and head, the **maximum** attention weight from the final prompt token to any token of the target rule's text. "Rule-conditioned": it looks at this specific rule's tokens. |
+
+### 2.2 Predictors (correct definitions, from the code)
+
+| Name | Blocks | Plain meaning |
+|---|---|---|
+| Structure only | S | reference |
+| **B1** | S + P | text baseline, prompt only |
+| **B2** | S + P + R | text baseline, prompt + rule (**the main baseline**) |
+| **H1** | S + H | hidden state instead of the prompt embedding |
+| **H2** | S + R + H | hidden state + rule embedding (**the main probe**) |
+| **A2** (code name RCAP) | S + R + A | attention probe |
+| B1+H | S + P + H | text + hidden state |
+| B2+H | S + P + R + H | text + rule + hidden state |
+| B2+A | S + P + R + A | text + rule + attention |
+| B2+H+A | everything | |
+
+**Model form.** For each predictor and model there are 15 ridge-penalised logistic regressions, one per rule type. Each outputs a predicted probability q that the rule is violated in that prompt.
+
+**Fitting.**
+- The penalty strength (and, for H, the layer) is chosen by grouped 5-fold CV on the 50 TRAIN pools, minimising held-out log loss.
+- The chosen settings are refitted once on all of TRAIN, saved and hashed, then applied **unchanged** to TEST.
+- On TRAIN, the analyses use **out-of-fold** predictions: each pool's predictions come from a model that never saw that pool.
+
+### 2.3 The eight comparisons
+
+| # | Comparator → candidate | Question |
+|---|---|---|
+| 1 | B1 → H1 | does the hidden state beat the prompt text embedding? |
+| **2** | **B2 → H2** | **same, with the rule embedding on both sides (primary)** |
+| 3 | B2 → A2 | does attention beat the text baseline? |
+| 4 | H2 → A2 | attention vs hidden state |
+| 5 | B1 → B1+H | does adding H to text help? |
+| 6 | B2 → B2+H | same with the rule embedding |
+| 7 | B2 → B2+A | does adding A to text help? |
+| 8 | B2+H → B2+H+A | does A add anything beyond H? |
+
+#1–#4 are primary, #5–#8 secondary. **Positive always favours the candidate** (the right-hand predictor). On the page, green means the candidate is significantly better and red means significantly worse.
+
+---
+
+## Part 3. The statistical toolkit
+
+### 3.1 Units
+
+- Rates are probabilities of violating a rule, shown in **percentage points (pts)**. "+2 pts" means, e.g., 20% → 22%.
+- Δ-MSE is shown **×10⁻³** in probability² units (see 3.10).
+- Correlations are plain Pearson r.
+
+### 3.2 Matched contrasts
+
+Each effect is measured by comparing **the same exact rule** in two prompts that differ in exactly one controlled way. The matches were built from prompt metadata (`src/mife/k10paper/ev/matches.py`) **before any outcome was read**.
+
+| Card | Match | What is held fixed | What differs |
+|---|---|---|---|
+| A Position | position cells/pairs | pool, task, exact rule subset, target rule | the target's slot |
+| B Increasing k | strict append pairs | pool, task, the first k rules in order | one rule appended at slot k+1 |
+| C Companion | C2 swaps / C1 contexts | pool, task, k, target and its slot, all other slots | the rule in one other slot |
+| D Task | task pairs | pool, exact ordered configuration, target rule | the task text |
+
+**Position slot risk.** Under balanced orders, each slot has several prompts that put the target there. The slot's risk is the target's rate averaged over those prompts, each weighted 1/(number of orders for that slot). Because the orders are balanced, where the *other* rules sit averages out.
+
+### 3.3 Hierarchical equal weighting (`stats.group_table`)
+
+Every Evaluation 2 style estimate is a weighted mean. The weights split equally at each level of a hierarchy:
+
+**stratum (k or transition) → pool → task → context → comparison.**
+
+Concretely:
+1. Average comparisons within each context.
+2. Average contexts within each task.
+3. Average tasks within each pool. This gives one number per (stratum, pool).
+4. Average over pools for each stratum.
+5. For a single headline number, average over strata ("equal-k macro").
+
+**Why:**
+- High-k strata have vastly more pairs (k = 10 has 90 orders per subset), so without this the headline would be dominated by large k.
+- Pools must count equally, because they are the independent unit.
+
+### 3.4 Confidence intervals: the paired pool bootstrap (`stats.Boot`)
+
+**The idea:** if we could rerun the study on a new set of pools, how much would the number move?
+
+**Procedure** (B = 10,000 replicates, fixed seed 20261203):
+1. Draw 22 pools **with replacement** from the 22 TEST pools (50 from 50 on TRAIN). A pool can appear 0, 1, 2 … times; this is stored as a vector of counts.
+2. Recompute the estimate with each pool weighted by its count, keeping the hierarchy of 3.3 below the pool.
+3. Repeat 10,000 times. The **95% interval** is the 2.5th and 97.5th percentiles of the 10,000 values (a percentile interval).
+
+**Paired** means that within a model, every predictor, subset and quantity uses **the same 10,000 draws**. A difference such as "H2's error minus B2's error" is computed inside each replicate, so the interval of the difference correctly accounts for the two errors being correlated.
+
+**Reading the interval:**
+- If the interval excludes 0, the effect is called significant at about the 5% level.
+- Intervals are **pointwise and unadjusted**: each one is a 95% interval on its own, with no correction for having many of them on the page. Where we needed a formal multiple-testing correction, we used a separate test (3.6–3.8).
+
+**Leave-one-pool-out / t(21) jackknife.** Evaluation 1 also computes these as a sensitivity check (frozen prespec). They are not shown on the page.
+
+### 3.5 Bootstrap p-values (for slopes)
+
+For a slope (card B), the slope is computed inside each of the 10,000 replicates. The two-sided p-value is
+
+**p = 2 × min(fraction of replicates ≤ 0, fraction ≥ 0)**, floored at 1/10,000.
+
+This is approximate. It is less strict than a permutation test but standard.
+
+### 3.6 Sign-flip permutation test on pools (`sigtests.signflip`)
+
+This is the strictest, assumption-light test, used for the headline position result and the companion pair list.
+
+1. Turn each pool into **one number** v_g, e.g. that pool's last − middle averaged over k.
+2. **Null hypothesis:** no effect. Then each pool's value is as likely to be +v as −v (symmetric around zero).
+3. Flip the signs of the pool values at random **100,000 times** and compute the mean each time. This is the null distribution.
+4. **p = (1 + #{|null mean| ≥ |observed mean|}) / 100,001.** Two-sided. The smallest reportable p is about 0.00001, shown as "p < 0.001".
+
+**Why it is good:**
+- It needs no normality assumption.
+- It uses the pool as the unit.
+- It is easy to explain: "if position did not matter, positive and negative pools would be equally likely; we see 20 of 22 positive".
+
+### 3.7 Within-context permutation tests (is a per-type effect real?)
+
+These answer: for this rule type, does the factor change risk at all, more than sampling noise would?
+
+**Position (slot shuffle, `position2.perm_test`):**
+- Within each context, the slot labels are shuffled among the context's prompts (keeping each prompt's observed rate).
+- **Statistic:** the variance of the k slot means within a context, averaged over contexts.
+- 1,000 shuffles, seed 20261128.
+- p = (1 + #{null ≥ observed}) / 1,001, so the minimum is **0.001**.
+
+**Companion and task (response-level, `perm_type` in the two decomposition scripts).** This is stricter.
+- Within each context (C1: the same background with different companions; task: the same pool, configuration and rule under its 3 tasks), the **individual responses** are reshuffled among the prompts.
+- Technically, the context's pooled violations are re-dealt to its prompts by a multivariate hypergeometric draw, keeping each prompt's n.
+- **Null:** the companion (or task) is irrelevant, so responses are exchangeable.
+- **Statistic:** the variance of the target's rate across the context's prompts, averaged over contexts.
+- 1,000 draws, seed 20261129, so the minimum p is **0.001**.
+- This includes binomial noise exactly, with no approximation.
+
+### 3.8 Multiple-testing corrections
+
+**Holm** (controls the chance of *any* false positive; strict):
+1. Sort the m p-values from smallest to largest.
+2. Multiply the i-th smallest by (m − i + 1).
+3. Take a running maximum and cap at 1.
+
+Used for the pooled position contrasts, across models.
+
+**Benjamini–Hochberg, BH** (controls the expected *share* of false positives among the discoveries; the standard choice for many tests):
+1. Sort the p-values.
+2. q_i = p_(i) × m / i.
+3. Take a running minimum from the top and cap at 1.
+
+Used for:
+- the 45 per-type position tests (15 types × 3 models);
+- the 45 per-type companion tests;
+- the companion pair lists, within each model.
+
+A result is significant if **q < 0.05**.
+
+### 3.9 Noise-adjusted RMS (how big is an effect?)
+
+This is the "How big" column of the verdict and the x-axis of the sensitivity panels.
+
+**The problem.** With only 5 responses per prompt, an observed difference d = p_b − p_a between two matched prompts contains sampling noise even if the true effect is zero. Averaging d² would therefore overstate every effect.
+
+**The fix.**
+1. E[d²] = (true difference)² + Var(p_a) + Var(p_b).
+2. An unbiased estimate of Var(p) for a binomial rate is **p(1 − p)/(n − 1)**.
+3. So **csq = d² − V̂** (with V̂ the sum of the two variance estimates) is unbiased for the squared true effect.
+4. For position, the slot risks are weighted averages of several prompts, so V̂ = Σ a²·Var.
+
+**Aggregation:**
+1. Average csq with the hierarchy of 3.3 (within type, equal per k).
+2. RMS = 100 × √max(average csq, 0), in pts.
+3. The square root is taken **once at the end**, not per pair.
+
+The RMS is the typical size of the true change in risk for that factor and rule type, **regardless of direction**. A rule that is +20 in some contexts and −20 in others has RMS ≈ 20 even though its average is 0.
+
+**Interval.** The bootstrap interval of the averaged csq, with each end square-rooted (clipped at 0).
+
+**"Significant" by the bootstrap.** The interval of the averaged csq is above 0. This is used only for card D's panel A, pending the permutation test, and on an older version of card C.
+
+**Verdict "How big".** The median over the 15 types of each model's RMS. On 22 pools, an RMS of about 1–2 pts cannot be told from zero.
+
+### 3.10 Δ-MSE skill (does a predictor forecast the *change*?)
+
+For every matched contrast:
+- the **observed change** is dobs = p_b − p_a;
+- each predictor's **predicted change** is d = q_b − q_a.
+
+1. Squared error per contrast: (d − dobs)².
+2. Average it with the hierarchy of 3.3. This gives each predictor's MSE.
+3. **Δ-MSE = MSE(comparator) − MSE(candidate)**, reported ×10⁻³. Positive means the candidate's predicted changes are closer to the observed ones.
+
+**Why no noise correction is needed.**
+- dobs contains binomial noise, which adds the same expected amount, Var(noise), to *both* predictors' MSE.
+- This is because the predictions were made without seeing those responses: TEST uses frozen refits, and TRAIN uses out-of-fold predictions.
+- So the noise cancels in the *difference*. Absolute MSEs are inflated by noise, but Δ-MSE is not biased.
+
+**% error reduction** (the "error cut" rows) = Δ-MSE / MSE(comparator) × 100. It is computed per stratum (k or transition), then averaged over strata. It answers "by what % does the probe shrink the baseline's error?". Because noise inflates the denominator, these percentages are **conservative**: the share of the *true*, noise-free error removed is larger.
+
+### 3.11 "Beyond the easy stuff": demeaning and the correlation gain
+
+Used in every "why do probes win" box.
+
+**The question.** A probe can look better simply because it knows easy things, e.g. "quotation rules shift a lot at the last slot" or "risky rules move more". Does it still win after we remove that?
+
+**Demeaning.**
+1. Group the contrasts into cells, e.g. (rule type, k, slot i, slot j).
+2. In each cell, subtract the **cell's mean** from the observed shift, and separately from each predictor's own predicted shift.
+3. What remains is the *context-specific* part: how this particular prompt deviates from what is typical for its cell.
+4. The cell means are computed **once on the whole split**, not re-estimated inside bootstrap replicates.
+
+**Versions** (names on the page):
+
+| Version | Groups the averages are removed within |
+|---|---|
+| `type` | rule type × k × slot pair (or the analogous strata in B, C, D) |
+| `type_risk` | the above × a **risk decile**: the context's average observed rate, cut into 10 bins over the split; ties at 0 merged, so the page says "6–8 bins", "4–5 bins" etc. |
+| `type_added_risk` (B) | the above × the type of the appended rule |
+| `type_swap`, `type_swap_risk` (C) | × the two companion types swapped (and risk) |
+
+**Metrics on demeaned values:**
+- Δ-MSE and % error reduction, as in 3.10.
+- **Correlation** between predicted and observed demeaned shifts, for the candidate and for the comparator, computed **per k** from the hierarchical weighted moments (r = cov / √(var·var)), then averaged over k.
+- **Correlation gain** = r(candidate) − r(comparator), with its bootstrap interval from the same replicates.
+
+**Reading it:**
+- Correlation measures whether the predictor gets the **direction and ranking** right (which prompts shift more or less than usual), regardless of scale.
+- Δ-MSE measures whether it gets the **sizes** right.
+- A predictor can rank better while misjudging sizes. That is the "correlation gain above 0, error cut slightly below 0" pattern seen under the strictest controls in B and C.
+- Absolute correlations are low partly because dobs is noisy (5 responses). Noise attenuates both predictors equally, so the *gain* is still a fair comparison.
+
+**Risk-decile caveat.** Ten bins leave some risk variation inside each bin. A synthetic check (test data only) showed that a probe which knew *only* risk levels kept about half its correlation gain after this control. So a gain that does **not drop** under the risk control (position) is strong evidence of information beyond risk.
+
+### 3.12 Evaluation 1 metrics (who will break which rule)
+
+Each response × rule check is one binary outcome.
+
+| Metric | Definition | Better is |
+|---|---|---|
+| **NLL** (primary) | mean negative log-likelihood per outcome, −[v log q + (n−v) log(1−q)] / Σn, with q clipped to [10⁻⁶, 1−10⁻⁶] | lower |
+| **AUROC** | the probability that a random violated check gets a higher predicted risk than a random compliant check, over all outcomes pooled (ties count ½) | higher |
+| Brier | mean squared error of q against the binary outcome | lower |
+| ECE | calibration error over 10 bins set at the deciles of TRAIN out-of-fold predictions | lower |
+
+- **NLL reduction** = NLL(comparator) − NLL(candidate); **AUROC gain** = AUROC(candidate) − AUROC(comparator). Both come with 22-pool paired bootstrap intervals.
+- **"x/15 types"** = the number of rule types on which the candidate has lower NLL.
+
+### 3.13 Status labels: frozen vs exploratory, train vs test
+
+**Frozen** (decided before TEST was opened, hashed):
+- Evaluation 1;
+- the Evaluation 2 Δ-MSE table;
+- the RMS, signed effects and per-type position permutation test that come from the Evaluation 2 code.
+
+**Exploratory** (decided after TEST was seen):
+- the last − middle test;
+- every "where/why" box;
+- the append decomposition and the subset append;
+- the companion and task decompositions.
+
+**Protections for the exploratory work:**
+1. Each analysis got its own pre-specification, written and **sha256-hashed before it was run** (`pilots/results_page_v2/PRESPEC_*.md`). Each is logged with its date in `results/k10_paper/prespec/CHANGES.md`.
+2. Each was **run on TRAIN first, then TEST, with no change in between**. TRAIN (50 pools) never informed the original TEST choices and has more data. When TRAIN agrees, the finding was not cherry-picked from TEST.
+3. A claim is called **general only if it holds in all three models**.
+
+---
+
+## Part 4. The page, section by section
+
+### 4.1 Header numbers (16% → 30% …)
+
+**Source:** `failure_by_k.csv`, TEST.
+
+**Per-rule violation rate at k:**
+1. For each (k, pool, exact rule), take the mean of p over prompts.
+2. Average over rules within each pool.
+3. Average over pools, equal weight.
+
+**"Responses that follow every rule":**
+1. A response is "all followed" if it has zero violations.
+2. Take the share of all-followed responses per prompt.
+3. Average over prompts within each pool, then over pools.
+
+The k = 1 and k = 10 values are the headline. On TEST every rule appears at every k, so the curve compares the same rules surrounded by more of them.
+
+### 4.2 Verdict table (A–D)
+
+- **"How big":** the median over the 15 types of the noise-adjusted RMS (3.9), Llama / Gemma-2B / Gemma-9B.
+- **"Which rules":** per-type details.
+- **Position row:**
+  - the pooled last − middle results (4.5.1);
+  - per-type permutation counts (13 / 13 / 11 of 15);
+  - signed last − first examples from the Evaluation 2 position heatmaps.
+- **Increasing k row:** the card B findings.
+
+The RMS sizes are much larger than the average effects (e.g. position RMS 8–13 pts vs last − middle 1–2 pts). This is because RMS counts movement in both directions per rule type and context, while the average lets opposite directions cancel.
+
+### 4.3 "The failure: more rules, more violations" (figure f0 + tables)
+
+**Panels:**
+- **A:** per-rule violation rate by k.
+- **B:** share of responses that follow every rule, by k.
+- **C:** each rule type alone (k = 1, open dot) vs among 10 (k = 10, filled).
+- Bands and intervals are 95% pool-bootstrap.
+
+**Table.** Exact values with intervals. The rule-by-rule table is panel C in numbers.
+
+**Takeaway:**
+- Responses that follow every rule collapse from 74–87% to 0.1–4%.
+- Per-rule violation roughly doubles.
+- A few types are *lower* at k = 10 than alone (listed under the table). So "more rules, more risk" is not a full description, and a per-rule forecast is needed.
+
+### 4.4 "Why predict violations before generating"
+
+This is motivation text, with no statistics: verifying after generation is costly, and knowing in advance would allow reordering, splitting, routing or targeted checking.
+
+### 4.5 Card A: Position
+
+#### 4.5.1 Slot curves figure (red box, top) and the last − middle table
+
+**Figure (`A_slot_curves`)**, from the Evaluation 2 position code:
+- For each k (2–10) and slot j, the mean slot risk over contexts (hierarchy of 3.3), with 95% pool-bootstrap bands.
+- Each panel's footnote shows last − first.
+
+**Main test, last − middle.**
+- **Definitions,** for a context with k ≥ 3:
+  - last = slot k;
+  - middle = the average of slots 2 … k−1;
+  - first = slot 1.
+- **Contrast:** last − middle, per context. It is averaged by the hierarchy within each k, then equally over k = 3..10.
+- **Interval:** 22-pool bootstrap.
+- **p-value:** the sign-flip test (3.6) on the 22 pool values (each pool's contrast averaged over k), Holm-adjusted across the 3 models within each contrast.
+- **"20/22 pools > 0":** the count of pools with a positive value.
+- **Script:** `sig_last_mid.py`.
+
+**Results:**
+
+| | Llama | Gemma-2B | Gemma-9B |
+|---|---|---|---|
+| TEST, pts | +1.71 [+1.18, +2.22] | +2.07 [+1.52, +2.61] | +1.30 [+0.64, +1.97] |
+| TEST, p | < 0.001 | < 0.001 | 0.001 |
+| TRAIN, pts | +1.23 | +1.93 | +0.70 |
+| TRAIN, p | < 0.001 | < 0.001 | < 0.001 |
+
+- **first − middle** is model-specific: positive for Llama and Gemma-9B, slightly negative for Gemma-2B (TEST −0.77, p = 0.025; TRAIN n.s.).
+- **"24 of 24 intervals above zero; after Holm across all 24, largest p = 0.021":**
+  - the per-k intervals (8 k values × 3 models) all exclude 0;
+  - for the Holm step, each per-k p was **approximated** from its bootstrap interval with a normal approximation (SE = interval width / 3.92, z = estimate / SE), then Holm-adjusted over the 24.
+  - This is a supporting check, not the main test.
+- **Why "middle" and not "all others":** "all others" includes slot 1, which has its own model-specific effect. Middle isolates the last-slot effect from the first-slot effect.
+- **Caveat:** this contrast was chosen after TEST was seen. That is why the TRAIN run, which agrees, matters.
+
+#### 4.5.2 "Is last − middle driven by a few rule types?" (heatmap `A_last_mid_type_k_heat` + text)
+
+**Heatmap:**
+- Rows: rule type. Columns: k = 3..10, plus the mean over k.
+- Cells: last − middle (pts) for that type and k, with a pool-bootstrap interval.
+- **Bold** means the interval excludes 0. Colours are clipped at ±15 pts.
+
+**Classification** (`A_last_mid_by_type_summary.csv`):
+- "riskier last" = significantly positive at ≥ 5 of the 8 k values;
+- "safer last" = significantly negative at ≥ 5 of 8.
+
+Counts of "riskier last" types: 9 / 8 / 8 of 15.
+
+**Robustness:**
+- With an equal-weight mean over types, the effect stays positive after dropping the largest type (capital word frequency): +1.4 / +2.3 / +1.4.
+- It also stays positive after dropping the two largest: +0.9 / +1.4 / +0.8.
+
+**Takeaway:** the effect is broad, not a single type, even though quotation (both Gemmas) and title (Llama) go strongly the other way.
+
+#### 4.5.3 Ends − middle figure (`A_pos2_ends`) and the by-k tables
+
+- **Panel A:** ends − middle by k for each model, where ends − middle = mean(first, last) − middle.
+- **Panels B–D:** first − middle (dashed) and last − middle (solid), per model.
+- **"k values with interval above 0" table:** the count over k, per contrast and model.
+- **Per-model tables:** four contrasts by k:
+  - last − middle;
+  - ends − middle;
+  - last − all others (mean of every non-last slot, k ≥ 2);
+  - last − second-to-last (slot k − slot k−1, k ≥ 2).
+
+**"Other end contrasts" table.** The same pooled sign-flip test for the three other contrasts (`sigtests.position`; Holm across all contrasts × models). All three are significant, but each mixes in something model-specific:
+- ends − middle includes the first slot;
+- last − all others counts the risky first slot among the "others";
+- last − second-to-last is inflated by a dip just before the last slot (e.g. Gemma-9B at k = 10).
+
+#### 4.5.4 "Which rule types does position move?" (red box: `A_position_sensitivity_sig` + table)
+
+**Dots:**
+- The x-axis is the **noise-adjusted RMS** (3.9) of the position change over **all slot pairs** within a context, per rule type, with its 95% interval.
+- This is a size measure regardless of direction.
+
+**Filled vs open:** filled = the slot-shuffle permutation test (3.7) gives BH q < 0.05 across the 45 type × model tests.
+
+**Table:** RMS, permutation p and BH q per type and model.
+
+**Result:** significant for 13 / 13 / 11 of 15 types. The non-significant ones are things like letter frequency and forbidden words, which a model gets right or wrong regardless of position.
+
+**Note on number words (Gemma-2B):** RMS 9.6 but p = 1.000. The RMS interval can be wide and the bootstrap size measure can be positive while the permutation test finds no slot structure. Trust the permutation test for "is there an effect".
+
+#### 4.5.5 "Do the probes predict the last-slot shift better than the baselines?" (table)
+
+**Script:** `last_slot_shift.py`. **Spec:** `PRESPEC_last_slot_shift.md`.
+
+**Quantity,** per context (k ≥ 3): shift = risk with the target last − mean risk in slots 2..k−1.
+- Observed: from the rates.
+- Predicted: the same formula applied to each predictor's q.
+
+**Score:** Δ-MSE ×10⁻³ (3.10), equal per k, then pool, task and context, with bootstrap intervals. TEST uses the frozen refits; TRAIN uses out-of-fold predictions.
+
+**Rule (fixed in advance):** a comparison counts as a win if its interval is above 0.
+
+**Result:**
+- **#2 B2 → H2** wins in all three models on TEST and TRAIN; so does #6.
+- **#3 B2 → A2** wins only for Gemma-9B.
+- **#4 H2 → A2** is negative (H2 better) for Llama and Gemma-2B.
+- No comparison flips sign between TRAIN and TEST.
+
+#### 4.5.6 "Why do probes beat baselines on position?" (red box, two tables)
+
+**Scripts:** `position_decomposition.py` and `position_risk_control.py`. **Data:** all Evaluation 2 position slot pairs (i < j) with k ≥ 3. Pair shift = risk at slot j − risk at slot i.
+
+**(a) Where: last slot or not?**
+- % error reduction (H2 vs B2) on pairs that involve the last slot (j = k) vs pairs that don't (j < k).
+- **Result:** about equal (~9–12% each).
+- **Meaning:** the probe's position advantage is **not** about the last slot specifically. It is general across slot pairs.
+
+**(b) Direction beyond rule type.**
+- Shifts are demeaned within (rule type, k, i, j). The correlation gain is computed as in 3.11.
+- **Result:** +0.12 / +0.17 / +0.12, all above 0, TRAIN the same.
+
+**(b) Risk control.**
+- The analysis is repeated with demeaning also within deciles of the context's average observed risk.
+- **Result:** the gain *stays or grows*: +0.17 / +0.17 / +0.15.
+- The **baseline's** own correlation collapses: 0.27 → 0.03, 0.20 → 0.09, 0.27 → 0.12.
+- The probe keeps 0.20 / 0.26 / 0.27.
+
+**Reading:**
+- The baseline's apparent knowledge of position was mostly "how risky is this rule here".
+- The hidden state carries information about how *this specific rule in this specific prompt* reacts to where it is placed, beyond its type and its risk level.
+
+**An example for the slides:**
+- Two prompts both contain a quotation rule with about 30% risk.
+- In one, moving the rule to the end raises its risk by 8 pts; in the other, by 1 pt.
+- After removing the type average and the risk-level average, the baseline cannot tell these two apart (r ≈ 0.03). The probe ranks them correctly more often (r ≈ 0.20).
+
+### 4.6 Card B: Increasing k (append)
+
+**The match.** A strict prefix pair: a prompt with k rules, and the prompt whose first k rules are exactly those, in the same order, plus one new rule at slot k+1.
+- Scored: the change in risk of each **retained** rule (after − before). The appended rule itself is not scored.
+
+**Why only 1→2 … 8→9 exist.**
+- **9 → 10:** the k = 10 orders (Williams squares) never start with a k = 9 order, so this step cannot be measured.
+- **TRAIN 5 → 6 and 6 → 7:** the k = 6 orders likewise never extend k = 5 orders, and no k = 7 order extends a k = 6 order.
+- The subset-append check (below) covers these steps.
+
+**The artifact we found.**
+- The retained rule that was in **slot k** (the "former last") moves from last to second-to-last when a rule is appended. It therefore *loses* the last-slot penalty from card A.
+- Its share of the retained rules is 1/k: all of them at 1 → 2, half at 2 → 3, and so on.
+- So averaging over all retained rules makes even a **constant** load effect look like "rise, then plateau".
+- The fix is to split the retained rules into **former_last** and **rest** (slots < k).
+
+#### 4.6.1 Load curve figure (red box, `B_load_curve`) and slope table
+
+**Curves:**
+- solid: **rest** (the clean load curve);
+- dashed orange: former_last;
+- dotted grey: all retained rules (the original curve).
+
+Each point is the mean change per transition (equal per pool, task and prompt pair; retained rules equal within a pair), with 95% pool-bootstrap bands.
+
+**Main finding:** all 21 of 21 step × model intervals for "rest" are above 0. Adding a rule raises the others' risk at every step, in every model.
+
+**Slopes table:**
+- OLS slope of the per-step effect against the step number, computed inside every bootstrap replicate, with bootstrap p-values (3.5).
+- **Windows:**
+  - overall: 2→3 … 8→9;
+  - early: 2→3 … 5→6;
+  - late: 5→6 … 8→9;
+  - early − late: the levelling-off test.
+- **Interpretation rule** (fixed in advance):
+  - overall slope > 0 means the cost per added rule grows;
+  - ≈ 0 means a constant cost;
+  - "rise then plateau" needs early > 0, late ≈ 0 and early − late > 0.
+
+**Results:**
+
+| Model | Cost per added rule | Slope | Shape |
+|---|---|---|---|
+| Llama | grows from +0.8 to +2.4 pts | +0.26/step, p < 0.001; TRAIN +0.18 | growing |
+| Gemma-2B | about +2.8 pts | late slope −0.22, p = 0.001 | flat, then a slight decline |
+| Gemma-9B | about +1.9 pts | −0.01, p = 0.805 | constant |
+
+There is **no general "rise, then level off"**.
+
+**Gemma-9B early − late caveat.** This is "significant" (+0.16, p = 0.005), but neither the early nor the late slope is significant on its own, so it does not meet the plateau rule.
+
+#### 4.6.2 Second measure: subset append (`B_subset_curve` + slope table)
+
+**Script:** `subset_append.py`. **Status:** a robustness check.
+
+**Method:**
+1. Compare whole rule **sets**: S vs S ∪ {one more rule}, in the same pool and task. This works for any S, not just prefixes, so every step 3 → 4 … 9 → 10 exists in both splits.
+2. A rule's set-level risk is averaged over **only the orders that put it in a middle slot** (2..k−1), in both sets. Because the orders are balanced, no end effect enters ("middle_slots", the primary version).
+3. An "all_slots" version exists in the tables. It has a small artificial early rise, because end effects are diluted by 1/k.
+
+**Result:**
+- 42 of 42 step × model × split intervals are above 0.
+- The shapes match the strict curve: Llama grows (slope +0.20 TEST, +0.17 TRAIN); Gemma-2B shrinks (−0.14, −0.25); Gemma-9B is constant on TEST (−0.05, n.s.) and declines slightly on TRAIN (−0.13).
+
+#### 4.6.3 Per-step table and "The rule that was last"
+
+- **Per step:** the "rest" values with intervals.
+- **Former last:**
+  - Llama ≈ 0 at every step;
+  - Gemma-2B goes from +0.6 down to −0.9;
+  - Gemma-9B gets significantly **safer** from 5→6 to 7→8 (down to −1.6).
+- Losing the last-slot penalty cancels or outweighs the extra load.
+
+#### 4.6.4 "Where and why do probes beat baselines on append?" (red box)
+
+**Script:** `append_decomposition.py`.
+
+**(a) Where:** % error reduction for H2 vs B2:
+- on rest: 4.5 / 2.6 / 6.1%;
+- on the former-last rule: similar;
+- on early vs late steps: similar.
+
+Everywhere, but smaller than for position (9–12%).
+
+**(b) Beyond type, step, slot and risk:** the correlation gain is +0.05 / +0.03 / +0.07, all above 0 and the same on TRAIN. But the baseline keeps a lot of correlation here (0.29 / 0.25 / 0.28): text already reveals much about which rules an append will hurt.
+
+**(c) Also holding the appended rule's type fixed:**
+- both correlations fall to near 0;
+- the probe keeps a small ranking edge (+0.06 / +0.07 / +0.07);
+- but its squared error is slightly worse than the baseline's (−0.7 / −1.2 / −1.4%).
+
+**Reading:** how much an added rule hurts the others depends mostly on *what kind of rule is added to what kind of rule*. The probe's advantage here is real but modest.
+
+#### 4.6.5 Appendix: the original curve and the old shape test
+
+- **Curve:** all retained rules, per transition.
+- **Old shape test** (`sigtests.append_shape`): early slope over 1→2…4→5 and late slope over 4→5…8→9.
+- Its "rise then plateau" for Gemma-2B is explained by the former-last mix, not by load.
+
+### 4.7 Card C: Companion
+
+**C2 swaps (strict pairs).** Two prompts with the same pool, task, k and target in the same slot, and all other slots equal **except one**, which holds a different companion. Scored: the target's change in risk.
+
+**C1 contexts.** Fix everything except the companion at one slot. Collect all prompts that fill that slot with different companions: a "context" with 2+ alternatives.
+
+#### 4.7.1 Sensitivity panel (`C_companion_sensitivity_sig`)
+
+- **x-axis:** noise-adjusted RMS (3.9) of the target's change over C2 swaps, per type.
+- **Filled:** the **response-level permutation test** (3.7) on C1 contexts, BH q < 0.05 across 15 × 3.
+- **Result:** every type is significant in every model, on TEST (all p = 0.001, the minimum possible) and on TRAIN.
+- **Size:** RMS median 14 / 18 / 14 pts.
+
+#### 4.7.2 "Which companion pairs matter in every model?" (table)
+
+**Effect per (target type, companion type)**, called dsig:
+- In each C1 context: the target's rate with this companion minus the mean rate with the *other* companions in that context.
+- Averaged over contexts and tasks within each pool, then over pools.
+
+**Exact test:**
+- the sign-flip test (3.6) on the pool values;
+- BH within each model over the 158 pairs with ≥ 5 pools.
+
+**Significant pairs:** 39 / 36 / 17. **6 pairs are significant in all three models with the same sign**; 5 of them are also on the TRAIN all-three list (12 pairs on TRAIN).
+
+**Largest:** a title rule makes a quotation rule much more likely to break (+52 / +53 / +29 pts).
+
+**History:** an earlier version listed 13 pairs, using p approximated from bootstrap intervals. The exact test is stricter, which is why 6 remain.
+
+#### 4.7.3 "Where and why do probes beat baselines on companion swaps?" (red box)
+
+**Script:** `companion_decomposition.py`.
+
+**(a) Where.**
+- "Strong" pairs = pairs significant in **that model's TRAIN** run, so TEST never chose them.
+- A swap is "strong" if either of its two companions forms a strong pair with the target type. Strong swaps are about 52 / 57 / 38% of all swaps.
+- **% error reduction, H2 vs B2:**
+  - strong swaps: +7.0 / +8.1 / +10.5%;
+  - weak swaps: −0.7 / −0.8 / −0.4%, n.s.
+- **Meaning:** the advantage is concentrated where companions genuinely interact. Elsewhere there is little to predict.
+
+**(b) Beyond the rule types.** Swaps are oriented so the two companion types are in sorted order, and shifts are demeaned. Correlation gains:
+- within (target type, slots, k): +0.04 / +0.06 / +0.09;
+- plus the two companion types: +0.08 / +0.12 / +0.12;
+- plus risk: +0.05 / +0.10 / +0.08. All above 0, TRAIN the same.
+
+Under the "+ swap types" control the **baseline** falls to 0.13 / 0.04 / 0.04: text knows which *kinds* of rules clash, but not which specific prompts are hit harder.
+
+**Under the strictest control:** the probe ranks better but its squared error is slightly worse (−2.5 / −2.0 / −2.3%).
+
+**Attention:** for Gemma-9B, A2 also beats B2 on strong pairs (+11.2%).
+
+#### 4.7.4 Appendix: heatmaps and RMS by k and side
+
+**Heatmaps** (`C_heat_*`):
+- Each cell is the target × companion dsig on TEST (red = companion raises risk).
+- **Bold** uses the *approximate* test: p from the bootstrap interval, then BH, pairs with ≥ 5 pools. Use the exact list in 4.7.2 for claims.
+- Grey = fewer than 5 pools. Blank = the two types are mutually exclusive.
+
+**RMS by k and side:**
+- noise-adjusted RMS by k, split by whether the swapped companion is **earlier** or **later** than the target;
+- about equal on both sides and at every k.
+
+### 4.8 Card D: Task
+
+**The match.** Within a pool, every configuration appears with all 3 tasks. A task pair is the same exact ordered rule list (same rule, same slot, same companions) under two of the pool's tasks.
+
+#### 4.8.1 Task-dots figure (red box, `D_task_dots`)
+
+**Each row** is one exact rule in one pool, and its **three dots** are its violation rate under each of the pool's 3 tasks.
+
+**How the rate is computed:**
+- the pooled rate (Σv / Σn) over **every** TEST prompt in that pool containing that rule with that task (`task_rule_rates.csv`);
+- because every configuration appears with all 3 tasks, the three dots average over exactly the same configurations, so only the task differs.
+
+**Summary numbers** (`D_task_dots_summary.csv`):
+- median best-to-worst gap per exact rule: 12 / 15 / 10 pts;
+- share of rules with a gap ≥ 40 pts: 12 / 21 / 19%;
+- 25 / 24 / 35 rules go from < 20% under one task to > 50% under another.
+
+**Caveat:** these are descriptive, with no noise correction. With many prompts per dot, the noise in each dot is small.
+
+#### 4.8.2 Panel A: task sensitivity; panel B: family (`D_task_sensitivity_family`)
+
+**A.**
+- Noise-adjusted RMS (3.9) of task-swap changes, per type: median 25 / 32 / 28 pts, **the largest factor**.
+- Filled = **bootstrap** significance (the interval of the corrected squared effect > 0), not yet a permutation test.
+- This will be replaced by the response-level permutation (A1 of the task decomposition) when your run finishes.
+
+**B. Family effect:**
+- The family task minus the mean of the other two matched tasks, same configuration and rule.
+- Averaged over k and configuration × target, with bootstrap intervals; filled = the interval excludes 0.
+- Most family effects are within ±2 pts. Intervals that exclude 0: Analytical (Gemma-2B +7.7, Gemma-9B +4.4), Persuasive (Gemma-2B −6.4, Gemma-9B −4.5), Info (Llama −2.4) and Transform (Llama −4.2).
+- Family is confounded with the particular task texts (5–18 pools each), so treat B as descriptive.
+
+#### 4.8.3 Distribution by rule type (`D_task_distribution` + table)
+
+**Dots:** one exact rule × task each. Box = IQR, tick = median, line = full range.
+
+**"Task spread"** = the median over exact rules of (worst task − best task).
+
+**Two kinds of spread:**
+- **Task-driven:** number placeholders (spread 29 / 49 / 59) and number sentences.
+- **Rule-driven:** letter frequency ranges from 0–100%, but its task spread is only 0 / 2 / 3. Each exact letter-frequency rule is almost always or almost never broken, whatever the task; its parameters decide.
+
+#### 4.8.4 Limitation box
+
+The tasks and rules were not chosen to vary in difficulty. So we can say *that* task matters and that it matters differently for different rules, but not *why*: hard task, hard for that rule, or fragile rule. That is left to the difficulty-controlled dataset.
+
+#### 4.8.5 Pending: task decomposition (running on your Mac now)
+
+**Script:** `task_decomposition.py`. **Spec:** `PRESPEC_task_decomposition.md`, hashed.
+
+When it finishes, card D gains:
+
+**A1. Strict per-type significance.**
+- Response-level permutation (3.7) over the 3 task prompts of each (pool, configuration, rule).
+- BH over 45 tests.
+
+**A2. Task × rule interaction (difference in differences).**
+- For each (pool, configuration), take the 3 tasks × k rules table of rates and **double-centre** it: r = p − task mean − rule mean + grand mean.
+- Every difference in differences ("task 1 vs task 2, for rule a vs rule b") is a combination of these residuals, and the interaction is zero exactly when all residuals are zero.
+- **Noise correction (exact):** E[Σr²] = (1 − 1/3)(1 − 1/k)·Σσ², with σ̂² = p(1−p)/(n−1) per cell.
+- The interaction variance per configuration is (Σr² − that noise term) / (2(k − 1)). It is averaged equally per k, then pool, then configuration, and reported as RMS in pts with a bootstrap interval.
+- **Checks:**
+  - logit scale (empirical logit with its binomial-exact variance; read only as exists / does not exist, since with n = 5 it shrinks sizes);
+  - only rules whose mean rate is in 10–90% (away from the floor and ceiling).
+
+**B. Where the probe wins:** high vs low task-sensitivity types, split at the TRAIN median.
+
+**C. Why the probe wins:**
+- correlation gain after demeaning within (type, k, slot) + task families + risk;
+- whether the probe predicts the **interaction residuals** better than the baseline.
+
+### 4.9 Evaluation 1: who will break which rule (frozen prespec)
+
+**Table:** NLL reduction (primary) with interval, AUROC gain, and "x/15 types", for #1–#8 (3.12).
+
+**Results:**
+- Every comparison that adds model internals (#1–3, #5–8) improves NLL in every model.
+- Attention on top of the hidden state (#4) helps only a little: Llama +0.008, Gemma-2B n.s., Gemma-9B +0.015.
+- **Best AUROC:** 0.886 / 0.879 / 0.890, vs B1 0.814 / 0.794 / 0.814.
+
+**Predictor table:** each predictor's TEST NLL and AUROC.
+
+### 4.10 Evaluation 2: does the predictor forecast how risk changes? (frozen prespec)
+
+**Table:** Δ-MSE ×10⁻³ (3.10) on all matched contrasts of each card, macro-averaged with the paper's weights and 22-pool paired intervals.
+
+**Results:**
+- **#2 B2 → H2** is positive on Position, Append, Companion and Task in all three models.
+- **#4 H2 → A2** is negative on Position, Append and Companion in all three: the attention probe tracks *changes* worse than the hidden-state probe.
+- **#3 B2 → A2** is mixed: better on task for Llama and Gemma-9B, worse on append and on some companion cells.
+
+**Key message:** attention helps rank *who* breaks *which* rule (Evaluation 1), but the hidden state is what forecasts *how risk moves* when one thing about the prompt changes (Evaluation 2).
+
+---
+
+## Part 5. Caveats to know before presenting
+
+1. **Predictor labels:** see the box at the top. Use H1 = S+H and H2 = S+R+H.
+2. **5 responses per prompt** (the plan originally said 20). Every per-prompt rate is noisy. That is why we use noise-adjusted RMS, Δ-MSE (where noise cancels) and response-level permutation tests. Absolute correlations are attenuated by this noise.
+3. **Exploratory vs frozen** (3.13): last − middle, every "where/why" box, the append and subset-append decompositions, and the companion and task decompositions came after TEST was seen. They are mitigated by hashed specs, TRAIN-first runs and the all-three-models rule. Say so on the slide.
+4. **Approximate tests in three places:**
+   - the per-k Holm "largest p = 0.021" (p from bootstrap intervals);
+   - the bold cells in the companion heatmaps;
+   - card D panel A significance (bootstrap, pending the permutation run).
+
+   The main claims rely on exact tests: sign-flip and permutation.
+5. **Intervals are pointwise.** There is no correction across the many intervals on the page, except where Holm or BH is stated.
+6. **Design gaps:**
+   - no strict 9→10 append step (and no TRAIN 5→6 or 6→7), covered by the subset append;
+   - k = 6 and 10 orders are near-COA;
+   - at low k on TRAIN only neighbouring rules co-occur. TEST has all subsets.
+7. **Family (card D, B)** is confounded with the specific task texts. It is descriptive.
+8. **Gemma-9B came later** and was added by a hashed addendum to the prespec.
+9. **Bootstrap p-values for slopes** are approximate (percentile bootstrap).
+
+---
+
+## Part 6. Questions you are likely to get
+
+**"Why resample pools and not prompts?"**
+Prompts inside a pool share the same 10 exact rules and the same 3 tasks, so they are not independent. Pools are the randomly split unit. Resampling prompts would give far too narrow intervals.
+
+**"Is last − middle cherry-picked?"**
+It was chosen after seeing TEST. But it was run on the 50 TRAIN pools first, under a hashed spec, and agrees there (p < 0.001 in all three models). It is also positive at every k from 3 to 10 in every model.
+
+**"1–2 pts is small. Why care?"**
+That is the average shared effect. Per rule type the position effect is 5–30 pts (RMS) and can flip direction between models; quotation is safer last for the Gemmas and riskier last for Llama. The average is the part that generalises; the per-type part is why you need a per-prompt predictor.
+
+**"Doesn't the probe just know which rules are risky?"**
+We tested this directly. After removing rule-type averages *and* risk-level averages, the probe's correlation with the position shifts stays at 0.20–0.27, while the baseline's drops to 0.03–0.12. Coarse risk bins would let a risk-only probe keep about half its gain; here the gain does not drop at all.
+
+**"Is the plateau in the k curve real?"**
+No. The early rise came from averaging in the rule that was pushed out of last place: it loses the last-slot penalty and is 1/k of the retained rules. Without it, the per-rule cost is constant (Gemma-9B), grows (Llama) or slightly shrinks (Gemma-2B). An independent, position-balanced measure (the subset append) agrees, with 42/42 steps significant.
+
+**"Why does Δ-MSE not need a noise correction?"**
+The binomial noise in the observed change adds the same expected amount to both predictors' squared error, because neither predictor saw those responses. It cancels in the difference.
+
+**"What is a permutation test here, in one sentence?"**
+If the factor did not matter, the responses (or slot labels) would be interchangeable within a context. We reshuffle them 1,000 times and ask how often chance produces as much variation as we observed.
+
+**"Why is attention good in Evaluation 1 but not in Evaluation 2?"**
+Attention to a rule's tokens helps rank which rule-prompt combinations are risky. But it changes little between two matched prompts, so it tracks *changes* poorly. The hidden state captures the prompt-level context that shifts.
+
+**"Why does the probe not help on weak companion pairs?"**
+There is little real effect to predict there. The probe's advantage is concentrated where companions genuinely interact (strong pairs, picked on TRAIN).
+
+**"Does the task finding say tasks are hard?"**
+No. It says the task changes a rule's risk, by different amounts for different rules. Why (task difficulty vs rule fragility) needs the difficulty-controlled dataset.
+
+---
+
+## Part 7. Where everything lives
+
+| What | Where |
+|---|---|
+| Page builder | `pilots/results_page_v2/build_v2.py` → `page/index.html`, `page/figures/` |
+| Frozen TEST tables (Eval 1, Eval 2, RMS, slot curves, failure) | `results/k10_paper/test/tables/` |
+| Exploratory tables used on the page | `pilots/results_page_v2/tables/` (each with a `*_SOURCE.txt` noting which Mac run it came from) |
+| Exploratory specs (hashed) | `pilots/results_page_v2/PRESPEC_*.md` + `.sha256` |
+| Exploratory scripts | `sig_last_mid.py`, `last_slot_shift.py`, `position_decomposition.py`, `position_risk_control.py`, `append_decomposition.py`, `subset_append.py`, `companion_decomposition.py`, `task_decomposition.py` |
+| Shared statistics code | `src/mife/k10paper/ev/` (stats.py = bootstrap and weights; sigtests.py = sign-flip, Holm, slopes; position2.py = position contrasts and permutation; eval1.py; eval2.py; matches.py) |
+| Frozen TEST prespec and change log | `results/k10_paper/prespec/` (`K10_TEST_PRESPEC.md`, Gemma-9B addendum, `CHANGES.md`) |
+| Dataset design | `pilots/high_k/DATASET_DESIGN.md` |
+| Running log of requests | `docs/handoff/SESSION_LOG_new_account.md` |
+
+Seeds:
+
+| Seed | Used for |
+|---|---|
+| 20261203 | bootstrap, B = 10,000 |
+| 20261129 | sign-flip (100,000 flips) and the companion and task permutations |
+| 20261128 | the position slot-shuffle permutation |
