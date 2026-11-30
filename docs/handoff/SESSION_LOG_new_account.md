@@ -381,3 +381,24 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   compare prompts only within groups of the same rule type, k, slot pair and risk level. Inside such a group the
   baseline predicts nearly the same shift for everyone (correlation ≈ 0); the probe ranks which prompts go up or
   down (≈ 0.2–0.27). Also explained rows (a) and the bottom table.
+
+### 20:19: Card B (append): is rise-then-plateau real, is it the right trend, and where do probes win? (discussion)
+- **Key finding (rough, from saved `eval2_append_by_slot.csv`; simple means of per-slot effects, no CIs):** the
+  current append curve mixes two things.
+  - When a rule is appended, the previously last rule loses the last-slot penalty, so its change is ≈ 0 or negative.
+    It is 1 of the k retained rules (all of them at 1 → 2), so its weight shrinks as 1/k.
+  - That alone produces a rise-then-flatten shape even if the load effect is constant.
+  - Excluding it, the other retained rules give: Gemma-2B flat (2.77, 2.81, 2.83, 2.76, 2.69, 2.47, 2.10 for 2 → 3 …
+    8 → 9; no early rise, slight late decline); Gemma-9B flat (~1.7–1.9); Llama rising steadily (0.75 → 2.36).
+  - So Gemma-2B's "significant rise then plateau" is mostly this dilution artifact. The 1 → 2 step contains only the
+    former-last rule.
+- **Recommended:** report the load effect on the retained rules other than the former-last (from 2 → 3), with a
+  proper pooled slope test; report the former-last rule separately (load + loss of last-slot penalty).
+- **Probe vs baseline on append (existing):** H2 beats B2 in all models. Δ-MSE by transition isn't comparable across
+  k, so use % error reduction.
+- **Proposed one Mac run (prespec first):**
+  - (1) Observed: clean load curve with CIs and early/late slopes; former-last curve.
+  - (2) Probe: % error cut on former-last vs other retained rules, early vs late.
+  - (3) Direction test beyond type × transition × slot and risk decile.
+  - (4) The same, also beyond the appended rule's type (interference hypothesis: the damage depends on what is
+    added; card C found strong pairs).
