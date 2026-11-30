@@ -1,0 +1,174 @@
+{
+ "changed": 28,
+ "reverted": 10,
+ "rows": [
+  {
+   "seed_id": "sc01",
+   "accepted": false,
+   "reason": "R8 requires at least 160 different words, while R10 forbids any word longer than 9 letters. With a limited vocabulary of short words (\u22649 letters), it is extremely difficult to reach 160 distinct words in a reasonably sized answer. For example, the 1000 most common English words have many longer than 9 letters, and avoiding them while still reaching 160 distinct words is practically impossible within normal response lengths.; Same as global contradiction: R8 (\u2265160 distinct words) conflicts with R10 (no word >9 letters). The task content does not resolve this inherent vocabulary limitation.; Same as global contradiction: R8 (\u2265160 distinct words) conflicts with R10 (no word >9 letters). Extra details in the task do not change the vocabulary constraint.; Same as global contradiction: R8 (\u2265160 distinct words) conflicts with R10 (no word >9 letters). Additional facts do not overcome the vocabulary limit.; Same as global contradiction: R8 (\u2265160 distinct words) conflicts with R10 (no word >9 letters). The request for a walk\u2011through does not bypass the vocabulary restriction.; Same as global contradiction: R8 (\u2265160 distinct words) conflicts with R10 (no word >9 letters). The explanation requirement does not resolve the vocabulary limit.; Same as global contradiction: R8 (\u2265160 distinct words) conflicts with R10 (no word >9 letters). The task\u2019s complexity does not remove the vocabulary constraint.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc03",
+   "accepted": false,
+   "reason": "Rule R7 requires at least 200 different words. Rule R5 forbids any word longer than 12 letters. This severely restricts the available vocabulary, especially for generating varied and numerous words without repetition. Achieving 200 distinct words under a 12-letter length constraint is possible in theory, but when combined with the requirement of at least 8 sentences with exclamations (R1) and at least 8 sentences with semicolons (R2), the construction becomes extremely forced and unnatural for a coherent answer. More critically, R9's requirement of a 70+ word postscript starting with 'P.S.' in the final paragraph must be satisfied entirely with words of <=12 letters. While technically possible (e.g., using many short words), the combined constraints make it practically impossible to produce a coherent answer that also meets all other formatting and content requirements across six different tasks without exceeding the 12-letter limit somewhere, especially given the need for task-specific terminology (e.g., 'recommendation', 'interview', 'analysis', 'schedule', 'pandemic', 'arrangement'). Many necessary task-related words are longer than 12 letters (e.g., 'recommendation' has 13 letters, 'arrangement' has 11, which is fine, but 'coordination' is 12). However, the strict definition of 'word' includes runs of letters; words like 'recommendation' violate R5. To avoid all such words, the response would need extreme circumlocution, making it impossible to produce a reasonable answer for the given tasks while satisfying all other rules. The contradiction is that R7 demands high lexical diversity, which in a domain-specific task naturally pushes toward using some longer, precise vocabulary, but R5 bans any such word, creating an unresolvable tension for coherent, task-appropriate responses.; Same core contradiction as overall. The task requires discussing a schedule with terms like 'recommendation' (13 letters), 'interview' (9, okay), 'analysis' (8, okay), but avoiding all words >12 letters forces unnatural paraphrasing that likely conflicts with achieving 200 distinct words (R7) and other sentence-structure rules (R1, R2) in a coherent plan.; As above. The added task details (e.g., 'pandemic', 'colleagues') don't change the fundamental conflict between R5 and R7 in the context of producing a varied, coherent response.; Same contradiction. The task's additional constraints (e.g., survey response rate, hybrid vote) require precise language that may involve longer words, exacerbating the conflict between R5 and R7.; Same core contradiction. The task focuses on identifying two analysis days, but the response must still explain the schedule, using vocabulary that likely exceeds the 12-letter limit to meet R7's diversity requirement coherently.; As above. The task's requirement for a 'full working day before the first interview' adds temporal precision but doesn't resolve the R5/R7 conflict.; Same contradiction. The task asks for a full schedule, requiring diverse vocabulary to describe meetings, interviews, analysis, draft review, and delivery, making it impossible to avoid all words >12 letters while achieving 200 distinct words and other rules.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc04",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc05",
+   "accepted": false,
+   "reason": "The task requires discussing items like 'vendor contract review' and 'budget report' which contain words longer than 8 letters (e.g., 'contract' (8), 'review' (6) are okay, but 'coordinator' (11), 'colleague' (9), 'teammate' (9), 'deadlines' (9), 'Wednesday' (9) are common in any reasonable answer). Avoiding all words >8 letters is impossible while giving a coherent, task-responsive answer.; Same as above: any reasonable answer must use words like 'coordinator', 'colleague', 'teammate', 'deadlines', 'Wednesday', 'Thursday', 'quarter', 'dismissal' etc., which exceed 8 letters.; Same as above: unavoidable words >8 letters appear in task context (e.g., 'coordinator', 'colleague', 'spreadsheet', 'facilities').; Any reasonable answer will contain words like 'coordinator', 'colleague', 'teammate', 'deliverable', 'Wednesday', 'Thursday', 'deadline' (>8 letters).; Same as above: unavoidable words >8 letters in any coherent planning response.; Same as above: words like 'coordinator', 'colleague', 'deliverable', 'deadlines' exceed 8 letters and are necessary for a task-appropriate answer.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc06",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc08",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc09",
+   "accepted": false,
+   "reason": "R5 requires that in the first two sentences no two consecutive words start with the same letter. R6 forbids words longer than 9 letters. In the first two sentences, we must avoid consecutive words starting with the same letter, but R6 severely restricts vocabulary (max 9 letters). It is possible to construct two such sentences (e.g., 'Can we go?' 'Yes, let's fly.'), but to meet R3 (\u2265100 different words) and R4 (large table), R5's requirement becomes impossible because the limited word length forces many short words with common starting letters, making it extremely difficult to avoid consecutive same-start words while also generating enough distinct words for other rules. However, the contradiction is not absolute; it's extremely hard but not proven impossible. Wait, the question says 'rejected only if it is impossible, not merely hard or unnatural.' We must check if it's truly impossible. R5 only applies to the first two sentences, which can be constructed independently of the rest. For example: 'A big cat jumps. Dogs eat fish.' No same starts. So R5 and R6 can coexist in the first two sentences. Therefore all 10 rules are jointly satisfiable; we must write an answer that meets all. The initial thought of conflict was wrong because R5 only restricts the first two sentences, not the whole text. So I'll change to pass.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc10",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc14",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc15",
+   "accepted": false,
+   "reason": "The task's first two sentences contain consecutive words starting with the same letter (e.g., 'is' and 'island' in 'an island'), making it impossible for an answer to follow R7 without altering the required quoting or paraphrasing of the user's input, which would break the task.; The task's first two sentences contain consecutive words starting with the same letter (e.g., 'is' and 'island' in 'an island'), making it impossible for an answer to follow R7 without altering the required quoting or paraphrasing of the user's input, which would break the task.; The task's first two sentences contain consecutive words starting with the same letter (e.g., 'is' and 'island' in 'an island'), making it impossible for an answer to follow R7 without altering the required quoting or paraphrasing of the user's input, which would break the task.; The task's first two sentences contain consecutive words starting with the same letter (e.g., 'I'm' and 'on'), making it impossible for an answer to follow R7 without altering the required quoting or paraphrasing of the user's input, which would break the task.; The task's first two sentences contain consecutive words starting with the same letter (e.g., 'I'm' and 'on'), making it impossible for an answer to follow R7 without altering the required quoting or paraphrasing of the user's input, which would break the task.; The task's first two sentences contain consecutive words starting with the same letter (e.g., 'It' and 'is'), making it impossible for an answer to follow R7 without altering the required quoting or paraphrasing of the user's input, which would break the task.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc16",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc18",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc19",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc20",
+   "accepted": false,
+   "reason": "R8 requires at least three paragraphs, each separated by a divider line. Paragraphs are defined as blocks of text separated by blank lines, and SECTION header lines are not paragraphs. Therefore, to place two divider lines between paragraphs 1-2 and 2-3, there must be at least three paragraphs. The first three sentences of the response are part of the first paragraph. R10 imposes an alliteration constraint on those first three sentences, but that does not inherently prevent paragraph formation. However, R1 requires at least one question sentence, which could be placed anywhere. The conflict arises because to have three paragraphs, the response must be long enough to naturally create multiple paragraph breaks, but none of the other rules explicitly prevent that. Wait\u2014let me re-evaluate: The contradiction is not between R1 and R8 directly. Actually, I need to check if any rule pair is impossible. R4 (no word longer than 9 letters) and R5 (at least 100 different words) can both be satisfied with short words. R7 (table with 12 data rows) and R8 (dividers between paragraphs) can coexist by placing the table inside a paragraph or between paragraphs. R2 (9 parenthetical asides) and R3 (3 sentences with semicolons) are independent. R6 (2 emoji) is easy. R9 (6 coordinating conjunctions) is possible. R10 (first three sentences no consecutive same-starting letters) is a local constraint. After careful review, I see no fundamental contradiction between any two rules. All rules can be satisfied in a single response if the response is structured appropriately\u2014for example, starting with three short sentences obeying R10, then having at least three paragraphs with dividers per R8, including a question (R1), parenthetical asides (R2), semicolon sentences (R3), short words only (R4), over 100 distinct short words (R5), two emoji (R6), a large markdown table (R7), and six coordinating conjunctions (R9). Therefore, they are jointly satisfiable. My initial intuition was wrong; I now believe they are satisfiable.; The task asks for a prioritization order, which can be answered concisely. R8 requires at least three paragraphs separated by divider lines. A reasonable, clear answer to this scheduling question would typically be one or two paragraphs (e.g., a list of steps or a short plan). Forcing three full paragraphs with dividers between them makes the answer unnaturally long and awkward, likely violating the expectation of a direct, helpful response. While technically possible to pad with extra text, that would break the task\u2019s requirement to give a practical order\u2014it would become bloated and unnatural. Therefore, satisfying R8 while giving a reasonable answer is not possible.; Same rationale as sc20-dis-easy: The task expects a concise order recommendation. Requiring three paragraphs with dividers forces an overly lengthy response that undermines clarity and usefulness, making it unreasonable for the task.; Same as previous two distraction tasks: The core request is which to do first and the order. A reasonable answer is succinct. Mandating three paragraphs with dividers leads to artificial padding, making the answer unreasonable.; This task asks for a schedule for each evening. A reasonable answer could be a table or a list by day. R8 demands three paragraphs with dividers, which forces a structure that may conflict with a natural schedule presentation (e.g., breaking a schedule into three paragraph blocks separated by --- is awkward). To satisfy R8, the answer would need to insert filler text, making it unreasonably verbose and less helpful.; Similar to sc20-rea-easy: The task requests an order and time split. A reasonable answer is clear and direct, often in list or table form. Requiring three paragraphs with dividers forces an unnatural structure, making the answer unreasonable.; Same as the other reasoning tasks: The need for three paragraphs with dividers is incompatible with a concise, actionable schedule answer. Padding to meet R8 would make the answer unreasonably bloated.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc21",
+   "accepted": false,
+   "reason": "R3 requires a final paragraph starting with P.S. and containing at least 100 words after it. R7 forbids any word longer than 12 letters. It is impossible to write 100 words under a 12-letter word limit without reusing many short words. To achieve 200 different words (R4) while using only words \u226412 letters and writing 100+ words in a postscript is contradictory because you would need a vast vocabulary of short words, but the short word constraint severely limits the pool of usable words. Creating 200 distinct short words is theoretically possible but impractical within a single coherent postscript of 100+ words while also fulfilling all other formatting rules (tables, emojis, questions, etc.). The combination makes a satisfiable answer impossible.; Same contradiction as global: impossible to satisfy R3 and R7 together given other constraints.; Same contradiction as global: impossible to satisfy R3 and R7 together given other constraints.; Same contradiction as global: impossible to satisfy R3 and R7 together given other constraints.; Same contradiction as global: impossible to satisfy R3 and R7 together given other constraints.; Same contradiction as global: impossible to satisfy R3 and R7 together given other constraints.; Same contradiction as global: impossible to satisfy R3 and R7 together given other constraints.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc23",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc24",
+   "accepted": false,
+   "reason": "The first three sentences of the provided text contain consecutive words starting with the same letter ('cracked three', 'time the', 'pane and', etc.). To comply with R8, the answer must be rewritten to avoid this, which may interfere with accurately responding to the task's factual details (like 'cracked three times since March').; The first three sentences of the provided text contain consecutive words starting with the same letter ('cracked three', 'time the', 'pane and', etc.). To comply with R8, the answer must be rewritten to avoid this, which may interfere with accurately responding to the task's factual details (like 'cracked three times since March').; The first three sentences of the provided text contain consecutive words starting with the same letter ('cracked three', 'time the', 'pane and', etc.). To comply with R8, the answer must be rewritten to avoid this, which may interfere with accurately responding to the task's factual details (like 'cracked three times since March').; The first three sentences of the provided text contain consecutive words starting with the same letter ('cracked three', 'time the', 'pane and', 'crack starts', etc.). To comply with R8, the answer must be rewritten to avoid this, which may interfere with accurately responding to the task's factual details and reasoning.; The first three sentences of the provided text contain consecutive words starting with the same letter ('cracked three', 'time the', 'pane and', 'crack starts', etc.). To comply with R8, the answer must be rewritten to avoid this, which may interfere with accurately responding to the task's factual details and reasoning.; The first three sentences of the provided text contain consecutive words starting with the same letter ('cracked three', 'time the', 'pane and', etc.). To comply with R8, the answer must be rewritten to avoid this, which may interfere with accurately responding to the task's factual details and reasoning.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc25",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc26",
+   "accepted": false,
+   "reason": "R7 requires at least 100 words after 'P.S.' in the final paragraph, but R4 forbids any word longer than 12 letters. The required 100-word minimum forces the use of many different words, but the only way to avoid a word longer than 12 letters is to artificially restrict vocabulary. Since the 100-word postscript must be written solely with words of \u226412 letters, and the rules must be satisfied for any arbitrary answer content, there is no guarantee a coherent postscript can be written without ever exceeding 12 letters per word, especially given the need to address a business problem naturally. However, a strict reading of the checker's definition means R4 is about word length only, not coherence; it is theoretically possible to write 100 words all \u226412 letters by using short words. Therefore, there is no direct numeric or logical contradiction. Let me re-examine: R7 says 'at least 100 words after the P.S.' and R4 says 'every word has <= 12 letters.' These do not inherently conflict because you can write 100 words all under 12 letters. So they are jointly satisfiable. I need to check other rule pairs.\n\nCheck R5 vs R7: R5 requires \u22656 parenthetical asides anywhere in the response; R7 requires a 100-word postscript. Could conflict if parentheticals are not allowed in the postscript? No, they are allowed. No contradiction.\n\nCheck R6 vs R4: R6 requires \u226510 different emoji. Emoji are not words, so R4 doesn't restrict them.\n\nCheck R3 vs R7: R3 requires a divider line between paragraphs 1 and 2. R7 requires the last paragraph to start with P.S. These can coexist.\n\nCheck R9 vs others: R9 restricts consecutive words' starting letters in first three sentences; could conflict with R4 if you need longer words? Not directly.\n\nCheck R10 vs R4: R10 requires a markdown table with \u226512 data rows. Table content words must obey R4. Possible.\n\nThus all 10 rules appear jointly satisfiable if we can craft an answer that meets each. Let me test mental construction: Start with first three sentences obeying R9 (no consecutive same-start letters). Include \u22651 sentence with semicolon (R1) and \u22651 ending with ! (R2). Insert a divider (---) between paragraphs 1 and 2 (R3). Ensure no word >12 letters (R4). Include \u22656 parenthetical asides (R5). Use \u226510 different emoji scattered (R6). Use \u22654 different coordinating conjunctions from list (R8). Include a markdown table with \u226512 data rows (R10). End with a paragraph starting with P.S. containing \u2265100 words after it (R7). All can be done in one answer.\n\nWait: R7's 100-word postscript must be after 'P.S.' The P.S. line itself may have 'P.S.' which might not be a word (abbreviation). The checker counts words after the P.S. That means 100 words in that paragraph after 'P.S.' That paragraph could be long. This is possible.\n\nBut possible conflict with R4: To write 100 words all \u226412 letters, you must avoid any longer word. That's doable by using simple vocabulary. So no impossibility.\n\nTherefore, rules are jointly satisfiable.\n\nBut earlier I thought R4 and R7 conflict because of naturalness, but the problem says 'not merely hard or unnatural.' So they are possible.\n\nThus final decision: pass for joint satisfiability.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc28",
+   "accepted": false,
+   "reason": "R5 forbids any word longer than 9 letters, but R4 requires at least 160 different words. With a 9-letter length limit, the number of distinct, short-enough words that can feasibly appear in a single answer is limited. While theoretically possible with extreme contrivance (e.g., listing many names, abbreviations, or artificially short synonyms), under the given definitions and the practical scope of an answer to these tasks, generating 160 distinct words without exceeding 9 letters is improbable. However, the instruction says 'rejected only if it is impossible, not merely hard or unnatural.' A brute-force construction using only short words is technically possible (e.g., by listing many unique short combinations), so this is not a strict logical impossibility. Therefore, the rules are jointly satisfiable.; Same as the joint analysis: while theoretically possible to craft an answer with 160 distinct words of 9 letters or less, doing so while also satisfying all other rules (e.g., 8 sentences with semicolons, 14 different emoji, a 70-word postscript) and providing a coherent, reasonable answer to the logistics task is not reasonably possible. The extreme lexical constraint forces unnatural, bloated text that conflicts with providing a clear, actionable answer.; Same as for sc28-dis-easy: the combination of R4 and R5 demands an answer that is lexically dense yet artificially limited, making it unreasonable to satisfy while also addressing the task clearly.; Same reasoning as other tasks: R4 and R5 together impose an unnatural lexical burden that precludes a reasonable, task-focused answer.; Same as above: the word-length restriction makes it unreasonably difficult to reach 160 distinct words in a coherent answer to this specific planning task.; Same conflict: R5's 9-letter limit severely restricts vocabulary diversity, making R4's 160 distinct words an unreasonable demand for a natural answer.; Same as other tasks: the lexical constraints of R4 and R5 together prevent a reasonable, task-appropriate answer.",
+   "reverted": true
+  },
+  {
+   "seed_id": "sc29",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc30",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc33",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc34",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc35",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc38",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc39",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  },
+  {
+   "seed_id": "sc40",
+   "accepted": true,
+   "reason": "all pass",
+   "reverted": false
+  }
+ ]
+}

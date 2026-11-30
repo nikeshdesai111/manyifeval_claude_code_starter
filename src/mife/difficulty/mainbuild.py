@@ -214,7 +214,9 @@ def serialize(task: str, rule_texts: list[str]) -> tuple[str, list[tuple[int, in
 
 # ----------------------------------------------------------------------------------------------- design stage
 
-def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None) -> dict:
+def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None, reuse_pools: Path | None = None) -> dict:
+    """reuse_pools: a frozen pools.jsonl; its pools (rules, levels, split) are kept exactly and only the tasks change
+    (2026-11-30 hard-reasoning rewrite). Same seeds, split, chain orders and COA rows by construction."""
     use_final_catalog()
     out = out_dir(dry)
     out.mkdir(parents=True, exist_ok=True)
@@ -227,8 +229,14 @@ def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None) -> dict:
     order = [(s, split[s]) for s in seeds.seed_id]
     rng.shuffle(order)
     texts = {s: [t["task_text"] for t in tasks[s]] for s in tasks}
-    pools, sampler, sampler_seed = sample_pools(order, texts)   # coverage search without the judge (free)
-    if compat_judge:   # then the judge on that sampler seed (and the next ones only if redraws break coverage)
+    if reuse_pools:
+        frozen = [json.loads(l) for l in reuse_pools.read_text().splitlines() if l.strip()]
+        pools = [{k: p[k] for k in ("seed_id", "split", "rules", "level_mix", "attempts", "sampler_seed")} for p in frozen]
+        assert {p["seed_id"]: p["split"] for p in pools} == split
+        sampler, sampler_seed, compat_judge = PoolSampler(pools[0]["sampler_seed"]), pools[0]["sampler_seed"], None
+    else:
+        pools, sampler, sampler_seed = sample_pools(order, texts)   # coverage search without the judge (free)
+    if compat_judge and not reuse_pools:   # then the judge on that sampler seed (and the next ones only if redraws break coverage)
         # pre-warm: judge the 32 first-attempt pools in parallel; the sequential pass below re-sends the identical
         # requests and gets them from the request cache, so only redraws cost time
         from concurrent.futures import ThreadPoolExecutor
@@ -295,7 +303,7 @@ def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None) -> dict:
                "pair_coverage": cov, "pools_per_type": {s: dict(v) for s, v in tp.items()},
                "test_pools_per_type_level": {f"{a}|{b}": n for (a, b), n in sorted(tl.items())},
                "level_mix_per_pool": {p["seed_id"]: p["level_mix"] for p in pools},
-               "compat_judge": compat_judge is not None,
+               "compat_judge": compat_judge is not None, "reused_pools": str(reuse_pools) if reuse_pools else None,
                "pool_attempts": {p["seed_id"]: p["attempts"] for p in pools},
                "prompts_sha256": fsha(out / "prompts.parquet"), "prompt_rules_sha256": fsha(out / "prompt_rules.parquet"),
                "pools_sha256": fsha(out / "pools.jsonl")}
@@ -465,6 +473,7 @@ def main() -> None:
     ap.add_argument("--tasks-dir", default="data/difficulty/tasks_main")
     ap.add_argument("--model", choices=list(MODELS))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--reuse-pools", default=None, help="frozen pools.jsonl to keep (tasks change only)")
     ap.add_argument("--compat", action="store_true", help="pool compatibility judge (openrouter_main.yaml roles)")
     ap.add_argument("--max-spend", type=float, default=1.0, help="USD cap for the compatibility judge")
     ap.add_argument("--limit-seeds", type=int, default=None, help="dry run only: tokenize the first N seeds")
@@ -474,7 +483,8 @@ def main() -> None:
     if a.stage == "split":
         print(json.dumps(split_stage(a.dry_run), indent=1))
     elif a.stage == "design":
-        design_stage(ROOT / a.tasks_dir, a.dry_run, make_compat_judge(ROOT / a.tasks_dir, a.max_spend) if a.compat else None)
+        design_stage(ROOT / a.tasks_dir, a.dry_run, make_compat_judge(ROOT / a.tasks_dir, a.max_spend) if a.compat else None,
+                     ROOT / a.reuse_pools if a.reuse_pools else None)
     elif a.stage == "tokenize":
         tokenize_stage(a.model, a.dry_run, a.limit_seeds)
     else:

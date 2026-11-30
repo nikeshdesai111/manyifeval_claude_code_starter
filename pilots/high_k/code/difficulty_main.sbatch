@@ -2,8 +2,9 @@
 # Difficulty main build, variant (a) (docs/amendment_main_build_2026-11-29.md): K10's runner, backend and decoding
 # (generate.py / features.py with --inputs-dir/--outputs-dir), one array task per chunk (32 chunks per model; TRAIN
 # chunks first). Gemma stops at <end_of_turn> (build_summary.json extra_stop_token_ids). From ~/mife/repo on Betty:
-#   sbatch --export=ALL,HK_HF_CACHE=<K10 weights dir> --array=0-31%8 pilots/difficulty_main/code/difficulty_main.sbatch gen gemma2b
-#   (same for llama, gemma9b; features: replace gen by feat)
+#   sbatch --export=ALL --array=0-31%8 pilots/difficulty_main/code/difficulty_main.sbatch gen gemma2b      (Gemma: per-job download)
+#   sbatch --export=ALL,HK_HF_CACHE=$HOME/mife/hf/hub --array=0-31%8 pilots/difficulty_main/code/difficulty_main.sbatch gen llama
+#   (features: replace gen by feat)
 # Smoke: sbatch --export=ALL,HK_HF_CACHE=<dir>,MAXREC=200 --array=0 ... gen gemma2b
 # Writes only data/difficulty/main/betty/. Resumable: resubmit a chunk (check squeue first).
 #SBATCH --job-name=mife-diffmain
@@ -26,8 +27,26 @@ D=pilots/difficulty_main/code
 IN=data/difficulty/main/inputs
 OUT=data/difficulty/main/betty
 [[ -f "$IN/build_summary.json" ]] || { echo "missing $IN/build_summary.json"; exit 3; }
-[[ -n "${HK_HF_CACHE:-}" ]] || { echo "set HK_HF_CACHE to the K10 weights directory (same revisions)"; exit 3; }
-export HF_HUB_CACHE="$HK_HF_CACHE" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HK_MAX_GB="${HK_MAX_GB:-1.5}"
+if [[ -n "${HK_HF_CACHE:-}" ]]; then
+  export HF_HUB_CACHE="$HK_HF_CACHE"        # llama: ~/mife/hf/hub (same revision as K10)
+else
+  # Gemma (as in the difficulty pilots): download the pinned snapshot to node-local disk, wiped at job end
+  LOCAL="${SLURM_TMPDIR:-${TMPDIR:-/tmp}}/mife_diffmain_${SLURM_JOB_ID:-$$}"
+  mkdir -p "$LOCAL/hub"; trap 'rm -rf "$LOCAL"' EXIT
+  export HF_HUB_CACHE="$LOCAL/hub" HF_XET_CACHE="$LOCAL/xet" HF_HUB_DISABLE_XET=1
+  for T in "${HF_HOME:+$HF_HOME/token}" "$HOME/mife/hf/token" "$HOME/.cache/huggingface/token"; do
+    [[ -n "$T" && -s "$T" ]] && { export HF_TOKEN_PATH="$T"; break; }
+  done
+  [[ -n "${HF_TOKEN_PATH:-}" ]] || { echo "no HF token file on Betty (gated weights)"; exit 3; }
+  python - "$M" "$IN" <<'P'
+import json, sys
+from huggingface_hub import snapshot_download
+s = json.load(open(f"{sys.argv[2]}/build_summary.json"))["models"][sys.argv[1]]
+print(snapshot_download(s["hf_id"], revision=s["revision"],
+                        allow_patterns=["*.json", "*.safetensors", "tokenizer*", "LICENSE*", "USE_POLICY.md"]), flush=True)
+P
+fi
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HK_MAX_GB="${HK_MAX_GB:-1.5}"
 C="${SLURM_ARRAY_TASK_ID:?submit as an array}"
 mkdir -p "$OUT/env" logs
 python $D/generate.py weights "$M" --inputs-dir "$IN"

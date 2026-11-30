@@ -1,0 +1,637 @@
+{
+ "n": 32,
+ "code_pass": 28,
+ "replaced": 28,
+ "rows": [
+  {
+   "seed_id": "sc01",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 13 is stated in the task"
+     ],
+     "cost": 0.002438
+    },
+    {
+     "attempt": 1,
+     "why": [],
+     "cost": 0.0034447
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00205794,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc03",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.002155
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00185738,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc04",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.001639
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00220858,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc05",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0022231
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00200712,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc06",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0027497
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00170434,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc08",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0061538
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.001841,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc09",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "207 words (need 216-264)"
+     ],
+     "cost": 0.0015397
+    },
+    {
+     "attempt": 1,
+     "why": [
+      "forbidden words ['lists']"
+     ],
+     "cost": 0.0020096
+    },
+    {
+     "attempt": 2,
+     "why": [],
+     "cost": 0.0018165
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00161726,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc10",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0022217
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00207426,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc11",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 30 is stated in the task",
+      "intermediate value 360 is stated in the task"
+     ],
+     "cost": 0.0034016
+    },
+    {
+     "attempt": 1,
+     "why": [
+      "208 words (need 216-264)"
+     ],
+     "cost": 0.0031133
+    },
+    {
+     "attempt": 2,
+     "why": [
+      "intermediate value 30 is stated in the task",
+      "intermediate value 3.60 is stated in the task"
+     ],
+     "cost": 0.0020165
+    }
+   ],
+   "code_pass": false,
+   "replaced": false
+  },
+  {
+   "seed_id": "sc13",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 00 is stated in the task",
+      "intermediate value 30 is stated in the task",
+      "210 words (need 216-264)"
+     ],
+     "cost": 0.0021255
+    },
+    {
+     "attempt": 1,
+     "why": [
+      "intermediate value 00 is stated in the task"
+     ],
+     "cost": 0.0020124
+    },
+    {
+     "attempt": 2,
+     "why": [
+      "intermediate value 30 is stated in the task",
+      "intermediate value 30 is stated in the task",
+      "intermediate value 00 is stated in the task"
+     ],
+     "cost": 0.0015527
+    }
+   ],
+   "code_pass": false,
+   "replaced": false
+  },
+  {
+   "seed_id": "sc14",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 123 is stated in the task",
+      "intermediate value 123 is stated in the task"
+     ],
+     "cost": 0.0029252
+    },
+    {
+     "attempt": 1,
+     "why": [],
+     "cost": 0.0017204
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00187554,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc15",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0023784
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00185814,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc16",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0021887
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00171056,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc18",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0027261
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00193502,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc19",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0020595
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00169752,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc20",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0016894
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00196772,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc21",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0013619
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00201162,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc23",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0024521
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00198472,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc24",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0014195
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00190992,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc25",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0035704
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00210874,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc26",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "197 words (need 216-264)"
+     ],
+     "cost": 0.0017941
+    },
+    {
+     "attempt": 1,
+     "why": [],
+     "cost": 0.002577
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.0018728,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc28",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 30 is stated in the task",
+      "intermediate value 30 is stated in the task",
+      "intermediate value 300 is stated in the task"
+     ],
+     "cost": 0.0027001
+    },
+    {
+     "attempt": 1,
+     "why": [],
+     "cost": 0.0019918
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.001909,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc29",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "194 words (need 216-264)"
+     ],
+     "cost": 0.0014193
+    },
+    {
+     "attempt": 1,
+     "why": [
+      "207 words (need 216-264)"
+     ],
+     "cost": 0.0015197
+    },
+    {
+     "attempt": 2,
+     "why": [],
+     "cost": 0.0018267
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.0017014,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc30",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0028464
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00184844,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc31",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 16 is stated in the task",
+      "intermediate value 72 is stated in the task",
+      "201 words (need 216-264)"
+     ],
+     "cost": 0.0019727
+    },
+    {
+     "attempt": 1,
+     "why": [
+      "intermediate value 16 is stated in the task",
+      "214 words (need 216-264)"
+     ],
+     "cost": 0.0037866
+    },
+    {
+     "attempt": 2,
+     "why": [
+      "intermediate value 16 is stated in the task",
+      "intermediate value 80 is stated in the task",
+      "214 words (need 216-264)"
+     ],
+     "cost": 0.0029276
+    }
+   ],
+   "code_pass": false,
+   "replaced": false
+  },
+  {
+   "seed_id": "sc33",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0027935
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00204066,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc34",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0017458
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00174446,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc35",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0017942
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00190516,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc36",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 22 is stated in the task",
+      "intermediate value 22 is stated in the task",
+      "intermediate value 47 is stated in the task",
+      "intermediate value 47 is stated in the task",
+      "forbidden words ['begin']"
+     ],
+     "cost": 0.0029221
+    },
+    {
+     "attempt": 1,
+     "why": [
+      "intermediate value 22 is stated in the task",
+      "intermediate value 17 is stated in the task",
+      "intermediate value 25 is stated in the task",
+      "intermediate value 47 is stated in the task",
+      "215 words (need 216-264)"
+     ],
+     "cost": 0.0016454
+    },
+    {
+     "attempt": 2,
+     "why": [
+      "intermediate value 22 is stated in the task",
+      "intermediate value 22 is stated in the task",
+      "intermediate value 25 is stated in the task",
+      "intermediate value 47 is stated in the task"
+     ],
+     "cost": 0.0036195
+    }
+   ],
+   "code_pass": false,
+   "replaced": false
+  },
+  {
+   "seed_id": "sc38",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 18 is stated in the task",
+      "intermediate value 20 is stated in the task",
+      "intermediate value 20 is stated in the task"
+     ],
+     "cost": 0.0023367
+    },
+    {
+     "attempt": 1,
+     "why": [],
+     "cost": 0.0022809
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.0018869,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc39",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [
+      "intermediate value 24 is stated in the task",
+      "intermediate value 24 is stated in the task"
+     ],
+     "cost": 0.0015892
+    },
+    {
+     "attempt": 1,
+     "why": [],
+     "cost": 0.0017064
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00203286,
+   "replaced": true
+  },
+  {
+   "seed_id": "sc40",
+   "attempts": [
+    {
+     "attempt": 0,
+     "why": [],
+     "cost": 0.0015061
+    }
+   ],
+   "code_pass": true,
+   "judge_pass": true,
+   "judge_why": [],
+   "judge_cost": 0.00204372,
+   "replaced": true
+  }
+ ]
+}

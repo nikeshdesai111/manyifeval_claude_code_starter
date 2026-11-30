@@ -1,0 +1,76 @@
+{
+ "pairs": 3,
+ "old_pass": 0,
+ "new_pass": 0,
+ "accept_rewrite": false,
+ "rows": [
+  {
+   "seed_id": "sc06",
+   "old": false,
+   "old_failed": [
+    "level_matches_definition",
+    "count_correct",
+    "steps_dependent_and_not_skippable"
+   ],
+   "new": false,
+   "new_failed": [
+    "level_matches_definition",
+    "count_correct",
+    "only_intended_mechanism",
+    "steps_dependent_and_not_skippable"
+   ],
+   "new_steps_found": 5
+  },
+  {
+   "seed_id": "sc11",
+   "old": false,
+   "new": null,
+   "note": "not rewritten"
+  },
+  {
+   "seed_id": "sc31",
+   "old": false,
+   "new": null,
+   "note": "not rewritten"
+  },
+  {
+   "seed_id": "sc33",
+   "old": false,
+   "old_failed": [
+    "level_matches_definition",
+    "count_correct",
+    "only_intended_mechanism",
+    "steps_dependent_and_not_skippable",
+    "answerability_unchanged"
+   ],
+   "new": false,
+   "new_failed": [
+    "level_matches_definition",
+    "count_correct",
+    "only_intended_mechanism",
+    "steps_dependent_and_not_skippable"
+   ],
+   "new_steps_found": 4
+  },
+  {
+   "seed_id": "sc38",
+   "old": false,
+   "old_failed": [
+    "level_matches_definition",
+    "count_correct",
+    "steps_dependent_and_not_skippable",
+    "answerability_unchanged",
+    "facts_shared_across_levels"
+   ],
+   "new": false,
+   "new_failed": [
+    "count_correct",
+    "only_intended_mechanism",
+    "steps_dependent_and_not_skippable",
+    "answerability_unchanged",
+    "facts_shared_across_levels"
+   ],
+   "new_steps_found": 5
+  }
+ ]
+}
