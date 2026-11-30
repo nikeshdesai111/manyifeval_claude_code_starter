@@ -500,3 +500,10 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   is above 0. "Above 0" is shown by the bands in the figure and the per-step table (all 21 intervals above 0).
 - **Curves:** the main figure shows TEST only (as its caption says). TRAIN appears only as the dashed lines in the
   robustness figure and as the "train" lines in the tables.
+
+### 21:28: "What is the robustness figure? Do what's best"
+- **Explained:** it is card B's second chart (subset append: whole rule sets, rule in a middle slot), covering every
+  step including 9 → 10, test and train.
+- **Decision:** keep the strict curve as the main figure (it shows the former-last line that explains the old
+  pattern). The main caption now says why 9 → 10 is missing and points below. The second section is renamed "Second
+  measure: every step including 9 → 10, test and train", and the main text mentions that it agrees. Republished.

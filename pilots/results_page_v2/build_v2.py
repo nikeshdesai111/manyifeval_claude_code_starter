@@ -421,7 +421,7 @@ def subset_append_section():
             'risk with S, for every rule in S. Equal weight per pool, task and set pair; 22 test / 50 train pools, 10,000 bootstrap draws. '
             'An all-orderings version (in the tables) agrees but includes a small artificial early rise from diluted end effects. Exploratory '
             'robustness check; spec <code>PRESPEC_subset_append.md</code>.</p>')
-    return '<h3>Robustness: every step, train and test</h3>' + say + B.fig("B_subset_curve", "Subset append, middle slots: change in a rule\'s violation risk when one rule is added to its set, test (solid) and train (dashed), 95% bands.") + tab + note
+    return '<h3>Second measure: every step including 9 → 10, test and train</h3>' + say + B.fig("B_subset_curve", "Subset append, middle slots: change in a rule\'s violation risk when one rule is added to its set, test (solid) and train (dashed), 95% bands.") + tab + note
 
 
 def append():
@@ -494,7 +494,8 @@ def append():
            f'{pstr(sl("test", "llama", "overall_slope_2to9", "p_boot"))}; train +{sl("train", "llama", "overall_slope_2to9"):.2f}, '
            f'{pstr(sl("train", "llama", "overall_slope_2to9", "p_boot"))}). <b>There is no general "rise, then level off".</b> The old curve '
            '(grey) rose early mainly because it averaged in the rule that was last: that rule loses the last-slot penalty when a rule is '
-           'appended, and it is a large share of the retained rules at small k (all of them at 1 → 2, half at 2 → 3).</div>')
+           'appended, and it is a large share of the retained rules at small k (all of them at 1 → 2, half at 2 → 3). A second measure '
+           '(below) covers every step including 9 → 10, in test and train, and agrees.</div>')
     fl = C[C.subset == "former_last"]
     flsay = ('<div class="say"><b>The rule pushed out of last place does not get riskier.</b> Llama: about 0 at every step. Gemma-2B: '
              f'{r("gemma2b", "2->3", "former_last"):+.1f} at 2 → 3 down to {r("gemma2b", "8->9", "former_last"):+.1f} at 8 → 9. Gemma-9B: '
@@ -572,7 +573,8 @@ def append():
     body = (css + '<div class="keybox"><div class="keylabel">Main finding</div>'
             + B.fig("B_load_curve", "Change in the violation risk of the rules already in the prompt when one rule is appended, by step (test, 95% "
                     "pool-bootstrap bands). Solid: the other rules (clean load curve). Dashed orange: the rule that was last before the append. "
-                    "Dotted grey: all rules already there, the original card B curve.")
+                    "Dotted grey: all rules already there, the original card B curve. 9 → 10 cannot be measured this way (the 10-rule orderings never "
+                    "start with a 9-rule ordering); the second figure below covers every step, including 9 → 10.")
             + say + stab + '</div>' + trainnote + subset_append_section()
             + "<h3>Per step, the other rules (test)</h3>" + rtab
             + "<h3>The rule that was last</h3>" + flsay
