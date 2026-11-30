@@ -448,3 +448,23 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     artificial early rise.
   - `CHANGES.md` entry; pushed.
 - **Pending:** Nicky's Mac run.
+- **Card B rebuilt and republished (same session):**
+  - Red box 1: new figure `B_load_curve.png` (clean curve, former-last, old curve) with the slope table (test; train
+    beneath).
+  - Then a per-step table, the former-last text and red box 2 "Where and why do probes beat baselines on append?".
+  - The old curve and old shape test moved to an appendix with a note on why they're confounded.
+- **Key results (TEST):**
+  - Clean curve: 21/21 step × model intervals above 0.
+  - Gemma-2B ≈ +2.8 pts per rule, flat with a slight late decline (late slope −0.22, p = 0.001).
+  - Gemma-9B ≈ +1.9, constant (overall slope −0.01, p = 0.81).
+  - Llama grows +0.8 → +2.4 (overall +0.26/step, p < 0.001; train +0.18, p = 0.004).
+  - No general rise-then-plateau; the old Gemma-2B plateau came from the former-last mix.
+  - Former-last rule: Llama ≈ 0; Gemma-2B +0.6 → −0.9; Gemma-9B significantly safer at 5 → 6 … 7 → 8 (to −1.6).
+- **Probes on append (#2, TEST):**
+  - Error cut on the other rules 4.5 / 2.6 / 6.1% (position was 9–12%), similar for the former-last rule and for
+    early vs late steps.
+  - Correlation gain beyond type, step, slot and risk: +0.05 / +0.03 / +0.07, but the baseline keeps 0.29 / 0.25 /
+    0.28 (text reveals a lot).
+  - Holding the appended type fixed: both correlations ≈ 0; the probe keeps +0.06 / +0.07 / +0.07 ranking, but its
+    error is slightly worse (−0.7 / −1.2 / −1.4%).
+  - Reading: append damage is mostly about which rule type is added to which; the probe's advantage is real but modest.

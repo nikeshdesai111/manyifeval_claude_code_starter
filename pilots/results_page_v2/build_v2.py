@@ -363,103 +363,163 @@ def why_section():
 
 # ---------------------------------------------------------------- B: append
 def append():
-    ap, AS, sl = rd("eval2_append_by_transition"), rd("sig_append_shape"), rd("eval2_append_by_slot")
+    """Card B (v2, 2026-11-29): clean load curve (rest = retained rules other than the former-last), former-last rule,
+    slopes; probes vs baselines. Inputs: tables parsed from the Mac run of append_decomposition.py (TEST + TRAIN)."""
+    Cv = {sp: pd.read_csv(TAB / f"append_curve_{sp}.csv") for sp in ("test", "train")}
+    Sl = {sp: pd.read_csv(TAB / f"append_slopes_{sp}.csv") for sp in ("test", "train")}
+    Pr = {sp: pd.read_csv(TAB / f"append_probe_{sp}_printed.csv") for sp in ("test", "train")}
     trs = [f"{k}->{k + 1}" for k in range(1, 9)]
-    rows = []
-    for tr in trs:
-        row = [tr.replace("->", " → ")]
-        for g in G:
-            x = ap[(ap.generator == g) & (ap.transition == tr)].iloc[0]
-            sig = x.lo > 0 or x.hi < 0
-            row.append(B.ci(x.effect_pp, x.lo, x.hi) + (" ✓" if sig else ' <span class="iv">n.s.</span>'))
-        row.append(f"{int(ap[(ap.generator == 'llama') & (ap.transition == tr)].n_prompt_pairs.iloc[0]):,}")
-        rows.append(row)
-    atab = B.table(["Transition"] + [f"{GS[g]}: Δ risk of rules already there (pts)" for g in G] + ["Prompt pairs"], rows)
-    sigtr = {g: [t for t in trs if ap[(ap.generator == g) & (ap.transition == t)].lo.iloc[0] > 0] for g in G}
-    ns = {g: [t.replace("->", "→") for t in trs if t not in sigtr[g]] for g in G}
-    qlab = {"early_slope_1to5": "early slope, 1→2 … 4→5", "late_slope_4to9": "late slope, 4→5 … 8→9",
-            "early_minus_late": "early − late (levelling off)"}
-    srows = []
-    for qn in qlab:
-        row = [qlab[qn]]
-        for g in G:
-            x = AS[(AS.generator == g) & (AS.quantity == qn)].iloc[0]
-            row.append(B.ci(x.pp_per_step, x.lo, x.hi, d=2) + f' <span class="iv">{pstr(x.p_boot)}</span>')
-        srows.append(row)
-    stab = B.table(["Change in the append effect per step (pts)"] + [GS[g] for g in G], srows)
-    shutil.copy(OLDFIG / "e2_append_figure.png", FIG / "B_append_by_transition.png")
+    C = Cv["test"]
 
-    # former-last split: in k -> k+1 the retained rule at slot k was last and is now second-to-last
-    sl["k"] = sl.transition.str.split("->").str[0].astype(int)
-    sl["former_last"] = sl.slot == sl.k
-    sl.to_csv(TAB / "B_append_by_slot_with_former_last.csv", index=False)
-    summ = []
-    for g in G:
-        for tr in trs[1:]:
-            s = sl[(sl.generator == g) & (sl.transition == tr)]
-            fl, ot = s[s.former_last].iloc[0], s[~s.former_last]
-            summ.append(dict(generator=g, transition=tr, former_last_pp=fl.effect_pp, former_last_lo=fl.lo, former_last_hi=fl.hi,
-                             other_slots_mean_pp=ot.effect_pp.mean(), other_slots_min_pp=ot.effect_pp.min(),
-                             other_slots_max_pp=ot.effect_pp.max(), other_slots_sig_pos=int((ot.lo > 0).sum()), other_slots_n=len(ot)))
-    S = pd.DataFrame(summ)
-    S.to_csv(TAB / "B_append_former_last_summary.csv", index=False)
-    fig, axs = plt.subplots(1, 3, figsize=(13, 3.8), sharey=True, constrained_layout=True)
+    # figure: per model, rest (solid + band), former-last (dashed), all retained (dotted grey)
+    fig, axs = plt.subplots(1, 3, figsize=(14, 4.2), sharey=True, constrained_layout=True)
+    X = {t: i for i, t in enumerate(trs)}
     for ax, g in zip(axs, G):
-        s = sl[sl.generator == g]
-        x = {t: i for i, t in enumerate(trs)}
-        o = s[~s.former_last]
-        ax.scatter([x[t] - 0.12 for t in o.transition], o.effect_pp, s=14, color=COL[g], alpha=0.35, label="each earlier rule (by slot)")
-        f = s[s.former_last].sort_values("k")
-        xs = [x[t] + 0.12 for t in f.transition]
-        ax.errorbar(xs, f.effect_pp, yerr=[f.effect_pp - f.lo, f.hi - f.effect_pp], fmt="o", color="#c2410c", ms=5, lw=1.5,
-                    label="the rule that was last (now second-to-last)")
+        for sub, sty in (("all", dict(color="#9a9a9a", ls=":", lw=1.6, label="all rules already there (old curve)")),
+                         ("former_last", dict(color="#c2410c", ls="--", lw=1.8, label="the rule that was last")),
+                         ("rest", dict(color=COL[g], ls="-", lw=2.4, label="the other rules (clean load curve)"))):
+            x = C[(C.generator == g) & (C.subset == sub)].copy()
+            x["i"] = x.transition.map(X)
+            x = x.sort_values("i")
+            ax.plot(x.i, x.effect_pp, marker="o", ms=4, **sty)
+            if sub != "all":
+                ax.fill_between(x.i, x.lo, x.hi, color=sty["color"], alpha=0.14 if sub == "rest" else 0.08, lw=0)
         ax.axhline(0, color=BASE, lw=1)
         ax.set_xticks(range(len(trs)), [t.replace("->", "→") for t in trs])
         ax.set_title(GEN_LABEL[g], loc="left", fontsize=10)
         ax.grid(axis="y", color=GRID, lw=0.6)
-        for sp in ("top", "right"):
-            ax.spines[sp].set_visible(False)
-    axs[0].set_ylabel("Δ violation risk (pts)")
-    axs[0].legend(fontsize=7.5, loc="upper left")
-    save(fig, "B_append_former_last")
-    fl_mean = {g: S[S.generator == g].former_last_pp.mean() for g in G}
-    fl_sig = {g: int((S[S.generator == g].former_last_lo > 0).sum()) for g in G}
-    fl_neg = {g: int((S[S.generator == g].former_last_hi < 0).sum()) for g in G}
-    ot_mean = {g: S[S.generator == g].other_slots_mean_pp.mean() for g in G}
+        for sp_ in ("top", "right"):
+            ax.spines[sp_].set_visible(False)
+    axs[0].set_ylabel("Δ violation risk of rules already there (pts)")
+    axs[0].legend(fontsize=7.6, loc="lower right")
+    save(fig, "B_load_curve")
 
-    def q(g, n, c):
-        return AS[(AS.generator == g) & (AS.quantity == n)][c].iloc[0]
-    say1 = ('<div class="say"><b>Is each step significant?</b> Adding one rule raises the violation risk of the rules already '
-            'in the prompt at ' + "; ".join(f"{len(sigtr[g])} of 8 steps for {GS[g]}" + (f" (not significant: {', '.join(ns[g])})" if ns[g] else "") for g in G)
-            + '. From 3 → 4 onward every step is significant in all three models; only the first one or two steps are unclear, '
-              'and those are also the steps with the fewest prompt pairs (5,940 at 1 → 2).</div>')
-    say2 = ('<div class="say"><b>Rise, then level off? It depends on the model, and only Gemma-2B shows it significantly.</b> '
-            f"Gemma-2B: the per-step effect grows early (+{q('gemma2b', 'early_slope_1to5', 'pp_per_step'):.2f} pts per step, {pstr(q('gemma2b', 'early_slope_1to5', 'p_boot'))}), "
-            f"is flat late ({q('gemma2b', 'late_slope_4to9', 'pp_per_step'):+.2f}), and the difference is significant ({pstr(q('gemma2b', 'early_minus_late', 'p_boot'))}). "
-            f"Llama: still rising late (+{q('llama', 'late_slope_4to9', 'pp_per_step'):.2f}, {pstr(q('llama', 'late_slope_4to9', 'p_boot'))}), so no plateau. "
-            f"Gemma-9B: flat throughout (about +1.3 pts per added rule at every step from 2 → 3; neither slope is significant). "
-            'Note what this means for the failure curve: a constant per-step effect means risk rises in a straight line with k, '
-            'and a growing one means it accelerates. So "levelling off" here is levelling off of the <i>increment</i>, not of the '
-            'violation rate itself, which keeps rising to k = 10 in all three models.</div>')
-    say3 = ('<div class="say"><b>Extra finding: the new rule hurts every earlier rule except the one it pushes out of last place.</b> '
-            'When a rule is appended, the rule that used to be last becomes second-to-last. Its risk does not rise (mean '
-            + " / ".join(f"{fl_mean[g]:+.1f}" for g in G) + ' pts over 2 → 3 … 8 → 9; interval above zero at '
-            + " / ".join(f"{fl_sig[g]}" for g in G) + ' of 7 steps and below zero at '
-            + " / ".join(f"{fl_neg[g]}" for g in G) + ' of 7: for Gemma-9B it gets significantly safer from 5 → 6 on), while the other earlier rules rise by '
-            + " / ".join(f"{ot_mean[g]:+.1f}" for g in G) + ' pts on average (Llama / Gemma-2B / Gemma-9B). This fits card A: '
-            'that rule loses the extra risk of the last slot at the same time as it gains the load of one more rule, and the two '
-            'roughly cancel. Exploratory (not in the TEST pre-specification).</div>')
-    body = (say1 + B.fig("B_append_by_transition", "Mean change in the violation risk of the rules already in the prompt when one rule is appended, by step. Filled: 95% pool-bootstrap interval excludes zero; open: not significant.")
-            + atab + "<h3>Does the effect rise early and then level off?</h3>"
-            + '<p class="note">Slope of the append effect across steps (points per step), fitted separately to the early steps (1→2 to 4→5) and the late ones (4→5 to 8→9); intervals and two-sided p-values from the 22-pool bootstrap. Rise-then-plateau = positive early slope, flat late slope and a positive early − late difference.</p>'
-            + stab + say2
-            + "<h3>Which earlier rules pay for the new one?</h3>" + say3
-            + B.fig("B_append_former_last", "Change in each earlier rule's violation risk when one rule is appended, split by slot. Orange: the rule that was last before the append (95% interval). Faint dots: every other earlier slot."))
+    def sl(sp, g, q, c="pp_per_step"):
+        x = Sl[sp]
+        return x[(x.generator == g) & (x.quantity == q)][c].iloc[0]
+    qlab = [("overall_slope_2to9", "overall, 2→3 … 8→9"), ("early_slope_2to6", "early, 2→3 … 5→6"),
+            ("late_slope_5to9", "late, 5→6 … 8→9"), ("early_minus_late", "early − late (levelling off)")]
+    srows = []
+    for q, l in qlab:
+        row = [l]
+        for g in G:
+            row.append(B.ci(sl("test", g, q), sl("test", g, q, "lo"), sl("test", g, q, "hi"), d=2)
+                       + f' <span class="iv">{pstr(sl("test", g, q, "p_boot"))}</span><br><span class="iv">train </span>'
+                       + B.ci(sl("train", g, q), sl("train", g, q, "lo"), sl("train", g, q, "hi"), d=2))
+        srows.append(row)
+    stab = B.table(["Change in the per-rule cost per step (pts), clean curve"] + [f"{GS[g]} (test; train below)" for g in G], srows, "e2 why")
+
+    rows = []
+    for tr in trs[1:]:
+        row = [tr.replace("->", " → ")]
+        for g in G:
+            x = C[(C.generator == g) & (C.subset == "rest") & (C.transition == tr)].iloc[0]
+            row.append(B.ci(x.effect_pp, x.lo, x.hi))
+        rows.append(row)
+    rtab = B.table(["Step"] + [f"{GS[g]}: Δ risk of the other rules (pts)" for g in G], rows)
+    rest = C[C.subset == "rest"]
+    nsig = int((rest.lo > 0).sum())
+
+    def r(g, tr, sub="rest"):
+        return C[(C.generator == g) & (C.subset == sub) & (C.transition == tr)].effect_pp.iloc[0]
+    say = ('<div class="say"><b>Main finding: adding a rule raises the risk of the rules already in the prompt at every step, in every '
+           f'model.</b> On the clean load curve (the rules already there, excluding the one that was last), all {nsig} of {len(rest)} '
+           'step × model intervals are above zero. <b>The size per added rule depends on the model:</b> Gemma-2B about '
+           f'+{r("gemma2b", "2->3"):.1f} pts, flat until a slight decline at the end (late slope {sl("test", "gemma2b", "late_slope_5to9"):+.2f}, '
+           f'{pstr(sl("test", "gemma2b", "late_slope_5to9", "p_boot"))}); Gemma-9B about +{r("gemma9b", "4->5"):.1f} pts, constant (overall slope '
+           f'{sl("test", "gemma9b", "overall_slope_2to9"):+.2f}, {pstr(sl("test", "gemma9b", "overall_slope_2to9", "p_boot"))}); Llama growing from '
+           f'+{r("llama", "2->3"):.1f} to +{r("llama", "8->9"):.1f} pts (overall slope +{sl("test", "llama", "overall_slope_2to9"):.2f} per step, '
+           f'{pstr(sl("test", "llama", "overall_slope_2to9", "p_boot"))}; train +{sl("train", "llama", "overall_slope_2to9"):.2f}, '
+           f'{pstr(sl("train", "llama", "overall_slope_2to9", "p_boot"))}). <b>There is no general "rise, then level off".</b> The old curve '
+           '(grey) rose early mainly because it averaged in the rule that was last: that rule loses the last-slot penalty when a rule is '
+           'appended, and it is a large share of the retained rules at small k (all of them at 1 → 2, half at 2 → 3).</div>')
+    fl = C[C.subset == "former_last"]
+    flsay = ('<div class="say"><b>The rule pushed out of last place does not get riskier.</b> Llama: about 0 at every step. Gemma-2B: '
+             f'{r("gemma2b", "2->3", "former_last"):+.1f} at 2 → 3 down to {r("gemma2b", "8->9", "former_last"):+.1f} at 8 → 9. Gemma-9B: '
+             f'significantly <i>safer</i> from 5 → 6 to 7 → 8 (down to {r("gemma9b", "7->8", "former_last"):+.1f}). Moving off the last slot removes '
+             'the last-slot penalty (card A), which cancels or outweighs the extra load.</div>')
+    trainnote = ('<p class="note">Clean curve = mean change in violation risk of the retained rules in slots 1 … k−1 when a rule is appended '
+                 'at slot k+1 (strict prefix pairs). Slopes are OLS over the steps, fitted to the same 22-pool bootstrap replicates (10,000); '
+                 'two-sided p-values. Train (50 pools) has no strict 5 → 6 or 6 → 7 pairs: the k = 6 orderings (stacked Williams squares, '
+                 'since no exact COA exists at k = 6) never extend a k = 5 ordering, so the train slopes use fewer steps. A position-balanced '
+                 'check covering every step in train is pending (<code>PRESPEC_subset_append.md</code>). Test 8 → 9 has only 1,320 prompt pairs. '
+                 'Exploratory; spec <code>PRESPEC_append_decomposition.md</code>, logged in <code>CHANGES.md</code>.</p>')
+
+    def pv(sp, g, part, sub, ver, met, c="#2"):
+        x = Pr[sp]
+        return x[(x.generator == g) & (x.part == part) & (x.subset == sub) & (x.version == ver) & (x.comparison == c) & (x.metric == met)].iloc[0]
+
+    def cell(a_, b_, d=1, unit=""):
+        return B.ci(a_.est, a_.lo, a_.hi, d=d) + unit + '<br><span class="iv">train </span>' + B.ci(b_.est, b_.lo, b_.hi, d=d) + unit
+    prow = [("(a) Error cut, the other rules", "where", "rest", "raw", "pct_error_reduction", 1, "%"),
+            ("(a) Error cut, the rule that was last", "where", "former_last", "raw", "pct_error_reduction", 1, "%"),
+            ("(a) Error cut, other rules, early steps (2→3 … 5→6)", "where", "rest_early", "raw", "pct_error_reduction", 1, "%"),
+            ("(a) Error cut, other rules, late steps (5→6 … 8→9)", "where", "rest_late", "raw", "pct_error_reduction", 1, "%"),
+            ("(b) Correlation gain, same rule type, step, slot and similar risk", "beyond", "rest", "type_risk", "corr_diff", 2, ""),
+            ("(c) Same, and the same type of rule appended", "beyond", "rest", "type_added_risk", "corr_diff", 2, "")]
+    ptab = B.table(["H2 vs B2 (test; train below)"] + [GS[g] for g in G],
+                   [[l] + [cell(pv("test", g, pt, sb, vr, mt), pv("train", g, pt, sb, vr, mt), d, u) for g in G] for l, pt, sb, vr, mt, d, u in prow], "e2 why")
+    cc = []
+    for who, met in (("Baseline B2", "corr_comparator"), ("Probe H2", "corr_candidate")):
+        cc.append([f"{who}: type → + risk → + appended type"]
+                  + [" → ".join(f"{pv('test', g, 'beyond', 'rest', v, met).est:.2f}" for v in ("type", "type_risk", "type_added_risk")) for g in G])
+    ctab = B.table(["How well predicted shifts follow observed shifts (test)"] + [GS[g] for g in G], cc)
+    e = {g: pv("test", g, "where", "rest", "raw", "pct_error_reduction").est for g in G}
+    b_ = {g: pv("test", g, "beyond", "rest", "type_risk", "corr_diff").est for g in G}
+    c_ = {g: pv("test", g, "beyond", "rest", "type_added_risk", "corr_diff").est for g in G}
+    bc = {g: pv("test", g, "beyond", "rest", "type_risk", "corr_comparator").est for g in G}
+    ce = {g: pv("test", g, "beyond", "rest", "type_added_risk", "pct_error_reduction").est for g in G}
+    psay = ('<div class="say"><b>Where and why do probes beat baselines on append?</b> <b>(a) Everywhere, but by less than for position:</b> '
+            'the hidden-state probe cuts the baseline\'s error by ' + " / ".join(f"{e[g]:.1f}%" for g in G) + ' on the other rules '
+            '(Llama / Gemma-2B / Gemma-9B; position: 9–12%), about the same on the rule that was last, and on early and late steps. '
+            '<b>(b) Beyond rule type, step, slot and risk level it still ranks better</b> which rules an append hurts more (correlation gain '
+            + " / ".join(f"{b_[g]:+.2f}" for g in G) + ', all above 0, same on train). But unlike position, the baseline keeps much of its own '
+            'correlation here (' + " / ".join(f"{bc[g]:.2f}" for g in G) + '): text already reveals a lot about which rules an append will '
+            'hurt. <b>(c) Most of that is which type of rule is added.</b> Holding the appended type fixed as well, both predictors\' '
+            'correlations fall to near zero; the probe keeps a small ranking edge (' + " / ".join(f"{c_[g]:+.2f}" for g in G)
+            + ') but its error there is slightly worse than the baseline\'s (' + " / ".join(f"{ce[g]:+.1f}%" for g in G) + '), so this residual '
+            'signal is weak. <b>Reading:</b> how much an added rule hurts the others depends mostly on what kind of rule is added to what kind of '
+            'rule; the probe\'s advantage on append is real but modest, and much of the predictable part is visible in the text.</div>')
+    pnote = ('<p class="note">Strict append pairs, retained rules. Error cut = % reduction of the baseline\'s mean squared error of predicted vs '
+             'observed changes. Correlation gain = probe minus baseline correlation of predicted vs observed changes after removing averages '
+             'within (retained rule type, step, slot) and the rule\'s risk decile (4–5 bins after ties at zero), and in (c) also the appended '
+             'rule\'s type. Exploratory; spec <code>PRESPEC_append_decomposition.md</code>.</p>')
+    # appendix: old all-retained per-step table and old shape test
+    ap, AS = rd("eval2_append_by_transition"), rd("sig_append_shape")
+    orows = []
+    for tr in trs:
+        row = [tr.replace("->", " → ")]
+        for g in G:
+            x = ap[(ap.generator == g) & (ap.transition == tr)].iloc[0]
+            row.append(B.ci(x.effect_pp, x.lo, x.hi))
+        orows.append(row)
+    otab = B.table(["Step"] + [f"{GS[g]}: Δ risk, all rules already there (pts)" for g in G], orows)
+    qlab_old = {"early_slope_1to5": "early slope, 1→2 … 4→5", "late_slope_4to9": "late slope, 4→5 … 8→9", "early_minus_late": "early − late"}
+    osrows = [[l] + [B.ci(AS[(AS.generator == g) & (AS.quantity == q)].pp_per_step.iloc[0], AS[(AS.generator == g) & (AS.quantity == q)].lo.iloc[0],
+                          AS[(AS.generator == g) & (AS.quantity == q)].hi.iloc[0], d=2)
+                          + f' <span class="iv">{pstr(AS[(AS.generator == g) & (AS.quantity == q)].p_boot.iloc[0])}</span>' for g in G]
+              for q, l in qlab_old.items()]
+    ostab = B.table(["Old shape test, all rules already there"] + [GS[g] for g in G], osrows)
+    appendix = ('<details><summary>Appendix: the original curve (all rules already there) and its shape test</summary>'
+                '<p class="note">Kept for reference. This curve averages in the rule that was last, whose share of the retained rules is 1/k, so its '
+                'early rise (and Gemma-2B\'s significant rise then plateau) reflects that mix rather than load.</p>'
+                + B.fig("B_append_by_transition", "Original card B figure: change in risk of all rules already there, by step (95% intervals).")
+                + otab + ostab + '</details>')
+    css = "<style>table.why td:first-child{white-space:normal;min-width:170px;max-width:260px}table.why td.n{min-width:130px}</style>"
+    body = (css + '<div class="keybox"><div class="keylabel">Main finding</div>'
+            + B.fig("B_load_curve", "Change in the violation risk of the rules already in the prompt when one rule is appended, by step (test, 95% "
+                    "pool-bootstrap bands). Solid: the other rules (clean load curve). Dashed orange: the rule that was last before the append. "
+                    "Dotted grey: all rules already there, the original card B curve.")
+            + say + stab + '</div>' + trainnote
+            + "<h3>Per step, the other rules (test)</h3>" + rtab
+            + "<h3>The rule that was last</h3>" + flsay
+            + '<div class="keybox"><div class="keylabel">Main finding</div><h3>Where and why do probes beat baselines on append?</h3>'
+            + psay + ptab + ctab + pnote + '</div>' + appendix)
     return B.factor("B", "Append: add one more rule at the end",
                     "Task and the exact ordered prefix of k rules; the new rule itself is excluded from the score.",
                     "One rule appended (k → k+1).",
-                    "625,680 strict prefix pairs; 2,750,880 retained-rule contrasts.",
-                    "Change in the risk of the rules already there: per step (with significance), shape over k, and by slot.",
+                    "625,680 strict prefix pairs; 2,750,880 retained-rule contrasts (test).",
+                    "Change in risk of the rules already there, separating the rule that was last from the others; shape over k; probes vs baselines.",
                     body)
 
 
