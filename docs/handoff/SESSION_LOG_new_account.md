@@ -722,3 +722,7 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **METHODS_EXPLAINED.md** updated (4.8.2, 4.8.5, 4.8.6, caveats).
 - **Republish blocked:** the live artifact is public and network access is off, so this session can't edit a public
   page. Asked Nicky to make it not public or turn on network access, then I republish.
+
+### 23:49: Republished the page
+- Nicky made the artifact private; republished card D (version 1796014158-d2af). The page is now private: share it
+  again if others need it.
