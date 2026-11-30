@@ -588,3 +588,17 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
       `pilots/rule_task_grid/` (2026-11-26).
   - If the interaction share is large and probes win there, that motivates the difficulty-controlled dataset.
   - Waiting for Nicky's go to set up the script.
+
+### 22:36: Task card: no difficulty decomposition in this dataset; set up the narrative instead
+- **Nicky:** the "task difficulty vs task × rule vs rule difficulty" decomposition belongs to the second
+  (difficulty-controlled) dataset, since hard tasks and rules were not defined in advance here. This dataset should
+  establish that task matters and that probes beat baselines on it, and set up the open question.
+- **Proposed card D:**
+  - (1) Main finding: the task effect is real and the largest, with per-type significance from a strict permutation
+    test (same method as companion).
+  - (2) A visibly sensible, controlled picture: for each exact rule, its violation rate under each of its pool's 3
+    tasks. These are controlled because every configuration appears with all 3 tasks; checked in
+    `task_rule_rates.csv`, 660/660 rules have 3 tasks.
+  - (3) Probes: where (high vs low task-sensitivity types, split on TRAIN) and beyond rule type, slot and risk.
+  - (4) A limitation box framing the open question for dataset 2.
+  - Family panel kept; rule-type distribution kept.
