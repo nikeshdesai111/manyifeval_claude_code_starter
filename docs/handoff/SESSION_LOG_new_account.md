@@ -633,3 +633,12 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     planted logit interaction (0.50 vs 0.6 planted, attenuated) and gives a null interval including 0.
   - Permutation and probe checks are OK.
 - **Next:** build the task-dots chart for card D; then Nicky runs the script after companion finishes.
+- **Card D updated (same request):**
+  - Red "Main finding" box with the new task-dots chart `D_task_dots.png` (one row per exact rule, its 3 tasks' rates
+    joined by a line; controlled because every configuration has all 3 tasks).
+  - Summary (`tables/D_task_dots_summary.csv`): median best-to-worst-task gap 12 / 15 / 10 pts; 12 / 21 / 19% of rules
+    move ≥ 40 pts; 25 / 24 / 35 rules go from < 20% to > 50%.
+  - Added the "What this dataset cannot tell us yet" box (task hard overall vs hard for this rule vs fragile rule →
+    next dataset).
+  - The sensitivity panel still uses the bootstrap significance until the task script's strict test comes back.
+  - Republished.

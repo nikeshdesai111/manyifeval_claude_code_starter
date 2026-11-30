@@ -740,6 +740,50 @@ def _spread_sentence(D):
             f"<code>forbidden words</code> is near 0% with almost no task spread ({sp('keywords:forbidden_words')} pts).")
 
 
+
+def task_dots():
+    """Card D: each exact rule as a row, its violation rate under each of its pool's 3 tasks (controlled: every
+    configuration in a pool appears with all 3 tasks). From task_rule_rates.csv (TEST)."""
+    tr = rd("task_rule_rates")
+    types = types_of(tr)
+    fig, axs = plt.subplots(1, 3, figsize=(15, 13), sharey=True, constrained_layout=True)
+    summ = []
+    for ax, g in zip(axs, G):
+        x = tr[tr.generator == g]
+        agg = x.groupby(["type_id", "group_id", "rule_id"]).rate.agg(["min", "max", "mean"]).reset_index()
+        agg["t"] = pd.Categorical(agg.type_id, types, ordered=True)
+        agg = agg.sort_values(["t", "mean"]).reset_index(drop=True)
+        ypos, y, centers = {}, 0, {}
+        for t in types:
+            a = agg[agg.type_id == t]
+            for rid in a.rule_id:
+                ypos[rid] = y
+                y += 1
+            centers[t] = y - len(a) / 2 - 0.5
+            y += 2  # gap between types
+        for _, r in agg.iterrows():
+            yy = ypos[r.rule_id]
+            ax.plot([r["min"], r["max"]], [yy, yy], color=COL[g], alpha=0.5, lw=1.2)
+        pts = x.assign(y=x.rule_id.map(ypos))
+        ax.scatter(pts.rate, pts.y, s=6, color=COL[g], zorder=3, lw=0)
+        ax.set_xlim(-2, 102)
+        ax.invert_yaxis()
+        ax.grid(axis="x", color=GRID, lw=0.6)
+        ax.set_title(GEN_LABEL[g], loc="left", fontsize=10)
+        ax.set_xlabel("violation rate of one exact rule under each of its 3 tasks (%)")
+        for sp_ in ("top", "right", "left"):
+            ax.spines[sp_].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        rng_ = agg["max"] - agg["min"]
+        summ.append(dict(generator=g, n_rules=len(agg), median_range=rng_.median(), share_range_ge_20=(rng_ >= 20).mean(),
+                         share_range_ge_40=(rng_ >= 40).mean()))
+    axs[0].set_yticks(list(centers.values()), [short_type(t) for t in centers])
+    save(fig, "D_task_dots")
+    S = pd.DataFrame(summ)
+    S.to_csv(TAB / "D_task_dots_summary.csv", index=False)
+    return S
+
+
 def task():
     rms = rd("eval2_task_rms_by_type")
     rms["sig"] = rms.corrected_sq_lo > 0
@@ -826,10 +870,26 @@ def task():
                + _spread_sentence(D) + '</div>')
     signote = ('<p class="note">Significance per type in A uses the same test as card C (pool-bootstrap interval of the '
                'noise-corrected squared effect above zero), not a permutation test.</p>')
-    body = (say + B.fig("D_task_sensitivity_family", "A: noise-adjusted RMS change when the same exact rule configuration is attached to another task, by rule type (95% interval; filled = significant). B: family task minus the mean of the other two matched tasks (95% interval; filled = excludes 0).")
+    TS = task_dots()
+    _a = rd("task_rule_rates").groupby(["generator", "group_id", "rule_id"]).rate.agg(["min", "max"])
+    flip = ((_a["min"] < 20) & (_a["max"] > 50)).groupby(level="generator").sum().to_dict()
+    dots_say = ('<div class="say"><b>The same rule, a different task, a very different outcome.</b> Each line is one exact rule (same wording, '
+                'parameters and companions); its three dots are its violation rate under each of its pool\'s three tasks, averaged over the '
+                'same rule configurations, so only the task differs. Half of all exact rules move by at least '
+                + " / ".join(f"{TS[TS.generator == g].median_range.iloc[0]:.0f}" for g in G) + ' pts between their best and worst task '
+                '(Llama / Gemma-2B / Gemma-9B), and ' + " / ".join(f"{100 * TS[TS.generator == g].share_range_ge_40.iloc[0]:.0f}%" for g in G)
+                + ' move by 40 pts or more. ' + " / ".join(str(flip[g]) for g in G) + ' exact rules go from under 20% under one task to over 50% '
+                'under another.</div>')
+    limit = ('<div class="say"><b>What this dataset cannot tell us yet.</b> Task clearly changes whether a rule is followed, and by '
+             'different amounts for different rules. But these tasks and rules were not chosen to vary in difficulty, so we cannot say '
+             '<i>why</i> a task makes a rule fail: the task may be hard overall, it may be hard for that particular rule, or the rule may '
+             'simply be fragile. Separating these needs tasks and rules of known difficulty, which is what the next (difficulty-controlled) '
+             'dataset is designed for.</div>')
+    body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + B.fig("D_task_dots", "Each row is one exact rule; dots are its violation rate under each of its pool's three tasks (test), joined by a line. Rules grouped by type, sorted by average rate.") + dots_say + '</div>'
+            + say + B.fig("D_task_sensitivity_family", "A: noise-adjusted RMS change when the same exact rule configuration is attached to another task, by rule type (95% interval; filled = significant). B: family task minus the mean of the other two matched tasks (95% interval; filled = excludes 0).")
             + signote + "<h3>Distribution of violation by rule type across tasks</h3>" + distsay
             + B.fig("D_task_distribution", "Violation rate of each exact rule under each of its pool's tasks (one dot per rule × task; box = interquartile range, dark tick = median, line = full range).")
-            + dtab)
+            + dtab + limit)
     return B.factor("D", "Task: same rules, different task",
                     "The exact ordered rule configuration.",
                     "The task text (three tasks per pool, from three different families).",
