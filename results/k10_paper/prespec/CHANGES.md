@@ -47,3 +47,13 @@
   added to cover every step in both splits. Spec `pilots/results_page_v2/PRESPEC_subset_append.md` (sha256 b327d0c6e476...),
   written before it was run, after the strict append decomposition results were seen; code
   `pilots/results_page_v2/subset_append.py`. Observed data only; nothing frozen changed.
+
+- 2026-11-30 03:30 UTC. Exploratory addition, not a change to the frozen analysis: Nicky asked to tighten the companion
+  effect (card C) and to ask where and why probes win on companion swaps.
+  - A1: a strict per-type response-level permutation test.
+  - A2: exact pool sign-flip p for every target x companion pair, with cross-model agreement.
+  - B: probe gain on swaps involving TRAIN-defined strong vs weak pairs.
+  - C: correlation gain beyond swap rule types and risk.
+  Spec `pilots/results_page_v2/PRESPEC_companion_decomposition.md` (sha256 ae62a89dd367...), written before it was run,
+  after the TEST companion tables were seen; code `pilots/results_page_v2/companion_decomposition.py`. No frozen
+  predictor, setting, metric or weighting changed.

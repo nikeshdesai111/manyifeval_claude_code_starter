@@ -538,3 +538,16 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - C (beyond): correlation gain after removing the average for the same swap type (target type, slot, k, removed and
     added companion types) and risk decile. Expected: a modest probe edge, like append.
   - Waiting for Nicky's go.
+
+### 22:08: Set up the companion decomposition
+- **Done:**
+  - Prespec `pilots/results_page_v2/PRESPEC_companion_decomposition.md` (hashed) and script
+    `pilots/results_page_v2/companion_decomposition.py`.
+  - A1: a response-level permutation test per type. The position test's slot-label shuffle does nothing here because
+    each companion appears once per context, so the context's responses are reshuffled across its prompts.
+  - A2: exact sign-flip p per pair, BH, agreement across all 3 models.
+  - B: strong vs weak swaps, with strong pairs from TRAIN per model; TRAIN must run first.
+  - C: demeaned within type × slots (`type`), + companion types (`type_swap`), + risk decile (`type_swap_risk`).
+  - Synthetic check (test only): null p = 0.85; planted effect p = 0.005 with exactly the planted pairs significant.
+  - `CHANGES.md` entry; pushed.
+- **Pending:** Nicky's Mac run (likely longer: permutations plus about 12M swaps).
