@@ -1,0 +1,61 @@
+seed_id: pc07b
+kind: time
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+start_minute: 360
+durations: [10, 15, 20, 25, 30, 35, 40]
+intro: "I'm planning the big hiking day of my weekend trip to a lakeside village I've never visited. I leave the guesthouse at {v0}, and each leg or stop below follows straight on from the previous leg or stop."
+items:
+  - anchor: "The walk to the trailhead takes me from {start} to {end}."
+    relative: "The walk to the trailhead starts {gap} minutes after I leave the guesthouse and takes {dur} minutes."
+  - anchor: "Checking in at the ranger hut runs from {start} to {end}."
+    relative: "Checking in at the ranger hut begins {gap} minutes after I reach the trailhead and takes {dur} minutes."
+  - anchor: "The climb through the pine forest goes from {start} to {end}."
+    relative: "The climb through the pine forest starts {gap} minutes after the ranger check-in and lasts {dur} minutes."
+  - anchor: "A water stop at the stream runs from {start} to {end}."
+    relative: "I stop for water at the stream {gap} minutes after leaving the forest, for {dur} minutes."
+  - anchor: "The switchbacks up to the ridge go from {start} to {end}."
+    relative: "The switchbacks up to the ridge begin {gap} minutes after the water stop and take {dur} minutes."
+  - anchor: "Photos at the ridge viewpoint run from {start} to {end}."
+    relative: "I take photos at the ridge viewpoint {gap} minutes after finishing the switchbacks, for {dur} minutes."
+  - anchor: "The ridge walk to the summit cairn goes from {start} to {end}."
+    relative: "The ridge walk to the summit cairn starts {gap} minutes after the photos and lasts {dur} minutes."
+  - anchor: "Lunch at the summit runs from {start} to {end}."
+    relative: "I eat lunch at the summit {gap} minutes after reaching the cairn, taking {dur} minutes."
+  - anchor: "The descent to the alpine meadow goes from {start} to {end}."
+    relative: "The descent to the alpine meadow begins {gap} minutes after lunch and takes {dur} minutes."
+  - anchor: "Birdwatching in the meadow runs from {start} to {end}."
+    relative: "Birdwatching in the meadow starts {gap} minutes after I arrive there and lasts {dur} minutes."
+  - anchor: "The trail along the waterfall goes from {start} to {end}."
+    relative: "The trail along the waterfall begins {gap} minutes after the birdwatching and takes {dur} minutes."
+  - anchor: "A rest on the bench by the falls runs from {start} to {end}."
+    relative: "I rest on the bench by the falls {gap} minutes after the waterfall trail, for {dur} minutes."
+  - anchor: "The forest loop back toward the lake goes from {start} to {end}."
+    relative: "The forest loop back toward the lake starts {gap} minutes after my rest and lasts {dur} minutes."
+  - anchor: "Refilling my bottle at the lake pump runs from {start} to {end}."
+    relative: "I refill my bottle at the lake pump {gap} minutes after the forest loop, which takes {dur} minutes."
+  - anchor: "The lakeshore path to the boathouse goes from {start} to {end}."
+    relative: "The lakeshore path to the boathouse begins {gap} minutes after the refill and takes {dur} minutes."
+  - anchor: "Renting a kayak at the boathouse runs from {start} to {end}."
+    relative: "Renting a kayak at the boathouse starts {gap} minutes after I get there and takes {dur} minutes."
+  - anchor: "Paddling across the lake goes from {start} to {end}."
+    relative: "Paddling across the lake begins {gap} minutes after the rental and lasts {dur} minutes."
+  - anchor: "Returning the kayak and changing shoes runs from {start} to {end}."
+    relative: "I return the kayak and change shoes {gap} minutes after the paddle, taking {dur} minutes."
+  - anchor: "The walk back into the village goes from {start} to {end}."
+    relative: "The walk back into the village starts {gap} minutes after I change shoes and takes {dur} minutes."
+  - anchor: "Dinner at the village tavern runs from {start} to {end}."
+    relative: "Dinner at the village tavern begins {gap} minutes after I reach the village and lasts {dur} minutes."
+question: "Can you write out my full hiking-day itinerary with a start and finish time for every leg and stop, in order, and tell me exactly what time dinner at the tavern ends?"
+filler:
+  - I chose this village because the trails are supposed to be some of the most scenic in the region.
+  - My budget is fine, so I mainly care about getting the timing right.
+  - I am travelling alone this time, so I want a plan I can follow without second-guessing.
+  - The guesthouse owner warned me that the weather can change quickly in the afternoon.
+  - I have good boots, a rain jacket and plenty of snacks packed.
+  - Phone signal is patchy on the mountain, so I will print this itinerary.
+  - I like to keep a steady pace rather than rush and then stop for long breaks.
+  - The tavern is popular with hikers, so I want to know when I will actually get there.
+  - I have never kayaked on a mountain lake before and I am excited about it.
+  - Maps from the tourist office show every leg of the route clearly.
+  - I would rather finish before dark than squeeze in extra stops.
+  - Every stop below is already decided, I just need the times worked out.

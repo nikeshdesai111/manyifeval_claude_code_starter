@@ -1,0 +1,50 @@
+# PRE-REGISTRATION (committed before any step-strength response exists).
+version: step_strength_test_v1
+registered_on: '2026-11-30'
+approved_by: "Nicky (chat 2026-11-30 13:57-14:00: keep the scenario design, redo the reasoning tasks properly with Claude, drop distractors, pilot candidate step levels first; 'go ahead')"
+purpose: >
+  Test whether reasoning depth, controlled exactly by code, raises rule violation, and choose the step levels for the
+  rebuilt main dataset. Replaces the failed task_strength_test (writer-labelled levels; GPT-5.5 audit 13%).
+registered_before: any step-strength response is generated
+tasks:
+  generator: src/mife/difficulty/steptasks.py (version steptasks-v1-2026-11-30, seed 2026113014)
+  wording: configs/difficulty/step_tasks/<seed>.yaml, written by Claude (Claude Code session) as number-free templates;
+    every number is drawn by code. Claude is not an evaluated model.
+  seeds: [pc01, pc02b, pc03, pc04b, pc05, pc06, pc07b, pc08d]   # pilot/calibration seeds only; no main seed is used
+  structure: >
+    20 items per scenario in a fixed order. At step level L, items 1..20-L state their value outright and the last L
+    items are given only relative to the previous item, so the asked final value needs exactly L dependent steps.
+    Same items, order and final answer at every level.
+  candidate_levels: [2, 6, 12, 20]
+  length_matching: neutral number-free filler sentences after the intro; all levels within 10% words (achieved 1-3%)
+  acceptance: code checks only (template slots, no digits or number words, numbers in expected order, word band,
+    length spread); 32/32 tasks passed on the first build; no task was dropped or chosen by hand
+rules:
+  source: rule_levels_final.yaml (frozen 2026-11-29), every type at every level (12 x 3 = 36 instances), alone (k = 1)
+generation:
+  models: [gemma2b, llama, gemma9b]
+  responses_per_prompt: 5
+  decoding: K10 (vLLM BF16, temperature 0.6, top-p 0.9, max 2,048 new tokens; Gemma stops at <end_of_turn>)
+  size: 36 rules x 32 tasks = 1,152 prompts, 5,760 responses per model
+  run_name: stepstrength_v1 (data/difficulty/pilot/stepstrength_v1; pilot build/stage/sbatch/verify unchanged)
+analysis:
+  outcome: response-level rule violation (frozen checkers difficulty-checkers-v1)
+  manipulation_check: >
+    task accuracy = the correct final value appears in the response (time: H:MM or the equivalent 12-hour form;
+    amount: the number with or without thousands separators). Reported per model and level; expected to fall with L.
+  level_selection_rule: >
+    hard = 20 if, at L = 20, every model has truncation (2,048 new tokens) below 5% AND Llama accuracy at least 10%;
+    otherwise hard = 12. Final levels: {2, 6, 20} if hard = 20, else {2, 6, 12}. Decided before the violation analysis
+    is read.
+  estimand: hard-minus-s02 difference in violation probability, pooled over models and rule types, adjusted for length
+  model: >
+    as task_strength_test: logistic regression violated ~ step level + rule type FE + model FE + z(prompt tokens) +
+    z(response tokens); average marginal effect of hard vs s02, covariates as observed
+  uncertainty: cluster bootstrap over the 8 seeds (2,000 resamples), 90% percentile interval
+  success_rule: success if the adjusted hard-minus-s02 difference is >= 5 percentage points AND its 90% interval lies above 0
+  also_reported:
+    - unadjusted violation by level (all 4 levels) and per model
+    - the same model without the response-token covariate (response length may be a mediator)
+    - violation by rule level (easy/medium/hard rule) x step level
+    - truncation rate and mean response tokens by level and model
+no_tuning: thresholds, levels and the analysis are fixed; a failing result is reported as failing, not re-tuned

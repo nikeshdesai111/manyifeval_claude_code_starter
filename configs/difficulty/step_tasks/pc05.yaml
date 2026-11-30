@@ -1,0 +1,83 @@
+seed_id: pc05
+kind: amount
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+value_format: "${v:,}"
+start_value: 14
+step_range: [2, 40, 1]
+floor: 5
+intro: "My car's spare remote key stopped working, so I'm building an online order for a replacement and a few other bits for the car before my trip. The basket starts with the replacement remote at {v0}, and these changes happen in this order."
+items:
+  - sign: "+"
+    anchor: "After I add a pack of remote batteries, the basket total is {v}."
+    relative: "I add a pack of remote batteries for {c}."
+  - sign: "+"
+    anchor: "After I add a silicone key cover, the total comes to {v}."
+    relative: "A silicone key cover adds {c}."
+  - sign: "-"
+    anchor: "After the new-customer coupon is applied, the total drops to {v}."
+    relative: "The new-customer coupon takes {c} off."
+  - sign: "+"
+    anchor: "After I add a phone mount for the dashboard, the basket total is {v}."
+    relative: "A phone mount for the dashboard adds {c}."
+  - sign: "+"
+    anchor: "After I add a car charger cable, the total reaches {v}."
+    relative: "A car charger cable adds {c}."
+  - sign: "+"
+    anchor: "After I add windscreen washer fluid, the total is {v}."
+    relative: "Windscreen washer fluid adds {c}."
+  - sign: "-"
+    anchor: "After a price-match adjustment, the total falls to {v}."
+    relative: "A price-match adjustment takes {c} off."
+  - sign: "+"
+    anchor: "After I add a tyre pressure gauge, the basket total is {v}."
+    relative: "A tyre pressure gauge adds {c}."
+  - sign: "+"
+    anchor: "After I add microfibre cleaning cloths, the total comes to {v}."
+    relative: "Microfibre cleaning cloths add {c}."
+  - sign: "-"
+    anchor: "After the bundle discount on accessories kicks in, the total drops to {v}."
+    relative: "The bundle discount on accessories takes {c} off."
+  - sign: "+"
+    anchor: "After I add an emergency torch, the basket total is {v}."
+    relative: "An emergency torch adds {c}."
+  - sign: "+"
+    anchor: "After I add a set of air fresheners, the total reaches {v}."
+    relative: "A set of air fresheners adds {c}."
+  - sign: "+"
+    anchor: "After I add a seat-gap organiser, the total is {v}."
+    relative: "A seat-gap organiser adds {c}."
+  - sign: "-"
+    anchor: "After a flash-sale price drop on the torch, the total falls to {v}."
+    relative: "A flash-sale price drop on the torch takes {c} off."
+  - sign: "+"
+    anchor: "After I add an ice scraper, the basket total is {v}."
+    relative: "An ice scraper adds {c}."
+  - sign: "+"
+    anchor: "After I add a first-aid kit, the total comes to {v}."
+    relative: "A first-aid kit adds {c}."
+  - sign: "-"
+    anchor: "After my loyalty points are redeemed, the total drops to {v}."
+    relative: "Redeeming my loyalty points takes {c} off."
+  - sign: "+"
+    anchor: "After I add a sunshade for the windscreen, the basket total is {v}."
+    relative: "A sunshade for the windscreen adds {c}."
+  - sign: "+"
+    anchor: "After express delivery is added so it arrives before my trip, the total reaches {v}."
+    relative: "Express delivery, so it arrives before my trip, adds {c}."
+  - sign: "-"
+    anchor: "After a checkout voucher is applied, the final total is {v}."
+    relative: "At checkout, a voucher takes {c} off."
+question: "Can you show the basket total after every change, in order, and tell me exactly what I will pay at checkout?"
+filler:
+  - I photographed the inside of my working remote, so I know exactly which replacement I need.
+  - The seller has good reviews and ships from a warehouse near me.
+  - I am trying not to overspend, but I also want everything ready before I leave.
+  - Each change below shows up straight away in the basket on the website.
+  - I have not paid yet, so I can still check the total before checkout.
+  - The website does not charge any hidden fees beyond what is listed.
+  - I keep a small budget for the car and like to know where every bit of it goes.
+  - The trip is a long drive, so I want the car well stocked.
+  - Some of these extras were suggested by the site, and I accepted a few.
+  - Prices on the site already include tax.
+  - I want to compare the final amount with what I set aside for this order.
+  - Nothing else will be added to the basket after the changes below.

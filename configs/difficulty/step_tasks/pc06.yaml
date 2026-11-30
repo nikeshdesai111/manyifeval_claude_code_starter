@@ -1,0 +1,83 @@
+seed_id: pc06
+kind: amount
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+value_format: "${v:,}"
+start_value: 150
+step_range: [5, 120, 5]
+floor: 10
+intro: "My student group runs a small shoe cleaning service as a school micro-enterprise, and we keep a cash box. The cash box holds {v0} at the start of the month, and these takings and costs happen in this order."
+items:
+  - sign: "+"
+    anchor: "After the first Saturday session's takings, the cash box holds {v}."
+    relative: "The first Saturday session brings in {c}."
+  - sign: "-"
+    anchor: "After we buy more shoe polish, the cash box is down to {v}."
+    relative: "We spend {c} on more shoe polish."
+  - sign: "+"
+    anchor: "After the lunchtime pop-up at school, the cash box stands at {v}."
+    relative: "The lunchtime pop-up at school brings in {c}."
+  - sign: "+"
+    anchor: "After a teacher pays for cleaning the staff-room boots, the cash box holds {v}."
+    relative: "A teacher pays {c} for cleaning the staff-room boots."
+  - sign: "-"
+    anchor: "After we replace a worn-out brush, the cash box drops to {v}."
+    relative: "Replacing a worn-out brush costs {c}."
+  - sign: "+"
+    anchor: "After the second Saturday session, the cash box is {v}."
+    relative: "The second Saturday session brings in {c}."
+  - sign: "-"
+    anchor: "After printing new flyers, the cash box holds {v}."
+    relative: "Printing new flyers costs {c}."
+  - sign: "+"
+    anchor: "After the sports club books us for their team's cleats, the cash box stands at {v}."
+    relative: "The sports club pays {c} for cleaning their team's cleats."
+  - sign: "+"
+    anchor: "After tips from a busy afternoon, the cash box reaches {v}."
+    relative: "Tips from a busy afternoon add {c}."
+  - sign: "-"
+    anchor: "After we buy waterproofing spray, the cash box drops to {v}."
+    relative: "Waterproofing spray costs us {c}."
+  - sign: "+"
+    anchor: "After the third Saturday session, the cash box holds {v}."
+    relative: "The third Saturday session brings in {c}."
+  - sign: "-"
+    anchor: "After we refund a customer whose laces were lost, the cash box is {v}."
+    relative: "We refund {c} to a customer whose laces were lost."
+  - sign: "+"
+    anchor: "After the parents' evening stall, the cash box stands at {v}."
+    relative: "The parents' evening stall brings in {c}."
+  - sign: "-"
+    anchor: "After paying for a table at the community fair, the cash box drops to {v}."
+    relative: "A table at the community fair costs {c}."
+  - sign: "+"
+    anchor: "After takings at the community fair, the cash box reaches {v}."
+    relative: "The community fair brings in {c}."
+  - sign: "+"
+    anchor: "After the fourth Saturday session, the cash box holds {v}."
+    relative: "The fourth Saturday session brings in {c}."
+  - sign: "-"
+    anchor: "After we restock cleaning cloths, the cash box is down to {v}."
+    relative: "Restocking cleaning cloths costs {c}."
+  - sign: "+"
+    anchor: "After a local shop pays for cleaning their display shoes, the cash box stands at {v}."
+    relative: "A local shop pays {c} for cleaning their display shoes."
+  - sign: "-"
+    anchor: "After we buy a thank-you cake for our helpers, the cash box drops to {v}."
+    relative: "A thank-you cake for our helpers costs {c}."
+  - sign: "+"
+    anchor: "After the end-of-month bulk order from the dance school, the cash box ends at {v}."
+    relative: "Finally, the dance school's end-of-month bulk order brings in {c}."
+question: "Can you track the cash box after every entry, in order, and tell us exactly how much is in it at the end of the month?"
+filler:
+  - We started the business as a school micro-enterprise project, and our teacher checks the books every month.
+  - We split the work between cleaning, collecting shoes and handing them back.
+  - Customers leave their shoes in labelled bags and pick them up later in the day.
+  - Our teacher wants us to keep the cash box and the written log in agreement.
+  - We try to buy supplies only when we really run low.
+  - Some customers pay extra when they are pleased with the result.
+  - We do not use a bank account, so everything goes through the cash box.
+  - The written log below lists every payment in and out for the month.
+  - We want to know if we are on track before our project review.
+  - Nobody takes money out of the cash box without writing it down.
+  - We would like to reinvest some of our earnings next month.
+  - There were no other takings or costs apart from the ones below.

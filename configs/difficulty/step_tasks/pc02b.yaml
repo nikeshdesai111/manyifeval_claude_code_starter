@@ -1,0 +1,61 @@
+seed_id: pc02b
+kind: time
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+start_minute: 420
+durations: [10, 15, 20, 25, 30, 35, 40]
+intro: "I'm moving apartments this Saturday and want a realistic timeline so I stay calm. I'll be up and starting at {v0}, and each job below happens back to back, in this order."
+items:
+  - anchor: "Making coffee and a quick breakfast takes me from {start} to {end}."
+    relative: "I make coffee and a quick breakfast, starting {gap} minutes after I get up and taking {dur} minutes."
+  - anchor: "Stripping the bed and bagging the bedding runs from {start} to {end}."
+    relative: "I strip the bed and bag the bedding, starting {gap} minutes after breakfast and taking {dur} minutes."
+  - anchor: "Packing the last kitchen items goes from {start} to {end}."
+    relative: "I pack the last kitchen items, beginning {gap} minutes after the bedding is done, for {dur} minutes."
+  - anchor: "Labelling every box by room runs from {start} to {end}."
+    relative: "Labelling every box by room starts {gap} minutes after the kitchen packing and takes {dur} minutes."
+  - anchor: "Taking apart the desk and shelves goes from {start} to {end}."
+    relative: "Taking apart the desk and shelves begins {gap} minutes after the labelling and takes {dur} minutes."
+  - anchor: "Stacking boxes by the door runs from {start} to {end}."
+    relative: "I stack the boxes by the door {gap} minutes after the furniture is apart, which takes {dur} minutes."
+  - anchor: "The movers load the truck from {start} to {end}."
+    relative: "The movers start loading the truck {gap} minutes after the boxes are stacked and need {dur} minutes."
+  - anchor: "My final walk-through of the empty rooms runs from {start} to {end}."
+    relative: "My final walk-through of the empty rooms starts {gap} minutes after loading finishes and takes {dur} minutes."
+  - anchor: "Cleaning the old kitchen goes from {start} to {end}."
+    relative: "I clean the old kitchen, starting {gap} minutes after the walk-through, for {dur} minutes."
+  - anchor: "Cleaning the old bathroom runs from {start} to {end}."
+    relative: "Cleaning the old bathroom begins {gap} minutes after the kitchen is done and takes {dur} minutes."
+  - anchor: "Handing the old keys to my landlord takes from {start} to {end}."
+    relative: "I hand the old keys to my landlord {gap} minutes after the bathroom is clean, which takes {dur} minutes."
+  - anchor: "The drive to the new building runs from {start} to {end}."
+    relative: "The drive to the new building starts {gap} minutes after the key handover and takes {dur} minutes."
+  - anchor: "Collecting the elevator pass from the concierge goes from {start} to {end}."
+    relative: "I collect the elevator pass from the concierge {gap} minutes after arriving, which takes {dur} minutes."
+  - anchor: "The movers unload the truck from {start} to {end}."
+    relative: "The movers begin unloading {gap} minutes after I have the elevator pass and need {dur} minutes."
+  - anchor: "Reassembling the bed runs from {start} to {end}."
+    relative: "Reassembling the bed starts {gap} minutes after unloading finishes and takes {dur} minutes."
+  - anchor: "Setting up the desk and shelves goes from {start} to {end}."
+    relative: "Setting up the desk and shelves begins {gap} minutes after the bed is together, for {dur} minutes."
+  - anchor: "Unpacking the kitchen essentials runs from {start} to {end}."
+    relative: "I unpack the kitchen essentials, starting {gap} minutes after the desk is set up, for {dur} minutes."
+  - anchor: "Making the bed with fresh sheets goes from {start} to {end}."
+    relative: "Making the bed with fresh sheets starts {gap} minutes after the kitchen unpacking and takes {dur} minutes."
+  - anchor: "Taking the empty boxes to recycling runs from {start} to {end}."
+    relative: "I take the empty boxes to recycling {gap} minutes after the bed is made, which takes {dur} minutes."
+  - anchor: "Ordering dinner and finally sitting down goes from {start} to {end}."
+    relative: "I order dinner and finally sit down {gap} minutes after the recycling run, for {dur} minutes."
+question: "Can you lay out the whole day with a start and finish time for every job, in order, and tell me exactly what time I finally finish dinner and sit back?"
+filler:
+  - My mom always told me that worry is a waste of energy, and I am trying to live by that.
+  - I would like a plan I can stick on the fridge and tick off as I go.
+  - My friends offered to help, but I would rather do it myself and keep things simple.
+  - The new building is quieter than my old place, which I am really looking forward to.
+  - I tend to underestimate how long things take, so a written plan helps me.
+  - The movers were recommended by a neighbour who used them last spring.
+  - I already have cleaning supplies and plenty of tape ready to go.
+  - My cat is staying with my sister for the day so she does not get stressed.
+  - I want to finish the day calm rather than exhausted.
+  - Both buildings have asked me to keep the hallways clear while I work.
+  - I have kept the essentials in a separate bag so I can find them easily.
+  - Nothing here can be rearranged, because each job depends on the previous job being finished.

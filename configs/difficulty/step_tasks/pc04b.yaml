@@ -1,0 +1,83 @@
+seed_id: pc04b
+kind: amount
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+value_format: "{v:,} forms"
+start_value: 600
+step_range: [5, 60, 5]
+floor: 10
+intro: "My group is writing the problem statement for our department's student registration system, and we want hard numbers on how the paper queue behaves during registration week. At the start of the week, the clerks' office has {v0} waiting, and the events below happen in this order."
+items:
+  - sign: "-"
+    anchor: "After the morning clerk's opening batch, the queue is down to {v}."
+    relative: "The morning clerk's opening batch clears {c}."
+  - sign: "+"
+    anchor: "After the overnight drop-box is emptied in, the queue stands at {v}."
+    relative: "Emptying the overnight drop-box adds {c} to the queue."
+  - sign: "-"
+    anchor: "After the second clerk's shift, the queue holds {v}."
+    relative: "The second clerk's shift processes {c}."
+  - sign: "-"
+    anchor: "After the head clerk works through her stack, the queue is {v}."
+    relative: "The head clerk works through {c} from her stack."
+  - sign: "+"
+    anchor: "After the international students' paperwork arrives, the queue grows to {v}."
+    relative: "The international students' paperwork adds {c}."
+  - sign: "+"
+    anchor: "After rejected forms come back for correction, the queue stands at {v}."
+    relative: "Rejected forms sent back for correction add another {c}."
+  - sign: "-"
+    anchor: "After the student assistant's afternoon session, the queue is down to {v}."
+    relative: "The student assistant's afternoon session clears {c}."
+  - sign: "-"
+    anchor: "After the evening overtime shift, the queue holds {v}."
+    relative: "The evening overtime shift processes {c}."
+  - sign: "+"
+    anchor: "After the late-registration desk sends its pile over, the queue rises to {v}."
+    relative: "The late-registration desk sends over {c}."
+  - sign: "-"
+    anchor: "After the morning clerk's mid-week batch, the queue is {v}."
+    relative: "The morning clerk's mid-week batch clears {c}."
+  - sign: "+"
+    anchor: "After forms for the new transfer students arrive, the queue stands at {v}."
+    relative: "Forms for the new transfer students add {c}."
+  - sign: "-"
+    anchor: "After the second clerk's long shift, the queue drops to {v}."
+    relative: "The second clerk's long shift processes {c}."
+  - sign: "-"
+    anchor: "After the head clerk's afternoon push, the queue holds {v}."
+    relative: "The head clerk's afternoon push clears {c}."
+  - sign: "+"
+    anchor: "After forms with missing signatures are returned to the pile, the queue is {v}."
+    relative: "Forms with missing signatures go back on the pile, adding {c}."
+  - sign: "-"
+    anchor: "After a volunteer from the department office helps out, the queue falls to {v}."
+    relative: "A volunteer from the department office clears {c}."
+  - sign: "+"
+    anchor: "After the drop-box is emptied again, the queue stands at {v}."
+    relative: "Emptying the drop-box again adds {c}."
+  - sign: "-"
+    anchor: "After the student assistant's Thursday session, the queue holds {v}."
+    relative: "The student assistant's Thursday session processes {c}."
+  - sign: "-"
+    anchor: "After the Friday morning sprint by all clerks, the queue is down to {v}."
+    relative: "The Friday morning sprint by all clerks clears {c}."
+  - sign: "+"
+    anchor: "After last-minute forms from the graduate school arrive, the queue rises to {v}."
+    relative: "Last-minute forms from the graduate school add {c}."
+  - sign: "-"
+    anchor: "After the final closing shift, the queue ends the week at {v}."
+    relative: "The final closing shift processes {c}."
+question: "Can you track how many forms are in the queue after each event, in order, and tell us exactly how many forms are still waiting at the end of the week?"
+filler:
+  - Our instructor rejected our earlier drafts for reading like a product pitch rather than a problem statement.
+  - The rubric rewards us for showing who is affected and what goes wrong today.
+  - We think a concrete picture of the backlog will make the problem obvious to readers.
+  - Students currently hand in paper forms at the counter in the administration building.
+  - The clerks are experienced, but the process has not changed in many years.
+  - Complaints about slow registration come up in every student survey.
+  - We are not proposing any software yet, only describing the current situation.
+  - Forms that arrive with errors are sent back and later rejoin the pile.
+  - The department head has agreed to review our final statement.
+  - No forms go missing or get counted again during the week.
+  - We want our figures to be exact so the instructor cannot dismiss them.
+  - The events below are taken from the office's own logbook.

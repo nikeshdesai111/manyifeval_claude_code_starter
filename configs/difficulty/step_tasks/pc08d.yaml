@@ -1,0 +1,83 @@
+seed_id: pc08d
+kind: amount
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+value_format: "{v:,}"
+start_value: 80000
+step_range: [500, 6000, 250]
+floor: 1000
+intro: "I coordinate a project to replace our old expense system, and I need to know exactly how much budget we have left before the Change Management Board meets. We started with a budget of {v0}, and the approved changes below were booked in this order."
+items:
+  - sign: "-"
+    anchor: "After the vendor's discovery workshop was paid, the remaining budget was {v}."
+    relative: "The vendor's discovery workshop cost {c}."
+  - sign: "-"
+    anchor: "After buying the user licences, the remaining budget stood at {v}."
+    relative: "Buying the user licences used {c}."
+  - sign: "+"
+    anchor: "After finance returned an unused contingency line, the remaining budget rose to {v}."
+    relative: "Finance returned an unused contingency line worth {c}."
+  - sign: "-"
+    anchor: "After the data migration contractor's first invoice, the remaining budget was {v}."
+    relative: "The data migration contractor's first invoice came to {c}."
+  - sign: "-"
+    anchor: "After paying for the integration with payroll, the remaining budget was down to {v}."
+    relative: "The integration with payroll cost {c}."
+  - sign: "-"
+    anchor: "After booking the training room and materials, the remaining budget stood at {v}."
+    relative: "Booking the training room and materials used {c}."
+  - sign: "+"
+    anchor: "After the vendor credited us for a delayed delivery, the remaining budget rose to {v}."
+    relative: "The vendor credited us {c} for a delayed delivery."
+  - sign: "-"
+    anchor: "After the security review was paid, the remaining budget was {v}."
+    relative: "The security review cost {c}."
+  - sign: "-"
+    anchor: "After hiring a temporary tester, the remaining budget fell to {v}."
+    relative: "Hiring a temporary tester used {c}."
+  - sign: "-"
+    anchor: "After the data migration contractor's second invoice, the remaining budget stood at {v}."
+    relative: "The data migration contractor's second invoice came to {c}."
+  - sign: "+"
+    anchor: "After we cancelled the unused mobile app add-on, the remaining budget rose to {v}."
+    relative: "Cancelling the unused mobile app add-on gave back {c}."
+  - sign: "-"
+    anchor: "After paying for the trainer's sessions, the remaining budget was {v}."
+    relative: "The trainer's sessions cost {c}."
+  - sign: "-"
+    anchor: "After the extra testing environment was set up, the remaining budget fell to {v}."
+    relative: "Setting up the extra testing environment used {c}."
+  - sign: "-"
+    anchor: "After paying for report customisation, the remaining budget stood at {v}."
+    relative: "Report customisation cost {c}."
+  - sign: "+"
+    anchor: "After IT absorbed the server costs from its own budget, the remaining budget rose to {v}."
+    relative: "IT absorbed server costs from its own budget, giving back {c}."
+  - sign: "-"
+    anchor: "After the parallel-run support fee, the remaining budget was {v}."
+    relative: "The parallel-run support fee came to {c}."
+  - sign: "-"
+    anchor: "After printing quick-reference guides for staff, the remaining budget fell to {v}."
+    relative: "Printing quick-reference guides for staff used {c}."
+  - sign: "-"
+    anchor: "After the go-live weekend overtime was booked, the remaining budget stood at {v}."
+    relative: "The go-live weekend overtime cost {c}."
+  - sign: "+"
+    anchor: "After the old system's maintenance contract was ended early, the remaining budget rose to {v}."
+    relative: "Ending the old system's maintenance contract early gave back {c}."
+  - sign: "-"
+    anchor: "After the post-launch support retainer was paid, the remaining budget ended at {v}."
+    relative: "Finally, the post-launch support retainer cost {c}."
+question: "Can you list the remaining budget after every change, in order, and tell me exactly how much budget we have left now?"
+filler:
+  - 'The project objectives are to go live on time, stay within budget, and train staff before launch.'
+  - The finance team has asked me for an exact remaining figure, not an estimate.
+  - Several board members are worried about overspending on the new system.
+  - Every change below was approved through the normal change process.
+  - Some changes freed up money while others used it.
+  - The old system's licence is expiring soon, so the timeline is tight.
+  - I keep a change log that lists every booking against the budget.
+  - Operations and finance both rely on this figure to make their decisions.
+  - I want to present the remaining budget clearly at the start of the meeting.
+  - No other costs have been booked against the project.
+  - The vendor has been reliable, though some deliveries slipped.
+  - All amounts below are in the same currency as the original budget.

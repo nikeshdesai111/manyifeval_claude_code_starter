@@ -1,0 +1,60 @@
+seed_id: pc01
+kind: time
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+start_minute: 540
+intro: "I run events for a family theme park, and I'm putting together the run-of-show for our promotional day. Gates open at {v0}, and every item below happens on the main-street stage, back to back."
+items:
+  - anchor: "The welcome announcement runs from {start} to {end}."
+    relative: "The welcome announcement begins {gap} minutes after the gates open and lasts {dur} minutes."
+  - anchor: "The ribbon-cutting with the council representative runs from {start} to {end}."
+    relative: "The ribbon-cutting with the council representative starts {gap} minutes after the welcome announcement ends and takes {dur} minutes."
+  - anchor: "The mascot parade is set for {start} to {end}."
+    relative: "The mascot parade sets off {gap} minutes after the ribbon-cutting finishes and lasts {dur} minutes."
+  - anchor: "The magic show is booked from {start} to {end}."
+    relative: "The magic show starts {gap} minutes after the parade ends and runs for {dur} minutes."
+  - anchor: "The face-painting showcase is scheduled from {start} to {end}."
+    relative: "The face-painting showcase opens {gap} minutes after the magic show and lasts {dur} minutes."
+  - anchor: "The stunt bike demo runs from {start} to {end}."
+    relative: "The stunt bike demo begins {gap} minutes after the face-painting showcase wraps up and takes {dur} minutes."
+  - anchor: "The local school choir sings from {start} to {end}."
+    relative: "The local school choir comes on {gap} minutes after the stunt bike demo and sings for {dur} minutes."
+  - anchor: "The radio host's live interview segment runs from {start} to {end}."
+    relative: "The radio host's live interview starts {gap} minutes after the choir finishes and lasts {dur} minutes."
+  - anchor: "The prize draw is fixed for {start} to {end}."
+    relative: "The prize draw follows {gap} minutes after the interview ends and takes {dur} minutes."
+  - anchor: "The lunchtime puppet show runs from {start} to {end}."
+    relative: "The lunchtime puppet show begins {gap} minutes after the prize draw and runs for {dur} minutes."
+  - anchor: "The dance-along with the mascots is booked from {start} to {end}."
+    relative: "The dance-along with the mascots starts {gap} minutes after the puppet show ends and lasts {dur} minutes."
+  - anchor: "The safety talk from the ride team runs from {start} to {end}."
+    relative: "The ride team's safety talk comes {gap} minutes after the dance-along and takes {dur} minutes."
+  - anchor: "The juggling act performs from {start} to {end}."
+    relative: "The juggling act starts {gap} minutes after the safety talk finishes and performs for {dur} minutes."
+  - anchor: "The costume contest is scheduled from {start} to {end}."
+    relative: "The costume contest begins {gap} minutes after the juggling act and lasts {dur} minutes."
+  - anchor: "The sponsor thank-you speech runs from {start} to {end}."
+    relative: "The sponsor thank-you speech starts {gap} minutes after the costume contest ends and takes {dur} minutes."
+  - anchor: "The science bubble show is booked from {start} to {end}."
+    relative: "The science bubble show opens {gap} minutes after the sponsor speech and runs for {dur} minutes."
+  - anchor: "The talent showcase for young visitors runs from {start} to {end}."
+    relative: "The talent showcase for young visitors begins {gap} minutes after the bubble show and lasts {dur} minutes."
+  - anchor: "The mascot meet-and-greet is set for {start} to {end}."
+    relative: "The mascot meet-and-greet starts {gap} minutes after the talent showcase finishes and takes {dur} minutes."
+  - anchor: "The closing band plays from {start} to {end}."
+    relative: "The closing band comes on {gap} minutes after the meet-and-greet and plays for {dur} minutes."
+  - anchor: "The farewell confetti moment runs from {start} to {end}."
+    relative: "The farewell confetti moment happens {gap} minutes after the band stops and lasts {dur} minutes."
+question: "Can you give me the full run-of-show with start and finish times for every item, in order, and tell me exactly what time the farewell confetti moment finishes?"
+filler:
+  - We expect a big crowd because the local paper ran a feature on the day.
+  - The stage crew has asked for a clear plan they can tape to the side of the stage.
+  - Our marketing team wants to post the schedule on the park's social channels this week.
+  - Families tend to plan their visit around the shows, so the timings need to be right.
+  - The council representative's office has asked for the final schedule by email.
+  - Food stalls along main street will stay open the whole time.
+  - We have a backup indoor space if the weather turns, but we hope not to need it.
+  - Volunteers in yellow shirts will guide visitors between the stage and the rides.
+  - I want the printed programme to match the stage announcements exactly.
+  - The sound engineer will cue each act from the booth beside the stage.
+  - Last year the schedule drifted badly, so I am being careful this time.
+  - Everything below has already been confirmed with the performers.

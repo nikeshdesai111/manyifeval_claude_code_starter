@@ -1,0 +1,83 @@
+seed_id: pc03
+kind: amount
+writer: "Claude (Claude Code session, 2026-11-30); wording templates only, numbers drawn by code"
+value_format: "${v:,}"
+start_value: 2400
+step_range: [20, 400, 5]
+floor: 100
+intro: "I'm saving for a house deposit and want to track my savings account carefully over the coming months. The account holds {v0} today, and every change below happens in this order."
+items:
+  - sign: "+"
+    anchor: "After my regular monthly transfer, the balance stands at {v}."
+    relative: "My regular monthly transfer adds {c} to the account."
+  - sign: "-"
+    anchor: "After paying the annual car insurance from savings, the balance is {v}."
+    relative: "I take {c} out to pay the annual car insurance."
+  - sign: "+"
+    anchor: "After my tax refund lands, the balance reaches {v}."
+    relative: "My tax refund then adds {c}."
+  - sign: "+"
+    anchor: "After the next monthly transfer, the account holds {v}."
+    relative: "The next monthly transfer puts in another {c}."
+  - sign: "-"
+    anchor: "After covering a dentist bill, the balance drops to {v}."
+    relative: "A dentist bill takes {c} out of savings."
+  - sign: "+"
+    anchor: "After I sell my old bike, the balance is {v}."
+    relative: "Selling my old bike adds {c}."
+  - sign: "+"
+    anchor: "After the interest payment is credited, the account shows {v}."
+    relative: "The bank credits {c} in interest."
+  - sign: "-"
+    anchor: "After paying for my friend's wedding gift, the balance falls to {v}."
+    relative: "My friend's wedding gift costs me {c} from savings."
+  - sign: "+"
+    anchor: "After a freelance payment comes in, the balance climbs to {v}."
+    relative: "A freelance payment adds {c}."
+  - sign: "+"
+    anchor: "After another monthly transfer, the balance is {v}."
+    relative: "Another monthly transfer adds {c}."
+  - sign: "-"
+    anchor: "After replacing my broken phone screen, the account holds {v}."
+    relative: "Replacing my broken phone screen takes out {c}."
+  - sign: "+"
+    anchor: "After my birthday money from my grandparents, the balance reaches {v}."
+    relative: "My grandparents send {c} for my birthday, which goes straight in."
+  - sign: "+"
+    anchor: "After the next monthly transfer, the balance stands at {v}."
+    relative: "The next monthly transfer puts in {c}."
+  - sign: "-"
+    anchor: "After paying a parking fine, the balance drops to {v}."
+    relative: "A parking fine costs me {c} from savings."
+  - sign: "+"
+    anchor: "After my work bonus is deposited, the account shows {v}."
+    relative: "My work bonus adds {c}."
+  - sign: "+"
+    anchor: "After selling some old textbooks, the balance is {v}."
+    relative: "Selling some old textbooks brings in {c}."
+  - sign: "-"
+    anchor: "After paying the mortgage advisor's fee, the balance falls to {v}."
+    relative: "The mortgage advisor's fee takes {c} out."
+  - sign: "+"
+    anchor: "After yet another monthly transfer, the account holds {v}."
+    relative: "Yet another monthly transfer adds {c}."
+  - sign: "+"
+    anchor: "After a cashback reward is paid out, the balance climbs to {v}."
+    relative: "A cashback reward pays out {c} into the account."
+  - sign: "-"
+    anchor: "After paying the house survey deposit, the balance ends at {v}."
+    relative: "Finally, the house survey deposit takes {c} out."
+question: "Can you list the account balance after every change, in order, and tell me exactly how much will be in my savings at the end?"
+filler:
+  - I want a steady, predictable picture of my savings so I can talk to the bank with confidence.
+  - My partner and I are aiming to make an offer on a flat later this year.
+  - I keep this account separate from my everyday spending so it is easy to follow.
+  - The bank app shows each movement, but I want to check the running total myself.
+  - Some of these changes are planned and some are things that came up unexpectedly.
+  - I try not to dip into savings, but a few costs could not be avoided.
+  - My advisor said lenders like to see a clear and consistent savings history.
+  - I am keeping receipts for every withdrawal in a folder at home.
+  - There are no other deposits or withdrawals apart from the ones listed.
+  - I would like to know where I stand before I start viewing properties.
+  - Interest rates have been changing, so I am watching every figure closely.
+  - This account has no fees, so only the changes below affect the balance.
