@@ -491,3 +491,12 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   correlation table (e.g. Llama: baseline 0.33 → 0.29 → 0.02, probe 0.39 → 0.34 → 0.08).
 - **Fix:** the "doesn't reduce error" number (−0.7 / −1.2 / −1.4%) was only in the text, so I added a row "(c) Error cut
   under that same control" to the table. Republished.
+
+### 21:22: Card B questions: why no 9 → 10, what do the tables test, train or test curves?
+- **9 → 10:** no strict append pairs exist in either split. The k = 10 orderings are stacked Williams squares (no exact
+  COA exists at 10), which never extend a k = 9 ordering, the same reason as 5 → 6 / 6 → 7 in TRAIN. The subset-append
+  robustness curve does include 9 → 10.
+- **Tables:** the slope table tests whether the per-rule cost changes across steps (grows or shrinks), not whether it
+  is above 0. "Above 0" is shown by the bands in the figure and the per-step table (all 21 intervals above 0).
+- **Curves:** the main figure shows TEST only (as its caption says). TRAIN appears only as the dashed lines in the
+  robustness figure and as the "train" lines in the tables.
