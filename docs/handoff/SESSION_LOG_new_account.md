@@ -563,3 +563,28 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     heading "Verdict: the four tested effects".
   - Removed the rule-difficulty sentence from the Pattern box.
   - Republished.
+
+### 22:32: What to do for task (card D)? Rule type / difficulty? Motivating the next (difficulty-controlled) dataset
+- **Nicky's questions:**
+  - Is task sensitivity significance done properly?
+  - The family panel and the rule-type distributions are OK.
+  - How do we show task's effect in a visibly sensible way?
+  - Can we do probe subtests (task-dependent vs not)?
+  - How do we motivate task × rule interaction and harder rules / tasks for the next dataset?
+  - Is a separate rule-type / difficulty analysis needed?
+- **My answer:**
+  - Card D's task effect is already the most controlled of the four: same exact ordered rules, only the task text
+    changes.
+  - The significance uses the liberal bootstrap test; the strict version is the same response-level permutation as
+    companion A1, within each (config, rule) across its 3 tasks.
+  - The key move is to split task's effect into (i) a task main effect ("this task is hard for every rule") and
+    (ii) a task × rule interaction ("this task is hard for this rule"), via a two-way decomposition per (pool, config)
+    of the 3 tasks × k rules rate matrix, noise-corrected.
+  - Rule difficulty comes out of the same decomposition as the rule main effect, so no separate card is needed.
+  - Probe tests:
+    - (a) task-sensitive vs task-insensitive rule types (defined on TRAIN);
+    - (b) the interaction component: can the probe predict the part of a task-swap shift that neither the task's
+      overall difficulty nor the rule's explains? This is the cleanest task × rule test and mirrors
+      `pilots/rule_task_grid/` (2026-11-26).
+  - If the interaction share is large and probes win there, that motivates the difficulty-controlled dataset.
+  - Waiting for Nicky's go to set up the script.
