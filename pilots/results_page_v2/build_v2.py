@@ -362,6 +362,68 @@ def why_section():
             + say + tab + ctab + note + '</div>')
 
 # ---------------------------------------------------------------- B: append
+
+def subset_append_section():
+    """Card B robustness: subset append (position-balanced, middle slots), every step in TRAIN and TEST."""
+    C = pd.read_csv(TAB / "subset_append_curve.csv")
+    S = pd.read_csv(TAB / "subset_append_slopes.csv")
+    M = C[C.version == "middle_slots"].copy()
+    M["kb"] = M.transition.str.split("->").str[0].astype(int)
+    trs = [f"{k}->{k + 1}" for k in range(3, 10)]
+    fig, axs = plt.subplots(1, 3, figsize=(14, 3.9), sharey=True, constrained_layout=True)
+    for ax, g in zip(axs, G):
+        for sp, ls, al in (("test", "-", 0.15), ("train", "--", 0.08)):
+            x = M[(M.generator == g) & (M.split == sp)].sort_values("kb")
+            xi = [trs.index(t) for t in x.transition]
+            ax.plot(xi, x.effect_pp, ls=ls, marker="o", ms=4, color=COL[g], lw=2.2 if sp == "test" else 1.6, label=sp)
+            ax.fill_between(xi, x.lo, x.hi, color=COL[g], alpha=al, lw=0)
+        ax.axhline(0, color=BASE, lw=1)
+        ax.set_xticks(range(len(trs)), [t.replace("->", "→") for t in trs])
+        ax.set_title(GEN_LABEL[g], loc="left", fontsize=10)
+        ax.grid(axis="y", color=GRID, lw=0.6)
+        for sp_ in ("top", "right"):
+            ax.spines[sp_].set_visible(False)
+    axs[0].set_ylabel("Δ violation risk, rule in a middle slot (pts)")
+    axs[0].legend(fontsize=8, loc="lower left")
+    save(fig, "B_subset_curve")
+    qs = [("overall_slope_1to10", "overall, 3→4 … 9→10"), ("early_slope_2to6", "early, 3→4 … 5→6"),
+          ("late_slope_5to9", "late, 5→6 … 8→9")]
+
+    def q(sp, g, qq, c="pp_per_step"):
+        x = S[(S.version == "middle_slots") & (S.split == sp) & (S.generator == g) & (S.quantity == qq)]
+        return x[c].iloc[0]
+    rows = []
+    for qq, l in qs:
+        row = [l]
+        for g in G:
+            row.append(B.ci(q("test", g, qq), q("test", g, qq, "lo"), q("test", g, qq, "hi"), d=2)
+                       + f' <span class="iv">{pstr(q("test", g, qq, "p_boot"))}</span><br><span class="iv">train </span>'
+                       + B.ci(q("train", g, qq), q("train", g, qq, "lo"), q("train", g, qq, "hi"), d=2)
+                       + f' <span class="iv">{pstr(q("train", g, qq, "p_boot"))}</span>')
+        rows.append(row)
+    tab = B.table(["Change in per-rule cost per step (pts), subset append, middle slots"] + [f"{GS[g]} (test; train below)" for g in G], rows, "e2 why")
+
+    def e(sp, g, t):
+        return M[(M.split == sp) & (M.generator == g) & (M.transition == t)].effect_pp.iloc[0]
+    say = ('<div class="say"><b>Train confirms it at every step.</b> This check compares whole rule sets (k rules vs the same rules plus one), '
+           'averaging each rule\'s risk only over orderings that put it in a middle slot, so no end effect enters and every step from 3 → 4 to '
+           f'9 → 10 exists in both splits. Every one of the {len(M)} step × model × split intervals is above zero. Shapes: <b>Llama</b> keeps '
+           f'growing (test {e("test", "llama", "3->4"):+.1f} → {e("test", "llama", "9->10"):+.1f} pts; overall slope '
+           f'{q("test", "llama", "overall_slope_1to10"):+.2f}, train {q("train", "llama", "overall_slope_1to10"):+.2f}, both {pstr(q("train", "llama", "overall_slope_1to10", "p_boot"))}), '
+           'rising faster early than late but still rising late. <b>Gemma-2B</b>\'s per-rule cost shrinks at higher k (test '
+           f'{e("test", "gemma2b", "3->4"):+.1f} → {e("test", "gemma2b", "9->10"):+.1f}; slope {q("test", "gemma2b", "overall_slope_1to10"):+.2f}, '
+           f'train {q("train", "gemma2b", "overall_slope_1to10"):+.2f}, both significant). <b>Gemma-9B</b> is roughly constant on test '
+           f'(slope {q("test", "gemma9b", "overall_slope_1to10"):+.2f}, n.s.) and declines slightly on train ({q("train", "gemma9b", "overall_slope_1to10"):+.2f}, '
+           f'{pstr(q("train", "gemma9b", "overall_slope_1to10", "p_boot"))}). These match the strict clean curve above: growing cost for Llama, constant-to-'
+           'shrinking cost for the Gemmas, and no early rise followed by a plateau in any model.</div>')
+    note = ('<p class="note">Subset append: for each pool, task and rule set S, a rule\'s risk is averaged over all prompts with exactly those rules '
+            'whose ordering puts it in slots 2 … k−1 (orderings are balanced, so this is position-matched); shift = risk with S plus one rule − '
+            'risk with S, for every rule in S. Equal weight per pool, task and set pair; 22 test / 50 train pools, 10,000 bootstrap draws. '
+            'An all-orderings version (in the tables) agrees but includes a small artificial early rise from diluted end effects. Exploratory '
+            'robustness check; spec <code>PRESPEC_subset_append.md</code>.</p>')
+    return '<h3>Robustness: every step, train and test</h3>' + say + B.fig("B_subset_curve", "Subset append, middle slots: change in a rule\'s violation risk when one rule is added to its set, test (solid) and train (dashed), 95% bands.") + tab + note
+
+
 def append():
     """Card B (v2, 2026-11-29): clean load curve (rest = retained rules other than the former-last), former-last rule,
     slopes; probes vs baselines. Inputs: tables parsed from the Mac run of append_decomposition.py (TEST + TRAIN)."""
@@ -442,7 +504,7 @@ def append():
                  'at slot k+1 (strict prefix pairs). Slopes are OLS over the steps, fitted to the same 22-pool bootstrap replicates (10,000); '
                  'two-sided p-values. Train (50 pools) has no strict 5 → 6 or 6 → 7 pairs: the k = 6 orderings (stacked Williams squares, '
                  'since no exact COA exists at k = 6) never extend a k = 5 ordering, so the train slopes use fewer steps. A position-balanced '
-                 'check covering every step in train is pending (<code>PRESPEC_subset_append.md</code>). Test 8 → 9 has only 1,320 prompt pairs. '
+                 'check covering every step in train follows below. Test 8 → 9 has only 1,320 prompt pairs. '
                  'Exploratory; spec <code>PRESPEC_append_decomposition.md</code>, logged in <code>CHANGES.md</code>.</p>')
 
     def pv(sp, g, part, sub, ver, met, c="#2"):
@@ -510,7 +572,7 @@ def append():
             + B.fig("B_load_curve", "Change in the violation risk of the rules already in the prompt when one rule is appended, by step (test, 95% "
                     "pool-bootstrap bands). Solid: the other rules (clean load curve). Dashed orange: the rule that was last before the append. "
                     "Dotted grey: all rules already there, the original card B curve.")
-            + say + stab + '</div>' + trainnote
+            + say + stab + '</div>' + trainnote + subset_append_section()
             + "<h3>Per step, the other rules (test)</h3>" + rtab
             + "<h3>The rule that was last</h3>" + flsay
             + '<div class="keybox"><div class="keylabel">Main finding</div><h3>Where and why do probes beat baselines on append?</h3>'

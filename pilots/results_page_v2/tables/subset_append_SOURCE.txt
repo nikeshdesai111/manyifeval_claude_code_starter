@@ -1,0 +1,1 @@
+# Parsed from Nicky's Mac run of subset_append.py (2026-11-29 ~20:58 ET), printed to 2-3 decimals. In middle_slots, 'overall_slope_1to10' covers 3->4 ... 9->10 and 'early_slope_2to6' covers 3->4 ... 5->6 (no earlier steps exist).

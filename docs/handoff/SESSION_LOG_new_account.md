@@ -468,3 +468,16 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - Holding the appended type fixed: both correlations ≈ 0; the probe keeps +0.06 / +0.07 / +0.07 ranking, but its
     error is slightly worse (−0.7 / −1.2 / −1.4%).
   - Reading: append damage is mostly about which rule type is added to which; the probe's advantage is real but modest.
+
+### 20:59: Subset-append results (every step, TRAIN and TEST)
+- **Saved:** `pilots/results_page_v2/tables/subset_append_{curve,slopes}.csv` (parsed; source note in
+  `subset_append_SOURCE.txt`).
+- **Primary version `middle_slots`:** all 42 step × model × split intervals are above 0 (3 → 4 … 9 → 10).
+  - **Llama** grows: test +1.0 → +2.3 pts; overall slope +0.20 (train +0.17), both p < 0.001. It rises faster early
+    than late (early − late +0.17 test, +0.24 train, both significant) but is still rising late.
+  - **Gemma-2B** shrinks: test +2.7 → +1.8; slope −0.14 (p = 0.001), train −0.25 (p < 0.001).
+  - **Gemma-9B:** test roughly constant (−0.05, n.s.); train slight decline (−0.13, p < 0.001), mostly late.
+- **Verdict (prespec rule):** consistent with the strict clean curve: a growing cost for Llama, constant-to-shrinking
+  for the Gemmas, and no early-rise-then-plateau in any model. Train now covers every step.
+- **Page:** card B gains "Robustness: every step, train and test" (figure `B_subset_curve.png` and a slope table),
+  right after the main-finding box. Republished.
