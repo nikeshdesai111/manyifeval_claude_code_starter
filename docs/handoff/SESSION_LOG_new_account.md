@@ -726,3 +726,17 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 ### 23:49: Republished the page
 - Nicky made the artifact private; republished card D (version 1796014158-d2af). The page is now private: share it
   again if others need it.
+
+### 23:52: Red boxes = everything for the main paper
+- **Request:** the task sensitivity / family figure should be red too; everything meant for the main paper should be
+  in a red box.
+- **Done:** 16 red boxes now mark main-paper items:
+  - **Verdict table** and **failure figure** (with its by-k table).
+  - **A:** slot curves + last − middle test; per-type sensitivity; why probes win.
+  - **B:** clean load curve + slopes; where/why probes win.
+  - **C:** per-type sensitivity; pairs significant in all three models; where/why probes win.
+  - **D:** task dots; sensitivity + family figure (new); interaction; where/why probes win.
+  - **Evaluation 1** and **Evaluation 2** tables (new).
+- **Left unboxed** (supporting or appendix): by-k end-contrast tables, the last-slot shift probe table, subset-append
+  robustness, the former-last details, the rule-type distribution, the companion heatmaps.
+- Republished (version 1796014412-c277).

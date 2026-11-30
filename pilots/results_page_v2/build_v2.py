@@ -778,8 +778,8 @@ def companion():
     body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + say
             + B.fig("C_companion_sensitivity_sig", "Companion sensitivity by rule type: noise-adjusted RMS change when exactly one companion is replaced (95% interval). Filled: significant by the permutation test (BH q &lt; 0.05).")
             + signote + '</div>'
-            + "<h3>Which companion pairs matter in every model?</h3>" + pairsay + ptab
-            + '<p class="note">Effect = the target\'s violation risk when the named companion is present minus its risk with the other eligible companions in the same slot, same task, k and other slots (test). Positive = the companion makes the target more likely to break. Sorted by average size.</p>'
+            + KP + "<h3>Which companion pairs matter in every model?</h3>" + pairsay + ptab
+            + '<p class="note">Effect = the target\'s violation risk when the named companion is present minus its risk with the other eligible companions in the same slot, same task, k and other slots (test). Positive = the companion makes the target more likely to break. Sorted by average size.</p></div>'
             + '<div class="keybox"><div class="keylabel">Main finding</div><h3>Where and why do probes beat baselines on companion swaps?</h3>'
             + qsay + qtab + ctab2 + qnote + '</div>'
             + "<details><summary>Appendix: full target × companion heatmaps for each model, and RMS by k and side</summary>"
@@ -1065,8 +1065,8 @@ def task():
              'simply be fragile. Separating these needs tasks and rules of known difficulty, which is what the next (difficulty-controlled) '
              'dataset is designed for.</div>')
     body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + B.fig("D_task_dots", "Each row is one exact rule; dots are its violation rate under each of its pool's three tasks (test), joined by a line. Rules grouped by type, sorted by average rate.") + dots_say + '</div>'
-            + say + B.fig("D_task_sensitivity_family", "A: noise-adjusted RMS change when the same exact rule configuration is attached to another task, by rule type (95% interval; filled = significant). B: family task minus the mean of the other two matched tasks (95% interval; filled = excludes 0).")
-            + signote + "<h3>Distribution of violation by rule type across tasks</h3>" + distsay
+            + KP + say + B.fig("D_task_sensitivity_family", "A: noise-adjusted RMS change when the same exact rule configuration is attached to another task, by rule type (95% interval; filled = significant). B: family task minus the mean of the other two matched tasks (95% interval; filled = excludes 0).")
+            + signote + '</div>' + "<h3>Distribution of violation by rule type across tasks</h3>" + distsay
             + B.fig("D_task_distribution", "Violation rate of each exact rule under each of its pool's tasks (one dot per rule × task; box = interquartile range, dark tick = median, line = full range).")
             + dtab + inter_html + probe_html + limit)
     return B.factor("D", "Task: same rules, different task",
@@ -1081,6 +1081,9 @@ def task():
 COMPS = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8"]
 CLAB = {"#1": "#1 B1 → H1", "#2": "#2 B2 → H2", "#3": "#3 B2 → A2", "#4": "#4 H2 → A2", "#5": "#5 B1 → B1+H",
         "#6": "#6 B2 → B2+H", "#7": "#7 B2 → B2+A", "#8": "#8 B2+H → B2+H+A"}
+
+
+KP = '<div class="keybox plain"><div class="keylabel">Main finding</div>'
 
 
 def predictors():
@@ -1172,8 +1175,8 @@ def predictors():
            "table.e1 .pos,table.e2 .pos{color:var(--ok)}table.e1 td .neg,table.e2 td .neg{color:#dc2626}</style>")
     return (f'<section id="pred"><div class="wrap">{css}'
             '<h2>Can a probe tell which rules will break?</h2>'
-            '<h3>Evaluation 1: who will break which rule</h3>' + say1 + e1 + note1 + mtab
-            + '<h3>Evaluation 2: does the predictor forecast how risk changes under A–D?</h3>' + say2 + e2 + note2
+            '<h3>Evaluation 1: who will break which rule</h3>' + KP + say1 + e1 + note1 + '</div>' + mtab
+            + '<h3>Evaluation 2: does the predictor forecast how risk changes under A–D?</h3>' + KP + say2 + e2 + note2 + '</div>'
             + '</div></section>')
 
 
@@ -1241,6 +1244,20 @@ def four_effects(page):
     return page
 
 
+def main_boxes(page):
+    """Red boxes for main-paper items that come from the base page: the verdict table and the failure figure."""
+    import re as _re
+    page, n = _re.subn(r'(<section id="verdict"><div class="wrap">\s*<h2>[^<]*</h2>)(.*?)(</div></section>)',
+                       lambda m: m.group(1) + KP + m.group(2) + '</div>' + m.group(3), page, count=1, flags=_re.S)
+    assert n == 1, "verdict"
+    i = page.index('<section id="k">')
+    j = page.index('<div class="chart">', i)
+    f = page.index('<figure><img src="figures/f0_failure_by_k.png"', i)
+    fe = page.index('</figure>', f) + len('</figure>')
+    page = page[:j] + KP + page[j:fe] + '</div>' + page[fe:]
+    return page
+
+
 def main():
     page = SRC_PAGE.read_text()
     new = {"pos": position(), "app": append(), "comp": companion(), "task": task()}
@@ -1261,12 +1278,14 @@ def main():
                  ".keylabel{position:absolute;top:-11px;left:14px;background:#dc2626;color:#fff;font:600 11.5px/1 var(--body);"
                  "letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:6px}"
                  ".keybox td:first-child{white-space:nowrap}.keybox tbody tr:first-child td{background:#fef2f2}"
-                 "@media (prefers-color-scheme: dark){.keybox tbody tr:first-child td{background:#3a1717}}")
+                 "@media (prefers-color-scheme: dark){.keybox tbody tr:first-child td{background:#3a1717}}"
+                 ".keybox.plain tbody tr:first-child td{background:none}.keybox.plain td:first-child{white-space:normal}")
     page = page.replace("</style>", extra_css + "</style>", 1)
     page = page.replace("Generators: Llama-3.1-8B-Instruct and Gemma-2-2B-it, 5 responses per prompt.",
                         "Generators: Llama-3.1-8B-Instruct, Gemma-2-2B-it and Gemma-2-9B-it, 5 responses per prompt. Cards A–D revised 2026-11-29 (pilots/results_page_v2).")
     page = verdict_fix(page)
     page = four_effects(page)
+    page = main_boxes(page)
     (PAGE / "index.html").write_text(page)
     for p in PAGE.joinpath("figures").glob("*.png"):
         p.unlink()
