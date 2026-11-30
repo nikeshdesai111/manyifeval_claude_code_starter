@@ -481,3 +481,7 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   for the Gemmas, and no early-rise-then-plateau in any model. Train now covers every step.
 - **Page:** card B gains "Robustness: every step, train and test" (figure `B_subset_curve.png` and a slope table),
   right after the main-finding box. Republished.
+
+### 21:02: Explain the append (card B) findings plainly (discussion)
+- Gave a plain-language walkthrough of card B: what "append" measures, the former-last mix-up, the per-model cost
+  shapes, the robustness check, and the probe results (modest; mostly about which rule type is added).
