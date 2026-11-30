@@ -589,6 +589,46 @@ def append():
 
 
 # ---------------------------------------------------------------- C: companion
+
+def companion_heatmaps():
+    """Appendix: full target x companion signed-effect heatmaps, one per model (TEST). Bold = BH q < 0.05 (approximate p
+    from the bootstrap interval, pairs with >= 5 pools); grey = fewer than 5 pools; blank = pair never co-occurs."""
+    F = pd.read_csv(TAB / "C_companion_pairs_fdr.csv")
+    types = types_of(F.rename(columns={"target_type": "type_id"}))
+    vmax = 25
+    names = []
+    for g in G:
+        x = F[F.generator == g]
+        V = x.pivot(index="target_type", columns="companion_type", values="effect_pp").reindex(index=types, columns=types)
+        Q = x.pivot(index="target_type", columns="companion_type", values="q_bh").reindex(index=types, columns=types)
+        N = x.pivot(index="target_type", columns="companion_type", values="n_pools").reindex(index=types, columns=types)
+        fig, ax = plt.subplots(figsize=(11.5, 9.6), constrained_layout=True)
+        im = ax.imshow(np.clip(V.values, -vmax, vmax), cmap="RdBu_r", vmin=-vmax, vmax=vmax)
+        for i in range(len(types)):
+            for j in range(len(types)):
+                v = V.values[i, j]
+                if np.isnan(v):
+                    continue
+                low = N.values[i, j] < 5
+                sig = (not low) and Q.values[i, j] < 0.05
+                if low:
+                    ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor="#e5e5e5", edgecolor="none"))
+                ax.text(j, i, f"{v:+.0f}", ha="center", va="center", fontsize=8,
+                        color=("white" if (abs(v) > 0.6 * vmax and not low) else ("#111" if sig else "#8a8a8a")),
+                        fontweight="bold" if sig else "normal")
+        ax.set_xticks(range(len(types)), [short_type(t) for t in types], rotation=60, ha="right", fontsize=9)
+        ax.set_yticks(range(len(types)), [short_type(t) for t in types], fontsize=9)
+        ax.set_xlabel("companion rule present (named companion vs the other eligible companions)")
+        ax.set_ylabel("target rule whose risk is measured")
+        ax.set_title(f"{GEN_LABEL[g]}: change in target's violation risk (pts)", loc="left", fontsize=11)
+        cb = fig.colorbar(im, ax=ax, shrink=0.7)
+        cb.set_label("pts (positive = companion makes the target riskier)")
+        name = f"C_heat_{g}"
+        save(fig, name)
+        names.append((g, name))
+    return names
+
+
 def companion():
     rms = rd("eval2_companion_rms_by_type")
     rms["sig"] = rms.corrected_sq_lo > 0
@@ -633,6 +673,12 @@ def companion():
                      x.direction] + [B.ci(x[f"{g}_pp"], x[f"{g}_lo"], x[f"{g}_hi"]) for g in G])
     ptab = B.table(["Target rule", "Companion present", "Effect"] + [f"{GS[g]} (pts)" for g in G], rows)
     n_up, n_dn = int((K.direction == "raises").sum()), int((K.direction == "lowers").sum())
+    TR = pd.read_csv(ROOT / "results/k10_paper/tables/eval2_companion_signed_matrix.csv").set_index(["generator", "target_type", "companion_type"])
+    rep_ok = 0
+    for _, x in K.iterrows():
+        sg = [("+" if TR.loc[(gg, x.target_type, x.companion_type)].lo > 0 else "-" if TR.loc[(gg, x.target_type, x.companion_type)].hi < 0 else "0")
+              for gg in ("llama", "gemma2b")]
+        rep_ok += int(sg == (["+", "+"] if x.direction == "raises" else ["-", "-"]))
     co = rd("eval2_companion_rms_k_order")
     crows = []
     for k in [str(k) for k in range(2, 9)] + ["macro"]:
@@ -661,13 +707,16 @@ def companion():
                f'within each model (Benjamini–Hochberg q &lt; 0.05). <b>{len(K)} pairs are significant in all three models with the same '
                f'sign</b>: {n_up} where the companion raises the target\'s risk and {n_dn} where it lowers it. These are the companion '
                'effects that look like general properties of the rules rather than of one model. Exploratory (not in the TEST '
-               'pre-specification); p-values are approximated from each pair\'s bootstrap interval (normal approximation).</div>')
+               'pre-specification); p-values are approximated from each pair\'s bootstrap interval (normal approximation). '
+               '<b>Replication on the training groups:</b> ' + str(rep_ok) + ' of ' + str(len(K)) + ' pairs are also significant with the same '
+               'sign in train for Llama and Gemma-2B (the saved train table has no Gemma-9B).</div>')
     body = (say + B.fig("C_companion_sensitivity_sig", "Companion sensitivity by rule type: noise-adjusted RMS change when exactly one companion is replaced (95% interval). Filled: significant; open: not significant (see note).")
             + signote + "<h3>Which companion pairs matter in every model?</h3>" + pairsay + ptab
             + '<p class="note">Effect = the target\'s violation risk when the named companion is present minus its risk with the other eligible companions in the same slot, same task, k and other slots. Positive = the companion makes the target more likely to break. Sorted by average size within each direction.</p>'
-            + "<details><summary>Appendix: RMS by k and side, and the full target × companion matrices</summary>"
-            + ctab + B.fig("C_companion_matrices", "A: noise-adjusted RMS change by target type. B: signed target × companion effects for each model (named companion minus the other eligible companions, pts).")
-            + "</details>")
+            + "<details><summary>Appendix: full target × companion heatmaps for each model, and RMS by k and side</summary>"
+            + '<p class="note">Each cell: how much the target rule (row) is more (red) or less (blue) likely to break when the named companion rule (column) is present, compared with the other companions that could fill the same slot, same task, k and other rules (test, pts). Bold = significant within the model (Benjamini–Hochberg q &lt; 0.05 over pairs with data in ≥ 5 pools; p approximated from the pool-bootstrap interval). Grey cell = fewer than 5 pools. Blank = the two rules never appear together (exclusive families). Colours clipped at ±25 pts; numbers are exact.</p>'
+            + "".join(B.fig(nm, f"{GEN_LABEL[g]}: target × companion effects (test).") for g, nm in companion_heatmaps())
+            + ctab + "</details>")
     return B.factor("C", "Companion: swap one neighbouring rule",
                     "Task, k, the target rule and its slot, every other slot.",
                     "Exactly one companion rule (earlier or later than the target) is replaced by another.",

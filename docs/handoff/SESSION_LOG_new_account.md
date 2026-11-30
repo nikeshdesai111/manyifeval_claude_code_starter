@@ -519,3 +519,22 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - (2) Probe side, like card B: where and why the probe beats the baseline on companion swaps, controlling for target
     type × the swapped companion types and for risk. The append result suggests rule-type pairs dominate, so expect a
     modest probe edge. Waiting for Nicky.
+
+### 22:05: Card C: full companion heatmaps in the appendix; how to do "where/why" for companion?
+- **Done:**
+  - Card C's appendix now holds three full target × companion heatmaps (`C_heat_{llama,gemma2b,gemma9b}.png`, from
+    `C_companion_pairs_fdr.csv`; bold = BH q < 0.05, grey = < 5 pools, blank = never co-occur). They replace the old
+    combined panel.
+  - The 13 cross-model pairs got a train replication note: 9 / 13 are also significant with the same sign in train for
+    Llama and Gemma-2B. The saved train table (`results/k10_paper/tables/eval2_companion_signed_matrix.csv`) has no
+    Gemma-9B. Non-replicating pairs: quotation←paragraphs, placeholders←bullet lists, capital-word-frequency←quotation,
+    letter-frequency←bullet lists.
+  - Republished.
+- **Proposed companion plan (one Mac script, prespec first):**
+  - A: a strict permutation test for per-type companion sensitivity, plus exact pool sign-flip p-values for every
+    target × companion pair (BH) and agreement across models.
+  - B (where, the analogue of last vs other slots): probe gain on swaps that involve "strong" pairs vs "weak" pairs,
+    with strong pairs chosen on TRAIN for all 3 models so TEST does not pick them.
+  - C (beyond): correlation gain after removing the average for the same swap type (target type, slot, k, removed and
+    added companion types) and risk decile. Expected: a modest probe edge, like append.
+  - Waiting for Nicky's go.
