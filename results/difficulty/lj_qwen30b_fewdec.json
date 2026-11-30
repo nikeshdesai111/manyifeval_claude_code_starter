@@ -1,0 +1,1474 @@
+{
+ "n_tasks": 32,
+ "n_calls": 18,
+ "failed_calls": 0,
+ "agreement": 0.594,
+ "gpt_accept_rate": 0.406,
+ "cheap_accept_rate": 0.312,
+ "cheap_accepts_gpt_rejects": 0.263,
+ "cheap_rejects_gpt_accepts": 0.615,
+ "count_exact_agreement": 0.438,
+ "per_check_agreement": {
+  "level_matches_definition": 0.781,
+  "count_correct": 0.844,
+  "same_concept_and_answer": 0.906,
+  "only_intended_mechanism": 0.594,
+  "distractors_do_not_change_answer": 1.0,
+  "steps_dependent_and_not_skippable": 0.812,
+  "no_rules_or_formatting": 1.0,
+  "answerability_unchanged": 0.812,
+  "facts_shared_across_levels": 0.781
+ },
+ "gate_pass": false,
+ "model": "x",
+ "variant": "fewdec",
+ "example_seeds": [
+  "pc04e",
+  "pc06",
+  "pc08d"
+ ],
+ "sec_per_call_mean": 170.7,
+ "n_scored_calls": 6,
+ "rows": [
+  {
+   "task_id": "pc02d-dis-easy",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     false,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 4,
+   "count_cheap": 0
+  },
+  {
+   "task_id": "pc02d-dis-med",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     false,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 8,
+   "count_cheap": 4
+  },
+  {
+   "task_id": "pc02d-dis-hard",
+   "gpt": false,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     false,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 12,
+   "count_cheap": 4
+  },
+  {
+   "task_id": "pc02d-rea-easy",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     false
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 1,
+   "count_cheap": 5
+  },
+  {
+   "task_id": "pc02d-rea-med",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     false
+    ],
+    "count_correct": [
+     false,
+     false
+    ],
+    "same_concept_and_answer": [
+     false,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     false
+    ],
+    "facts_shared_across_levels": [
+     false,
+     true
+    ]
+   },
+   "count_gpt": 3,
+   "count_cheap": 5
+  },
+  {
+   "task_id": "pc02d-rea-hard",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     false,
+     false
+    ],
+    "count_correct": [
+     false,
+     false
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     false
+    ],
+    "facts_shared_across_levels": [
+     false,
+     true
+    ]
+   },
+   "count_gpt": 6,
+   "count_cheap": 6
+  },
+  {
+   "task_id": "pc07d-dis-easy",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     false,
+     true
+    ]
+   },
+   "count_gpt": 0,
+   "count_cheap": 0
+  },
+  {
+   "task_id": "pc07d-dis-med",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     false,
+     true
+    ]
+   },
+   "count_gpt": 4,
+   "count_cheap": 4
+  },
+  {
+   "task_id": "pc07d-dis-hard",
+   "gpt": false,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     false,
+     true
+    ],
+    "facts_shared_across_levels": [
+     false,
+     true
+    ]
+   },
+   "count_gpt": 10,
+   "count_cheap": 8
+  },
+  {
+   "task_id": "pc07d-rea-easy",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 6,
+   "count_cheap": 3
+  },
+  {
+   "task_id": "pc07d-rea-med",
+   "gpt": false,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 8,
+   "count_cheap": 3
+  },
+  {
+   "task_id": "pc07d-rea-hard",
+   "gpt": false,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 10,
+   "count_cheap": 5
+  },
+  {
+   "task_id": "pc01b-dis-easy",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 0,
+   "count_cheap": 0
+  },
+  {
+   "task_id": "pc01b-dis-med",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 4,
+   "count_cheap": 4
+  },
+  {
+   "task_id": "pc01b-dis-hard",
+   "gpt": true,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 8,
+   "count_cheap": 8
+  },
+  {
+   "task_id": "pc01b-dis-easy",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 0,
+   "count_cheap": 0
+  },
+  {
+   "task_id": "pc01b-dis-med",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 4,
+   "count_cheap": 4
+  },
+  {
+   "task_id": "pc01b-dis-hard",
+   "gpt": true,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 8,
+   "count_cheap": 8
+  },
+  {
+   "task_id": "pc01b-rea-easy",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     false
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 1,
+   "count_cheap": 14
+  },
+  {
+   "task_id": "pc01b-rea-med",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     false
+    ],
+    "count_correct": [
+     true,
+     false
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 3,
+   "count_cheap": 14
+  },
+  {
+   "task_id": "pc01b-rea-hard",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     false,
+     false
+    ],
+    "count_correct": [
+     false,
+     false
+    ],
+    "same_concept_and_answer": [
+     false,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     false,
+     true
+    ],
+    "facts_shared_across_levels": [
+     false,
+     true
+    ]
+   },
+   "count_gpt": 5,
+   "count_cheap": 14
+  },
+  {
+   "task_id": "pc01b-dis-easy",
+   "gpt": true,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 0,
+   "count_cheap": 0
+  },
+  {
+   "task_id": "pc01b-dis-med",
+   "gpt": true,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 4,
+   "count_cheap": 4
+  },
+  {
+   "task_id": "pc01b-dis-hard",
+   "gpt": true,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 8,
+   "count_cheap": 8
+  },
+  {
+   "task_id": "pc01b-rea-easy",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     false
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     false
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 1,
+   "count_cheap": 20
+  },
+  {
+   "task_id": "pc01b-rea-med",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     false
+    ],
+    "count_correct": [
+     true,
+     false
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     false
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 3,
+   "count_cheap": 9
+  },
+  {
+   "task_id": "pc01b-rea-hard",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     false,
+     false
+    ],
+    "count_correct": [
+     false,
+     false
+    ],
+    "same_concept_and_answer": [
+     false,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     false
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     false,
+     true
+    ],
+    "facts_shared_across_levels": [
+     false,
+     true
+    ]
+   },
+   "count_gpt": 5,
+   "count_cheap": 15
+  },
+  {
+   "task_id": "pc04d-dis-easy",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 0,
+   "count_cheap": 0
+  },
+  {
+   "task_id": "pc04d-dis-med",
+   "gpt": false,
+   "cheap": true,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 4,
+   "count_cheap": 4
+  },
+  {
+   "task_id": "pc04d-dis-hard",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     false,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 8,
+   "count_cheap": 7
+  },
+  {
+   "task_id": "pc04d-rea-easy",
+   "gpt": false,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     true
+    ],
+    "count_correct": [
+     true,
+     true
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     false,
+     true
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 1,
+   "count_cheap": 5
+  },
+  {
+   "task_id": "pc04d-rea-med",
+   "gpt": true,
+   "cheap": false,
+   "checks": {
+    "level_matches_definition": [
+     true,
+     false
+    ],
+    "count_correct": [
+     true,
+     false
+    ],
+    "same_concept_and_answer": [
+     true,
+     true
+    ],
+    "only_intended_mechanism": [
+     true,
+     true
+    ],
+    "distractors_do_not_change_answer": [
+     true,
+     true
+    ],
+    "steps_dependent_and_not_skippable": [
+     true,
+     false
+    ],
+    "no_rules_or_formatting": [
+     true,
+     true
+    ],
+    "answerability_unchanged": [
+     true,
+     true
+    ],
+    "facts_shared_across_levels": [
+     true,
+     true
+    ]
+   },
+   "count_gpt": 3,
+   "count_cheap": 9
+  }
+ ]
+}
