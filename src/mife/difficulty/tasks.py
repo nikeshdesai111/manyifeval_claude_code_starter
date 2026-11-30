@@ -236,16 +236,22 @@ def judge_tasks(seed: dict, scen: dict, tasks: list[dict], variant: int) -> tupl
 def accept_task(task: dict, v: dict, medium_distractors: list[str] | None) -> tuple[bool, list[str]]:
     """Code acceptance (plan "Validating easy, medium and hard")."""
     why = []
-    for c in CHECK_NAMES:
+    gate = TASK_LEVELS.get("gate_checks")   # main build (task_levels_v2m): only the validity checks gate
+    for c in (gate or CHECK_NAMES):
         if not v["checks"][c]["pass"]:
             why.append(f"{c}: {v['checks'][c]['reason']}")
     want = DESIGN[task["mechanism"]][task["level"]]
-    mine, other = (("distractors_found", "inferences_found") if task["mechanism"] == "distractors"
-                   else ("inferences_found", "distractors_found"))
-    if len(v[mine]) != want:
-        why.append(f"judge found {len(v[mine])} {mine.split('_')[0]} (designed {want})")
-    if v[other]:
-        why.append(f"judge found {len(v[other])} {other.split('_')[0]} (must be 0)")
+    if gate:   # structural counts come from the writer's own labelled lists, checked by code
+        n = len(task["distractors"]) if task["mechanism"] == "distractors" else len(task["inferences"])
+        if n != want:
+            why.append(f"writer listed {n} {'distractors' if task['mechanism'] == 'distractors' else 'steps'} (designed {want})")
+    else:
+        mine, other = (("distractors_found", "inferences_found") if task["mechanism"] == "distractors"
+                       else ("inferences_found", "distractors_found"))
+        if len(v[mine]) != want:
+            why.append(f"judge found {len(v[mine])} {mine.split('_')[0]} (designed {want})")
+        if v[other]:
+            why.append(f"judge found {len(v[other])} {other.split('_')[0]} (must be 0)")
     band = length_band()
     if band and not band[1] <= task["n_words"] <= band[2]:
         why.append(f"length {task['n_words']} words outside {band[1]}-{band[2]} (target {band[0]})")

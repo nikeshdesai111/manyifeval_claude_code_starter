@@ -1,0 +1,6 @@
+# Main-build roles (2026-11-30, Nicky's $10 cap): cheap writer and cheap validity judge. The GPT-5.5 judges stay in
+# openrouter.yaml for the 15% level-fidelity audit. DeepSeek V3.2 agreed with GPT-5.5 on the gated validity checks at
+# 88-100% (results/difficulty/judge_validation_deepseek_v32.json).
+writer: {model: anthropic/claude-haiku-5.5, provider: anthropic}
+task_judge: {model: deepseek/deepseek-v3.2, provider: deepinfra}
+compat_judge: {model: deepseek/deepseek-v3.2, provider: deepinfra}

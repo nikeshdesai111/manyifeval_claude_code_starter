@@ -1,0 +1,20 @@
+# Main build task definitions (task_levels_v2m, 2026-11-30; docs/amendment_main_build_judging_2026-11-30.md):
+# identical to task_levels_v2b (writer prompt, mechanisms, judge prompt, designed counts, length band, sentence count),
+# except the acceptance gate. Gate = code checks (length band, equal sentence counts, keyword screen, writer-listed
+# distractor / step counts equal to the design) + the judge's validity checks only. Structural strictness
+# (level_matches_definition, count_correct, steps_dependent_and_not_skippable, only_intended_mechanism) is recorded,
+# not gated; task level is a designed, reported factor (task-strength test: no effect on rule violation).
+version: task_levels_v2m
+prompts: {writer: p2_variants_v2.md, mechanisms: mechanisms_v2b.yaml, judge: p4_task_judge_v2b.md}
+design:
+  distractors: {easy: 0, medium: 4, hard: 8}
+  reasoning: {easy: 1, medium: 3, hard: 5}
+length: {target_words: 240, band: 0.10}
+distractor_same_sentence_count: true
+hard_contains_medium_distractors: false
+extra_judge_checks: [answerability_unchanged, facts_shared_across_levels]
+gate_checks: [same_concept_and_answer, distractors_do_not_change_answer, no_rules_or_formatting,
+              answerability_unchanged, facts_shared_across_levels]
+writer: {max_tokens: 24000, reasoning: {max_tokens: 8000}}
+replacement_log: seed_replacements_main.yaml
+seeds_file: data/difficulty/seeds_main.parquet
