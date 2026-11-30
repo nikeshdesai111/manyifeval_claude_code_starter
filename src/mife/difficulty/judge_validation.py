@@ -45,8 +45,12 @@ def cached_judge_calls(since: str, until: str) -> list[dict]:
     return sel
 
 
-def run(model: str, provider: str | None, since: str, until: str, cap: float, reasoning: dict | None) -> dict:
-    calls = cached_judge_calls(since, until)
+def run(model: str, provider: str | None, since: str, until: str, cap: float, reasoning: dict | None,
+        subset: int | None = None) -> dict:
+    calls = sorted(cached_judge_calls(since, until), key=lambda x: x["time"])
+    if subset:   # fixed random subset of calls (seeded; identical for every judge validated with the same size)
+        import random
+        calls = random.Random(20261130).sample(calls, subset)
     OR.BUDGET.update(max_usd=cap, since=__import__("time").strftime("%Y-%m-%dT%H:%M:%S"), tag_prefix="jv:")
     rows, failures = [], 0
 
@@ -105,8 +109,12 @@ def summarise(res: dict) -> dict:
 
 if __name__ == "__main__":
     model, provider, since, until, cap = sys.argv[1], (sys.argv[2] or None), sys.argv[3], sys.argv[4], float(sys.argv[5])
-    effort = sys.argv[6] if len(sys.argv) > 6 else None
-    res = run(model, provider, since, until, cap, {"effort": effort} if effort else None)
+    effort = (sys.argv[6] or None) if len(sys.argv) > 6 else None
+    name = sys.argv[7] if len(sys.argv) > 7 else "judge_validation"
+    subset = int(sys.argv[8]) if len(sys.argv) > 8 and sys.argv[8] else None
+    res = run(model, provider, since, until, cap, {"effort": effort} if effort else None, subset)
     s = summarise(res)
-    (ROOT / "results" / "difficulty" / "judge_validation.json").write_text(json.dumps({"model": model, "provider": provider, **s, "rows": res["rows"]}, indent=1))
+    (ROOT / "results" / "difficulty" / f"{name}.json").write_text(
+        json.dumps({"model": model, "provider": provider, "effort": effort, "subset_calls": subset, **s, "rows": res["rows"]}, indent=1))
     print(json.dumps(s, indent=1))
+    sys.exit(0 if s["gate_pass"] else 3)

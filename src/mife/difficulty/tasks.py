@@ -92,6 +92,20 @@ TASK_LEVELS = {"version": "task_levels_v1", "prompts": {"writer": "p2_variants.m
                "hard_contains_medium_distractors": True}
 
 
+def configure_roles(name: str) -> None:
+    """Swap WRITER / JUDGE / COMPAT_JUDGE for those in configs/difficulty/<name> (same keys as openrouter.yaml)."""
+    global _OR
+    cfg = yaml.safe_load((CFG / name).read_text())
+    _OR = cfg
+    WRITER.clear(); WRITER.update({"model": cfg["writer"]["model"], "provider": cfg["writer"].get("provider")})
+    if cfg["writer"].get("reasoning"):
+        WRITER["reasoning"] = cfg["writer"]["reasoning"]
+    for role, d in (("task_judge", JUDGE), ("compat_judge", COMPAT_JUDGE)):
+        d.clear(); d.update({"model": cfg[role]["model"], "provider": cfg[role].get("provider")})
+        if cfg[role].get("reasoning_effort"):
+            d["reasoning"] = {"effort": cfg[role]["reasoning_effort"]}
+
+
 def configure_task_levels(version: str) -> None:
     """Switch the writer/judge prompts, designed counts and code checks to another task-level definition."""
     global DESIGN, CHECK_NAMES, TASK_JUDGE_SCHEMA, TASK_LEVELS
@@ -444,11 +458,14 @@ def main() -> None:
     ap.add_argument("--reopen", nargs="*", default=[], help="mechanism:level pairs to rewrite, e.g. reasoning:hard")
     ap.add_argument("--resume", action="store_true", help="skip seeds with tasks.json; follow logged replacements")
     ap.add_argument("--max-spend", type=float, default=None, help="stop before any call once this run has spent this many USD")
+    ap.add_argument("--roles", default=None, help="writer/judge roles file in configs/difficulty (default openrouter.yaml)")
     ap.add_argument("--task-levels", default="v1", help="task difficulty definitions: v1 (default) or v2")
     ap.add_argument("--tasks-only", action="store_true", help="write and judge tasks, no pool (pilot seeds)")
     ap.add_argument("--rejudge-compat", default=None, help="run dir: re-run only the compatibility judge")
     ap.add_argument("--out", default=None, help="output folder (default data/difficulty/tasks_test_batch)")
     a = ap.parse_args()
+    if a.roles:   # alternative writer/judge roles file (configs/difficulty/<file>); default openrouter.yaml unchanged
+        configure_roles(a.roles)
     configure_task_levels(a.task_levels)
     if a.seeds_file is None:   # v1: data/difficulty/seeds.parquet; v2: its own seeds file
         a.seeds_file = str(K.ROOT / TASK_LEVELS.get("seeds_file", "data/difficulty/seeds.parquet"))

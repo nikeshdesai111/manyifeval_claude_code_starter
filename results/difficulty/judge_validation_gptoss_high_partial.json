@@ -1,0 +1,5 @@
+{"model": "openai/gpt-oss-120b", "provider": "deepinfra", "effort": "high", "status": "stopped early 2026-11-29T21:40 EST",
+ "calls_done": 24, "calls_total": 88, "calls_truncated_at_16000_tokens": 18, "calls_parsed": 6, "tasks_compared": 36,
+ "agreement": 0.556, "cheap_accepts_gpt_rejects": 1.0, "gpt_rejects_in_sample": 16, "latency_s_per_call": "545-901",
+ "cost_usd": 0.0665, "gate_pass": false,
+ "reason": "75% of calls hit the 16k-token cap (unparseable JSON); on parsed calls it accepted 16/16 GPT-5.5 rejects; ~2.5 h projected for the full run"}
