@@ -889,6 +889,34 @@ def predictors():
             + '</div></section>')
 
 
+
+def verdict_fix(page):
+    """Update the verdict rows for more rules (k) and position to the v2 findings (numbers from saved tables)."""
+    C = pd.read_csv(TAB / "append_curve_test.csv")
+    LM = pd.read_csv(TAB / "sig_position_last_mid_test.csv")
+    LMt = pd.read_csv(TAB / "sig_position_last_mid_train.csv")
+
+    def c(g, tr):
+        return C[(C.generator == g) & (C.subset == "rest") & (C.transition == tr)].effect_pp.iloc[0]
+
+    def lm(D, g, col="pp"):
+        return D[(D.generator == g) & (D.contrast == "last_mid")][col].iloc[0]
+    old_k = ("Each appended rule adds about +1 to +2 pts to the rules already there (Gemma-9B a steady +1.2 to +1.4)")
+    new_k = ("Each added rule raises the risk of the rules already there at every step in every model (card B): Llama's cost per rule "
+             f"grows ({c('llama', '2->3'):+.1f} &rarr; {c('llama', '8->9'):+.1f} pts), Gemma-2B's is about {c('gemma2b', '3->4'):+.1f} and shrinks "
+             f"slightly at high k, Gemma-9B's is about {c('gemma9b', '4->5'):+.1f} and constant. No general rise-then-plateau")
+    assert old_k in page
+    page = page.replace(old_k, new_k)
+    old_p = ("Shared shape: both ends of the list are riskier than the middle in all three models (by 0.5&ndash;3 pts, growing with k for "
+             "Llama and Gemma-9B); the dominant end differs (Llama both, Gemma-2B last, Gemma-9B first).")
+    new_p = ("Shared shape: the last rule is riskier than the middle rules in every model ("
+             + " / ".join(f"{lm(LM, g):+.1f}" for g in G) + " pts, pooled over k, all p &le; 0.001; the same on train); "
+             "the first slot is model-specific (riskier for Llama and Gemma-9B, slightly safer for Gemma-2B).")
+    assert old_p in page
+    page = page.replace(old_p, new_p)
+    return page
+
+
 def main():
     page = SRC_PAGE.read_text()
     new = {"pos": position(), "app": append(), "comp": companion(), "task": task()}
@@ -913,6 +941,7 @@ def main():
     page = page.replace("</style>", extra_css + "</style>", 1)
     page = page.replace("Generators: Llama-3.1-8B-Instruct and Gemma-2-2B-it, 5 responses per prompt.",
                         "Generators: Llama-3.1-8B-Instruct, Gemma-2-2B-it and Gemma-2-9B-it, 5 responses per prompt. Cards A–D revised 2026-11-29 (pilots/results_page_v2).")
+    page = verdict_fix(page)
     (PAGE / "index.html").write_text(page)
     for p in PAGE.joinpath("figures").glob("*.png"):
         p.unlink()

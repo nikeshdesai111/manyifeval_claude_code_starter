@@ -507,3 +507,15 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Decision:** keep the strict curve as the main figure (it shows the former-last line that explains the old
   pattern). The main caption now says why 9 → 10 is missing and points below. The second section is renamed "Second
   measure: every step including 9 → 10, test and train", and the main text mentions that it agrees. Republished.
+
+### 21:50: Move on to companion rules?
+- **Before moving on:** the verdict table at the top still had old summaries. I updated the "More rules (k)" row (clean
+  load curve per model, no general plateau) and the "Position" row (last > middle in every model, +1.7 / +2.1 / +1.3,
+  same on train; first slot model-specific). Republished.
+- **Recommendation:** yes, move to companion (card C). Plan:
+  - (1) Effect side: the per-type companion sensitivity uses the more liberal bootstrap test. Optionally add a strict
+    permutation test like position's (one Mac run), and check the 13 cross-model agreeing pairs (p values currently
+    approximated from intervals).
+  - (2) Probe side, like card B: where and why the probe beats the baseline on companion swaps, controlling for target
+    type × the swapped companion types and for risk. The append result suggests rule-type pairs dominate, so expect a
+    modest probe edge. Waiting for Nicky.
