@@ -33,7 +33,7 @@ def _ssl_context() -> ssl.SSLContext:
         return ssl.create_default_context()
 
 
-BUDGET: dict = {"max_usd": None, "since": None}
+BUDGET: dict = {"max_usd": None, "since": None, "tag_prefix": None}
 
 
 class OpenRouterError(RuntimeError):
@@ -69,7 +69,7 @@ def chat(model: str, messages: list[dict], *, provider: str | None = None, respo
         rec = json.loads(f.read_text())
         return {**rec["result"], "cached": True, "cache_key": key}
     if BUDGET.get("max_usd") is not None:   # hard spend cap for a run (cached calls above cost nothing)
-        spent = total_cost(since=BUDGET["since"])["cost_usd"]
+        spent = total_cost(since=BUDGET["since"], tag_prefix=BUDGET.get("tag_prefix"))["cost_usd"]
         if spent >= BUDGET["max_usd"]:
             raise OpenRouterError(f"spend cap reached: ${spent:.2f} >= ${BUDGET['max_usd']:.2f} since {BUDGET['since']}")
     data = json.dumps(body).encode()
@@ -117,12 +117,14 @@ def json_schema_format(name: str, schema: dict) -> dict:
     return {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}}
 
 
-def total_cost(since: str | None = None) -> dict:
+def total_cost(since: str | None = None, tag_prefix: str | None = None) -> dict:
     if not LOG.exists():
         return {"calls": 0, "cost_usd": 0.0}
     rows = [json.loads(x) for x in LOG.read_text().splitlines() if x.strip()]
     if since:
         rows = [r for r in rows if r["time"] >= since]
+    if tag_prefix:   # only this run's calls (concurrent runs must not eat each other's cap)
+        rows = [r for r in rows if str(r.get("tag", "")).startswith(tag_prefix)]
     by = {}
     for r in rows:
         b = by.setdefault(r["model"] or "?", {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0})
