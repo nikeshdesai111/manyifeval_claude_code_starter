@@ -37,6 +37,41 @@ All four effects are real in all three models. For each one we asked whether pro
 
 ---
 
+## Part 0.5. Why we did not use the original ManyIFEval prompts as they are
+
+The sources are `docs/audit_findings.md` (an audit of the pinned release, commit `5c1ba29`), `research_plan.md` and `docs/decision_tracker.md`.
+
+### What the original release looks like
+
+- 216 tasks. Each task has **one fixed list of 10 exact rules**, and its prompts are the **nested prefixes** of that list: k = 1..10, which is 2,160 prompts in total.
+- Rule k is always added **at the end** of the k − 1 rules before it.
+- Each task has its own exact rules (one instantiation of each type per task).
+- The type list always follows one hidden pattern: 7 types are always present, plus one of {existence, frequency}, one of the 3 case types and one of the 3 length types. That gives 18 possible lists. The script that produced them is not released.
+
+### The problems, and what we changed
+
+| Problem in the original | Why it matters for us | What we did |
+|---|---|---|
+| **k, position and rule identity are confounded.** One fixed order per task, built by appending: the rule added at step k is always in slot k, and the 10th rule is always last. | When a rule fails more at higher k, you cannot tell whether that is because there are more rules, because it sits later in the list, or because of which rule it is. | **COA orderings:** each subset is shown in k(k−1) orders, so every rule sits in every slot and every ordered pair sits in every slot pair. Position is now separated from rule identity and from k (card A). |
+| **One prompt per (task, k).** Only 216 prompts at each k, each a single list. | There are no matched pairs that differ in only one thing, and too few examples to train probes. | Chains × COA orders × 3 tasks: 375,000 TRAIN and 775,500 TEST prompts per model. |
+| **Composition drifts with k.** A rule's companions are always the same earlier rules, in the same order. | You cannot change one neighbour while holding everything else fixed, so companion effects cannot be measured. | **Cyclic nested chains:** each rule starts one chain, so at every k each rule appears in exactly k of the subsets with different companions. TEST adds **every** subset. This creates strict append pairs (card B) and one-companion swaps (card C). |
+| **Task and rules are confounded.** Each task has its own exact rules. | You cannot ask "same rules, different task: does the risk change?" | **Pools of 3 tasks share one rule pool**, and every configuration appears with all 3 tasks. The task comparison is exactly matched (card D). |
+| **Parameters have an undocumented origin.** 92.3% of the arguments are draws from the IFEval code defaults; **7.7% (166) were copied from the original hand-written IFEval prompts**, which is where all **90 out-of-range values** come from (e.g. "at least 1,200 words", 5–20 placeholders, keyword lists of up to 12 words). | That distribution cannot be reproduced or described. | Every exact rule is drawn fresh from the **released code's default generators** (`build_description()` with no arguments), with fixed seeds. |
+| **Unchecked contradictions and impossible rules.** The release has "fewer than 1 sentence" (tasks 201, 2825), which is impossible. Task 1381's rule set pairs a forbidden word with the same word as required, avoided only by chance. Compatibility follows the hidden pattern above, which disagrees with IFEval's own conflict list. | A violation label is meaningless if the rule set cannot be satisfied. | A documented compatibility rule, rejection of provable contradictions, and a **witness response that passes all 10 verifiers on every task** in each pool. So every prompt is satisfiable, and rejections are logged. |
+| **One generated answer per prompt** (in typical use). | A single pass/fail cannot give a violation probability to predict or compare. | **5 responses per prompt per model.** We predict, and measure changes in, a violation *rate*. |
+| **No held-out-task design for learning.** | Probes must be tested on tasks they never saw. | **Grouped split:** 50 TRAIN / 22 TEST pools, no shared tasks, with grouped CV inside TRAIN. |
+
+What we kept: ManyIFEval's 15 rule types, their wording (our serializer reproduces all 2,160 released prompts byte for byte), its official verifiers, its 216 tasks, and k up to 10. No relevance filter: odd but possible pairings, such as a tweet with a word minimum, are kept, as in the original.
+
+### Why per-rule-type probes (15 heads), not one head per exact rule or one shared head
+
+- **Exact rules do not repeat.** Each pool draws its own exact rules, so most TEST exact rules never appear in TRAIN: of 103 TEST exact rules, only 25 also occur in TRAIN, and those are the parameter-free ones. A head per exact rule could not score a new rule, and it would have only one pool's data to learn from.
+- **One shared head for all types is too coarse.** "No commas", "at least 300 words" and "wrap in quotation marks" fail for different reasons. A single linear mapping from hidden state to risk would have to serve all of them at once.
+- **Per-type heads are the middle ground.** Every parameter variant of a type shares one head, giving thousands of training rows per type and **generalisation to new parameters**: "at least 4 'q's" is scored by the letter-frequency head even if TRAIN only saw other letters. The rule embedding R tells the head which variant it is facing.
+- **Fair comparisons.** Since the 2026-11-20 amendment, **every** predictor (B1, B2, H1, H2, A2, …) uses the same 15 per-type heads and the same structure block S. A probe-vs-baseline difference is therefore due to the features, not the model architecture.
+
+---
+
 ## Part 1. The data
 
 ### 1.1 Ingredients

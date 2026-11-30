@@ -740,3 +740,10 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Left unboxed** (supporting or appendix): by-k end-contrast tables, the last-slot shift probe table, subset-append
   robustness, the former-last details, the rule-type distribution, the companion heatmaps.
 - Republished (version 1796014412-c277).
+
+### 2026-11-30 15:43: Why we changed the original ManyIFEval (slides)
+- **Request:** clear bullets on the exact problems with the original ManyIFEval that motivated our design (chains,
+  orderings, sampling), plus why we use per-rule-type probes.
+- **Done:** answered in chat, and added Part 0.5 to `pilots/results_page_v2/METHODS_EXPLAINED.md` (a problem → why it
+  matters → what we did table, plus the per-type probe rationale).
+- **Sources:** `docs/audit_findings.md` (M1–M3), `research_plan.md`, `docs/decision_tracker.md`, the V2 amendment.
