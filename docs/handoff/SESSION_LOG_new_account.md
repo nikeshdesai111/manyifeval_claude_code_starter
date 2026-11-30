@@ -551,3 +551,15 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - Synthetic check (test only): null p = 0.85; planted effect p = 0.005 with exactly the planted pairs significant.
   - `CHANGES.md` entry; pushed.
 - **Pending:** Nicky's Mac run (likely longer: permutations plus about 12M swaps).
+
+### 22:20: Only four tested effects on the page; drop rule-type difficulty
+- **Nicky:** the effects to test and show are position, increasing k, companion and task. The rule type / difficulty
+  card is not needed.
+- **Done (build step `four_effects` in `build_v2.py`):**
+  - Removed card E (rule type and difficulty) and its nav link.
+  - Renamed card B "Increasing k: add one more rule at the end" (nav "B Increasing k"); the overview nav reads
+    "Failure vs k".
+  - Verdict table: removed the "Rule type" row; rows reordered A–D (Position, Increasing k, Companion rules, Task);
+    heading "Verdict: the four tested effects".
+  - Removed the rule-difficulty sentence from the Pattern box.
+  - Republished.

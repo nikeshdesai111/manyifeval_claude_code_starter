@@ -580,7 +580,7 @@ def append():
             + "<h3>The rule that was last</h3>" + flsay
             + '<div class="keybox"><div class="keylabel">Main finding</div><h3>Where and why do probes beat baselines on append?</h3>'
             + psay + ptab + ctab + pnote + '</div>' + appendix)
-    return B.factor("B", "Append: add one more rule at the end",
+    return B.factor("B", "Increasing k: add one more rule at the end",
                     "Task and the exact ordered prefix of k rules; the new rule itself is excluded from the score.",
                     "One rule appended (k → k+1).",
                     "625,680 strict prefix pairs; 2,750,880 retained-rule contrasts (test).",
@@ -966,6 +966,36 @@ def verdict_fix(page):
     return page
 
 
+
+def four_effects(page):
+    """Nicky 2026-11-29 22:20: only four tested effects (position, increasing k, companion, task); drop rule type (card E)."""
+    import re as _re
+    # remove card E section and its nav link
+    page, n = _re.subn(r'\n<section id="type">.*?</section>\n', "\n", page, count=1, flags=_re.S)
+    assert n == 1
+    page = page.replace('<a href="#type">E Rule type</a>', "")
+    page = page.replace('<a href="#app">B Append</a>', '<a href="#app">B Increasing k</a>')
+    page = page.replace('<a href="#k">More rules</a>', '<a href="#k">Failure vs k</a>')
+    # verdict: drop the rule-type row, rename and reorder rows to A-D
+    page, n = _re.subn(r'<tr><td><b>Rule type</b>.*?</tr>', "", page, count=1, flags=_re.S)
+    assert n == 1
+    rows = {}
+    for key in ("More rules (k)", "Position", "Companion rules", "Task"):
+        m = _re.search(r'<tr><td><b>' + _re.escape(key) + r'</b>.*?</tr>', page, flags=_re.S)
+        rows[key] = m.group(0)
+    start = page.index(rows["More rules (k)"])
+    end = page.index(rows["Task"]) + len(rows["Task"])
+    k_row = rows["More rules (k)"].replace("<b>More rules (k)</b>", "<b>Increasing k</b>")
+    page = page[:start] + rows["Position"] + "\n" + k_row + "\n" + rows["Companion rules"] + "\n" + rows["Task"] + page[end:]
+    old = (" Forbidden-word rules are almost never broken and barely react to anything; counting and format rules (paragraphs, "
+           "sentences, quotation marks, bullet lists, uppercase words, placeholders) react to everything.")
+    assert old in page
+    page = page.replace(old, "")
+    page = page.replace("<h2>Verdict: which controlled factors change violation risk?</h2>",
+                        "<h2>Verdict: the four tested effects (A position, B increasing k, C companion, D task)</h2>")
+    return page
+
+
 def main():
     page = SRC_PAGE.read_text()
     new = {"pos": position(), "app": append(), "comp": companion(), "task": task()}
@@ -991,6 +1021,7 @@ def main():
     page = page.replace("Generators: Llama-3.1-8B-Instruct and Gemma-2-2B-it, 5 responses per prompt.",
                         "Generators: Llama-3.1-8B-Instruct, Gemma-2-2B-it and Gemma-2-9B-it, 5 responses per prompt. Cards A–D revised 2026-11-29 (pilots/results_page_v2).")
     page = verdict_fix(page)
+    page = four_effects(page)
     (PAGE / "index.html").write_text(page)
     for p in PAGE.joinpath("figures").glob("*.png"):
         p.unlink()
