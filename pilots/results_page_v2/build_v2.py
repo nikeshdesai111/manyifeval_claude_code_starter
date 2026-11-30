@@ -631,9 +631,12 @@ def companion_heatmaps():
 
 def companion():
     rms = rd("eval2_companion_rms_by_type")
-    rms["sig"] = rms.corrected_sq_lo > 0
+    PMc = pd.read_csv(TAB / "companion_perm_printed.csv")
+    PMt = PMc[PMc.split == "test"][["generator", "type_id", "q_bh"]]
+    rms = rms.merge(PMt, on=["generator", "type_id"], how="left")
+    rms["sig"] = rms.q_bh < 0.05
     fig, ax = plt.subplots(figsize=(8, 6.6), constrained_layout=True)
-    sens_plot(ax, rms, "sig", "Companion sensitivity by rule type (filled: significant; open: not)",
+    sens_plot(ax, rms, "sig", "Companion sensitivity by rule type (filled: permutation test BH q < 0.05; open: not)",
               "noise-adjusted RMS change when one companion is swapped (pts)")
     ax.legend(loc="lower right", fontsize=8)
     save(fig, "C_companion_sensitivity_sig")
@@ -696,32 +699,98 @@ def companion():
            + ' pts (median over types, Llama / Gemma-2B / Gemma-9B). The effect is significant for '
            + ", ".join(f"{nsig[g]} of 15 types ({GS[g]})" for g in G) + '. It is about the same whether the swapped rule sits '
            'before or after the target, and at every k (table below).</div>')
-    signote = ('<p class="note">Significance per type: the 95% pool-bootstrap interval of the noise-corrected squared effect '
-               '(observed squared change minus its binomial sampling floor) lies above zero. This is a different test from the '
-               'position card\'s permutation test, and a less strict one: applied to position it agreed with the permutation test for '
-               '38 of 45 type × model cells and called the other 7 significant where the permutation test did not. Companion effects '
-               'are large (most RMS values 10–35 pts against noise floors of a few pts), so the conclusion is unlikely to change, '
-               'but a permutation test for companions can be run on the Mac for a strict match.</p>')
-    pairsay = (f'<div class="say"><b>Specific pairs that agree across all three models.</b> Of the {n_elig} target × companion pairs '
-               f'with data in at least 5 test pools, {n_sig["llama"]} / {n_sig["gemma2b"]} / {n_sig["gemma9b"]} are significant '
-               f'within each model (Benjamini–Hochberg q &lt; 0.05). <b>{len(K)} pairs are significant in all three models with the same '
-               f'sign</b>: {n_up} where the companion raises the target\'s risk and {n_dn} where it lowers it. These are the companion '
-               'effects that look like general properties of the rules rather than of one model. Exploratory (not in the TEST '
-               'pre-specification); p-values are approximated from each pair\'s bootstrap interval (normal approximation). '
-               '<b>Replication on the training groups:</b> ' + str(rep_ok) + ' of ' + str(len(K)) + ' pairs are also significant with the same '
-               'sign in train for Llama and Gemma-2B (the saved train table has no Gemma-9B).</div>')
-    body = (say + B.fig("C_companion_sensitivity_sig", "Companion sensitivity by rule type: noise-adjusted RMS change when exactly one companion is replaced (95% interval). Filled: significant; open: not significant (see note).")
-            + signote + "<h3>Which companion pairs matter in every model?</h3>" + pairsay + ptab
-            + '<p class="note">Effect = the target\'s violation risk when the named companion is present minus its risk with the other eligible companions in the same slot, same task, k and other slots. Positive = the companion makes the target more likely to break. Sorted by average size within each direction.</p>'
+    ntr = {g: int((PMc[(PMc.split == "train") & (PMc.generator == g)].q_bh < 0.05).sum()) for g in G}
+    signote = ('<p class="note">Significance per type: a strict response-level permutation test. In each fixed context (same task, k, '
+               'target, slot and other rules, differing only in the companion at one slot), if the companion did not matter the target\'s '
+               'responses would be interchangeable across the context\'s prompts; they are reshuffled 1,000 times and the between-companion '
+               'variance recomputed. q = Benjamini–Hochberg over 15 types × 3 models. Every type is significant in every model on test '
+               '(p = 0.001, the smallest possible with 1,000 shuffles) and on train (' + " / ".join(str(ntr[g]) for g in G) + ' of 15). '
+               'Exploratory; spec <code>PRESPEC_companion_decomposition.md</code>.</p>')
+    AG = pd.read_csv(TAB / "companion_pairs_agree_printed.csv")
+    NC = pd.read_csv(TAB / "companion_pair_counts_printed.csv")
+    te, tr_ = AG[AG.split == "test"].copy(), AG[AG.split == "train"]
+    trset = set(zip(tr_.target_type, tr_.companion_type))
+    te["in_train"] = [(a_, b_) in trset for a_, b_ in zip(te.target_type, te.companion_type)]
+    te["mean_abs"] = te[[f"{g}_pp" for g in G]].abs().mean(axis=1)
+    te = te.sort_values("mean_abs", ascending=False)
+    prow = [[f"<code>{B.short(x.target_type)}</code>", f"<code>{B.short(x.companion_type)}</code>",
+             "raises" if x.llama_pp > 0 else "lowers"]
+            + [f'<span class="{"pos" if x[f"{g}_pp"] > 0 else "neg"}">{x[f"{g}_pp"]:+.1f}</span>' for g in G]
+            + ["yes" if x.in_train else "no"] for _, x in te.iterrows()]
+    ptab = B.table(["Target rule", "Companion present", "Effect"] + [f"{GS[g]} (pts)" for g in G] + ["Also in all 3 models on train?"], prow, "e2")
+    nc = {(r.split, r.generator): (r.n_sig_pairs, r.n_eligible) for r in NC.itertuples()}
+    pairsay = ('<div class="say"><b>Specific pairs that matter in every model.</b> With exact p-values (a sign-flip test on the 22 test '
+               'pools for each target × companion pair, Benjamini–Hochberg within each model), '
+               + " / ".join(f"{nc[('test', g)][0]}" for g in G) + f' of the {nc[("test", "llama")][1]} pairs with enough data are significant '
+               f'(Llama / Gemma-2B / Gemma-9B). <b>{len(te)} pairs are significant in all three models with the same sign</b>, and '
+               f'{int(te.in_train.sum())} of them are also on the train list of pairs significant in all three models '
+               f'({len(tr_)} pairs on train). By far the largest: a <code>title</code> rule makes a <code>quotation</code> rule much '
+               'more likely to break (+52 / +53 / +29 pts). This exact test is stricter than the approximation used before, '
+               'which listed 13 pairs.</div>')
+
+    # probes: where and why
+    PR = pd.read_csv(TAB / "companion_probe_printed.csv")
+
+    def pv(sp, g, part, sub, ver, met, cc="#2"):
+        x = PR[(PR.split == sp) & (PR.generator == g) & (PR.part == part) & (PR.subset == sub) & (PR.version == ver) & (PR.comparison == cc) & (PR.metric == met)]
+        return x.iloc[0]
+
+    def cell(a_, b_, d=1, unit=""):
+        return B.ci(a_.est, a_.lo, a_.hi, d=d) + unit + '<br><span class="iv">train </span>' + B.ci(b_.est, b_.lo, b_.hi, d=d) + unit
+    rows_p = [("(a) Error cut on swaps involving <b>strong</b> pairs", "where", "strong", "raw", "pct_error_reduction", 1, "%"),
+              ("(a) Error cut on swaps involving only <b>weak</b> pairs", "where", "weak", "raw", "pct_error_reduction", 1, "%"),
+              ("(b) Correlation gain, same target type, slots and k", "beyond", "all", "type", "corr_diff", 2, ""),
+              ("(b) … and the same two companion types swapped", "beyond", "all", "type_swap", "corr_diff", 2, ""),
+              ("(b) … and similar risk", "beyond", "all", "type_swap_risk", "corr_diff", 2, ""),
+              ("(b) Error cut under that last control", "beyond", "all", "type_swap_risk", "pct_error_reduction", 1, "%")]
+    qtab = B.table(["H2 vs B2 (test; train below)"] + [GS[g] for g in G],
+                   [[l] + [cell(pv("test", g, pt, sb, vr, mt), pv("train", g, pt, sb, vr, mt), d, u) for g in G] for l, pt, sb, vr, mt, d, u in rows_p], "e2 why")
+    cc_ = []
+    for who, met in (("Baseline B2", "corr_comparator"), ("Probe H2", "corr_candidate")):
+        cc_.append([f"{who}: type → + swap types → + risk"]
+                   + [" → ".join(f"{pv('test', g, 'beyond', 'all', v, met).est:.2f}" for v in ("type", "type_swap", "type_swap_risk")) for g in G])
+    ctab2 = B.table(["How well predicted changes follow observed changes (test)"] + [GS[g] for g in G], cc_)
+    st = {g: pv("test", g, "where", "strong", "raw", "pct_error_reduction").est for g in G}
+    wk = {g: pv("test", g, "where", "weak", "raw", "pct_error_reduction").est for g in G}
+    tsr = {g: pv("test", g, "beyond", "all", "type_swap_risk", "corr_diff").est for g in G}
+    bsw = {g: pv("test", g, "beyond", "all", "type_swap", "corr_comparator").est for g in G}
+    psw = {g: pv("test", g, "beyond", "all", "type_swap_risk", "corr_candidate").est for g in G}
+    ecut = {g: pv("test", g, "beyond", "all", "type_swap_risk", "pct_error_reduction").est for g in G}
+    a9 = pv("test", "gemma9b", "where", "strong", "raw", "pct_error_reduction", "#3").est
+    qsay = ('<div class="say"><b>Where and why do probes beat baselines on companion swaps?</b> <b>(a) Where the companion matters.</b> '
+            '"Strong" pairs were picked on the training data (pairs significant in that model\'s train run), so the test set never chose them. '
+            'On swaps involving a strong pair the hidden-state probe cuts the baseline\'s error by ' + " / ".join(f"{st[g]:.1f}%" for g in G)
+            + ' (Llama / Gemma-2B / Gemma-9B); on swaps involving only weak pairs there is no gain (' + " / ".join(f"{wk[g]:+.1f}%" for g in G)
+            + ', none significant), because there is little to predict there. <b>(b) Beyond the rule types involved.</b> Comparing only swaps of '
+            'the same two companion types for the same target type, slot and k, the baseline\'s correlation with the observed changes falls to '
+            + " / ".join(f"{bsw[g]:.2f}" for g in G) + ': text knows which kinds of rules clash, but not which specific prompts will be hit '
+            'harder. The probe keeps more, and adding a risk control too it keeps ' + " / ".join(f"{psw[g]:.2f}" for g in G)
+            + ' against about 0 for the baseline (gain ' + " / ".join(f"{tsr[g]:+.2f}" for g in G) + ', all above 0, same on train). '
+            'Under that strictest control its squared error is slightly worse than the baseline\'s (' + " / ".join(f"{ecut[g]:+.1f}%" for g in G)
+            + '): it ranks the prompts better but misjudges sizes. <b>Attention:</b> on strong pairs the attention probe also beats the baseline '
+            f'for Gemma-9B ({a9:+.1f}%), about as much as the hidden-state probe. <b>Reading:</b> the probe\'s advantage on companions is '
+            'concentrated in the rule combinations that genuinely interact, and part of it is prompt-specific information the text '
+            'baseline does not have.</div>')
+    qnote = ('<p class="note">Strict one-companion swaps (same task, k, target, slot and other rules). Error cut = % reduction of the '
+             'baseline\'s mean squared error of predicted vs observed changes. Correlation gain = probe minus baseline correlation after '
+             'removing averages within the stated groups (risk = mean of the two observed rates, 4–6 bins). Strong-pair share of swaps: '
+             'about 52% / 57% / 38%. Exploratory; spec <code>PRESPEC_companion_decomposition.md</code>.</p>')
+    body = ('<div class="keybox"><div class="keylabel">Main finding</div>' + say
+            + B.fig("C_companion_sensitivity_sig", "Companion sensitivity by rule type: noise-adjusted RMS change when exactly one companion is replaced (95% interval). Filled: significant by the permutation test (BH q &lt; 0.05).")
+            + signote + '</div>'
+            + "<h3>Which companion pairs matter in every model?</h3>" + pairsay + ptab
+            + '<p class="note">Effect = the target\'s violation risk when the named companion is present minus its risk with the other eligible companions in the same slot, same task, k and other slots (test). Positive = the companion makes the target more likely to break. Sorted by average size.</p>'
+            + '<div class="keybox"><div class="keylabel">Main finding</div><h3>Where and why do probes beat baselines on companion swaps?</h3>'
+            + qsay + qtab + ctab2 + qnote + '</div>'
             + "<details><summary>Appendix: full target × companion heatmaps for each model, and RMS by k and side</summary>"
-            + '<p class="note">Each cell: how much the target rule (row) is more (red) or less (blue) likely to break when the named companion rule (column) is present, compared with the other companions that could fill the same slot, same task, k and other rules (test, pts). Bold = significant within the model (Benjamini–Hochberg q &lt; 0.05 over pairs with data in ≥ 5 pools; p approximated from the pool-bootstrap interval). Grey cell = fewer than 5 pools. Blank = the two rules never appear together (exclusive families). Colours clipped at ±25 pts; numbers are exact.</p>'
+            + '<p class="note">Each cell: how much the target rule (row) is more (red) or less (blue) likely to break when the named companion rule (column) is present, compared with the other companions that could fill the same slot, same task, k and other rules (test, pts). Bold = significant within the model by an approximate test (Benjamini–Hochberg on p approximated from the pool-bootstrap interval, pairs with ≥ 5 pools); the exact-test list is in the table above. Grey cell = fewer than 5 pools. Blank = the two rules never appear together (exclusive families). Colours clipped at ±25 pts; numbers are exact.</p>'
             + "".join(B.fig(nm, f"{GEN_LABEL[g]}: target × companion effects (test).") for g, nm in companion_heatmaps())
             + ctab + "</details>")
     return B.factor("C", "Companion: swap one neighbouring rule",
                     "Task, k, the target rule and its slot, every other slot.",
                     "Exactly one companion rule (earlier or later than the target) is replaced by another.",
                     "11,857,560 retained-target contrasts at k = 2–8.",
-                    "Which rule types are companion-sensitive (with significance); the target × companion pairs significant and same-signed in all three models.",
+                    "Which rule types are companion-sensitive (permutation test); the pairs significant in all three models (exact test); where and why probes beat baselines.",
                     body)
 
 

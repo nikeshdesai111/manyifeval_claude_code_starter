@@ -642,3 +642,29 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     next dataset).
   - The sensitivity panel still uses the bootstrap significance until the task script's strict test comes back.
   - Republished.
+
+### 22:50: Companion results in; add to card C and discuss
+- **Saved:** `pilots/results_page_v2/tables/companion_{perm,pairs_agree,probe,pair_counts}_printed.csv` (parsed; source note
+  in `companion_decomposition_SOURCE.txt`; full CSVs with pair CIs are on the Mac in /tmp/tables).
+- **A1, strict permutation:** all 15 types companion-sensitive in all 3 models on test and train (p = 0.001, the
+  minimum with 1,000 shuffles).
+- **A2, exact pair p:**
+  - Significant pairs: test 39 / 36 / 17 of 158; train 46 / 56 / 36 of 188.
+  - Same sign in all three models: 6 on test (5 of them also on the train list of 12). Largest: quotation ← title
+    (+52 / +53 / +29).
+  - The approximate list (13) was too generous.
+- **B, where:** #2 error cut on swaps involving TRAIN-defined strong pairs is 7.0 / 8.1 / 10.5% (test); on weak-only
+  swaps −0.7 / −0.8 / −0.4%, n.s. Prespec reading: concentrated in strong pairs. Attention (#3) on strong pairs for
+  Gemma-9B is +11.2%.
+- **C, beyond:**
+  - #2 correlation gain: type 0.044 / 0.058 / 0.093 → + swap types 0.084 / 0.117 / 0.117 → + risk 0.053 / 0.096 /
+    0.076, all > 0 on test and train.
+  - The baseline's correlation collapses (+ swap types 0.13 / 0.04 / 0.04; + risk ≈ 0); the probe keeps 0.08 / 0.10 /
+    0.08.
+  - Error cut under the strictest control is slightly negative (−2.5 / −2.0 / −2.3%): the probe ranks better but
+    misjudges sizes.
+- **Card C rebuilt and republished:**
+  - Red box 1: per-type sensitivity with permutation significance.
+  - The exact pair table (with an "also in all 3 on train" column).
+  - Red box 2: "Where and why do probes beat baselines on companion swaps?".
+  - Appendix heatmaps kept; their note says bold is the approximate test.
