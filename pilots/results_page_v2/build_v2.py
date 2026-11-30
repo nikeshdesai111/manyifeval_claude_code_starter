@@ -518,7 +518,8 @@ def append():
             ("(a) Error cut, other rules, early steps (2→3 … 5→6)", "where", "rest_early", "raw", "pct_error_reduction", 1, "%"),
             ("(a) Error cut, other rules, late steps (5→6 … 8→9)", "where", "rest_late", "raw", "pct_error_reduction", 1, "%"),
             ("(b) Correlation gain, same rule type, step, slot and similar risk", "beyond", "rest", "type_risk", "corr_diff", 2, ""),
-            ("(c) Same, and the same type of rule appended", "beyond", "rest", "type_added_risk", "corr_diff", 2, "")]
+            ("(c) Same, and the same type of rule appended", "beyond", "rest", "type_added_risk", "corr_diff", 2, ""),
+            ("(c) Error cut under that same control", "beyond", "rest", "type_added_risk", "pct_error_reduction", 1, "%")]
     ptab = B.table(["H2 vs B2 (test; train below)"] + [GS[g] for g in G],
                    [[l] + [cell(pv("test", g, pt, sb, vr, mt), pv("train", g, pt, sb, vr, mt), d, u) for g in G] for l, pt, sb, vr, mt, d, u in prow], "e2 why")
     cc = []

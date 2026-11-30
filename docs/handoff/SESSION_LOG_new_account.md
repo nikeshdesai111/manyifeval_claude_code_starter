@@ -485,3 +485,9 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 ### 21:02: Explain the append (card B) findings plainly (discussion)
 - Gave a plain-language walkthrough of card B: what "append" measures, the former-last mix-up, the per-model cost
   shapes, the robustness check, and the probe results (modest; mostly about which rule type is added).
+
+### 21:08: Which table shows "holding the appended type fixed, neither predictor can say much more"?
+- **Answer:** card B, second red box. Row (c) of the top table (correlation gain +0.06 / +0.07 / +0.07) and the bottom
+  correlation table (e.g. Llama: baseline 0.33 → 0.29 → 0.02, probe 0.39 → 0.34 → 0.08).
+- **Fix:** the "doesn't reduce error" number (−0.7 / −1.2 / −1.4%) was only in the text, so I added a row "(c) Error cut
+  under that same control" to the table. Republished.
