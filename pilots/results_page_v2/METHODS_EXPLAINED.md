@@ -1,6 +1,6 @@
 # How every number on the K10 results page was made
 
-A guide to every experiment, figure, panel, table, interval and test on the K10 results page (`pilots/results_page_v2/page/index.html`), written for the Tuesday slides. Status as of 2026-11-29, 23:30 ET.
+A guide to every experiment, figure, panel, table, interval and test on the K10 results page (`pilots/results_page_v2/page/index.html`), written for the Tuesday slides. Status as of 2026-11-29, 23:55 ET (task decomposition included).
 
 How to use it:
 - **Part 1:** the data.
@@ -33,7 +33,7 @@ All four effects are real in all three models. For each one we asked whether pro
 - **Position:** the advantage is prompt-specific and survives controls for rule type and risk level.
 - **Increasing k:** the advantage is modest and mostly about which type of rule is added.
 - **Companion:** the advantage is concentrated in rule pairs that really interact.
-- **Task:** the decomposition is still running.
+- **Task:** the advantage is concentrated in task-sensitive rule types, survives controls for type, family and risk, and extends to the task × rule interaction.
 
 ---
 
@@ -290,7 +290,7 @@ The RMS is the typical size of the true change in risk for that factor and rule 
 
 **Interval.** The bootstrap interval of the averaged csq, with each end square-rooted (clipped at 0).
 
-**"Significant" by the bootstrap.** The interval of the averaged csq is above 0. This is used only for card D's panel A, pending the permutation test, and on an older version of card C.
+**"Significant" by the bootstrap.** The interval of the averaged csq is above 0. This was used on older versions of cards C and D; both now use the exact permutation test.
 
 **Verdict "How big".** The median over the 15 types of each model's RMS. On 22 pools, an RMS of about 1–2 pts cannot be told from zero.
 
@@ -744,8 +744,8 @@ Under the "+ swap types" control the **baseline** falls to 0.13 / 0.04 / 0.04: t
 
 **A.**
 - Noise-adjusted RMS (3.9) of task-swap changes, per type: median 25 / 32 / 28 pts, **the largest factor**.
-- Filled = **bootstrap** significance (the interval of the corrected squared effect > 0), not yet a permutation test.
-- This will be replaced by the response-level permutation (A1 of the task decomposition) when your run finishes.
+- Filled = the **response-level permutation test** (3.7) over the 3 task prompts of each (pool, configuration, rule), BH over 45 tests.
+- **Result:** all 15 types are significant in every model, on TEST (p = 0.001, the minimum) and on TRAIN. This includes the near-zero types (forbidden words; title for Gemma-9B), whose effect is real but tiny.
 
 **B. Family effect:**
 - The family task minus the mean of the other two matched tasks, same configuration and rule.
@@ -767,30 +767,50 @@ Under the "+ swap types" control the **baseline** falls to 0.13 / 0.04 / 0.04: t
 
 The tasks and rules were not chosen to vary in difficulty. So we can say *that* task matters and that it matters differently for different rules, but not *why*: hard task, hard for that rule, or fragile rule. That is left to the difficulty-controlled dataset.
 
-#### 4.8.5 Pending: task decomposition (running on your Mac now)
+#### 4.8.5 Task × rule interaction (red box; difference in differences)
 
-**Script:** `task_decomposition.py`. **Spec:** `PRESPEC_task_decomposition.md`, hashed.
+**Script:** `task_decomposition.py`. **Spec:** `PRESPEC_task_decomposition.md` (hashed); run TRAIN then TEST on 2026-11-29.
 
-When it finishes, card D gains:
+**Method:**
+1. For each (pool, configuration) with k ≥ 2, take the 3 tasks × k rules table of rates.
+2. **Double-centre** it: r = p − task mean − rule mean + grand mean. Every difference in differences ("task 1 vs task 2, for rule a vs rule b") is a combination of these residuals, and the interaction is zero exactly when all residuals are zero.
+3. **Noise correction (exact for independent cells):** E[Σr²] = (1 − 1/3)(1 − 1/k)·Σσ², with σ̂² = p(1−p)/(n−1) per cell.
+4. Interaction variance per configuration = (Σr² − noise) / (2(k − 1)).
+5. Average equally per k, then pool, then configuration. RMS = 100·√variance, with a bootstrap interval.
+6. **For scale:** the task effect on a single rule, i.e. the noise-corrected spread of one rule's rate across the 3 tasks.
 
-**A1. Strict per-type significance.**
-- Response-level permutation (3.7) over the 3 task prompts of each (pool, configuration, rule).
-- BH over 45 tests.
+**Results (TEST; TRAIN almost identical):**
 
-**A2. Task × rule interaction (difference in differences).**
-- For each (pool, configuration), take the 3 tasks × k rules table of rates and **double-centre** it: r = p − task mean − rule mean + grand mean.
-- Every difference in differences ("task 1 vs task 2, for rule a vs rule b") is a combination of these residuals, and the interaction is zero exactly when all residuals are zero.
-- **Noise correction (exact):** E[Σr²] = (1 − 1/3)(1 − 1/k)·Σσ², with σ̂² = p(1−p)/(n−1) per cell.
-- The interaction variance per configuration is (Σr² − that noise term) / (2(k − 1)). It is averaged equally per k, then pool, then configuration, and reported as RMS in pts with a bootstrap interval.
-- **Checks:**
-  - logit scale (empirical logit with its binomial-exact variance; read only as exists / does not exist, since with n = 5 it shrinks sizes);
-  - only rules whose mean rate is in 10–90% (away from the floor and ceiling).
+| | Llama | Gemma-2B | Gemma-9B |
+|---|---|---|---|
+| Interaction, probability (pts) | 18.9 [17.7, 20.1] | 22.2 [20.7, 23.8] | 20.8 [19.0, 22.7] |
+| Interaction, rules with mean rate 10–90% (pts) | 28.4 | 31.7 | 34.0 |
+| Interaction, logit (units) | 0.70 | 0.89 | 0.78 |
+| Task effect on a single rule, for scale (pts) | 19.1 | 22.3 | 20.7 |
 
-**B. Where the probe wins:** high vs low task-sensitivity types, split at the TRAIN median.
+**Reading:**
+- The interaction exists on every scale and split (every variance interval above 0).
+- It is **about as large as the task effect on a single rule**. So almost all of the task effect is rule-specific: within one prompt, a task that raises one rule's risk does not raise the others' by the same amount. A single "task difficulty" number per task cannot describe it.
+- Why it happens (hard task vs fragile rule) is the next dataset's question.
 
-**C. Why the probe wins:**
-- correlation gain after demeaning within (type, k, slot) + task families + risk;
-- whether the probe predicts the **interaction residuals** better than the baseline.
+#### 4.8.6 Where and why do probes beat baselines on task? (red box)
+
+**(a) Where.**
+- H2 vs B2 error cut on all task swaps: 14.8 / 8.5 / 13.0% (TEST).
+- On high task-sensitivity types (median split on the TRAIN permutation excess): 16.5 / 13.3 / 19.5%.
+- On low task-sensitivity types: 11.9 / 3.7 / 2.4%, significant only for Llama (TEST) and Gemma-2B (TRAIN).
+- So the advantage is concentrated where the task matters most.
+
+**(b) Beyond rule type, k, slot, task families and risk decile.**
+- Correlation gain +0.16 / +0.10 / +0.14, all above 0, TRAIN the same. The baseline keeps 0.13 / 0.14 / 0.11; the probe keeps 0.28 / 0.23 / 0.25.
+- Error cut under that control: +7.2 / +1.2 (n.s.) / +5.9%.
+
+**(c) The interaction.**
+- The observed residuals r are compared with each predictor's residuals, computed the same way from its predictions.
+- Correlation gain +0.18 / +0.16 / +0.19 and error cut 14.7 / 10.0 / 14.1%, all above 0 and the same on TRAIN.
+- **The probe predicts which tasks hurt which rules better than the text baseline, in every model.** This is the primary decision rule of the spec, and it is met.
+
+**Attention.** On task, unlike A–C, A2 is about as good as H2 for Llama and Gemma-9B (A2 vs H2 interaction correlation ≈ 0.00). It is worse for Gemma-2B (−0.07).
 
 ### 4.9 Evaluation 1: who will break which rule (frozen prespec)
 
@@ -824,7 +844,7 @@ When it finishes, card D gains:
 4. **Approximate tests in three places:**
    - the per-k Holm "largest p = 0.021" (p from bootstrap intervals);
    - the bold cells in the companion heatmaps;
-   - card D panel A significance (bootstrap, pending the permutation run).
+   - (card D panel A now uses the exact permutation test.)
 
    The main claims rely on exact tests: sign-flip and permutation.
 5. **Intervals are pointwise.** There is no correction across the many intervals on the page, except where Holm or BH is stated.

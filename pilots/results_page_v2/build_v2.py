@@ -853,13 +853,115 @@ def task_dots():
     return S
 
 
+def task_interaction():
+    """Card D: task x rule interaction (difference in differences), from the Mac run of task_decomposition.py."""
+    I = pd.read_csv(TAB / "task_interaction_printed.csv")
+
+    def r(sp, g, sc):
+        return I[(I.split == sp) & (I.generator == g) & (I.scale == sc)].iloc[0]
+    rows = []
+    for sc, lab, d, u in (("probability", "Interaction, all rules (pts)", 1, ""), ("probability_10to90", "Interaction, rules with mean rate 10–90% (pts)", 1, ""),
+                          ("logit", "Interaction, logit scale (logit units)", 2, "")):
+        rows.append([lab] + [B.ci(r("test", g, sc).interaction_rms, r("test", g, sc).interaction_lo, r("test", g, sc).interaction_hi, d=d)
+                             + '<br><span class="iv">train </span>' + B.ci(r("train", g, sc).interaction_rms, r("train", g, sc).interaction_lo, r("train", g, sc).interaction_hi, d=d) for g in G])
+    for sc, lab, d in (("probability", "For scale: task effect on a single rule (pts)", 1), ("logit", "For scale: task effect on a single rule (logit)", 2)):
+        rows.append([lab] + [B.ci(r("test", g, sc).task_rms, r("test", g, sc).task_lo, r("test", g, sc).task_hi, d=d)
+                             + '<br><span class="iv">train </span>' + B.ci(r("train", g, sc).task_rms, r("train", g, sc).task_lo, r("train", g, sc).task_hi, d=d) for g in G])
+    tab = B.table(["Noise-corrected RMS (test; train below)"] + [GS[g] for g in G], rows)
+    ip = {g: r("test", g, "probability").interaction_rms for g in G}
+    tp = {g: r("test", g, "probability").task_rms for g in G}
+    allpos = all(I.interaction_var_lo > 0)
+    say = ('<div class="say"><b>Does the task effect differ between rules? Yes, strongly, in every model.</b> For each pool and rule '
+           'configuration we take the 3 tasks × k rules table of violation rates and ask whether the difference between two tasks is '
+           'the same for every rule (a difference in differences). It is not: the noise-corrected interaction is '
+           + " / ".join(f"{ip[g]:.0f}" for g in G) + ' pts (RMS, Llama / Gemma-2B / Gemma-9B), with every interval far above zero, '
+           + ('on test and train, on the logit scale and when only rules away from 0% and 100% are kept. ' if allpos else '')
+           + 'It is about as large as the task effect on a single rule itself (' + " / ".join(f"{tp[g]:.0f}" for g in G)
+           + ' pts). <b>Reading:</b> within one prompt, a task that raises one rule\'s risk does not raise the others\' by the same '
+           'amount; most of the task effect is specific to the rule. A single "task difficulty" number per task cannot describe it. '
+           'Why a task affects one rule and not another is the question for the difficulty-controlled dataset.</div>')
+    note = ('<p class="note">Per pool × configuration (k ≥ 2): the 3 × k table of rates is double-centred (rate − task mean − rule mean '
+            '+ grand mean); every difference in differences is a contrast of these residuals, and the interaction is zero exactly when all '
+            'are zero. Binomial noise is removed exactly: E[Σr²] = (1 − 1/3)(1 − 1/k) Σσ², σ̂² = p(1 − p)/(n − 1); interaction variance = '
+            '(Σr² − noise) / (2(k − 1)). Equal weight per k, pool and configuration; RMS = √variance; 95% pool-bootstrap intervals '
+            '(22 test / 50 train pools, 10,000 draws). Logit: empirical logit with its exact binomial variance; with 5 responses it '
+            'shrinks sizes, so read it as "exists or not". Task effect on a single rule = noise-corrected spread of one rule\'s rate '
+            'across the 3 tasks, for scale only. Exploratory; spec <code>PRESPEC_task_decomposition.md</code>.</p>')
+    return ('<div class="keybox"><div class="keylabel">Main finding</div><h3>Does the task effect differ between rules? (task × rule interaction)</h3>'
+            + say + tab + note + '</div>')
+
+
+def task_probe():
+    """Card D: where and why probes beat baselines on task swaps and on the interaction."""
+    PR = pd.read_csv(TAB / "task_probe_printed.csv")
+
+    def pv(sp, g, part, sub, ver, met, cc="#2"):
+        x = PR[(PR.split == sp) & (PR.generator == g) & (PR.part == part) & (PR.subset == sub) & (PR.version == ver) & (PR.comparison == cc) & (PR.metric == met)]
+        return x.iloc[0]
+
+    def cell(a_, b_, d=1, unit=""):
+        return B.ci(a_.est, a_.lo, a_.hi, d=d) + unit + '<br><span class="iv">train </span>' + B.ci(b_.est, b_.lo, b_.hi, d=d) + unit
+    rows_p = [("(a) Error cut, all task swaps", "where", "all", "raw", "pct_error_reduction", 1, "%"),
+              ("(a) Error cut, <b>high</b> task-sensitivity rule types", "where", "high_task_sensitivity", "raw", "pct_error_reduction", 1, "%"),
+              ("(a) Error cut, <b>low</b> task-sensitivity rule types", "where", "low_task_sensitivity", "raw", "pct_error_reduction", 1, "%"),
+              ("(b) Correlation gain, same rule type, k and slot", "beyond", "all", "type", "corr_diff", 2, ""),
+              ("(b) … and the same two task families and similar risk", "beyond", "all", "type_family_risk", "corr_diff", 2, ""),
+              ("(b) Error cut under that control", "beyond", "all", "type_family_risk", "pct_error_reduction", 1, "%"),
+              ("(c) Correlation gain on the interaction (rule-specific task effects)", "interaction", "all", "residual", "corr_diff", 2, ""),
+              ("(c) Error cut on the interaction", "interaction", "all", "residual", "pct_error_reduction", 1, "%")]
+    qtab = B.table(["H2 vs B2 (test; train below)"] + [GS[g] for g in G],
+                   [[l] + [cell(pv("test", g, pt, sb, vr, mt), pv("train", g, pt, sb, vr, mt), d, u) for g in G] for l, pt, sb, vr, mt, d, u in rows_p], "e2 why")
+    cc_ = []
+    for who, met in (("Baseline B2", "corr_comparator"), ("Probe H2", "corr_candidate")):
+        cc_.append([f"{who}: type → + families and risk; interaction"]
+                   + [" → ".join(f"{pv('test', g, 'beyond', 'all', v, met).est:.2f}" for v in ("type", "type_family_risk"))
+                      + f"; {pv('test', g, 'interaction', 'all', 'residual', met).est:.2f}" for g in G])
+    ctab = B.table(["How well predicted changes follow observed changes (test)"] + [GS[g] for g in G], cc_)
+    t = lambda part, sub, ver, met, cc="#2", sp="test": {g: pv(sp, g, part, sub, ver, met, cc) for g in G}
+    al, hi, lo = t("where", "all", "raw", "pct_error_reduction"), t("where", "high_task_sensitivity", "raw", "pct_error_reduction"), t("where", "low_task_sensitivity", "raw", "pct_error_reduction")
+    tfr, tfe = t("beyond", "all", "type_family_risk", "corr_diff"), t("beyond", "all", "type_family_risk", "pct_error_reduction")
+    ia, ie = t("interaction", "all", "residual", "corr_diff"), t("interaction", "all", "residual", "pct_error_reduction")
+    i4 = t("interaction", "all", "residual", "corr_diff", "#4")
+    bb, pb = t("beyond", "all", "type_family_risk", "corr_comparator"), t("beyond", "all", "type_family_risk", "corr_candidate")
+    sig = lambda x: x.lo > 0
+    lo_sig = [GS[g] for g in G if sig(lo[g])]
+    lo_sig_tr = [GS[g] for g in G if sig(pv("train", g, "where", "low_task_sensitivity", "raw", "pct_error_reduction"))]
+    f = lambda D, d=1, u="%": " / ".join(f"{(0.0 if abs(D[g].est) < 0.5 * 10 ** -d else D[g].est):+.{d}f}{u}" for g in G)
+    say = ('<div class="say"><b>Where and why do probes beat baselines on task?</b> <b>(a) Where.</b> The hidden-state probe cuts the '
+           'baseline\'s error on task swaps by ' + f(al).replace("+", "") + ' (Llama / Gemma-2B / Gemma-9B). It is largest on the rule types whose risk depends most on the task (types picked on the training data): '
+           + f(hi).replace("+", "") + ', versus ' + f(lo) + ' on the least task-sensitive types (significant only for '
+           + (", ".join(lo_sig) if lo_sig else "none") + ' on test, ' + (", ".join(lo_sig_tr) if lo_sig_tr else "none") + ' on train). <b>(b) Beyond rule type, task family and risk.</b> Comparing only swaps of the '
+           'same rule type, k, slot, pair of task families and risk level, the probe still follows the observed changes better (correlation '
+           'gain ' + f(tfr, 2, "") + ', all above 0, same on train): the baseline keeps ' + " / ".join(f"{bb[g].est:.2f}" for g in G)
+           + ', the probe ' + " / ".join(f"{pb[g].est:.2f}" for g in G) + '. Its error there is lower for Llama and Gemma-9B and about '
+           'equal for Gemma-2B (' + f(tfe) + '). <b>(c) The interaction.</b> The probe predicts the rule-specific part of the task effect, '
+           'which tasks hurt which rules, better than the baseline in every model (correlation gain ' + f(ia, 2, "") + ', error cut '
+           + f(ie).replace("+", "") + ', all above 0, same on train). <b>Attention:</b> for task, unlike the other three effects, the '
+           'attention probe does about as well as the hidden-state probe for Llama and Gemma-9B (A2 vs H2 on the interaction: '
+           + f(i4, 2, "") + '); for Gemma-2B it is worse. <b>Reading:</b> before generating, the model\'s state already carries which of '
+           'the rules in a prompt this particular task puts at risk, information the text embeddings of the prompt and the rule only '
+           'partly have.</div>')
+    note = ('<p class="note">Task swaps: the same exact ordered rules under two of the pool\'s tasks; shift = target rate under task b − under '
+            'task a. Error cut = % reduction of the baseline\'s mean squared error of predicted vs observed shifts. High vs low = the 15 types '
+            'split per model at the median of the training-run permutation excess (written by the train run, read by test). Correlation gain '
+            '= probe minus baseline correlation after removing averages within the stated groups (risk = mean of the two observed rates, '
+            'deciles). Interaction = the double-centred residuals above, observed vs each predictor\'s residuals from its own predictions. '
+            'Exploratory; spec <code>PRESPEC_task_decomposition.md</code>.</p>')
+    return ('<div class="keybox"><div class="keylabel">Main finding</div><h3>Where and why do probes beat baselines on task?</h3>'
+            + say + qtab + ctab + note + '</div>')
+
+
 def task():
     rms = rd("eval2_task_rms_by_type")
-    rms["sig"] = rms.corrected_sq_lo > 0
+    PMt = pd.read_csv(TAB / "task_perm_printed.csv")
+    PMt = PMt[PMt.split == "test"][["generator", "type_id", "q_bh"]]
+    rms = rms.merge(PMt, on=["generator", "type_id"], how="left")
+    assert rms.q_bh.notna().all()
+    rms["sig"] = rms.q_bh < 0.05
     tf = rd("eval2_task_family")
     fams = sorted(tf.family.unique())
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6.4), gridspec_kw=dict(width_ratios=[1.35, 1]), constrained_layout=True)
-    sens_plot(a1, rms, "sig", "A. Task sensitivity by rule type (filled: significant; open: not)",
+    sens_plot(a1, rms, "sig", "A. Task sensitivity by rule type (filled: permutation test BH q < 0.05; open: not)",
               "noise-adjusted RMS change, same exact rules, another task (pts)")
     y = np.arange(len(fams))
     for i, g in enumerate(G):
@@ -937,8 +1039,16 @@ def task():
                'task, not the rule type, decides whether that rule breaks. "Task spread" in the table is the median, over exact rules, '
                'of the gap between a rule\'s worst and best task in its pool. '
                + _spread_sentence(D) + '</div>')
-    signote = ('<p class="note">Significance per type in A uses the same test as card C (pool-bootstrap interval of the '
-               'noise-corrected squared effect above zero), not a permutation test.</p>')
+    PMa = pd.read_csv(TAB / "task_perm_printed.csv")
+    ntr = {g: int(((PMa.split == "train") & (PMa.generator == g) & (PMa.q_bh < 0.05)).sum()) for g in G}
+    signote = ('<p class="note">Significance per type in A: a strict response-level permutation test. For each pool, rule '
+               'configuration and target rule, the three prompts differ only in the task; if the task did not matter, the target\'s '
+               'responses would be interchangeable across the three prompts. They are reshuffled 1,000 times and the between-task '
+               'variance recomputed; q = Benjamini–Hochberg over 15 types × 3 models. Every type is significant in every model on '
+               'test (p = 0.001, the smallest possible with 1,000 shuffles) and on train (' + " / ".join(f"{ntr[g]}" for g in G)
+               + ' of 15). Exploratory; spec <code>PRESPEC_task_decomposition.md</code>.</p>')
+    inter_html = task_interaction()
+    probe_html = task_probe()
     TS = task_dots()
     _a = rd("task_rule_rates").groupby(["generator", "group_id", "rule_id"]).rate.agg(["min", "max"])
     flip = ((_a["min"] < 20) & (_a["max"] > 50)).groupby(level="generator").sum().to_dict()
@@ -950,7 +1060,7 @@ def task():
                 + ' move by 40 pts or more. ' + " / ".join(str(flip[g]) for g in G) + ' exact rules go from under 20% under one task to over 50% '
                 'under another.</div>')
     limit = ('<div class="say"><b>What this dataset cannot tell us yet.</b> Task clearly changes whether a rule is followed, and by '
-             'different amounts for different rules. But these tasks and rules were not chosen to vary in difficulty, so we cannot say '
+             'different amounts for different rules (the interaction above). But these tasks and rules were not chosen to vary in difficulty, so we cannot say '
              '<i>why</i> a task makes a rule fail: the task may be hard overall, it may be hard for that particular rule, or the rule may '
              'simply be fragile. Separating these needs tasks and rules of known difficulty, which is what the next (difficulty-controlled) '
              'dataset is designed for.</div>')
@@ -958,7 +1068,7 @@ def task():
             + say + B.fig("D_task_sensitivity_family", "A: noise-adjusted RMS change when the same exact rule configuration is attached to another task, by rule type (95% interval; filled = significant). B: family task minus the mean of the other two matched tasks (95% interval; filled = excludes 0).")
             + signote + "<h3>Distribution of violation by rule type across tasks</h3>" + distsay
             + B.fig("D_task_distribution", "Violation rate of each exact rule under each of its pool's tasks (one dot per rule × task; box = interquartile range, dark tick = median, line = full range).")
-            + dtab + limit)
+            + dtab + inter_html + probe_html + limit)
     return B.factor("D", "Task: same rules, different task",
                     "The exact ordered rule configuration.",
                     "The task text (three tasks per pool, from three different families).",
@@ -1092,6 +1202,12 @@ def verdict_fix(page):
              "the first slot is model-specific (riskier for Llama and Gemma-9B, slightly safer for Gemma-2B).")
     assert old_p in page
     page = page.replace(old_p, new_p)
+    old_t = "Every type except the ones a model almost never breaks (forbidden words; title for Gemma-9B)."
+    new_t = ("All 15 types in every model (permutation test), though tiny for the ones a model almost never breaks (forbidden words; "
+             "title for Gemma-9B). The task effect is mostly rule-specific: a task that raises one rule&rsquo;s risk does not raise the "
+             "others&rsquo; equally (interaction about as large as the task effect itself).")
+    assert old_t in page
+    page = page.replace(old_t, new_t)
     return page
 
 

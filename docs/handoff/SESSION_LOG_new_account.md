@@ -698,3 +698,27 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - per-k Holm p from bootstrap intervals;
   - bold cells in the companion heatmaps;
   - card D panel A, pending the task permutation run.
+
+### 23:43: Task decomposition results; card D updated
+- **Request:** Nicky attached the TRAIN + TEST output of `task_decomposition.py`.
+- **Parsed into** `pilots/results_page_v2/tables/task_{perm,interaction,probe}_printed.csv` (+ SOURCE note).
+- **Results:**
+  - A1: all 15 types are task-sensitive in every model (TEST and TRAIN; permutation p = 0.001, BH).
+  - A2: task × rule interaction (noise-corrected RMS, TEST) is 18.9 / 22.2 / 20.8 pts. Every interval is above 0 on the
+    probability scale, on the logit scale and on 10–90% rules, on TEST and TRAIN. It is about equal to the task effect
+    on a single rule (19.1 / 22.3 / 20.7), so the task effect is mostly rule-specific.
+  - B: H2 vs B2 error cut is 14.8 / 8.5 / 13.0% overall, 16.5 / 13.3 / 19.5% on high task-sensitivity types and
+    11.9 / 3.7 / 2.4% on low (significant only Llama TEST, Gemma-2B TRAIN).
+  - C: correlation gain beyond type + families + risk is +0.16 / +0.10 / +0.14. On the interaction residuals it is
+    +0.18 / +0.16 / +0.19 (error cut 14.7 / 10.0 / 14.1%); all above 0, TRAIN the same. The prespec's primary rule is
+    met.
+  - Attention ≈ hidden state on task for Llama and Gemma-9B; worse for Gemma-2B.
+- **Card D:**
+  - panel A now uses permutation significance;
+  - new red box: task × rule interaction (DiD);
+  - new red box: where and why probes beat baselines on task;
+  - the limitation box points to the interaction;
+  - the verdict task row is updated.
+- **METHODS_EXPLAINED.md** updated (4.8.2, 4.8.5, 4.8.6, caveats).
+- **Republish blocked:** the live artifact is public and network access is off, so this session can't edit a public
+  page. Asked Nicky to make it not public or turn on network access, then I republish.
