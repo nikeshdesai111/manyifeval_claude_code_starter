@@ -40,3 +40,10 @@
   `pilots/results_page_v2/PRESPEC_append_decomposition.md` (sha256 fbcbeb90775d...), written before it was run on TRAIN or
   TEST; code `pilots/results_page_v2/append_decomposition.py`. No frozen predictor, setting, metric or weighting
   changed.
+
+- 2026-11-30 02:05 UTC. Exploratory robustness check, not a change to the frozen analysis: TRAIN has no strict
+  5 -> 6 or 6 -> 7 append pairs (k = 6 Williams-square orders never extend k = 5 COA orders, and no k = 7 order
+  extends them). A subset-append load curve (set-level risk over balanced orders, all slots and middle slots only) is
+  added to cover every step in both splits. Spec `pilots/results_page_v2/PRESPEC_subset_append.md` (sha256 b327d0c6e476...),
+  written before it was run, after the strict append decomposition results were seen; code
+  `pilots/results_page_v2/subset_append.py`. Observed data only; nothing frozen changed.

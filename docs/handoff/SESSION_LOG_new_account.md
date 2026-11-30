@@ -434,3 +434,17 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   average risk over all orders of the k-rule prefix with its average over all orders of the k+1 prefix. The orders
   are balanced on both sides, so position is averaged out and the former-last issue does not arise. It would be a new
   exploratory analysis (prespec first). Waiting for Nicky's choice.
+
+### 20:50: "Do what you think is best": subset append check, plus rebuild card B now
+- **Decision:** set up the subset-append robustness check (TRAIN at every step), and meanwhile rebuild card B with
+  the strict results already in hand. The check gets added when it comes back.
+- **Done:**
+  - Prespec `pilots/results_page_v2/PRESPEC_subset_append.md` (hashed) and script
+    `pilots/results_page_v2/subset_append.py`.
+  - Two versions: `all_slots` (set-level risk over all balanced orders; end effects diluted by 1/k, so a small
+    artificial early rise) and `middle_slots` (only orders with the rule in slots 2..k−1; no end effects; from 3 → 4;
+    primary for shape).
+  - Synthetic check (test only): `middle_slots` gives exactly flat 2.5 with slopes 0; `all_slots` shows the predicted
+    artificial early rise.
+  - `CHANGES.md` entry; pushed.
+- **Pending:** Nicky's Mac run.
