@@ -72,6 +72,67 @@ What we kept: ManyIFEval's 15 rule types, their wording (our serializer reproduc
 
 ---
 
+## Part 0.6. Building the dataset step by step (slide walkthrough)
+
+**Goal.** We want to measure four things separately: **position**, **number of rules (k)**, **companion rules** and **task**. In ordinary prompts they all change together. So we build the data so that, for each factor, there are pairs of prompts that differ in **only that factor**.
+
+**Step 1. Start from ManyIFEval's 15 rule types.** Some types exclude each other (e.g. "all lowercase" vs "all capitals"). The largest set that can coexist is 10 types, so prompts go up to k = 10.
+- *Ensures:* every prompt we build is a legal ManyIFEval combination.
+
+**Step 2. Put the 216 tasks into 72 pools of 3**, each task from a different task family.
+- *Ensures:* we can later show the same rules with 3 different tasks (the **task** comparison).
+
+**Step 3. Give each pool one set of 10 exact rules**, one per compatible type. Parameters are drawn from ManyIFEval's own code, e.g. "use at least 3 placeholders". We check that one example response passes all 10 rules for each of the pool's tasks.
+- *Ensures:*
+  - the 3 tasks in a pool share **identical rules**;
+  - **every prompt is satisfiable**, since one response passes every subset;
+  - different pools have different parameter values, so results are not tied to one wording.
+
+**Step 4. Choose which rule subsets to use: chains.** Shuffle the pool's 10 rules into a random order and call them A…J. Start a chain at each rule and walk around the circle:
+- chain 1 = A, AB, ABC, …, ABCDEFGHI;
+- chain 2 = B, BC, BCD, …;
+- … through chain 10 = J, JA, JAB, …;
+- plus the full set A…J at k = 10.
+
+*Ensures:*
+- **Balanced composition:** at every k, each rule appears in exactly k of the subsets, so the rule mix doesn't drift as k grows (unlike the original, where the 10th rule only appears at k = 10).
+- **"Add one rule" pairs** (the **k** comparison): each subset is the previous one plus one rule, e.g. AB → ABC.
+- **Varied companions** (the **companion** comparison): each rule appears alongside different neighbours, e.g. C with AB, with BD, with DE.
+
+**Step 5. Choose the orders of each subset: balanced orderings (COA).** A subset of size k is shown in k(k−1) orders: 6 orders at k = 3, 90 at k = 10. These are picked so that every rule sits in every slot equally often, and every pair of rules occupies every pair of slots once.
+
+*Ensures:*
+- **Position is separated from rule identity:** e.g. A at the top in [A,B,C] vs A last in [B,C,A], with the same rules and task (the **position** comparison).
+- **Companions can be swapped in place:** e.g. [A,B,C] vs [D,B,C]. Target C stays in slot 3 with B in slot 2, and only slot 1's neighbour changes.
+- **Strict "append" pairs exist:** [A,B] → [A,B,C], where the old rules keep their slots and one rule is added at the end.
+- **It's affordable:** k(k−1) orders instead of all k! (at k = 10 that is 90 instead of 3.6 million).
+
+At k = 6 and k = 10 a perfect design of this size cannot exist mathematically, so we use stacked Williams squares. Every rule is still in every slot equally often, and every pair is still neighbours equally often; only the any-two-slots pair balance is approximate.
+
+**Step 6. Attach every ordered list to all 3 tasks of the pool.**
+- *Ensures:* the same exact ordered rules appear under 3 tasks (**task** pairs).
+- Per pool: 2,500 ordered lists × 3 tasks = 7,500 prompts.
+
+**Step 7 (test only). Add every possible subset.** Chains only put nearby rules together at small k. Test pools therefore get all 1,023 subsets of the 10 rules, each in 2k balanced orders (every rule twice in every slot).
+- *Ensures:* every pair of rules co-occurs at every k, giving many more companion and add-one-rule comparisons.
+
+**Step 8. Generate and check.** Each model writes 5 responses per prompt, and every rule in every response is checked by ManyIFEval's official verifier.
+- *Ensures:* each rule in each prompt gets a **violation rate**, not a single yes/no.
+
+**Step 9. Split by pool.** 50 pools for training, 22 for test (375,000 and 775,500 prompts per model). No task appears in both splits.
+- *Ensures:* probes are scored on **tasks they never saw**.
+
+### How each factor is then isolated
+
+| Factor | Compare | Held fixed |
+|---|---|---|
+| A Position | same rule in different slots, e.g. [A,B,C] vs [B,C,A] | task, rule set |
+| B Number of rules | before vs after adding one rule at the end, e.g. [A,B] → [A,B,C] | task, existing rules and their slots |
+| C Companion | one neighbour swapped, e.g. [A,B,C] vs [D,B,C] | task, k, target and its slot, all other slots |
+| D Task | same ordered list under another task | every rule and every slot |
+
+---
+
 ## Part 1. The data
 
 ### 1.1 Ingredients

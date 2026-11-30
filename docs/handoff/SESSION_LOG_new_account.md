@@ -747,3 +747,9 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Done:** answered in chat, and added Part 0.5 to `pilots/results_page_v2/METHODS_EXPLAINED.md` (a problem → why it
   matters → what we did table, plus the per-type probe rationale).
 - **Sources:** `docs/audit_findings.md` (M1–M3), `research_plan.md`, `docs/decision_tracker.md`, the V2 amendment.
+
+### 15:55: Step-by-step dataset construction for the slides
+- **Request:** walk through building pools → rules → chains → orderings → tasks, step by step, with what each step
+  ensures, for a first-time audience.
+- **Done:** answered in chat; added Part 0.6 to `METHODS_EXPLAINED.md` (9 steps + a "how each factor is isolated"
+  table). Facts from `pilots/high_k/DATASET_DESIGN.md`.
