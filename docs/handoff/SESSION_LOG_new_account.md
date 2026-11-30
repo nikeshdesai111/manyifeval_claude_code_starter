@@ -402,3 +402,16 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - (3) Direction test beyond type × transition × slot and risk decile.
   - (4) The same, also beyond the appended rule's type (interference hypothesis: the damage depends on what is
     added; card C found strong pairs).
+
+### 20:30: Set up the append decomposition
+- **Done:**
+  - Prespec `pilots/results_page_v2/PRESPEC_append_decomposition.md` (hashed before any run).
+  - Script `pilots/results_page_v2/append_decomposition.py`.
+    - Part 1: curves for all / rest / former_last with CIs, plus rest-curve slopes (overall 2 → 3 … 8 → 9, early,
+      late, early − late).
+    - Part 2: probe % error cut on all / former_last / rest / rest_early / rest_late.
+    - Part 3: correlation gain on rest, demeaned within type × transition × slot (`type`), + risk decile
+      (`type_risk`), + appended type (`type_added_risk`).
+  - The noise-free synthetic check (test only) reproduces the artifact exactly.
+  - `CHANGES.md` entry; pushed.
+- **Pending:** Nicky's Mac run.

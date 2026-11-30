@@ -31,3 +31,12 @@
   decile). Spec `pilots/results_page_v2/PRESPEC_position_risk_control.md` (sha256 2160da850b17...), written before it was
   run on TRAIN or TEST, after test (b) results were seen; code `pilots/results_page_v2/position_risk_control.py`. No
   frozen predictor, setting, metric or weighting changed.
+
+- 2026-11-30 01:50 UTC. Exploratory addition, not a change to the frozen analysis: Nicky asked to re-examine the
+  append effect (card B). In a strict append the retained former-last rule also loses the last slot, and its share
+  falls as 1/k, which can make the all-retained curve rise then plateau. This was noticed in the saved TEST per-slot
+  table `eval2_append_by_slot.csv`. The new analysis covers the clean load curve (rest rules), its slopes, and probe
+  vs baseline by subset and beyond type / risk / appended type. Spec
+  `pilots/results_page_v2/PRESPEC_append_decomposition.md` (sha256 fbcbeb90775d...), written before it was run on TRAIN or
+  TEST; code `pilots/results_page_v2/append_decomposition.py`. No frozen predictor, setting, metric or weighting
+  changed.
