@@ -1,0 +1,60 @@
+seed_id: sc01
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I coordinate the rollout of a new scheduling tool for our customer support team, and my manager wants a clear explanation of how cutover day ran. The project room opened at {v0}, and every step below happened in this order, back to back.
+items:
+- anchor: 'The kickoff briefing with the support leads: from {start} to {end}.'
+  relative: 'The kickoff briefing with the support leads: starting {gap} minutes after the project room opened ends and lasting {dur} minutes.'
+- anchor: Then the final backup of the old system, from {start} to {end}.
+  relative: Then the final backup of the old system, beginning {gap} minutes after the kickoff briefing finishes and taking {dur} minutes.
+- anchor: Next, the freeze on new ticket assignments, from {start} to {end}.
+  relative: Next, the freeze on new ticket assignments, starting {gap} minutes after the backup and running for {dur} minutes.
+- anchor: After that, the export of open tickets, from {start} to {end}.
+  relative: 'The export of open tickets: starting {gap} minutes after the ticket freeze ends and lasting {dur} minutes.'
+- anchor: 'The data import into the new tool: from {start} to {end}.'
+  relative: Then the data import into the new tool, beginning {gap} minutes after the export finishes and taking {dur} minutes.
+- anchor: Then the spot check of imported tickets, from {start} to {end}.
+  relative: Next, the spot check of imported tickets, starting {gap} minutes after the import and running for {dur} minutes.
+- anchor: Next, the permissions setup for agents, from {start} to {end}.
+  relative: 'The permissions setup for agents: starting {gap} minutes after the spot check ends and lasting {dur} minutes.'
+- anchor: After that, the test login round with team leads, from {start} to {end}.
+  relative: Then the test login round with team leads, beginning {gap} minutes after the permissions setup finishes and taking {dur} minutes.
+- anchor: 'The fix for the broken shift templates: from {start} to {end}.'
+  relative: Next, the fix for the broken shift templates, starting {gap} minutes after the test logins and running for {dur} minutes.
+- anchor: Then the retest of the shift templates, from {start} to {end}.
+  relative: 'The retest of the shift templates: starting {gap} minutes after the template fix ends and lasting {dur} minutes.'
+- anchor: Next, the lunch break for the rollout crew, from {start} to {end}.
+  relative: Then the lunch break for the rollout crew, beginning {gap} minutes after the retest finishes and taking {dur} minutes.
+- anchor: After that, the training session for the morning shift, from {start} to {end}.
+  relative: Next, the training session for the morning shift, starting {gap} minutes after lunch and running for {dur} minutes.
+- anchor: 'The training session for the afternoon shift: from {start} to {end}.'
+  relative: 'The training session for the afternoon shift: starting {gap} minutes after the morning training ends and lasting {dur} minutes.'
+- anchor: Then the switch of the phone queue to the new tool, from {start} to {end}.
+  relative: Then the switch of the phone queue to the new tool, beginning {gap} minutes after the afternoon training finishes and taking {dur} minutes.
+- anchor: Next, the live monitoring window, from {start} to {end}.
+  relative: Next, the live monitoring window, starting {gap} minutes after the queue switch and running for {dur} minutes.
+- anchor: After that, the review of the first live tickets, from {start} to {end}.
+  relative: 'The review of the first live tickets: starting {gap} minutes after the monitoring window ends and lasting {dur} minutes.'
+- anchor: 'The patch for the notification settings: from {start} to {end}.'
+  relative: Then the patch for the notification settings, beginning {gap} minutes after the ticket review finishes and taking {dur} minutes.
+- anchor: Then the sign-off call with the vendor, from {start} to {end}.
+  relative: Next, the sign-off call with the vendor, starting {gap} minutes after the notification patch and running for {dur} minutes.
+- anchor: Next, the handover note to the evening shift, from {start} to {end}.
+  relative: 'The handover note to the evening shift: starting {gap} minutes after the vendor call ends and lasting {dur} minutes.'
+- anchor: After that, the wrap-up meeting with my manager, from {start} to {end}.
+  relative: Then the wrap-up meeting with my manager, beginning {gap} minutes after the handover note finishes and taking {dur} minutes.
+question: Can you list the start and finish time of every step, in order, and tell me exactly what time the wrap-up meeting with my manager finished?
+filler:
+- My manager wants a plain account that she can forward to her director.
+- The support leads have asked to see the same timeline.
+- Nothing in the list overlapped, because the same small crew handled every step.
+- I kept notes during the day, so the order below is reliable.
+- The vendor's engineer joined us remotely for most of the day.
+- Customers were told in advance that replies might be slower than usual.
+- The old system stayed available in read-only mode the whole time.
+- I would like the explanation to be factual rather than defensive.
+- Our director is mainly interested in when the team was fully back to normal.
+- The crew agreed to stay until everything was finished.
+- Every step was logged in the shared rollout channel as it happened.
+- I want to send this summary before the end of the week.

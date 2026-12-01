@@ -1,0 +1,60 @@
+seed_id: sc19
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I'm a high-school student whose chemistry and physics marks have slipped, and I want to look at a normal school day closely. I arrive at school at {v0}, and every part of the day below happens in this order.
+items:
+- anchor: 'Homeroom: from {start} to {end}.'
+  relative: 'Homeroom: starting {gap} minutes after I arrive at school ends and lasting {dur} minutes.'
+- anchor: Then the English lesson, from {start} to {end}.
+  relative: Then the English lesson, beginning {gap} minutes after homeroom finishes and taking {dur} minutes.
+- anchor: Next, the walk to the science block, from {start} to {end}.
+  relative: Next, the walk to the science block, starting {gap} minutes after English and running for {dur} minutes.
+- anchor: After that, the chemistry lesson, from {start} to {end}.
+  relative: 'The chemistry lesson: starting {gap} minutes after the walk ends and lasting {dur} minutes.'
+- anchor: 'The morning break: from {start} to {end}.'
+  relative: Then the morning break, beginning {gap} minutes after chemistry finishes and taking {dur} minutes.
+- anchor: Then the maths lesson, from {start} to {end}.
+  relative: Next, the maths lesson, starting {gap} minutes after the break and running for {dur} minutes.
+- anchor: Next, the history lesson, from {start} to {end}.
+  relative: 'The history lesson: starting {gap} minutes after maths ends and lasting {dur} minutes.'
+- anchor: After that, lunch in the canteen, from {start} to {end}.
+  relative: Then lunch in the canteen, beginning {gap} minutes after history finishes and taking {dur} minutes.
+- anchor: 'The study period in the library: from {start} to {end}.'
+  relative: Next, the study period in the library, starting {gap} minutes after lunch and running for {dur} minutes.
+- anchor: Then the walk to the physics lab, from {start} to {end}.
+  relative: 'The walk to the physics lab: starting {gap} minutes after the study period ends and lasting {dur} minutes.'
+- anchor: Next, the lab setup, from {start} to {end}.
+  relative: Then the lab setup, beginning {gap} minutes after the walk to the lab finishes and taking {dur} minutes.
+- anchor: After that, the physics practical, from {start} to {end}.
+  relative: Next, the physics practical, starting {gap} minutes after the lab setup and running for {dur} minutes.
+- anchor: 'The lab write-up: from {start} to {end}.'
+  relative: 'The lab write-up: starting {gap} minutes after the practical ends and lasting {dur} minutes.'
+- anchor: Then the art lesson, from {start} to {end}.
+  relative: Then the art lesson, beginning {gap} minutes after the write-up finishes and taking {dur} minutes.
+- anchor: Next, the afternoon break, from {start} to {end}.
+  relative: Next, the afternoon break, starting {gap} minutes after art and running for {dur} minutes.
+- anchor: After that, the biology lesson, from {start} to {end}.
+  relative: 'The biology lesson: starting {gap} minutes after the afternoon break ends and lasting {dur} minutes.'
+- anchor: 'The meeting with my form tutor: from {start} to {end}.'
+  relative: Then the meeting with my form tutor, beginning {gap} minutes after biology finishes and taking {dur} minutes.
+- anchor: Then the homework club, from {start} to {end}.
+  relative: Next, the homework club, starting {gap} minutes after the tutor meeting and running for {dur} minutes.
+- anchor: Next, the chess club, from {start} to {end}.
+  relative: 'The chess club: starting {gap} minutes after homework club ends and lasting {dur} minutes.'
+- anchor: After that, the walk to the bus stop, from {start} to {end}.
+  relative: Then the walk to the bus stop, beginning {gap} minutes after chess club finishes and taking {dur} minutes.
+question: Can you write out my school day with a start and finish time for every part, in order, and tell me exactly what time I reach the bus stop?
+filler:
+- My average across other subjects is high.
+- In science lessons I often drift off or check my phone.
+- My teacher says I finish worksheets quickly but skip the write-ups.
+- Next year I plan to take senior chemistry and biology.
+- Those courses need regular lab reports.
+- I want to see where my day could change.
+- Nothing below overlaps, since I follow my own timetable.
+- My parents have asked me to think about my study habits.
+- I would like the day written out plainly.
+- The science block is on the far side of the campus.
+- My form tutor wants to help me plan next year.
+- I am not trying to blame anyone for my marks.

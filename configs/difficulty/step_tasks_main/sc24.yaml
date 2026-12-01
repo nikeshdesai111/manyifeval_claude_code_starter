@@ -1,0 +1,86 @@
+seed_id: sc24
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 1200
+step_range:
+- 10
+- 250
+- 5
+floor: 50
+intro: The bedroom window in my rented flat keeps cracking, and the landlord says the repairs are coming out of the maintenance fund I contribute to. I want to trace exactly how the fund moved. The fund held {v0} in March, and every change below happened in this order.
+items:
+- sign: '-'
+  anchor: After the first glass replacement, the fund held {v}.
+  relative: Then the first glass replacement, taking away {c}.
+- sign: +
+  anchor: After my monthly contribution, the fund stood at {v}.
+  relative: Next, my monthly contribution, bringing in {c}.
+- sign: '-'
+  anchor: After the contractor's call-out fee, the fund came to {v}.
+  relative: The contractor's call-out fee, using up {c}.
+- sign: '-'
+  anchor: After the new blind fitted in March, the fund held {v}.
+  relative: Then the new blind fitted in March, taking away {c}.
+- sign: +
+  anchor: After the neighbour's contribution, the fund stood at {v}.
+  relative: Next, the neighbour's contribution, bringing in {c}.
+- sign: '-'
+  anchor: After the second glass replacement, the fund came to {v}.
+  relative: The second glass replacement, using up {c}.
+- sign: '-'
+  anchor: After the window seal repair, the fund held {v}.
+  relative: Then the window seal repair, taking away {c}.
+- sign: +
+  anchor: After my next monthly contribution, the fund stood at {v}.
+  relative: Next, my next monthly contribution, bringing in {c}.
+- sign: '-'
+  anchor: After the safety film on the glass, the fund came to {v}.
+  relative: The safety film on the glass, using up {c}.
+- sign: '-'
+  anchor: After the third glass replacement, the fund held {v}.
+  relative: Then the third glass replacement, taking away {c}.
+- sign: +
+  anchor: After the refund from the glazier under warranty, the fund stood at {v}.
+  relative: Next, the refund from the glazier under warranty, bringing in {c}.
+- sign: '-'
+  anchor: After the blind adjustment, the fund came to {v}.
+  relative: The blind adjustment, using up {c}.
+- sign: '-'
+  anchor: After the inspection by a second contractor, the fund held {v}.
+  relative: Then the inspection by a second contractor, taking away {c}.
+- sign: +
+  anchor: After the neighbour's next contribution, the fund stood at {v}.
+  relative: Next, the neighbour's next contribution, bringing in {c}.
+- sign: '-'
+  anchor: After the rubber stop fitted to the blind bar, the fund came to {v}.
+  relative: The rubber stop fitted to the blind bar, using up {c}.
+- sign: '-'
+  anchor: After the cleaning after the repairs, the fund held {v}.
+  relative: Then the cleaning after the repairs, taking away {c}.
+- sign: +
+  anchor: After my contribution for the summer, the fund stood at {v}.
+  relative: Next, my contribution for the summer, bringing in {c}.
+- sign: '-'
+  anchor: After the replacement of the sill trim, the fund came to {v}.
+  relative: The replacement of the sill trim, using up {c}.
+- sign: '-'
+  anchor: After the admin charge from the letting agent, the fund held {v}.
+  relative: Then the admin charge from the letting agent, taking away {c}.
+- sign: +
+  anchor: After the agent's goodwill credit, the fund stood at {v}.
+  relative: Next, the agent's goodwill credit, bringing in {c}.
+question: Can you list the fund balance after every change, in order, and tell me exactly how much the fund holds now?
+filler:
+- Every crack starts in the same lower corner of the pane.
+- The cracks only appear after I lower the blind fully at night.
+- The flat next door has the same blind and no cracks.
+- The contractor says the glass was simply weak.
+- I want to understand the costs before I argue about the cause.
+- Every change below comes from the agent's statement.
+- My neighbour shares the fund with me.
+- I would like a clear figure to bring to the landlord.
+- Nothing below has been disputed yet.
+- The blind's metal bar rests on the glass when it is fully down.
+- I keep photos of every crack on my phone.
+- I would rather fix the cause than keep paying for glass.

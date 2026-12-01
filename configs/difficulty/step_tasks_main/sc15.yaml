@@ -1,0 +1,60 @@
+seed_id: sc15
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I'm on holiday on an island and I've set aside Wednesday to sort out my bookings before the free-change deadlines pass. I sit down at the guesthouse desk at {v0}, and every task below happens in this order.
+items:
+- anchor: 'The check of my booking emails: from {start} to {end}.'
+  relative: 'The check of my booking emails: starting {gap} minutes after I sit down at the desk ends and lasting {dur} minutes.'
+- anchor: Then the call to the airline about my inter-island flight, from {start} to {end}.
+  relative: Then the call to the airline about my inter-island flight, beginning {gap} minutes after the email check finishes and taking {dur} minutes.
+- anchor: Next, the online change of the flight, from {start} to {end}.
+  relative: Next, the online change of the flight, starting {gap} minutes after the airline call and running for {dur} minutes.
+- anchor: After that, the confirmation email check, from {start} to {end}.
+  relative: 'The confirmation email check: starting {gap} minutes after the flight change ends and lasting {dur} minutes.'
+- anchor: 'The call to the destination hotel: from {start} to {end}.'
+  relative: Then the call to the destination hotel, beginning {gap} minutes after the confirmation check finishes and taking {dur} minutes.
+- anchor: Then the review of the hotel's cancellation terms, from {start} to {end}.
+  relative: Next, the review of the hotel's cancellation terms, starting {gap} minutes after the hotel call and running for {dur} minutes.
+- anchor: Next, the coffee break on the terrace, from {start} to {end}.
+  relative: 'The coffee break on the terrace: starting {gap} minutes after that review ends and lasting {dur} minutes.'
+- anchor: After that, the comparison of rental car offers, from {start} to {end}.
+  relative: Then the comparison of rental car offers, beginning {gap} minutes after the coffee break finishes and taking {dur} minutes.
+- anchor: 'The call to the rental car company: from {start} to {end}.'
+  relative: Next, the call to the rental car company, starting {gap} minutes after the comparison and running for {dur} minutes.
+- anchor: Then the walk to the cash machine, from {start} to {end}.
+  relative: 'The walk to the cash machine: starting {gap} minutes after the rental call ends and lasting {dur} minutes.'
+- anchor: Next, the lunch at the beach bar, from {start} to {end}.
+  relative: Then the lunch at the beach bar, beginning {gap} minutes after the walk finishes and taking {dur} minutes.
+- anchor: After that, the message to the dinner restaurant, from {start} to {end}.
+  relative: Next, the message to the dinner restaurant, starting {gap} minutes after lunch and running for {dur} minutes.
+- anchor: 'The booking of the airport taxi: from {start} to {end}.'
+  relative: 'The booking of the airport taxi: starting {gap} minutes after the restaurant message ends and lasting {dur} minutes.'
+- anchor: Then the printout of every confirmation, from {start} to {end}.
+  relative: Then the printout of every confirmation, beginning {gap} minutes after the taxi booking finishes and taking {dur} minutes.
+- anchor: Next, the swim in the bay, from {start} to {end}.
+  relative: Next, the swim in the bay, starting {gap} minutes after the printout and running for {dur} minutes.
+- anchor: After that, the shower and change, from {start} to {end}.
+  relative: 'The shower and change: starting {gap} minutes after the swim ends and lasting {dur} minutes.'
+- anchor: 'The call home to my sister: from {start} to {end}.'
+  relative: Then the call home to my sister, beginning {gap} minutes after the shower finishes and taking {dur} minutes.
+- anchor: Then the packing of my day bag for Thursday, from {start} to {end}.
+  relative: Next, the packing of my day bag for Thursday, starting {gap} minutes after the call home and running for {dur} minutes.
+- anchor: Next, the final check of all bookings, from {start} to {end}.
+  relative: 'The final check of all bookings: starting {gap} minutes after the packing ends and lasting {dur} minutes.'
+- anchor: After that, the walk to dinner in the village, from {start} to {end}.
+  relative: Then the walk to dinner in the village, beginning {gap} minutes after the final check finishes and taking {dur} minutes.
+question: Can you lay out my Wednesday with a start and finish time for every task, in order, and tell me exactly what time I finish the walk to dinner?
+filler:
+- I can still change most bookings for free if I act today.
+- I would like to finish the paperwork before the afternoon heat.
+- The guesthouse has a quiet desk by the window.
+- Nothing below overlaps, since I handle every task myself.
+- The airline's phone line can be slow in the morning.
+- I want the plan written down so I do not forget anything.
+- My sister is helping me decide whether to keep the hotel.
+- The restaurant is happy to move my reservation if needed.
+- I am trying to keep this holiday stress free.
+- Every confirmation will go into the same folder on my phone.
+- The village is a short walk from the guesthouse.
+- I would like to enjoy the evening without thinking about bookings.

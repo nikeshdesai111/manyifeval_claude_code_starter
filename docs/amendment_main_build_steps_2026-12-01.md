@@ -28,6 +28,20 @@
    - the same models and decoding, 5 samples per prompt;
    - TRAIN chunks first, and TEST sealed.
 
+## Verification before staging (2026-12-01, cloud workspace)
+- `configs/difficulty/step_tasks_main/*.yaml` (32 seeds) are written by `scripts/difficulty/make_step_specs_main.py`. All 32 pass `steptasks` at levels 2 / 12 / 20:
+  - no failures and no task dropped;
+  - one final answer per seed across levels;
+  - exactly L relative items at level L (test `test_main_specs_build_at_rebuild_levels`).
+- Tasks are 248–447 words, and the length spread across a seed's levels is ≤ 8.2%. They are longer than the frozen tasks (about 240 words), as in the step-strength pilot.
+- Real tasks + the frozen `pools.jsonl` (sha256 bd9e5ac8… = the committed design_summary), run through `design_stage(--steps, --reuse-pools)`:
+  - the split reproduces exactly;
+  - the pools and chain orders are identical to the frozen build;
+  - 240,000 prompts (150,000 TRAIN / 90,000 TEST), 2,500 per task, 80,000 per step level, pair coverage 66 / 66;
+  - `expand`: 333,000 TEST prompts, 9,250 per task.
+
+  Parquet I/O was stubbed in that workspace, so tokenization and `check` run only on the Mac (`build_steps_main.sh`).
+
 ## Sizes
 
 | Input set | Prompts | Records per model (×5) | Chunks | Records per chunk |

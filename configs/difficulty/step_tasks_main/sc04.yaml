@@ -1,0 +1,86 @@
+seed_id: sc04
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: '{v:,} tickets'
+start_value: 180
+step_range:
+- 5
+- 60
+- 1
+floor: 10
+intro: I manage a customer support team, and our queue of open tickets keeps growing while I spend my days in unplanned conversations. I want to trace exactly how the queue moved yesterday. The queue held {v0} at the start of the day, and every change below happened in this order.
+items:
+- sign: +
+  anchor: After the overnight emails landing in the queue, the queue held {v}.
+  relative: Then the overnight emails landing in the queue, adding {c}.
+- sign: '-'
+  anchor: After the early shift's first round of replies, the queue stood at {v}.
+  relative: Next, the early shift's first round of replies, removing {c}.
+- sign: +
+  anchor: After the morning chat requests, the count of open tickets was {v}.
+  relative: The morning chat requests, adding {c}.
+- sign: '-'
+  anchor: After the batch of password resets closed by our new hire, the queue held {v}.
+  relative: Then the batch of password resets closed by our new hire, taking away {c}.
+- sign: +
+  anchor: After the tickets reopened by unhappy customers, the queue stood at {v}.
+  relative: Next, the tickets reopened by unhappy customers, bringing in {c}.
+- sign: '-'
+  anchor: After the replies sent before the team meeting, the count of open tickets was {v}.
+  relative: The replies sent before the team meeting, using up {c}.
+- sign: +
+  anchor: After the wave of complaints after the billing outage, the queue held {v}.
+  relative: Then the wave of complaints after the billing outage, adding {c}.
+- sign: '-'
+  anchor: After the outage tickets merged into a master ticket, the queue stood at {v}.
+  relative: Next, the outage tickets merged into a master ticket, removing {c}.
+- sign: +
+  anchor: After the requests that arrived during my long desk conversation, the count of open tickets was {v}.
+  relative: The requests that arrived during my long desk conversation, adding {c}.
+- sign: '-'
+  anchor: After the late-morning replies from the senior agents, the queue held {v}.
+  relative: Then the late-morning replies from the senior agents, taking away {c}.
+- sign: +
+  anchor: After the lunchtime contact-form messages, the queue stood at {v}.
+  relative: Next, the lunchtime contact-form messages, bringing in {c}.
+- sign: '-'
+  anchor: After the duplicate tickets removed by the team lead, the count of open tickets was {v}.
+  relative: The duplicate tickets removed by the team lead, using up {c}.
+- sign: +
+  anchor: After the early afternoon phone callbacks logged as tickets, the queue held {v}.
+  relative: Then the early afternoon phone callbacks logged as tickets, adding {c}.
+- sign: '-'
+  anchor: After the replies sent while I covered the phones, the queue stood at {v}.
+  relative: Next, the replies sent while I covered the phones, removing {c}.
+- sign: +
+  anchor: After the escalations passed down from the sales team, the count of open tickets was {v}.
+  relative: The escalations passed down from the sales team, adding {c}.
+- sign: '-'
+  anchor: After the escalations resolved by the product specialist, the queue held {v}.
+  relative: Then the escalations resolved by the product specialist, taking away {c}.
+- sign: +
+  anchor: After the tickets created by the evening newsletter, the queue stood at {v}.
+  relative: Next, the tickets created by the evening newsletter, bringing in {c}.
+- sign: '-'
+  anchor: After the afternoon shift's final burst of replies, the count of open tickets was {v}.
+  relative: The afternoon shift's final burst of replies, using up {c}.
+- sign: +
+  anchor: After the messages that came in after hours, the queue held {v}.
+  relative: Then the messages that came in after hours, adding {c}.
+- sign: '-'
+  anchor: After the spam tickets deleted at the end of the day, the queue stood at {v}.
+  relative: Next, the spam tickets deleted at the end of the day, removing {c}.
+question: Can you list the size of the queue after every change, in order, and tell me exactly how many tickets were open at the end of the day?
+filler:
+- I usually spend a long time listening to colleagues who drop by my desk.
+- Our team is fairly large for a support desk.
+- My director has noticed that the backlog is getting worse.
+- I want to see the numbers before I change how I run my days.
+- Most conversations with staff happen without any booking.
+- The company has a small HR team and a confidential helpline.
+- I rarely hear anyone on the team mention those services.
+- The queue figure is what my director checks every evening.
+- I would like the explanation to be clear and simple.
+- Every change below comes from the ticketing tool's own log.
+- Agents are allowed to merge duplicates whenever they spot them.
+- Our customers expect a reply within a working day.

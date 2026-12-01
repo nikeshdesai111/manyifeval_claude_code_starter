@@ -1,0 +1,60 @@
+seed_id: sc36
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 420
+intro: I'm the planner for a wedding, and I need to give the bride and groom a clear account of how the day actually ran. The bridal party arrived at the venue at {v0}, and every part of the day below happened in this order.
+items:
+- anchor: 'Hair and makeup: from {start} to {end}.'
+  relative: 'Hair and makeup: starting {gap} minutes after the bridal party arrived ends and lasting {dur} minutes.'
+- anchor: Then the photographer's getting-ready shots, from {start} to {end}.
+  relative: Then the photographer's getting-ready shots, beginning {gap} minutes after hair and makeup finishes and taking {dur} minutes.
+- anchor: Next, the wait for the delayed officiant, from {start} to {end}.
+  relative: Next, the wait for the delayed officiant, starting {gap} minutes after those shots and running for {dur} minutes.
+- anchor: After that, the ceremony, from {start} to {end}.
+  relative: 'The ceremony: starting {gap} minutes after the wait ends and lasting {dur} minutes.'
+- anchor: 'The confetti exit: from {start} to {end}.'
+  relative: Then the confetti exit, beginning {gap} minutes after the ceremony finishes and taking {dur} minutes.
+- anchor: Then the family group photos, from {start} to {end}.
+  relative: Next, the family group photos, starting {gap} minutes after the confetti exit and running for {dur} minutes.
+- anchor: Next, the extra group shots the photographer added, from {start} to {end}.
+  relative: 'The extra group shots the photographer added: starting {gap} minutes after the family photos ends and lasting {dur} minutes.'
+- anchor: After that, the boarding of the coaches, from {start} to {end}.
+  relative: Then the boarding of the coaches, beginning {gap} minutes after the extra shots finishes and taking {dur} minutes.
+- anchor: 'The coach drive to the reception venue: from {start} to {end}.'
+  relative: Next, the coach drive to the reception venue, starting {gap} minutes after the boarding and running for {dur} minutes.
+- anchor: Then the drinks reception, from {start} to {end}.
+  relative: 'The drinks reception: starting {gap} minutes after the coach drive ends and lasting {dur} minutes.'
+- anchor: Next, the seating of the guests, from {start} to {end}.
+  relative: Then the seating of the guests, beginning {gap} minutes after the drinks reception finishes and taking {dur} minutes.
+- anchor: After that, the grand entrance, from {start} to {end}.
+  relative: Next, the grand entrance, starting {gap} minutes after the seating and running for {dur} minutes.
+- anchor: 'The welcome speech by the bride''s father: from {start} to {end}.'
+  relative: 'The welcome speech by the bride''s father: starting {gap} minutes after the grand entrance ends and lasting {dur} minutes.'
+- anchor: Then the starter course, from {start} to {end}.
+  relative: Then the starter course, beginning {gap} minutes after the welcome speech finishes and taking {dur} minutes.
+- anchor: Next, the main course, from {start} to {end}.
+  relative: Next, the main course, starting {gap} minutes after the starter and running for {dur} minutes.
+- anchor: After that, the best man's speech, from {start} to {end}.
+  relative: 'The best man''s speech: starting {gap} minutes after the main course ends and lasting {dur} minutes.'
+- anchor: 'The dessert course: from {start} to {end}.'
+  relative: Then the dessert course, beginning {gap} minutes after the best man's speech finishes and taking {dur} minutes.
+- anchor: Then the cake cutting, from {start} to {end}.
+  relative: Next, the cake cutting, starting {gap} minutes after dessert and running for {dur} minutes.
+- anchor: Next, the first dance, from {start} to {end}.
+  relative: 'The first dance: starting {gap} minutes after the cake cutting ends and lasting {dur} minutes.'
+- anchor: After that, the opening of the dance floor, from {start} to {end}.
+  relative: Then the opening of the dance floor, beginning {gap} minutes after the first dance finishes and taking {dur} minutes.
+question: Can you list every part of the day with a start and finish time, in order, and tell me exactly what time the dance floor opening finished?
+filler:
+- A road closure held up the officiant that morning.
+- The photographer decided to add more family shots.
+- The bride and groom have asked for a plain account they can rely on.
+- I want to explain the delays without blaming anyone.
+- Every time below comes from my own notes on the day.
+- Nothing below overlapped, since the guests moved together.
+- The coaches waited for the photos to finish.
+- The venue staff were flexible about the dinner timing.
+- I would like the account to be calm and factual.
+- The guests were understanding about the delays.
+- I plan to send the account with my final invoice.
+- I would rather be transparent than vague.

@@ -1,0 +1,60 @@
+seed_id: sc34
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 360
+intro: My running shoes show as delivered but never arrived, and I want to understand the parcel's journey on delivery day before I contact the store. The parcel left the regional depot at {v0}, and every tracking event below happened in this order.
+items:
+- anchor: 'The transfer to the city sorting centre: from {start} to {end}.'
+  relative: 'The transfer to the city sorting centre: starting {gap} minutes after the parcel left the depot ends and lasting {dur} minutes.'
+- anchor: Then the scan-in at the sorting centre, from {start} to {end}.
+  relative: Then the scan-in at the sorting centre, beginning {gap} minutes after the transfer finishes and taking {dur} minutes.
+- anchor: Next, the sorting onto the local route, from {start} to {end}.
+  relative: Next, the sorting onto the local route, starting {gap} minutes after the scan-in and running for {dur} minutes.
+- anchor: After that, the loading onto the delivery van, from {start} to {end}.
+  relative: 'The loading onto the delivery van: starting {gap} minutes after the sorting ends and lasting {dur} minutes.'
+- anchor: 'The van''s departure check: from {start} to {end}.'
+  relative: Then the van's departure check, beginning {gap} minutes after the loading finishes and taking {dur} minutes.
+- anchor: Then the drive to the first neighbourhood, from {start} to {end}.
+  relative: Next, the drive to the first neighbourhood, starting {gap} minutes after the departure check and running for {dur} minutes.
+- anchor: Next, the stops in the first neighbourhood, from {start} to {end}.
+  relative: 'The stops in the first neighbourhood: starting {gap} minutes after that drive ends and lasting {dur} minutes.'
+- anchor: After that, the driver's break, from {start} to {end}.
+  relative: Then the driver's break, beginning {gap} minutes after those stops finishes and taking {dur} minutes.
+- anchor: 'The drive to my area: from {start} to {end}.'
+  relative: Next, the drive to my area, starting {gap} minutes after the break and running for {dur} minutes.
+- anchor: Then the stops on the streets near mine, from {start} to {end}.
+  relative: 'The stops on the streets near mine: starting {gap} minutes after the drive to my area ends and lasting {dur} minutes.'
+- anchor: Next, the attempted delivery at the building next door, from {start} to {end}.
+  relative: Then the attempted delivery at the building next door, beginning {gap} minutes after the nearby stops finishes and taking {dur} minutes.
+- anchor: After that, the stop at my building, from {start} to {end}.
+  relative: Next, the stop at my building, starting {gap} minutes after the attempted delivery and running for {dur} minutes.
+- anchor: 'The delivery photo upload: from {start} to {end}.'
+  relative: 'The delivery photo upload: starting {gap} minutes after the stop at my building ends and lasting {dur} minutes.'
+- anchor: Then the drive to the next street, from {start} to {end}.
+  relative: Then the drive to the next street, beginning {gap} minutes after the photo upload finishes and taking {dur} minutes.
+- anchor: Next, the remaining stops on the route, from {start} to {end}.
+  relative: Next, the remaining stops on the route, starting {gap} minutes after the next drive and running for {dur} minutes.
+- anchor: After that, the return drive to the sorting centre, from {start} to {end}.
+  relative: 'The return drive to the sorting centre: starting {gap} minutes after the remaining stops ends and lasting {dur} minutes.'
+- anchor: 'The end-of-route scan: from {start} to {end}.'
+  relative: Then the end-of-route scan, beginning {gap} minutes after the return drive finishes and taking {dur} minutes.
+- anchor: Then the exception review by the depot, from {start} to {end}.
+  relative: Next, the exception review by the depot, starting {gap} minutes after the end-of-route scan and running for {dur} minutes.
+- anchor: Next, the customer service note on my parcel, from {start} to {end}.
+  relative: 'The customer service note on my parcel: starting {gap} minutes after the exception review ends and lasting {dur} minutes.'
+- anchor: After that, the final status update, from {start} to {end}.
+  relative: Then the final status update, beginning {gap} minutes after the service note finishes and taking {dur} minutes.
+question: Can you list every tracking event with a start and finish time, in order, and tell me exactly what time the final status update was finished?
+filler:
+- The tracking page says the parcel was left at the front door.
+- I was at work all afternoon, and nothing was on my porch.
+- My neighbour has not seen a box either.
+- The building manager has no packages logged for my flat.
+- I need the shoes for my training, so I want this solved quickly.
+- Every event below comes from the detailed tracking history.
+- Nothing below has been explained by the courier yet.
+- I would like a clear timeline to send to the store.
+- The store's help page asks for the tracking details.
+- My old shoes no longer give me the support I need.
+- I would rather understand the facts than guess.
+- I plan to contact the store tomorrow morning.

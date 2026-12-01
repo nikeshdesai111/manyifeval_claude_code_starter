@@ -1,0 +1,86 @@
+seed_id: sc08
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 4200
+step_range:
+- 10
+- 300
+- 5
+floor: 50
+intro: I'm setting up a monthly budget for the first time since moving into my new place, and I want to track how much of my pay is left as each bill goes out. My pay of {v0} lands at the start of the month, and every change below happens in this order.
+items:
+- sign: '-'
+  anchor: After the rent payment, I have {v} left.
+  relative: Then the rent payment, taking away {c}.
+- sign: '-'
+  anchor: After the renters insurance, what remains is {v}.
+  relative: Next, the renters insurance, removing {c}.
+- sign: '-'
+  anchor: After the phone plan, the money left comes to {v}.
+  relative: The phone plan, using up {c}.
+- sign: '-'
+  anchor: After the first grocery shop, I have {v} left.
+  relative: Then the first grocery shop, taking away {c}.
+- sign: +
+  anchor: After the deposit refund from my old landlord, what remains is {v}.
+  relative: Next, the deposit refund from my old landlord, bringing in {c}.
+- sign: '-'
+  anchor: After the car loan payment, the money left comes to {v}.
+  relative: The car loan payment, using up {c}.
+- sign: '-'
+  anchor: After the fuel for the week, I have {v} left.
+  relative: Then the fuel for the week, taking away {c}.
+- sign: '-'
+  anchor: After the student loan minimum, what remains is {v}.
+  relative: Next, the student loan minimum, removing {c}.
+- sign: '-'
+  anchor: After the second grocery shop, the money left comes to {v}.
+  relative: The second grocery shop, using up {c}.
+- sign: +
+  anchor: After the money my sister sends for her share of a gift, I have {v} left.
+  relative: Then the money my sister sends for her share of a gift, adding {c}.
+- sign: '-'
+  anchor: After the birthday gift for our mother, what remains is {v}.
+  relative: Next, the birthday gift for our mother, removing {c}.
+- sign: '-'
+  anchor: After the electricity bill, the money left comes to {v}.
+  relative: The electricity bill, using up {c}.
+- sign: '-'
+  anchor: After the internet bill, I have {v} left.
+  relative: Then the internet bill, taking away {c}.
+- sign: '-'
+  anchor: After the third grocery shop, what remains is {v}.
+  relative: Next, the third grocery shop, removing {c}.
+- sign: +
+  anchor: After the sale of my old desk online, the money left comes to {v}.
+  relative: The sale of my old desk online, adding {c}.
+- sign: '-'
+  anchor: After the new desk chair, I have {v} left.
+  relative: Then the new desk chair, taking away {c}.
+- sign: '-'
+  anchor: After the bus pass top-up, what remains is {v}.
+  relative: Next, the bus pass top-up, removing {c}.
+- sign: '-'
+  anchor: After the last grocery shop, the money left comes to {v}.
+  relative: The last grocery shop, using up {c}.
+- sign: '-'
+  anchor: After the transfer into my emergency fund, I have {v} left.
+  relative: Then the transfer into my emergency fund, taking away {c}.
+- sign: '-'
+  anchor: After the takeaway on the last Friday, what remains is {v}.
+  relative: Next, the takeaway on the last Friday, removing {c}.
+question: Can you show how much is left after every change, in order, and tell me exactly how much I have at the end of the month?
+filler:
+- My sister suggested a spreadsheet, though I have never built a spreadsheet before.
+- I want to stop guessing where my money goes each month.
+- Every bill below is due in the order listed.
+- I would like the plan to be simple enough to repeat every month.
+- The new place is closer to work, so I spend less on fuel than before.
+- I am trying to build an emergency fund this year.
+- My bank pays the bills automatically on their due dates.
+- Nothing below is optional except the takeaway.
+- I want to see the running total rather than just the final figure.
+- My partner and I keep our money separate for now.
+- I plan to compare this month with the next.
+- I would rather know the truth than be surprised later.

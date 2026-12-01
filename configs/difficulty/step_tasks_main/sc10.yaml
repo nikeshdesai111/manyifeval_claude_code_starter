@@ -1,0 +1,86 @@
+seed_id: sc10
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 950
+step_range:
+- 5
+- 150
+- 1
+floor: 20
+intro: I'm organising my bills this month so that nothing important is missed, and I want to follow my checking balance as each payment goes out. The account holds {v0} today, and every change below happens in this order.
+items:
+- sign: '-'
+  anchor: After the car insurance payment, the balance is {v}.
+  relative: Then the car insurance payment, taking away {c}.
+- sign: +
+  anchor: After my paycheck, the account stands at {v}.
+  relative: Next, my paycheck, bringing in {c}.
+- sign: '-'
+  anchor: After the electric bill, my balance comes to {v}.
+  relative: The electric bill, using up {c}.
+- sign: '-'
+  anchor: After the cell phone plan, the balance is {v}.
+  relative: Then the cell phone plan, taking away {c}.
+- sign: '-'
+  anchor: After the grocery shop, the account stands at {v}.
+  relative: Next, the grocery shop, removing {c}.
+- sign: +
+  anchor: After the refund for a returned jacket, my balance comes to {v}.
+  relative: The refund for a returned jacket, adding {c}.
+- sign: '-'
+  anchor: After the internet bill, the balance is {v}.
+  relative: Then the internet bill, taking away {c}.
+- sign: '-'
+  anchor: After the fuel for the week, the account stands at {v}.
+  relative: Next, the fuel for the week, removing {c}.
+- sign: '-'
+  anchor: After the minimum card payment, my balance comes to {v}.
+  relative: The minimum card payment, using up {c}.
+- sign: +
+  anchor: After the payment from my weekend tutoring, the balance is {v}.
+  relative: Then the payment from my weekend tutoring, adding {c}.
+- sign: '-'
+  anchor: After the water bill, the account stands at {v}.
+  relative: Next, the water bill, removing {c}.
+- sign: '-'
+  anchor: After the second grocery shop, my balance comes to {v}.
+  relative: The second grocery shop, using up {c}.
+- sign: '-'
+  anchor: After the streaming subscription, the balance is {v}.
+  relative: Then the streaming subscription, taking away {c}.
+- sign: +
+  anchor: After my roommate's share of the electric bill, the account stands at {v}.
+  relative: Next, my roommate's share of the electric bill, bringing in {c}.
+- sign: '-'
+  anchor: After the bus pass, my balance comes to {v}.
+  relative: The bus pass, using up {c}.
+- sign: '-'
+  anchor: After the pharmacy visit, the balance is {v}.
+  relative: Then the pharmacy visit, taking away {c}.
+- sign: '-'
+  anchor: After the third grocery shop, the account stands at {v}.
+  relative: Next, the third grocery shop, removing {c}.
+- sign: +
+  anchor: After the cash I deposit from selling old textbooks, my balance comes to {v}.
+  relative: The cash I deposit from selling old textbooks, adding {c}.
+- sign: '-'
+  anchor: After the gym fee, the balance is {v}.
+  relative: Then the gym fee, taking away {c}.
+- sign: '-'
+  anchor: After the transfer into savings, the account stands at {v}.
+  relative: Next, the transfer into savings, removing {c}.
+question: Can you list the balance after every payment and deposit, in order, and tell me exactly how much is in the account at the end?
+filler:
+- Last year a missed payment cost me more than I expected.
+- I want a clear plan rather than guessing.
+- Car insurance comes first, because a lapse would be expensive to fix.
+- The other bills follow in the order of their due dates.
+- Every change below is already scheduled in my banking app.
+- My roommate always pays me back on time.
+- I would like to see the running balance, not just the end figure.
+- The utility only sends a notice after the due date.
+- I am trying to keep a small cushion in the account.
+- Nothing below can be moved to next month.
+- I check the account every evening this week.
+- I want to start saving properly once the bills are under control.

@@ -1,0 +1,60 @@
+seed_id: sc20
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 450
+intro: I have a maths quiz, a lab report, a history essay and group slides due soon, so I've set aside Saturday as a study day. I sit down at my desk at {v0}, and every block below happens in this order.
+items:
+- anchor: 'The review of maths quiz topics: from {start} to {end}.'
+  relative: 'The review of maths quiz topics: starting {gap} minutes after I sit down at my desk ends and lasting {dur} minutes.'
+- anchor: Then the practice questions for the quiz, from {start} to {end}.
+  relative: Then the practice questions for the quiz, beginning {gap} minutes after the maths review finishes and taking {dur} minutes.
+- anchor: Next, the stretch break, from {start} to {end}.
+  relative: Next, the stretch break, starting {gap} minutes after the practice questions and running for {dur} minutes.
+- anchor: After that, the lab report results section, from {start} to {end}.
+  relative: 'The lab report results section: starting {gap} minutes after the stretch break ends and lasting {dur} minutes.'
+- anchor: 'The lab report discussion section: from {start} to {end}.'
+  relative: Then the lab report discussion section, beginning {gap} minutes after the results section finishes and taking {dur} minutes.
+- anchor: Then the snack break, from {start} to {end}.
+  relative: Next, the snack break, starting {gap} minutes after the discussion section and running for {dur} minutes.
+- anchor: Next, the lab report conclusion, from {start} to {end}.
+  relative: 'The lab report conclusion: starting {gap} minutes after the snack break ends and lasting {dur} minutes.'
+- anchor: After that, the essay outline, from {start} to {end}.
+  relative: Then the essay outline, beginning {gap} minutes after the conclusion finishes and taking {dur} minutes.
+- anchor: 'The lunch break: from {start} to {end}.'
+  relative: Next, the lunch break, starting {gap} minutes after the outline and running for {dur} minutes.
+- anchor: Then the essay introduction, from {start} to {end}.
+  relative: 'The essay introduction: starting {gap} minutes after lunch ends and lasting {dur} minutes.'
+- anchor: Next, the first essay body paragraph, from {start} to {end}.
+  relative: Then the first essay body paragraph, beginning {gap} minutes after the introduction finishes and taking {dur} minutes.
+- anchor: After that, the walk around the block, from {start} to {end}.
+  relative: Next, the walk around the block, starting {gap} minutes after that paragraph and running for {dur} minutes.
+- anchor: 'The second essay body paragraph: from {start} to {end}.'
+  relative: 'The second essay body paragraph: starting {gap} minutes after the walk ends and lasting {dur} minutes.'
+- anchor: Then the essay conclusion, from {start} to {end}.
+  relative: Then the essay conclusion, beginning {gap} minutes after the second paragraph finishes and taking {dur} minutes.
+- anchor: Next, the slide outline for the group presentation, from {start} to {end}.
+  relative: Next, the slide outline for the group presentation, starting {gap} minutes after the essay conclusion and running for {dur} minutes.
+- anchor: After that, the dinner break, from {start} to {end}.
+  relative: 'The dinner break: starting {gap} minutes after the slide outline ends and lasting {dur} minutes.'
+- anchor: 'The slide charts from the lab results: from {start} to {end}.'
+  relative: Then the slide charts from the lab results, beginning {gap} minutes after dinner finishes and taking {dur} minutes.
+- anchor: Then the message to my group partner, from {start} to {end}.
+  relative: Next, the message to my group partner, starting {gap} minutes after the slide charts and running for {dur} minutes.
+- anchor: Next, the proofread of the essay, from {start} to {end}.
+  relative: 'The proofread of the essay: starting {gap} minutes after the message ends and lasting {dur} minutes.'
+- anchor: After that, the packing of my school bag, from {start} to {end}.
+  relative: Then the packing of my school bag, beginning {gap} minutes after the proofread finishes and taking {dur} minutes.
+question: Can you write out my study day with a start and finish time for every block, in order, and tell me exactly what time I finish packing my bag?
+filler:
+- The lab report and the slides depend on the same results.
+- My group partner needs the slides in time to rehearse.
+- The essay is worth the most, so I want enough time for it.
+- Nothing below overlaps, because I work on each subject in turn.
+- I keep my phone in another room while I study.
+- My parents have promised to keep the house quiet.
+- I would like a realistic plan with proper breaks.
+- The maths quiz covers material I already know well.
+- I want to print the plan and stick it above my desk.
+- Every block below has a clear goal.
+- I would rather finish early than stay up late.
+- This plan should also help me on future weekends.

@@ -1,0 +1,60 @@
+seed_id: sc29
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I run a small candle shop from home, and orders keep missing the courier, so I want to look closely at a normal shipping day. I start work in the garage at {v0}, and every job below happens in this order.
+items:
+- anchor: 'The check of overnight orders: from {start} to {end}.'
+  relative: 'The check of overnight orders: starting {gap} minutes after I start work ends and lasting {dur} minutes.'
+- anchor: Then the printing of shipping labels, from {start} to {end}.
+  relative: Then the printing of shipping labels, beginning {gap} minutes after the order check finishes and taking {dur} minutes.
+- anchor: Next, the clearing of the hallway boxes, from {start} to {end}.
+  relative: Next, the clearing of the hallway boxes, starting {gap} minutes after the label printing and running for {dur} minutes.
+- anchor: After that, the unpacking of the supplier delivery, from {start} to {end}.
+  relative: 'The unpacking of the supplier delivery: starting {gap} minutes after the hallway clearing ends and lasting {dur} minutes.'
+- anchor: 'The shelving of new stock in the spare room: from {start} to {end}.'
+  relative: Then the shelving of new stock in the spare room, beginning {gap} minutes after the unpacking finishes and taking {dur} minutes.
+- anchor: Then the coffee break, from {start} to {end}.
+  relative: Next, the coffee break, starting {gap} minutes after the shelving and running for {dur} minutes.
+- anchor: Next, the picking of orders from the garage, from {start} to {end}.
+  relative: 'The picking of orders from the garage: starting {gap} minutes after the coffee break ends and lasting {dur} minutes.'
+- anchor: After that, the picking of orders from the spare room, from {start} to {end}.
+  relative: Then the picking of orders from the spare room, beginning {gap} minutes after the garage picking finishes and taking {dur} minutes.
+- anchor: 'The wrapping of the candles: from {start} to {end}.'
+  relative: Next, the wrapping of the candles, starting {gap} minutes after the spare room picking and running for {dur} minutes.
+- anchor: Then the packing of the boxes, from {start} to {end}.
+  relative: 'The packing of the boxes: starting {gap} minutes after the wrapping ends and lasting {dur} minutes.'
+- anchor: Next, the lunch break, from {start} to {end}.
+  relative: Then the lunch break, beginning {gap} minutes after the packing finishes and taking {dur} minutes.
+- anchor: After that, the labelling of the boxes, from {start} to {end}.
+  relative: Next, the labelling of the boxes, starting {gap} minutes after lunch and running for {dur} minutes.
+- anchor: 'The stacking of boxes by the door: from {start} to {end}.'
+  relative: 'The stacking of boxes by the door: starting {gap} minutes after the labelling ends and lasting {dur} minutes.'
+- anchor: Then the reply to customer emails, from {start} to {end}.
+  relative: Then the reply to customer emails, beginning {gap} minutes after the stacking finishes and taking {dur} minutes.
+- anchor: Next, the courier collection, from {start} to {end}.
+  relative: Next, the courier collection, starting {gap} minutes after the email replies and running for {dur} minutes.
+- anchor: After that, the update of the stock spreadsheet, from {start} to {end}.
+  relative: 'The update of the stock spreadsheet: starting {gap} minutes after the collection ends and lasting {dur} minutes.'
+- anchor: 'The cleaning of the pouring area: from {start} to {end}.'
+  relative: Then the cleaning of the pouring area, beginning {gap} minutes after the spreadsheet update finishes and taking {dur} minutes.
+- anchor: Then the pouring of a new batch, from {start} to {end}.
+  relative: Next, the pouring of a new batch, starting {gap} minutes after the cleaning and running for {dur} minutes.
+- anchor: Next, the labelling of the new jars, from {start} to {end}.
+  relative: 'The labelling of the new jars: starting {gap} minutes after the pouring ends and lasting {dur} minutes.'
+- anchor: After that, the lock-up of the garage, from {start} to {end}.
+  relative: Then the lock-up of the garage, beginning {gap} minutes after the jar labelling finishes and taking {dur} minutes.
+question: Can you write out my shipping day with a start and finish time for every job, in order, and tell me exactly what time I lock up the garage?
+filler:
+- Most of my stock sits in the garage, and the rest is in the spare room.
+- The supplier delivery often blocks the hallway for days.
+- Picking from the garage is slow, because boxes must be moved first.
+- Several orders have missed the courier over recent weeks.
+- Nothing below overlaps, because I work alone.
+- I want to see where the day really goes.
+- The courier will not wait if the boxes are not ready.
+- I would like a plain timeline to reorganise my space.
+- Every job below is part of a normal shipping day.
+- My customers have been patient so far.
+- I am thinking about renting a small storage unit.
+- I would rather fix the workflow than keep apologising.

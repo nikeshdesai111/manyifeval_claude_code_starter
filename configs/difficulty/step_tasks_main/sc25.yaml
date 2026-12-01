@@ -1,0 +1,60 @@
+seed_id: sc25
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: We move into our rental flat this week, and Thursday is the day for sorting out the problems before the inspector's visit. I arrive at the flat at {v0}, and every task below happens in this order.
+items:
+- anchor: 'The photos of every problem: from {start} to {end}.'
+  relative: 'The photos of every problem: starting {gap} minutes after I arrive at the flat ends and lasting {dur} minutes.'
+- anchor: Then the call to the emergency boiler engineer, from {start} to {end}.
+  relative: Then the call to the emergency boiler engineer, beginning {gap} minutes after the photos finishes and taking {dur} minutes.
+- anchor: Next, the boiler repressurising with the engineer on the phone, from {start} to {end}.
+  relative: Next, the boiler repressurising with the engineer on the phone, starting {gap} minutes after the boiler call and running for {dur} minutes.
+- anchor: After that, the test run of the heating, from {start} to {end}.
+  relative: 'The test run of the heating: starting {gap} minutes after the repressurising ends and lasting {dur} minutes.'
+- anchor: 'The written message to the landlord: from {start} to {end}.'
+  relative: Then the written message to the landlord, beginning {gap} minutes after the heating test finishes and taking {dur} minutes.
+- anchor: Then the safety tape on the balcony door, from {start} to {end}.
+  relative: Next, the safety tape on the balcony door, starting {gap} minutes after the message and running for {dur} minutes.
+- anchor: Next, the coffee break, from {start} to {end}.
+  relative: 'The coffee break: starting {gap} minutes after the safety tape ends and lasting {dur} minutes.'
+- anchor: After that, the visit from the railing contractor, from {start} to {end}.
+  relative: Then the visit from the railing contractor, beginning {gap} minutes after the coffee break finishes and taking {dur} minutes.
+- anchor: 'The replacement of the hallway bulb: from {start} to {end}.'
+  relative: Next, the replacement of the hallway bulb, starting {gap} minutes after the railing visit and running for {dur} minutes.
+- anchor: Then the check of the kitchen tap washer, from {start} to {end}.
+  relative: 'The check of the kitchen tap washer: starting {gap} minutes after the bulb replacement ends and lasting {dur} minutes.'
+- anchor: Next, the lunch break, from {start} to {end}.
+  relative: Then the lunch break, beginning {gap} minutes after the tap check finishes and taking {dur} minutes.
+- anchor: After that, the trip to the hardware shop, from {start} to {end}.
+  relative: Next, the trip to the hardware shop, starting {gap} minutes after lunch and running for {dur} minutes.
+- anchor: 'The fitting of the new tap washer: from {start} to {end}.'
+  relative: 'The fitting of the new tap washer: starting {gap} minutes after the shop trip ends and lasting {dur} minutes.'
+- anchor: Then the test of the dishwasher drain, from {start} to {end}.
+  relative: Then the test of the dishwasher drain, beginning {gap} minutes after the washer fitting finishes and taking {dur} minutes.
+- anchor: Next, the cleaning of the dishwasher filter, from {start} to {end}.
+  relative: Next, the cleaning of the dishwasher filter, starting {gap} minutes after the drain test and running for {dur} minutes.
+- anchor: After that, the second dishwasher test, from {start} to {end}.
+  relative: 'The second dishwasher test: starting {gap} minutes after the filter cleaning ends and lasting {dur} minutes.'
+- anchor: 'The walk-through with my partner: from {start} to {end}.'
+  relative: Then the walk-through with my partner, beginning {gap} minutes after the second test finishes and taking {dur} minutes.
+- anchor: Then the update to the landlord, from {start} to {end}.
+  relative: Next, the update to the landlord, starting {gap} minutes after the walk-through and running for {dur} minutes.
+- anchor: Next, the tidy-up of tools, from {start} to {end}.
+  relative: 'The tidy-up of tools: starting {gap} minutes after the update ends and lasting {dur} minutes.'
+- anchor: After that, the drive back to our old flat, from {start} to {end}.
+  relative: Then the drive back to our old flat, beginning {gap} minutes after the tidy-up finishes and taking {dur} minutes.
+question: Can you write out my Thursday with a start and finish time for every task, in order, and tell me exactly what time I finish the drive back?
+filler:
+- Our toddler plays on the balcony every day, so the railing worries me.
+- The forecast says it will be very cold on Thursday night.
+- The inspector signs off the handover on Friday.
+- Nothing below overlaps, because I handle every task myself.
+- My partner joins me only for the walk-through.
+- The landlord prefers a written message to phone calls.
+- I would like everything documented before the inspection.
+- The hardware shop is close to the flat.
+- I already have a spare bulb for the hallway.
+- The dishwasher still runs, just slowly.
+- I want a plan that leaves nothing for Friday morning.
+- Safety problems come first in everything I do this week.

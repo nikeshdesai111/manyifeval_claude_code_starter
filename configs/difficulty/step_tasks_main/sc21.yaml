@@ -1,0 +1,86 @@
+seed_id: sc21
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 1500
+step_range:
+- 10
+- 250
+- 5
+floor: 50
+intro: My landlord is in a dispute with my flatmate over our rent deposit, and I want to trace exactly how the deposit account moved. The deposit held {v0} when we moved in, and every change below happened in this order.
+items:
+- sign: '-'
+  anchor: After the charge for a lost key, the deposit held {v}.
+  relative: Then the charge for a lost key, taking away {c}.
+- sign: +
+  anchor: After the interest credited by the deposit scheme, the deposit stood at {v}.
+  relative: Next, the interest credited by the deposit scheme, bringing in {c}.
+- sign: '-'
+  anchor: After the deduction for carpet cleaning, the deposit came to {v}.
+  relative: The deduction for carpet cleaning, using up {c}.
+- sign: '-'
+  anchor: After the charge for a broken blind, the deposit held {v}.
+  relative: Then the charge for a broken blind, taking away {c}.
+- sign: +
+  anchor: After the refund after we proved the blind was already broken, the deposit stood at {v}.
+  relative: Next, the refund after we proved the blind was already broken, bringing in {c}.
+- sign: '-'
+  anchor: After the boiler service fee, the deposit came to {v}.
+  relative: The boiler service fee, using up {c}.
+- sign: '-'
+  anchor: After the charge for repainting a scuffed wall, the deposit held {v}.
+  relative: Then the charge for repainting a scuffed wall, taking away {c}.
+- sign: +
+  anchor: After the second interest credit, the deposit stood at {v}.
+  relative: Next, the second interest credit, bringing in {c}.
+- sign: '-'
+  anchor: After the deduction for a cracked tile, the deposit came to {v}.
+  relative: The deduction for a cracked tile, using up {c}.
+- sign: '-'
+  anchor: After the charge for garden tidying, the deposit held {v}.
+  relative: Then the charge for garden tidying, taking away {c}.
+- sign: +
+  anchor: After the refund after the garden photos were checked, the deposit stood at {v}.
+  relative: Next, the refund after the garden photos were checked, bringing in {c}.
+- sign: '-'
+  anchor: After the charge for a missing lamp, the deposit came to {v}.
+  relative: The charge for a missing lamp, using up {c}.
+- sign: '-'
+  anchor: After the oven cleaning fee, the deposit held {v}.
+  relative: Then the oven cleaning fee, taking away {c}.
+- sign: +
+  anchor: After the refund for the lamp found in storage, the deposit stood at {v}.
+  relative: Next, the refund for the lamp found in storage, bringing in {c}.
+- sign: '-'
+  anchor: After the charge for replacing smoke alarm batteries, the deposit came to {v}.
+  relative: The charge for replacing smoke alarm batteries, using up {c}.
+- sign: '-'
+  anchor: After the deduction for a stained mattress, the deposit held {v}.
+  relative: Then the deduction for a stained mattress, taking away {c}.
+- sign: +
+  anchor: After the third interest credit, the deposit stood at {v}.
+  relative: Next, the third interest credit, bringing in {c}.
+- sign: '-'
+  anchor: After the admin fee for the dispute, the deposit came to {v}.
+  relative: The admin fee for the dispute, using up {c}.
+- sign: '-'
+  anchor: After the charge for a late rent day, the deposit held {v}.
+  relative: Then the charge for a late rent day, taking away {c}.
+- sign: +
+  anchor: After the adjudicator's correction in our favour, the deposit stood at {v}.
+  relative: Next, the adjudicator's correction in our favour, bringing in {c}.
+question: Can you list the deposit balance after every change, in order, and tell me exactly how much the deposit holds now?
+filler:
+- I am the named contact for repairs in our lease.
+- The landlord rarely replies to written requests.
+- Every change below comes from the deposit scheme's statement.
+- My flatmate and I paid the deposit together.
+- I want to understand the charges before we respond.
+- The lease says the landlord must give notice of deductions.
+- I would like a plain summary we can both agree on.
+- Nothing below has been agreed by either of us yet.
+- We took photos of the flat on the day we moved in.
+- The adjudication service has been helpful so far.
+- I keep every email about the flat in a folder.
+- We would like this settled before the end of the tenancy.

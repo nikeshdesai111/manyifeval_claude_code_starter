@@ -1,0 +1,86 @@
+seed_id: sc14
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 60
+step_range:
+- 5
+- 80
+- 1
+floor: 5
+intro: My checked suitcase went missing on a connecting trip, and the airline says it will reimburse essential purchases. I want to track the claim total exactly. The claim started at {v0} for the essentials I bought on arrival, and every change below happened in this order.
+items:
+- sign: +
+  anchor: After the toothbrush and toiletries, the claim total was {v}.
+  relative: Then the toothbrush and toiletries, adding {c}.
+- sign: +
+  anchor: After the phone charger, the claim stood at {v}.
+  relative: Next, the phone charger, bringing in {c}.
+- sign: +
+  anchor: After the change of underwear, my claim came to {v}.
+  relative: The change of underwear, adding {c}.
+- sign: '-'
+  anchor: After the airline's first partial payment, the claim total was {v}.
+  relative: Then the airline's first partial payment, taking away {c}.
+- sign: +
+  anchor: After the shirt for my meeting, the claim stood at {v}.
+  relative: Next, the shirt for my meeting, bringing in {c}.
+- sign: +
+  anchor: After the taxi to the airport desk, my claim came to {v}.
+  relative: The taxi to the airport desk, adding {c}.
+- sign: '-'
+  anchor: After the refund of a duplicate item I returned, the claim total was {v}.
+  relative: Then the refund of a duplicate item I returned, taking away {c}.
+- sign: +
+  anchor: After the second shirt, the claim stood at {v}.
+  relative: Next, the second shirt, bringing in {c}.
+- sign: +
+  anchor: After the trousers, my claim came to {v}.
+  relative: The trousers, adding {c}.
+- sign: '-'
+  anchor: After the airline's second partial payment, the claim total was {v}.
+  relative: Then the airline's second partial payment, taking away {c}.
+- sign: +
+  anchor: After the laundry service, the claim stood at {v}.
+  relative: Next, the laundry service, bringing in {c}.
+- sign: +
+  anchor: After the umbrella, my claim came to {v}.
+  relative: The umbrella, adding {c}.
+- sign: +
+  anchor: After the sweater for the cold evening, the claim total was {v}.
+  relative: Then the sweater for the cold evening, adding {c}.
+- sign: '-'
+  anchor: After the airline's correction for an item over its limit, the claim stood at {v}.
+  relative: Next, the airline's correction for an item over its limit, removing {c}.
+- sign: +
+  anchor: After the replacement medication, my claim came to {v}.
+  relative: The replacement medication, adding {c}.
+- sign: +
+  anchor: After the second taxi to the airport desk, the claim total was {v}.
+  relative: Then the second taxi to the airport desk, adding {c}.
+- sign: +
+  anchor: After the small travel bag, the claim stood at {v}.
+  relative: Next, the small travel bag, bringing in {c}.
+- sign: '-'
+  anchor: After the airline's third partial payment, my claim came to {v}.
+  relative: The airline's third partial payment, using up {c}.
+- sign: +
+  anchor: After the socks and belt, the claim total was {v}.
+  relative: Then the socks and belt, adding {c}.
+- sign: +
+  anchor: After the courier fee for sending receipts, the claim stood at {v}.
+  relative: Next, the courier fee for sending receipts, bringing in {c}.
+question: Can you list the claim total after every change, in order, and tell me exactly how much the airline still owes me at the end?
+filler:
+- The first agent promised a quick delivery, which did not happen.
+- Each time I call I get a new reference number and the same promise.
+- The bag tag history shows the suitcase was loaded at my origin airport.
+- I fly home tomorrow morning with only the clothes I am wearing.
+- Every change below matches a receipt or an email from the airline.
+- I want to send the claim before I leave the city.
+- The airline's policy covers reasonable essentials only.
+- I would like a clear figure to quote in my complaint.
+- Nothing below was a luxury purchase.
+- I keep every receipt in an envelope in my coat pocket.
+- The airline's emails are polite but vague.
+- I would rather have the numbers straight before I call again.

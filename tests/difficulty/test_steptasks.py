@@ -59,3 +59,22 @@ def test_evaluate_levels_synthetic():
                                  "viol": float(rng.random() < p)})
     r = SS.evaluate_levels(pd.DataFrame(rows), "s20", n_boot=200)
     assert 10 < r["ame_pp"] < 20 and r["passes"]
+
+
+def test_main_specs_build_at_rebuild_levels(tmp_path, monkeypatch):
+    """Step-task rebuild (2026-12-01): all 32 main-seed specs pass every check at 2 / 12 / 20 steps, keep one final
+    answer across levels, and state exactly L relative items at level L."""
+    monkeypatch.setattr(ST, "SPECS", ST.ROOT / "configs" / "difficulty" / "step_tasks_main")
+    s = ST.build([2, 12, 20], out=tmp_path)
+    assert not s["failures"], s["failures"]
+    assert len(s["seeds"]) == 32
+    for sid in s["seeds"]:
+        tasks = json.loads((tmp_path / sid / "tasks.json").read_text())
+        assert [t["level"] for t in tasks] == ["s02", "s12", "s20"]
+        assert len({t["answer"] for t in tasks}) == 1
+        spec = ST.load_spec(sid)
+        ch = json.loads((tmp_path / sid / "chain.json").read_text())
+        for L in (2, 12, 20):
+            _, nums = ST.render(spec, ch, L)
+            per_rel, per_anchor = (2, 2) if spec["kind"] == "time" else (1, 1)
+            assert len(nums) == 1 + per_anchor * (20 - L) + per_rel * L

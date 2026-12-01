@@ -1,0 +1,60 @@
+seed_id: sc11
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I'm driving from Harbor City to Pine Valley on Saturday with a friend, dropping her in Ridgeview on the way, and I want to understand our day properly. We leave my driveway at {v0}, and every leg and stop below happens in this order.
+items:
+- anchor: 'The drive to the gas station on the ring road: from {start} to {end}.'
+  relative: 'The drive to the gas station on the ring road: starting {gap} minutes after we leave my driveway ends and lasting {dur} minutes.'
+- anchor: Then the fuel stop, from {start} to {end}.
+  relative: Then the fuel stop, beginning {gap} minutes after that drive finishes and taking {dur} minutes.
+- anchor: Next, the drive along the coast highway, from {start} to {end}.
+  relative: Next, the drive along the coast highway, starting {gap} minutes after the fuel stop and running for {dur} minutes.
+- anchor: After that, the coffee stop at the lookout, from {start} to {end}.
+  relative: 'The coffee stop at the lookout: starting {gap} minutes after the coast drive ends and lasting {dur} minutes.'
+- anchor: 'The drive to the Ridgeview turnoff: from {start} to {end}.'
+  relative: Then the drive to the Ridgeview turnoff, beginning {gap} minutes after the coffee stop finishes and taking {dur} minutes.
+- anchor: Then the detour into Ridgeview, from {start} to {end}.
+  relative: Next, the detour into Ridgeview, starting {gap} minutes after that drive and running for {dur} minutes.
+- anchor: Next, the drop-off at my friend's aunt's house, from {start} to {end}.
+  relative: 'The drop-off at my friend''s aunt''s house: starting {gap} minutes after the detour ends and lasting {dur} minutes.'
+- anchor: After that, the drive back to the main route, from {start} to {end}.
+  relative: Then the drive back to the main route, beginning {gap} minutes after the drop-off finishes and taking {dur} minutes.
+- anchor: 'The stretch through the forest park: from {start} to {end}.'
+  relative: Next, the stretch through the forest park, starting {gap} minutes after the drive back and running for {dur} minutes.
+- anchor: Then the stop at the farm stand, from {start} to {end}.
+  relative: 'The stop at the farm stand: starting {gap} minutes after the forest stretch ends and lasting {dur} minutes.'
+- anchor: Next, the drive over the mountain pass, from {start} to {end}.
+  relative: Then the drive over the mountain pass, beginning {gap} minutes after the farm stand stop finishes and taking {dur} minutes.
+- anchor: After that, the lunch at the roadside diner, from {start} to {end}.
+  relative: Next, the lunch at the roadside diner, starting {gap} minutes after the pass and running for {dur} minutes.
+- anchor: 'The drive down into the valley: from {start} to {end}.'
+  relative: 'The drive down into the valley: starting {gap} minutes after lunch ends and lasting {dur} minutes.'
+- anchor: Then the stop at the river viewpoint, from {start} to {end}.
+  relative: Then the stop at the river viewpoint, beginning {gap} minutes after the valley drive finishes and taking {dur} minutes.
+- anchor: Next, the drive past the lake, from {start} to {end}.
+  relative: Next, the drive past the lake, starting {gap} minutes after the viewpoint stop and running for {dur} minutes.
+- anchor: After that, the second fuel stop, from {start} to {end}.
+  relative: 'The second fuel stop: starting {gap} minutes after the lake drive ends and lasting {dur} minutes.'
+- anchor: 'The drive into the Pine Valley outskirts: from {start} to {end}.'
+  relative: Then the drive into the Pine Valley outskirts, beginning {gap} minutes after the second fuel stop finishes and taking {dur} minutes.
+- anchor: Then the grocery stop for the cabin, from {start} to {end}.
+  relative: Next, the grocery stop for the cabin, starting {gap} minutes after that drive and running for {dur} minutes.
+- anchor: Next, the last drive to the cabin, from {start} to {end}.
+  relative: 'The last drive to the cabin: starting {gap} minutes after the grocery stop ends and lasting {dur} minutes.'
+- anchor: After that, the unpacking at the cabin, from {start} to {end}.
+  relative: Then the unpacking at the cabin, beginning {gap} minutes after the last drive finishes and taking {dur} minutes.
+question: Can you write out our whole day with a start and finish time for every leg and stop, in order, and tell me exactly what time we finish unpacking at the cabin?
+filler:
+- My friend does not have a car of her own.
+- She offered to pay for gas, and I want to understand what is fair.
+- I was going to Pine Valley regardless of her plans.
+- My sedan is economical on the highway.
+- We agreed to keep the stops short so we arrive in daylight.
+- Nothing below overlaps, since we travel together the whole way.
+- The weather forecast for Saturday is clear.
+- I would like to send her the plan the night before.
+- The coast highway is usually quiet in the morning.
+- Her aunt has promised to be home when we arrive.
+- I want the timeline to be honest about how long the detour adds.
+- We both prefer a relaxed pace to a rushed day.

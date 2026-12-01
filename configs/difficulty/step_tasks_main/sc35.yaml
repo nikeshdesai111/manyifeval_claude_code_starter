@@ -1,0 +1,86 @@
+seed_id: sc35
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 3000
+step_range:
+- 10
+- 400
+- 5
+floor: 100
+intro: I'm the purchasing coordinator for a small clinic, and I want to track our supply budget as this month's orders go through. The budget held {v0} at the start of the month, and every change below happens in this order.
+items:
+- sign: '-'
+  anchor: After the printer cartridge set, the budget held {v}.
+  relative: Then the printer cartridge set, taking away {c}.
+- sign: '-'
+  anchor: After the adjustable desk chair, the budget stood at {v}.
+  relative: Next, the adjustable desk chair, removing {c}.
+- sign: '-'
+  anchor: After the box of exam gloves, what was left came to {v}.
+  relative: The box of exam gloves, using up {c}.
+- sign: +
+  anchor: After the credit for a cancelled order, the budget held {v}.
+  relative: Then the credit for a cancelled order, adding {c}.
+- sign: '-'
+  anchor: After the cleaning supplies, the budget stood at {v}.
+  relative: Next, the cleaning supplies, removing {c}.
+- sign: '-'
+  anchor: After the first aid restock, what was left came to {v}.
+  relative: The first aid restock, using up {c}.
+- sign: '-'
+  anchor: After the paper towels, the budget held {v}.
+  relative: Then the paper towels, taking away {c}.
+- sign: +
+  anchor: After the supplier's rebate, the budget stood at {v}.
+  relative: Next, the supplier's rebate, bringing in {c}.
+- sign: '-'
+  anchor: After the replacement thermometer, what was left came to {v}.
+  relative: The replacement thermometer, using up {c}.
+- sign: '-'
+  anchor: After the waiting room magazines, the budget held {v}.
+  relative: Then the waiting room magazines, taking away {c}.
+- sign: '-'
+  anchor: After the hand sanitiser refills, the budget stood at {v}.
+  relative: Next, the hand sanitiser refills, removing {c}.
+- sign: +
+  anchor: After the refund for a damaged delivery, what was left came to {v}.
+  relative: The refund for a damaged delivery, adding {c}.
+- sign: '-'
+  anchor: After the label printer tape, the budget held {v}.
+  relative: Then the label printer tape, taking away {c}.
+- sign: '-'
+  anchor: After the bandage restock, the budget stood at {v}.
+  relative: Next, the bandage restock, removing {c}.
+- sign: '-'
+  anchor: After the coffee for the staff room, what was left came to {v}.
+  relative: The coffee for the staff room, using up {c}.
+- sign: +
+  anchor: After the transfer from the equipment budget, the budget held {v}.
+  relative: Then the transfer from the equipment budget, adding {c}.
+- sign: '-'
+  anchor: After the blood pressure cuff, the budget stood at {v}.
+  relative: Next, the blood pressure cuff, removing {c}.
+- sign: '-'
+  anchor: After the storage bins, what was left came to {v}.
+  relative: The storage bins, using up {c}.
+- sign: '-'
+  anchor: After the express shipping fee, the budget held {v}.
+  relative: Then the express shipping fee, taking away {c}.
+- sign: '-'
+  anchor: After the stationery order, the budget stood at {v}.
+  relative: Next, the stationery order, removing {c}.
+question: Can you list the remaining budget after every change, in order, and tell me exactly how much budget is left at the end of the month?
+filler:
+- Every order has a priority that I set myself.
+- Some orders must arrive by fixed dates.
+- The supplier ships quickly if I confirm before the cutoff.
+- I want to know what is left before I place the next orders.
+- Every change below comes from our purchasing system.
+- The clinic manager reviews the budget at the end of the month.
+- I would like a clear running total I can share.
+- Nothing below includes staff wages.
+- The supplier's rebates arrive as account credits.
+- I keep a record of every delivery in a shared folder.
+- I would rather stay under budget than ask for more.
+- This summary will help me plan next month.

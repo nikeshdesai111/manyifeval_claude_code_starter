@@ -1,0 +1,60 @@
+seed_id: sc18
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I'm on a student team building a game prototype, and we have booked a lab for a full build day before our deadline. We meet in the lab at {v0}, and every task below happens in this order, with all of us together.
+items:
+- anchor: 'The stand-up meeting: from {start} to {end}.'
+  relative: 'The stand-up meeting: starting {gap} minutes after we meet in the lab ends and lasting {dur} minutes.'
+- anchor: Then the review of the design document, from {start} to {end}.
+  relative: Then the review of the design document, beginning {gap} minutes after the stand-up finishes and taking {dur} minutes.
+- anchor: Next, the fix to the movement controls, from {start} to {end}.
+  relative: Next, the fix to the movement controls, starting {gap} minutes after the design review and running for {dur} minutes.
+- anchor: After that, the test of the jump mechanic, from {start} to {end}.
+  relative: 'The test of the jump mechanic: starting {gap} minutes after the controls fix ends and lasting {dur} minutes.'
+- anchor: 'The tuning of the jump height: from {start} to {end}.'
+  relative: Then the tuning of the jump height, beginning {gap} minutes after the jump test finishes and taking {dur} minutes.
+- anchor: Then the coffee break, from {start} to {end}.
+  relative: Next, the coffee break, starting {gap} minutes after the tuning and running for {dur} minutes.
+- anchor: Next, the import of the new level art, from {start} to {end}.
+  relative: 'The import of the new level art: starting {gap} minutes after the coffee break ends and lasting {dur} minutes.'
+- anchor: After that, the lighting pass on the level, from {start} to {end}.
+  relative: Then the lighting pass on the level, beginning {gap} minutes after the art import finishes and taking {dur} minutes.
+- anchor: 'The sound effects pass: from {start} to {end}.'
+  relative: Next, the sound effects pass, starting {gap} minutes after the lighting pass and running for {dur} minutes.
+- anchor: Then the lunch break, from {start} to {end}.
+  relative: 'The lunch break: starting {gap} minutes after the sound pass ends and lasting {dur} minutes.'
+- anchor: Next, the build of the playable version, from {start} to {end}.
+  relative: Then the build of the playable version, beginning {gap} minutes after lunch finishes and taking {dur} minutes.
+- anchor: After that, the internal playtest, from {start} to {end}.
+  relative: Next, the internal playtest, starting {gap} minutes after the build and running for {dur} minutes.
+- anchor: 'The bug triage: from {start} to {end}.'
+  relative: 'The bug triage: starting {gap} minutes after the internal playtest ends and lasting {dur} minutes.'
+- anchor: Then the fixes for the worst bugs, from {start} to {end}.
+  relative: Then the fixes for the worst bugs, beginning {gap} minutes after the bug triage finishes and taking {dur} minutes.
+- anchor: Next, the playtest with outside players, from {start} to {end}.
+  relative: Next, the playtest with outside players, starting {gap} minutes after the bug fixes and running for {dur} minutes.
+- anchor: After that, the survey of the players, from {start} to {end}.
+  relative: 'The survey of the players: starting {gap} minutes after the outside playtest ends and lasting {dur} minutes.'
+- anchor: 'The summary of the playtest results: from {start} to {end}.'
+  relative: Then the summary of the playtest results, beginning {gap} minutes after the survey finishes and taking {dur} minutes.
+- anchor: Then the final build, from {start} to {end}.
+  relative: Next, the final build, starting {gap} minutes after the summary and running for {dur} minutes.
+- anchor: Next, the upload to the module page, from {start} to {end}.
+  relative: 'The upload to the module page: starting {gap} minutes after the final build ends and lasting {dur} minutes.'
+- anchor: After that, the tidy-up of the lab, from {start} to {end}.
+  relative: Then the tidy-up of the lab, beginning {gap} minutes after the upload finishes and taking {dur} minutes.
+question: Can you write out our build day with a start and finish time for every task, in order, and tell me exactly what time we finish tidying the lab?
+filler:
+- Our module leader will mark the playable build on the deadline day.
+- The design document has to come first, because everything depends on it.
+- The outside players have agreed to come to the lab.
+- Nothing below overlaps, because we work through the list as a team.
+- We would like the plan to be realistic about breaks.
+- The lab has enough computers for every team member.
+- Our teaching assistant may drop by in the afternoon.
+- We want to share the plan in our group chat tonight.
+- Every task below has an owner, but we all stay in the room.
+- The coffee machine in the lab building is reliable.
+- We would rather finish late than upload a broken build.
+- This is the last full day we have together before the deadline.

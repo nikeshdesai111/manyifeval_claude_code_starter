@@ -1,0 +1,60 @@
+seed_id: sc03
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I am coordinating a review of how our manager has led the team through the hybrid arrangement, and today is the interview day. I arrive at the office at {v0}, and every session below happens in this order in the small meeting room.
+items:
+- anchor: 'The setup of the recording equipment: from {start} to {end}.'
+  relative: 'The setup of the recording equipment: starting {gap} minutes after I arrive ends and lasting {dur} minutes.'
+- anchor: Then the briefing call with our manager, from {start} to {end}.
+  relative: Then the briefing call with our manager, beginning {gap} minutes after the setup finishes and taking {dur} minutes.
+- anchor: Next, the interview with the team's senior analyst, from {start} to {end}.
+  relative: Next, the interview with the team's senior analyst, starting {gap} minutes after the briefing call and running for {dur} minutes.
+- anchor: After that, my note-writing slot after that interview, from {start} to {end}.
+  relative: 'My note-writing slot after that interview: starting {gap} minutes after the senior analyst''s interview ends and lasting {dur} minutes.'
+- anchor: 'The interview with the newest team member: from {start} to {end}.'
+  relative: Then the interview with the newest team member, beginning {gap} minutes after the note-writing slot finishes and taking {dur} minutes.
+- anchor: Then the coffee break, from {start} to {end}.
+  relative: Next, the coffee break, starting {gap} minutes after the newest member's interview and running for {dur} minutes.
+- anchor: Next, the interview with the remote designer, from {start} to {end}.
+  relative: 'The interview with the remote designer: starting {gap} minutes after the coffee break ends and lasting {dur} minutes.'
+- anchor: After that, the call with the HR partner, from {start} to {end}.
+  relative: Then the call with the HR partner, beginning {gap} minutes after the designer's interview finishes and taking {dur} minutes.
+- anchor: 'The interview with the project lead: from {start} to {end}.'
+  relative: Next, the interview with the project lead, starting {gap} minutes after the HR call and running for {dur} minutes.
+- anchor: Then the lunch break, from {start} to {end}.
+  relative: 'The lunch break: starting {gap} minutes after the project lead''s interview ends and lasting {dur} minutes.'
+- anchor: Next, the interview with the data engineer, from {start} to {end}.
+  relative: Then the interview with the data engineer, beginning {gap} minutes after lunch finishes and taking {dur} minutes.
+- anchor: After that, the review of the morning notes, from {start} to {end}.
+  relative: Next, the review of the morning notes, starting {gap} minutes after the data engineer's interview and running for {dur} minutes.
+- anchor: 'The interview with the office coordinator: from {start} to {end}.'
+  relative: 'The interview with the office coordinator: starting {gap} minutes after the notes review ends and lasting {dur} minutes.'
+- anchor: Then the short walk to clear my head, from {start} to {end}.
+  relative: Then the short walk to clear my head, beginning {gap} minutes after the coordinator's interview finishes and taking {dur} minutes.
+- anchor: Next, the group discussion with the volunteers, from {start} to {end}.
+  relative: Next, the group discussion with the volunteers, starting {gap} minutes after the walk and running for {dur} minutes.
+- anchor: After that, the tidy-up of the interview room, from {start} to {end}.
+  relative: 'The tidy-up of the interview room: starting {gap} minutes after the group discussion ends and lasting {dur} minutes.'
+- anchor: 'The coding of themes from the interviews: from {start} to {end}.'
+  relative: Then the coding of themes from the interviews, beginning {gap} minutes after the tidy-up finishes and taking {dur} minutes.
+- anchor: Then the draft of the summary slide, from {start} to {end}.
+  relative: Next, the draft of the summary slide, starting {gap} minutes after the theme coding and running for {dur} minutes.
+- anchor: Next, the check-in call with our manager, from {start} to {end}.
+  relative: 'The check-in call with our manager: starting {gap} minutes after the draft slide ends and lasting {dur} minutes.'
+- anchor: After that, the final write-up of the day's findings, from {start} to {end}.
+  relative: Then the final write-up of the day's findings, beginning {gap} minutes after the check-in call finishes and taking {dur} minutes.
+question: Can you give me the full schedule with a start and finish time for every session, in order, and tell me exactly what time the final write-up finishes?
+filler:
+- I have been asked to lead the review myself, so the timing matters to me.
+- Every interviewee has agreed to the slot they were given.
+- The meeting room is reserved for me for the whole day.
+- I want to share the plan with the team before the day starts.
+- Our manager has asked for a calm, well organised process.
+- Nothing in the plan overlaps, because I attend every session myself.
+- Remote colleagues will join through the usual video link.
+- I would like the schedule to be easy to read at a glance.
+- The HR partner has promised to keep the call focused.
+- Notes from every interview stay confidential within the review.
+- I plan to print the schedule and tape it to the door.
+- The team has been told that interviews will not run over.

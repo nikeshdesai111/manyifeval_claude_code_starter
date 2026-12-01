@@ -1,0 +1,60 @@
+seed_id: sc23
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I'm moving into my first rented flat, and I've planned the whole first day of setting it up. I get the keys from the landlord at {v0}, and every job below happens in this order, back to back.
+items:
+- anchor: 'The walk-through with photos of every room: from {start} to {end}.'
+  relative: 'The walk-through with photos of every room: starting {gap} minutes after I get the keys ends and lasting {dur} minutes.'
+- anchor: Then the meter readings, from {start} to {end}.
+  relative: Then the meter readings, beginning {gap} minutes after the walk-through finishes and taking {dur} minutes.
+- anchor: Next, the call to open the electricity account, from {start} to {end}.
+  relative: Next, the call to open the electricity account, starting {gap} minutes after the meter readings and running for {dur} minutes.
+- anchor: After that, the call to open the water account, from {start} to {end}.
+  relative: 'The call to open the water account: starting {gap} minutes after the electricity call ends and lasting {dur} minutes.'
+- anchor: 'The cleaning of the kitchen cupboards: from {start} to {end}.'
+  relative: Then the cleaning of the kitchen cupboards, beginning {gap} minutes after the water call finishes and taking {dur} minutes.
+- anchor: Then the degreasing of the oven, from {start} to {end}.
+  relative: Next, the degreasing of the oven, starting {gap} minutes after the cupboard cleaning and running for {dur} minutes.
+- anchor: Next, the cleaning of the bathroom, from {start} to {end}.
+  relative: 'The cleaning of the bathroom: starting {gap} minutes after the oven cleaning ends and lasting {dur} minutes.'
+- anchor: After that, the lunch break, from {start} to {end}.
+  relative: Then the lunch break, beginning {gap} minutes after the bathroom cleaning finishes and taking {dur} minutes.
+- anchor: 'The unloading of the borrowed van: from {start} to {end}.'
+  relative: Next, the unloading of the borrowed van, starting {gap} minutes after lunch and running for {dur} minutes.
+- anchor: Then the return of the van, from {start} to {end}.
+  relative: 'The return of the van: starting {gap} minutes after the unloading ends and lasting {dur} minutes.'
+- anchor: Next, the bed assembly, from {start} to {end}.
+  relative: Then the bed assembly, beginning {gap} minutes after the van return finishes and taking {dur} minutes.
+- anchor: After that, the desk assembly, from {start} to {end}.
+  relative: Next, the desk assembly, starting {gap} minutes after the bed assembly and running for {dur} minutes.
+- anchor: 'The unpacking of the kitchen boxes: from {start} to {end}.'
+  relative: 'The unpacking of the kitchen boxes: starting {gap} minutes after the desk assembly ends and lasting {dur} minutes.'
+- anchor: Then the trip to the hardware shop, from {start} to {end}.
+  relative: Then the trip to the hardware shop, beginning {gap} minutes after the kitchen unpacking finishes and taking {dur} minutes.
+- anchor: Next, the fitting of curtains, from {start} to {end}.
+  relative: Next, the fitting of curtains, starting {gap} minutes after the shop trip and running for {dur} minutes.
+- anchor: After that, the vacuuming of every room, from {start} to {end}.
+  relative: 'The vacuuming of every room: starting {gap} minutes after the curtain fitting ends and lasting {dur} minutes.'
+- anchor: 'The shower and change: from {start} to {end}.'
+  relative: Then the shower and change, beginning {gap} minutes after the vacuuming finishes and taking {dur} minutes.
+- anchor: Then the dinner of takeaway noodles, from {start} to {end}.
+  relative: Next, the dinner of takeaway noodles, starting {gap} minutes after the shower and running for {dur} minutes.
+- anchor: Next, the making of the bed, from {start} to {end}.
+  relative: 'The making of the bed: starting {gap} minutes after dinner ends and lasting {dur} minutes.'
+- anchor: After that, the message to my parents, from {start} to {end}.
+  relative: Then the message to my parents, beginning {gap} minutes after the bed making finishes and taking {dur} minutes.
+question: Can you write out my first day with a start and finish time for every job, in order, and tell me exactly what time I send the message to my parents?
+filler:
+- I have never organised a home by myself before.
+- I do not want to lose my deposit at the final inspection.
+- The landlord has agreed to fix the dripping kitchen tap soon.
+- Nothing below overlaps, because I am doing everything alone.
+- The oven has heavy grease build-up from the last tenant.
+- A friend lent me a van for the morning.
+- I would like a plan that keeps me calm.
+- Every job below is something I can do myself.
+- The hardware shop is a short walk away.
+- I want to sleep in a clean flat on the first night.
+- My parents will call if they do not hear from me.
+- I plan to keep this list as a record of the move.

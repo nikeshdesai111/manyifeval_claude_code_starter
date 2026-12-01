@@ -1,0 +1,68 @@
+seed_id: sc38
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 720
+gaps:
+- 5
+- 10
+durations:
+- 10
+- 15
+- 20
+- 25
+intro: I'm putting together the run-of-show for our charity's annual fundraising dinner, and I'd like help checking it. The setup crew arrives at {v0}, and every item below happens in this order.
+items:
+- anchor: 'The table setup: from {start} to {end}.'
+  relative: 'The table setup: starting {gap} minutes after the setup crew arrives ends and lasting {dur} minutes.'
+- anchor: Then the sound check, from {start} to {end}.
+  relative: Then the sound check, beginning {gap} minutes after the table setup finishes and taking {dur} minutes.
+- anchor: Next, the auction lot display, from {start} to {end}.
+  relative: Next, the auction lot display, starting {gap} minutes after the sound check and running for {dur} minutes.
+- anchor: After that, the volunteer briefing, from {start} to {end}.
+  relative: 'The volunteer briefing: starting {gap} minutes after the lot display ends and lasting {dur} minutes.'
+- anchor: 'The doors opening and guest arrival: from {start} to {end}.'
+  relative: Then the doors opening and guest arrival, beginning {gap} minutes after the briefing finishes and taking {dur} minutes.
+- anchor: Then the drinks reception, from {start} to {end}.
+  relative: Next, the drinks reception, starting {gap} minutes after the arrival and running for {dur} minutes.
+- anchor: Next, the guest seating, from {start} to {end}.
+  relative: 'The guest seating: starting {gap} minutes after the drinks reception ends and lasting {dur} minutes.'
+- anchor: After that, the CEO's welcome speech, from {start} to {end}.
+  relative: Then the CEO's welcome speech, beginning {gap} minutes after the seating finishes and taking {dur} minutes.
+- anchor: 'The starter service: from {start} to {end}.'
+  relative: Next, the starter service, starting {gap} minutes after the welcome speech and running for {dur} minutes.
+- anchor: Then the video about our programmes, from {start} to {end}.
+  relative: 'The video about our programmes: starting {gap} minutes after the starter service ends and lasting {dur} minutes.'
+- anchor: Next, the main course service, from {start} to {end}.
+  relative: Then the main course service, beginning {gap} minutes after the video finishes and taking {dur} minutes.
+- anchor: After that, the clearing of the main course, from {start} to {end}.
+  relative: Next, the clearing of the main course, starting {gap} minutes after the main course and running for {dur} minutes.
+- anchor: 'The live auction: from {start} to {end}.'
+  relative: 'The live auction: starting {gap} minutes after the clearing ends and lasting {dur} minutes.'
+- anchor: Then the dessert service, from {start} to {end}.
+  relative: Then the dessert service, beginning {gap} minutes after the auction finishes and taking {dur} minutes.
+- anchor: Next, the speech by a programme participant, from {start} to {end}.
+  relative: Next, the speech by a programme participant, starting {gap} minutes after dessert and running for {dur} minutes.
+- anchor: After that, the pledge appeal, from {start} to {end}.
+  relative: 'The pledge appeal: starting {gap} minutes after that speech ends and lasting {dur} minutes.'
+- anchor: 'The raffle draw: from {start} to {end}.'
+  relative: Then the raffle draw, beginning {gap} minutes after the pledge appeal finishes and taking {dur} minutes.
+- anchor: Then the thank-you from the chair, from {start} to {end}.
+  relative: Next, the thank-you from the chair, starting {gap} minutes after the raffle draw and running for {dur} minutes.
+- anchor: Next, the band's closing set, from {start} to {end}.
+  relative: 'The band''s closing set: starting {gap} minutes after the thank-you ends and lasting {dur} minutes.'
+- anchor: After that, the farewell and coat collection, from {start} to {end}.
+  relative: Then the farewell and coat collection, beginning {gap} minutes after the closing set finishes and taking {dur} minutes.
+question: Can you give me the full run-of-show with a start and finish time for every item, in order, and tell me exactly what time the farewell finishes?
+filler:
+- Our CEO's welcome speech has to happen before the food is served.
+- The kitchen needs time to clear the main course before the auction.
+- Stage staff prefer to start the auction promptly.
+- Nothing below overlaps, because everything happens on the same stage.
+- Volunteers will guide guests between the bar and the tables.
+- I want the printed programme to match the announcements exactly.
+- The venue manager has asked for the final schedule this week.
+- Every item below has been agreed with the people involved.
+- Our donors appreciate an evening that runs on time.
+- The band is happy to shorten its set if needed.
+- I would like the plan to be easy to read at a glance.
+- Last year the evening drifted, so I am being careful.

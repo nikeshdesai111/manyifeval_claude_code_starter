@@ -1,0 +1,86 @@
+seed_id: sc09
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 900
+step_range:
+- 5
+- 150
+- 1
+floor: 20
+intro: My replacement Visa card keeps getting declined, and I want to check my prepaid travel balance, which the bank moved onto the new card. The balance was {v0} when the new card arrived, and every change below happened in this order.
+items:
+- sign: '-'
+  anchor: After the coffee shop payment that went through, the card balance was {v}.
+  relative: Then the coffee shop payment that went through, taking away {c}.
+- sign: +
+  anchor: After the refund of a declined hotel hold, the balance stood at {v}.
+  relative: Next, the refund of a declined hotel hold, bringing in {c}.
+- sign: '-'
+  anchor: After the train ticket bought at the station, the card held {v}.
+  relative: The train ticket bought at the station, using up {c}.
+- sign: '-'
+  anchor: After the pharmacy purchase, the card balance was {v}.
+  relative: Then the pharmacy purchase, taking away {c}.
+- sign: +
+  anchor: After the top-up from my checking account, the balance stood at {v}.
+  relative: Next, the top-up from my checking account, bringing in {c}.
+- sign: '-'
+  anchor: After the museum tickets, the card held {v}.
+  relative: The museum tickets, using up {c}.
+- sign: '-'
+  anchor: After the lunch near the museum, the card balance was {v}.
+  relative: Then the lunch near the museum, taking away {c}.
+- sign: +
+  anchor: After the refund of a taxi fare charged by mistake, the balance stood at {v}.
+  relative: Next, the refund of a taxi fare charged by mistake, bringing in {c}.
+- sign: '-'
+  anchor: After the evening taxi, the card held {v}.
+  relative: The evening taxi, using up {c}.
+- sign: '-'
+  anchor: After the supermarket shop, the card balance was {v}.
+  relative: Then the supermarket shop, taking away {c}.
+- sign: +
+  anchor: After the second top-up from my checking account, the balance stood at {v}.
+  relative: Next, the second top-up from my checking account, bringing in {c}.
+- sign: '-'
+  anchor: After the hotel's final bill, the card held {v}.
+  relative: The hotel's final bill, using up {c}.
+- sign: '-'
+  anchor: After the airport bus, the card balance was {v}.
+  relative: Then the airport bus, taking away {c}.
+- sign: '-'
+  anchor: After the airport snack, the balance stood at {v}.
+  relative: Next, the airport snack, removing {c}.
+- sign: +
+  anchor: After the bank's goodwill credit for the declines, the card held {v}.
+  relative: The bank's goodwill credit for the declines, adding {c}.
+- sign: '-'
+  anchor: After the duty-free purchase, the card balance was {v}.
+  relative: Then the duty-free purchase, taking away {c}.
+- sign: '-'
+  anchor: After the parking fee back home, the balance stood at {v}.
+  relative: Next, the parking fee back home, removing {c}.
+- sign: '-'
+  anchor: After the grocery run on the way home, the card held {v}.
+  relative: The grocery run on the way home, using up {c}.
+- sign: +
+  anchor: After the refund from the museum for a cancelled tour, the card balance was {v}.
+  relative: Then the refund from the museum for a cancelled tour, adding {c}.
+- sign: '-'
+  anchor: After the dinner on my first night back, the balance stood at {v}.
+  relative: Next, the dinner on my first night back, removing {c}.
+question: Can you list the card balance after every change, in order, and tell me exactly how much is on the card now?
+filler:
+- I reported my previous card as lost through the bank's app.
+- The bank's help page says a new card stays pending until it is activated.
+- I log in to the app with my fingerprint whenever I check anything.
+- Some payments went through and others were declined, which confuses me.
+- Every change below comes from the transaction list in the app.
+- Declined payments are not listed, because they never took money.
+- I want to know my real balance before I call the bank.
+- I have had this account for several years without any trouble.
+- The bank's phone line is very busy this week.
+- I would like a clear figure I can quote on the call.
+- The old card's status shows as blocked in the app.
+- I am travelling again next month, so I need this sorted.

@@ -1,0 +1,60 @@
+seed_id: sc13
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: My friend and I are planning our Saturday in a coastal town, and we want the whole day written out. We leave the hotel at {v0}, and every activity below happens in this order.
+items:
+- anchor: 'The walk to the harbour: from {start} to {end}.'
+  relative: 'The walk to the harbour: starting {gap} minutes after we leave the hotel ends and lasting {dur} minutes.'
+- anchor: Then the breakfast at the harbour cafe, from {start} to {end}.
+  relative: Then the breakfast at the harbour cafe, beginning {gap} minutes after the harbour walk finishes and taking {dur} minutes.
+- anchor: Next, the walk along the pier, from {start} to {end}.
+  relative: Next, the walk along the pier, starting {gap} minutes after breakfast and running for {dur} minutes.
+- anchor: After that, the queue for the island ferry, from {start} to {end}.
+  relative: 'The queue for the island ferry: starting {gap} minutes after the pier walk ends and lasting {dur} minutes.'
+- anchor: 'The ferry crossing to the island: from {start} to {end}.'
+  relative: Then the ferry crossing to the island, beginning {gap} minutes after the ferry queue finishes and taking {dur} minutes.
+- anchor: Then the hike to the island lighthouse, from {start} to {end}.
+  relative: Next, the hike to the island lighthouse, starting {gap} minutes after the crossing and running for {dur} minutes.
+- anchor: Next, the lighthouse tour, from {start} to {end}.
+  relative: 'The lighthouse tour: starting {gap} minutes after the hike ends and lasting {dur} minutes.'
+- anchor: After that, the picnic on the cliffs, from {start} to {end}.
+  relative: Then the picnic on the cliffs, beginning {gap} minutes after the tour finishes and taking {dur} minutes.
+- anchor: 'The walk down to the cove: from {start} to {end}.'
+  relative: Next, the walk down to the cove, starting {gap} minutes after the picnic and running for {dur} minutes.
+- anchor: Then the swim at the cove, from {start} to {end}.
+  relative: 'The swim at the cove: starting {gap} minutes after the walk to the cove ends and lasting {dur} minutes.'
+- anchor: Next, the walk back to the island jetty, from {start} to {end}.
+  relative: Then the walk back to the island jetty, beginning {gap} minutes after the swim finishes and taking {dur} minutes.
+- anchor: After that, the return ferry crossing, from {start} to {end}.
+  relative: Next, the return ferry crossing, starting {gap} minutes after the jetty walk and running for {dur} minutes.
+- anchor: 'The visit to the old fort museum: from {start} to {end}.'
+  relative: 'The visit to the old fort museum: starting {gap} minutes after the return crossing ends and lasting {dur} minutes.'
+- anchor: Then the ice cream break on the promenade, from {start} to {end}.
+  relative: Then the ice cream break on the promenade, beginning {gap} minutes after the museum visit finishes and taking {dur} minutes.
+- anchor: Next, the browse through the market stalls, from {start} to {end}.
+  relative: Next, the browse through the market stalls, starting {gap} minutes after the ice cream break and running for {dur} minutes.
+- anchor: After that, the rest back at the hotel, from {start} to {end}.
+  relative: 'The rest back at the hotel: starting {gap} minutes after the market browse ends and lasting {dur} minutes.'
+- anchor: 'The walk to the seafood restaurant: from {start} to {end}.'
+  relative: Then the walk to the seafood restaurant, beginning {gap} minutes after the rest finishes and taking {dur} minutes.
+- anchor: Then dinner at the seafood restaurant, from {start} to {end}.
+  relative: Next, dinner at the seafood restaurant, starting {gap} minutes after that walk and running for {dur} minutes.
+- anchor: Next, the sunset walk on the beach, from {start} to {end}.
+  relative: 'The sunset walk on the beach: starting {gap} minutes after dinner ends and lasting {dur} minutes.'
+- anchor: After that, the walk back to the hotel, from {start} to {end}.
+  relative: Then the walk back to the hotel, beginning {gap} minutes after the sunset walk finishes and taking {dur} minutes.
+question: Can you write out our whole Saturday with a start and finish time for every activity, in order, and tell me exactly what time we get back to the hotel?
+filler:
+- Neither of us has been to this coast before.
+- The ferry only runs at weekends, so Saturday is our island day.
+- The museum is open every day except Monday.
+- We would like to keep the day relaxed rather than packed.
+- Nothing below overlaps, because we do everything together.
+- The hotel staff recommended the seafood restaurant.
+- We want to print the plan and keep it in a pocket.
+- Comfortable shoes are a must for the island hike.
+- My friend has a cooking class on Friday, so Saturday is our main day.
+- We will carry water and sunscreen all day.
+- The forecast promises sunshine with a light breeze.
+- We would like to know the plan is realistic before we book dinner.

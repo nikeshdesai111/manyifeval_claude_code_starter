@@ -1,0 +1,86 @@
+seed_id: sc40
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 30000
+step_range:
+- 100
+- 3000
+- 50
+floor: 500
+intro: I coordinate weddings for our event company, and I'm tracking the budget for a wedding whose date is fixed, as the first decisions are made and the first bookings go through. The bride and groom want a running record they can check at any time. The budget held {v0} at the start of planning, and every change below happens in this order.
+items:
+- sign: '-'
+  anchor: After the venue deposit, the budget held {v}.
+  relative: Then the venue deposit, taking away {c}.
+- sign: '-'
+  anchor: After the wedding insurance, the budget stood at {v}.
+  relative: Next, the wedding insurance, removing {c}.
+- sign: '-'
+  anchor: After the save-the-date cards, what remains comes to {v}.
+  relative: The save-the-date cards, using up {c}.
+- sign: +
+  anchor: After the parents' contribution, the budget held {v}.
+  relative: Then the parents' contribution, adding {c}.
+- sign: '-'
+  anchor: After the photographer's booking fee, the budget stood at {v}.
+  relative: Next, the photographer's booking fee, removing {c}.
+- sign: '-'
+  anchor: After the florist's deposit, what remains comes to {v}.
+  relative: The florist's deposit, using up {c}.
+- sign: '-'
+  anchor: After the cake tasting, the budget held {v}.
+  relative: Then the cake tasting, taking away {c}.
+- sign: +
+  anchor: After the refund from a cancelled band, the budget stood at {v}.
+  relative: Next, the refund from a cancelled band, bringing in {c}.
+- sign: '-'
+  anchor: After the new band's deposit, what remains comes to {v}.
+  relative: The new band's deposit, using up {c}.
+- sign: '-'
+  anchor: After the invitations, the budget held {v}.
+  relative: Then the invitations, taking away {c}.
+- sign: '-'
+  anchor: After the rings, the budget stood at {v}.
+  relative: Next, the rings, removing {c}.
+- sign: +
+  anchor: After the grandparents' gift, what remains comes to {v}.
+  relative: The grandparents' gift, adding {c}.
+- sign: '-'
+  anchor: After the transport booking, the budget held {v}.
+  relative: Then the transport booking, taking away {c}.
+- sign: '-'
+  anchor: After the legal paperwork fees, the budget stood at {v}.
+  relative: Next, the legal paperwork fees, removing {c}.
+- sign: '-'
+  anchor: After the dress alterations, what remains comes to {v}.
+  relative: The dress alterations, using up {c}.
+- sign: +
+  anchor: After the venue's early-booking discount, the budget held {v}.
+  relative: Then the venue's early-booking discount, adding {c}.
+- sign: '-'
+  anchor: After the catering deposit, the budget stood at {v}.
+  relative: Next, the catering deposit, removing {c}.
+- sign: '-'
+  anchor: After the lighting hire, what remains comes to {v}.
+  relative: The lighting hire, using up {c}.
+- sign: '-'
+  anchor: After the officiant's fee, the budget held {v}.
+  relative: Then the officiant's fee, taking away {c}.
+- sign: '-'
+  anchor: After the favours for the guests, the budget stood at {v}.
+  relative: Next, the favours for the guests, removing {c}.
+question: Can you list the remaining budget after every change, in order, and tell me exactly how much of the budget is left at the end?
+filler:
+- The wedding date is fixed and cannot move.
+- The bride and groom only answer questions that need their input.
+- Our backlog covers many topics, from flowers to legal documents.
+- Venues need a confirmed date and guest count before a hold.
+- Every change below has been approved in writing.
+- We want the budget to stay under control from the start.
+- I would like a clear running total I can share with the team.
+- Nothing below includes our own planning fee.
+- Family members have offered to help with costs.
+- We review the budget at every planning meeting.
+- I would rather flag problems early than late.
+- This summary will open our next planning meeting.

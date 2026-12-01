@@ -1,0 +1,86 @@
+seed_id: sc39
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: €{v:,}
+start_value: 40000
+step_range:
+- 100
+- 4000
+- 50
+floor: 1000
+intro: I coordinate a conference tour across several venues, and a mistake in our venue sheet affected the deposit invoices. I want to trace the deposit account exactly. The account held {v0} at the start of the season, and every change below happened in this order.
+items:
+- sign: '-'
+  anchor: After the deposit for the opening venue, the account held {v}.
+  relative: Then the deposit for the opening venue, taking away {c}.
+- sign: '-'
+  anchor: After the deposit for the riverside hall, the account stood at {v}.
+  relative: Next, the deposit for the riverside hall, removing {c}.
+- sign: +
+  anchor: After the refund of a deposit charged to the wrong country, the deposit account came to {v}.
+  relative: The refund of a deposit charged to the wrong country, adding {c}.
+- sign: '-'
+  anchor: After the deposit for the university theatre, the account held {v}.
+  relative: Then the deposit for the university theatre, taking away {c}.
+- sign: '-'
+  anchor: After the bank fee for the foreign transfer, the account stood at {v}.
+  relative: Next, the bank fee for the foreign transfer, removing {c}.
+- sign: +
+  anchor: After the sponsor's contribution, the deposit account came to {v}.
+  relative: The sponsor's contribution, adding {c}.
+- sign: '-'
+  anchor: After the deposit for the harbour centre, the account held {v}.
+  relative: Then the deposit for the harbour centre, taking away {c}.
+- sign: '-'
+  anchor: After the deposit for the old library, the account stood at {v}.
+  relative: Next, the deposit for the old library, removing {c}.
+- sign: +
+  anchor: After the refund of a second wrongly invoiced deposit, the deposit account came to {v}.
+  relative: The refund of a second wrongly invoiced deposit, adding {c}.
+- sign: '-'
+  anchor: After the deposit for the garden pavilion, the account held {v}.
+  relative: Then the deposit for the garden pavilion, taking away {c}.
+- sign: '-'
+  anchor: After the second bank fee, the account stood at {v}.
+  relative: Next, the second bank fee, removing {c}.
+- sign: +
+  anchor: After the broker's correction credit, the deposit account came to {v}.
+  relative: The broker's correction credit, adding {c}.
+- sign: '-'
+  anchor: After the deposit for the city museum, the account held {v}.
+  relative: Then the deposit for the city museum, taking away {c}.
+- sign: '-'
+  anchor: After the deposit for the conference hotel, the account stood at {v}.
+  relative: Next, the deposit for the conference hotel, removing {c}.
+- sign: +
+  anchor: After the refund of a third wrongly invoiced deposit, the deposit account came to {v}.
+  relative: The refund of a third wrongly invoiced deposit, adding {c}.
+- sign: '-'
+  anchor: After the deposit for the art school, the account held {v}.
+  relative: Then the deposit for the art school, taking away {c}.
+- sign: '-'
+  anchor: After the late-payment charge from a venue, the account stood at {v}.
+  relative: Next, the late-payment charge from a venue, removing {c}.
+- sign: +
+  anchor: After the second sponsor contribution, the deposit account came to {v}.
+  relative: The second sponsor contribution, adding {c}.
+- sign: '-'
+  anchor: After the deposit for the closing venue, the account held {v}.
+  relative: Then the deposit for the closing venue, taking away {c}.
+- sign: '-'
+  anchor: After the third bank fee, the account stood at {v}.
+  relative: Next, the third bank fee, removing {c}.
+question: Can you list the account balance after every change, in order, and tell me exactly how much the deposit account holds at the end?
+filler:
+- The broker's export filled the country column with its head-office country.
+- The correct country for every venue is in a separate column.
+- Several invoices were raised against the wrong country.
+- I want to understand the account before I report to finance.
+- Every change below comes from the bank statement.
+- The broker has apologised for the export error.
+- I would like a clear running total I can share.
+- Nothing below includes travel costs.
+- Finance reviews the account at the end of the season.
+- The venues have been patient while we sort this out.
+- I would rather fix the sheet than keep correcting invoices.
+- This summary will go into my report on the tour.

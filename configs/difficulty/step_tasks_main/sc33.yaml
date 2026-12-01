@@ -1,0 +1,60 @@
+seed_id: sc33
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I run a small online boutique, and my assistant and I have set aside Thursday for customer follow-ups and parcels. We open the studio at {v0}, and every task below happens in this order.
+items:
+- anchor: 'The check of delivery confirmations: from {start} to {end}.'
+  relative: 'The check of delivery confirmations: starting {gap} minutes after we open the studio ends and lasting {dur} minutes.'
+- anchor: Then the friendly check-in message to the wholesale buyer, from {start} to {end}.
+  relative: Then the friendly check-in message to the wholesale buyer, beginning {gap} minutes after the delivery check finishes and taking {dur} minutes.
+- anchor: Next, the reply to overnight customer questions, from {start} to {end}.
+  relative: Next, the reply to overnight customer questions, starting {gap} minutes after the buyer message and running for {dur} minutes.
+- anchor: After that, the packing of new orders, from {start} to {end}.
+  relative: 'The packing of new orders: starting {gap} minutes after the overnight replies ends and lasting {dur} minutes.'
+- anchor: 'The photos of the new collection: from {start} to {end}.'
+  relative: Then the photos of the new collection, beginning {gap} minutes after the packing finishes and taking {dur} minutes.
+- anchor: Then the coffee break, from {start} to {end}.
+  relative: Next, the coffee break, starting {gap} minutes after the photo shoot and running for {dur} minutes.
+- anchor: Next, the upload of the new photos, from {start} to {end}.
+  relative: 'The upload of the new photos: starting {gap} minutes after the coffee break ends and lasting {dur} minutes.'
+- anchor: After that, the review of open exchange requests, from {start} to {end}.
+  relative: Then the review of open exchange requests, beginning {gap} minutes after the upload finishes and taking {dur} minutes.
+- anchor: 'The call with the wholesale buyer: from {start} to {end}.'
+  relative: Next, the call with the wholesale buyer, starting {gap} minutes after the exchange review and running for {dur} minutes.
+- anchor: Then the notes from that call, from {start} to {end}.
+  relative: 'The notes from that call: starting {gap} minutes after the buyer call ends and lasting {dur} minutes.'
+- anchor: Next, the lunch break, from {start} to {end}.
+  relative: Then the lunch break, beginning {gap} minutes after the notes finishes and taking {dur} minutes.
+- anchor: After that, the steaming of the returned outfits, from {start} to {end}.
+  relative: Next, the steaming of the returned outfits, starting {gap} minutes after lunch and running for {dur} minutes.
+- anchor: 'The restocking of the returned outfits: from {start} to {end}.'
+  relative: 'The restocking of the returned outfits: starting {gap} minutes after the steaming ends and lasting {dur} minutes.'
+- anchor: Then the newsletter draft, from {start} to {end}.
+  relative: Then the newsletter draft, beginning {gap} minutes after the restocking finishes and taking {dur} minutes.
+- anchor: Next, the drop-off at the post office, from {start} to {end}.
+  relative: Next, the drop-off at the post office, starting {gap} minutes after the newsletter draft and running for {dur} minutes.
+- anchor: After that, the update of the order tracker, from {start} to {end}.
+  relative: 'The update of the order tracker: starting {gap} minutes after the drop-off ends and lasting {dur} minutes.'
+- anchor: 'The social media posts: from {start} to {end}.'
+  relative: Then the social media posts, beginning {gap} minutes after the tracker update finishes and taking {dur} minutes.
+- anchor: Then the plan for next week's follow-ups, from {start} to {end}.
+  relative: Next, the plan for next week's follow-ups, starting {gap} minutes after the posts and running for {dur} minutes.
+- anchor: Next, the tidy-up of the studio, from {start} to {end}.
+  relative: 'The tidy-up of the studio: starting {gap} minutes after the plan ends and lasting {dur} minutes.'
+- anchor: After that, the lock-up of the studio, from {start} to {end}.
+  relative: Then the lock-up of the studio, beginning {gap} minutes after the tidy-up finishes and taking {dur} minutes.
+question: Can you write out our Thursday with a start and finish time for every task, in order, and tell me exactly what time we lock up the studio?
+filler:
+- Our return window is counted from the delivery day.
+- My assistant only sends messages on weekdays.
+- I want the buyer to have time to reply before the window closes.
+- The outfits were packed carefully and sent with a note.
+- Nothing below overlaps, because we work through the list together.
+- The post office closes early on Thursdays.
+- I would like the day to feel calm and organised.
+- Every task below is part of our weekly routine.
+- The new collection photos need natural light.
+- The wholesale buyer is an important customer.
+- I want to plan the follow-ups for the whole week.
+- We would rather finish early than rush the packing.

@@ -1,0 +1,60 @@
+seed_id: sc05
+kind: time
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+start_minute: 480
+intro: I'm a project coordinator planning my Monday so that the vendor review and my manager's report both stay on track. I sit down at my desk at {v0}, and every task below happens in this order, back to back.
+items:
+- anchor: 'The inbox sweep: from {start} to {end}.'
+  relative: 'The inbox sweep: starting {gap} minutes after I sit down at my desk ends and lasting {dur} minutes.'
+- anchor: Then the answer to the colleague question that blocks a teammate, from {start} to {end}.
+  relative: Then the answer to the colleague question that blocks a teammate, beginning {gap} minutes after the inbox sweep finishes and taking {dur} minutes.
+- anchor: Next, the answer to the other colleague question, from {start} to {end}.
+  relative: Next, the answer to the other colleague question, starting {gap} minutes after that urgent answer and running for {dur} minutes.
+- anchor: After that, the standing team meeting, from {start} to {end}.
+  relative: 'The standing team meeting: starting {gap} minutes after the other answer ends and lasting {dur} minutes.'
+- anchor: 'The coffee break: from {start} to {end}.'
+  relative: Then the coffee break, beginning {gap} minutes after the standing meeting finishes and taking {dur} minutes.
+- anchor: Then the first pass through the vendor contract, from {start} to {end}.
+  relative: Next, the first pass through the vendor contract, starting {gap} minutes after the coffee break and running for {dur} minutes.
+- anchor: Next, the call with the vendor's account manager, from {start} to {end}.
+  relative: 'The call with the vendor''s account manager: starting {gap} minutes after the first contract pass ends and lasting {dur} minutes.'
+- anchor: After that, the notes on the contract's payment terms, from {start} to {end}.
+  relative: Then the notes on the contract's payment terms, beginning {gap} minutes after the vendor call finishes and taking {dur} minutes.
+- anchor: 'The lunch break: from {start} to {end}.'
+  relative: Next, the lunch break, starting {gap} minutes after the payment-term notes and running for {dur} minutes.
+- anchor: Then the second pass through the vendor contract, from {start} to {end}.
+  relative: 'The second pass through the vendor contract: starting {gap} minutes after lunch ends and lasting {dur} minutes.'
+- anchor: Next, the questions sent to our legal adviser, from {start} to {end}.
+  relative: Then the questions sent to our legal adviser, beginning {gap} minutes after the second contract pass finishes and taking {dur} minutes.
+- anchor: After that, the outline of my manager's budget report, from {start} to {end}.
+  relative: Next, the outline of my manager's budget report, starting {gap} minutes after the legal questions and running for {dur} minutes.
+- anchor: 'The pull of last year''s spending figures: from {start} to {end}.'
+  relative: 'The pull of last year''s spending figures: starting {gap} minutes after the report outline ends and lasting {dur} minutes.'
+- anchor: Then the check of the figures with finance, from {start} to {end}.
+  relative: Then the check of the figures with finance, beginning {gap} minutes after the figures pull finishes and taking {dur} minutes.
+- anchor: Next, the draft of the budget summary, from {start} to {end}.
+  relative: Next, the draft of the budget summary, starting {gap} minutes after the finance check and running for {dur} minutes.
+- anchor: After that, the short walk outside, from {start} to {end}.
+  relative: 'The short walk outside: starting {gap} minutes after the summary draft ends and lasting {dur} minutes.'
+- anchor: 'The update of the project tracker: from {start} to {end}.'
+  relative: Then the update of the project tracker, beginning {gap} minutes after the walk finishes and taking {dur} minutes.
+- anchor: Then the reply to the legal adviser's answers, from {start} to {end}.
+  relative: Next, the reply to the legal adviser's answers, starting {gap} minutes after the tracker update and running for {dur} minutes.
+- anchor: Next, the plan for Tuesday's tasks, from {start} to {end}.
+  relative: 'The plan for Tuesday''s tasks: starting {gap} minutes after the legal reply ends and lasting {dur} minutes.'
+- anchor: After that, the end-of-day message to my manager, from {start} to {end}.
+  relative: Then the end-of-day message to my manager, beginning {gap} minutes after Tuesday's plan finishes and taking {dur} minutes.
+question: Can you lay out my whole Monday with a start and finish time for every task, in order, and tell me exactly what time I send the end-of-day message?
+filler:
+- I want a realistic plan rather than an optimistic plan.
+- The vendor contract review is due later this week.
+- My manager needs the budget report before her own deadline.
+- Nothing in my day overlaps, because I handle every task myself.
+- I keep my phone on silent while I work through the list.
+- My teammate is waiting on my answer before she can continue.
+- Finance has promised to answer quickly if I ask before the afternoon.
+- I like to see the whole day written out before it starts.
+- The standing meeting is the same every Monday.
+- Our legal adviser usually replies within the day.
+- I would rather finish late than leave the report unfinished.
+- This plan will also help me explain my week to my manager.

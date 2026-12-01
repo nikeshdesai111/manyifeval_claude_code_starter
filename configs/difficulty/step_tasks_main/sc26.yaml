@@ -1,0 +1,86 @@
+seed_id: sc26
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: '{v:,} jars'
+start_value: 40
+step_range:
+- 2
+- 30
+- 1
+floor: 2
+intro: I run a small hand-poured candle business, and our cedar candle keeps showing as in stock online when the shelf is empty. I want to trace the real shelf count. The shelf held {v0} on Monday morning, and every change below happened in this order.
+items:
+- sign: '-'
+  anchor: After the website orders packed on Monday, the shelf held {v}.
+  relative: Then the website orders packed on Monday, taking away {c}.
+- sign: +
+  anchor: After the new batch poured on Monday afternoon, the shelf count was {v}.
+  relative: Next, the new batch poured on Monday afternoon, bringing in {c}.
+- sign: '-'
+  anchor: After the jars taken to the Tuesday market, the count on the shelf came to {v}.
+  relative: The jars taken to the Tuesday market, using up {c}.
+- sign: '-'
+  anchor: After the website orders packed on Tuesday, the shelf held {v}.
+  relative: Then the website orders packed on Tuesday, taking away {c}.
+- sign: +
+  anchor: After the unsold market jars brought back, the shelf count was {v}.
+  relative: Next, the unsold market jars brought back, bringing in {c}.
+- sign: '-'
+  anchor: After the wholesale order for the gift shop, the count on the shelf came to {v}.
+  relative: The wholesale order for the gift shop, using up {c}.
+- sign: '-'
+  anchor: After the jars set aside as damaged, the shelf held {v}.
+  relative: Then the jars set aside as damaged, taking away {c}.
+- sign: +
+  anchor: After the batch poured on Wednesday, the shelf count was {v}.
+  relative: Next, the batch poured on Wednesday, bringing in {c}.
+- sign: '-'
+  anchor: After the website orders packed on Wednesday, the count on the shelf came to {v}.
+  relative: The website orders packed on Wednesday, using up {c}.
+- sign: '-'
+  anchor: After the jars used for product photos, the shelf held {v}.
+  relative: Then the jars used for product photos, taking away {c}.
+- sign: +
+  anchor: After the returned jars from the gift shop, the shelf count was {v}.
+  relative: Next, the returned jars from the gift shop, bringing in {c}.
+- sign: '-'
+  anchor: After the website orders packed on Thursday, the count on the shelf came to {v}.
+  relative: The website orders packed on Thursday, using up {c}.
+- sign: '-'
+  anchor: After the jars taken to the Saturday market, the shelf held {v}.
+  relative: Then the jars taken to the Saturday market, taking away {c}.
+- sign: +
+  anchor: After the batch poured on Thursday, the shelf count was {v}.
+  relative: Next, the batch poured on Thursday, bringing in {c}.
+- sign: '-'
+  anchor: After the website orders packed on Friday, the count on the shelf came to {v}.
+  relative: The website orders packed on Friday, using up {c}.
+- sign: +
+  anchor: After the unsold Saturday market jars, the shelf held {v}.
+  relative: Then the unsold Saturday market jars, adding {c}.
+- sign: '-'
+  anchor: After the jars given away in a giveaway, the shelf count was {v}.
+  relative: Next, the jars given away in a giveaway, removing {c}.
+- sign: '-'
+  anchor: After the website orders packed on Saturday, the count on the shelf came to {v}.
+  relative: The website orders packed on Saturday, using up {c}.
+- sign: +
+  anchor: After the batch poured on Sunday, the shelf held {v}.
+  relative: Then the batch poured on Sunday, adding {c}.
+- sign: '-'
+  anchor: After the website orders packed on Sunday, the shelf count was {v}.
+  relative: Next, the website orders packed on Sunday, removing {c}.
+question: Can you list the shelf count after every change, in order, and tell me exactly how many cedar jars are on the shelf at the end of the week?
+filler:
+- The website stock is only updated by hand on Friday evenings.
+- Market sales are written on paper and entered later.
+- My packer often finds the shelf empty when she packs web orders.
+- Customers have started asking why their orders are delayed.
+- Every change below comes from our own notes and receipts.
+- We sell through our website and at local markets.
+- I want to see the real numbers before I fix the process.
+- The cedar candle is our best seller this season.
+- Nothing below includes other scents.
+- I would like a clear account to show my packer.
+- We pour new batches whenever we have the time.
+- I would rather fix the stock count than keep apologising.

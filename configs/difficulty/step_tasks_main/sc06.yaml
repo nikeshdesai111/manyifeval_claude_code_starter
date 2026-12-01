@@ -1,0 +1,86 @@
+seed_id: sc06
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 1800
+step_range:
+- 10
+- 400
+- 5
+floor: 50
+intro: My checking account ended the month much lower than I expected, and I want to understand exactly how it got there. The account opened the month at {v0}, and every change below happened in this order.
+items:
+- sign: +
+  anchor: After my monthly salary, the balance was {v}.
+  relative: Then my monthly salary, adding {c}.
+- sign: '-'
+  anchor: After the transfer into my savings account, the account stood at {v}.
+  relative: Next, the transfer into my savings account, removing {c}.
+- sign: '-'
+  anchor: After the rent payment, the balance came to {v}.
+  relative: The rent payment, using up {c}.
+- sign: '-'
+  anchor: After the phone plan renewal, the balance was {v}.
+  relative: Then the phone plan renewal, taking away {c}.
+- sign: +
+  anchor: After the refund from the online clothing store, the account stood at {v}.
+  relative: Next, the refund from the online clothing store, bringing in {c}.
+- sign: '-'
+  anchor: After the weekly grocery shop, the balance came to {v}.
+  relative: The weekly grocery shop, using up {c}.
+- sign: '-'
+  anchor: After the fuel stop on the way to work, the balance was {v}.
+  relative: Then the fuel stop on the way to work, taking away {c}.
+- sign: '-'
+  anchor: After the annual insurance premium, the account stood at {v}.
+  relative: Next, the annual insurance premium, removing {c}.
+- sign: +
+  anchor: After my friend paying me back for concert tickets, the balance came to {v}.
+  relative: My friend paying me back for concert tickets, adding {c}.
+- sign: '-'
+  anchor: After the second grocery shop, the balance was {v}.
+  relative: Then the second grocery shop, taking away {c}.
+- sign: '-'
+  anchor: After the streaming subscriptions, the account stood at {v}.
+  relative: Next, the streaming subscriptions, removing {c}.
+- sign: '-'
+  anchor: After the credit card statement paid in full, the balance came to {v}.
+  relative: The credit card statement paid in full, using up {c}.
+- sign: +
+  anchor: After the cashback reward from my bank, the balance was {v}.
+  relative: Then the cashback reward from my bank, adding {c}.
+- sign: '-'
+  anchor: After the dinner out for my sister's birthday, the account stood at {v}.
+  relative: Next, the dinner out for my sister's birthday, removing {c}.
+- sign: '-'
+  anchor: After the third grocery shop, the balance came to {v}.
+  relative: The third grocery shop, using up {c}.
+- sign: '-'
+  anchor: After the gym membership fee, the balance was {v}.
+  relative: Then the gym membership fee, taking away {c}.
+- sign: +
+  anchor: After the small freelance payment for a logo design, the account stood at {v}.
+  relative: Next, the small freelance payment for a logo design, bringing in {c}.
+- sign: '-'
+  anchor: After the repair to my bike, the balance came to {v}.
+  relative: The repair to my bike, using up {c}.
+- sign: '-'
+  anchor: After the last grocery shop of the month, the balance was {v}.
+  relative: Then the last grocery shop of the month, taking away {c}.
+- sign: '-'
+  anchor: After the water and electricity bill, the account stood at {v}.
+  relative: Next, the water and electricity bill, removing {c}.
+question: Can you list the balance after every change, in order, and tell me exactly how much was in the account at the end of the month?
+filler:
+- I had assumed my salary would cover the bills and leave something over.
+- I have the bank statement open in front of me.
+- Every change below comes straight from that statement.
+- I want to understand where the money went before I change anything.
+- My partner thinks the insurance premium explains everything, but I am not sure.
+- I keep my savings in a separate account at the same bank.
+- No transaction is missing from the list below.
+- I would like a plain explanation without any jargon.
+- The bank shows each change on the day it happens.
+- I check the balance in the app most evenings.
+- My budget app does not separate yearly bills from monthly ones.
+- I want to plan next month more carefully.

@@ -1,0 +1,86 @@
+seed_id: sc28
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: '{v:,} wallets'
+start_value: 1500
+step_range:
+- 10
+- 200
+- 5
+floor: 50
+intro: I run a small online leather wallet shop, and I'm planning my next production order against the stock in my warehouse. The warehouse held {v0} at the start of September, and every change below happens in this order.
+items:
+- sign: '-'
+  anchor: After the first week of online sales, the warehouse held {v}.
+  relative: Then the first week of online sales, taking away {c}.
+- sign: +
+  anchor: After the late delivery from the previous order, the stock stood at {v}.
+  relative: Next, the late delivery from the previous order, bringing in {c}.
+- sign: '-'
+  anchor: After the second week of online sales, the stock came to {v}.
+  relative: The second week of online sales, using up {c}.
+- sign: '-'
+  anchor: After the wholesale order for a menswear store, the warehouse held {v}.
+  relative: Then the wholesale order for a menswear store, taking away {c}.
+- sign: +
+  anchor: After the returns that passed inspection, the stock stood at {v}.
+  relative: Next, the returns that passed inspection, bringing in {c}.
+- sign: '-'
+  anchor: After the third week of online sales, the stock came to {v}.
+  relative: The third week of online sales, using up {c}.
+- sign: '-'
+  anchor: After the wallets used as samples, the warehouse held {v}.
+  relative: Then the wallets used as samples, taking away {c}.
+- sign: +
+  anchor: After the small top-up order from the local maker, the stock stood at {v}.
+  relative: Next, the small top-up order from the local maker, bringing in {c}.
+- sign: '-'
+  anchor: After the fourth week of online sales, the stock came to {v}.
+  relative: The fourth week of online sales, using up {c}.
+- sign: '-'
+  anchor: After the flash sale, the warehouse held {v}.
+  relative: Then the flash sale, taking away {c}.
+- sign: +
+  anchor: After the second batch of returns that passed inspection, the stock stood at {v}.
+  relative: Next, the second batch of returns that passed inspection, bringing in {c}.
+- sign: '-'
+  anchor: After the fifth week of online sales, the stock came to {v}.
+  relative: The fifth week of online sales, using up {c}.
+- sign: '-'
+  anchor: After the corporate gift order, the warehouse held {v}.
+  relative: Then the corporate gift order, taking away {c}.
+- sign: +
+  anchor: After the stock found in the overflow room, the stock stood at {v}.
+  relative: Next, the stock found in the overflow room, bringing in {c}.
+- sign: '-'
+  anchor: After the sixth week of online sales, the stock came to {v}.
+  relative: The sixth week of online sales, using up {c}.
+- sign: '-'
+  anchor: After the wallets damaged in storage, the warehouse held {v}.
+  relative: Then the wallets damaged in storage, taking away {c}.
+- sign: +
+  anchor: After the second top-up order from the local maker, the stock stood at {v}.
+  relative: Next, the second top-up order from the local maker, bringing in {c}.
+- sign: '-'
+  anchor: After the seventh week of online sales, the stock came to {v}.
+  relative: The seventh week of online sales, using up {c}.
+- sign: '-'
+  anchor: After the order for the holiday market, the warehouse held {v}.
+  relative: Then the order for the holiday market, taking away {c}.
+- sign: '-'
+  anchor: After the eighth week of online sales, the stock stood at {v}.
+  relative: Next, the eighth week of online sales, removing {c}.
+question: Can you list the warehouse stock after every change, in order, and tell me exactly how many wallets are left at the end?
+filler:
+- Last season I ran short and lost several sales.
+- My overseas workshop needs several weeks to produce an order.
+- Sea freight and customs add more time after production.
+- I want stock in the warehouse before the holiday peak.
+- Every change below comes from my inventory system.
+- My workshop partner is reliable but cannot rush orders.
+- I would like a clear figure before I place the next order.
+- Nothing below includes wallets still at sea.
+- The local maker can only help with small top-ups.
+- I would rather order slightly too much than run out again.
+- The warehouse team counts stock every Friday.
+- This plan will decide the size of my next order.

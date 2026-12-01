@@ -1,0 +1,86 @@
+seed_id: sc16
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: '{v:,} points'
+start_value: 40
+step_range:
+- 2
+- 40
+- 1
+floor: 5
+intro: My Organisational Behaviour course keeps a running points total, and my final standing came out lower than I expected. I want to trace it before I talk to the course leader. My total opened the term at {v0}, and every change below happened in this order.
+items:
+- sign: +
+  anchor: After the mark for the first seminar quiz, my total was {v}.
+  relative: Then the mark for the first seminar quiz, adding {c}.
+- sign: +
+  anchor: After the participation credit for the early weeks, my running total stood at {v}.
+  relative: Next, the participation credit for the early weeks, bringing in {c}.
+- sign: '-'
+  anchor: After the penalty for a missed attendance check, my points came to {v}.
+  relative: The penalty for a missed attendance check, using up {c}.
+- sign: +
+  anchor: After the mark for the reading reflection, my total was {v}.
+  relative: Then the mark for the reading reflection, adding {c}.
+- sign: +
+  anchor: After the mark for the group presentation, my running total stood at {v}.
+  relative: Next, the mark for the group presentation, bringing in {c}.
+- sign: '-'
+  anchor: After the late penalty on the reflection, my points came to {v}.
+  relative: The late penalty on the reflection, using up {c}.
+- sign: +
+  anchor: After the mark for the midterm essay, my total was {v}.
+  relative: Then the mark for the midterm essay, adding {c}.
+- sign: +
+  anchor: After the second seminar quiz, my running total stood at {v}.
+  relative: Next, the second seminar quiz, bringing in {c}.
+- sign: '-'
+  anchor: After the deduction for missing references in the essay, my points came to {v}.
+  relative: The deduction for missing references in the essay, using up {c}.
+- sign: +
+  anchor: After the peer review credit, my total was {v}.
+  relative: Then the peer review credit, adding {c}.
+- sign: +
+  anchor: After the mark for the case-study draft, my running total stood at {v}.
+  relative: Next, the mark for the case-study draft, bringing in {c}.
+- sign: '-'
+  anchor: After the late penalty on the case-study report, my points came to {v}.
+  relative: The late penalty on the case-study report, using up {c}.
+- sign: +
+  anchor: After the mark for the case-study report, my total was {v}.
+  relative: Then the mark for the case-study report, adding {c}.
+- sign: +
+  anchor: After the third seminar quiz, my running total stood at {v}.
+  relative: Next, the third seminar quiz, bringing in {c}.
+- sign: '-'
+  anchor: After the correction after the marker rechecked my quiz, my points came to {v}.
+  relative: The correction after the marker rechecked my quiz, using up {c}.
+- sign: +
+  anchor: After the bonus for the optional workshop, my total was {v}.
+  relative: Then the bonus for the optional workshop, adding {c}.
+- sign: +
+  anchor: After the participation credit for the later weeks, my running total stood at {v}.
+  relative: Next, the participation credit for the later weeks, bringing in {c}.
+- sign: '-'
+  anchor: After the penalty for a second missed check, my points came to {v}.
+  relative: The penalty for a second missed check, using up {c}.
+- sign: +
+  anchor: After the mark for the final reflection, my total was {v}.
+  relative: Then the mark for the final reflection, adding {c}.
+- sign: +
+  anchor: After the course leader's adjustment for a marking error, my running total stood at {v}.
+  relative: Next, the course leader's adjustment for a marking error, bringing in {c}.
+question: Can you list my running total after every change, in order, and tell me exactly how many points I ended the term with?
+filler:
+- The marker's feedback says my analysis was solid.
+- The course policy applies penalties for every late day.
+- My group's shared file would not upload on time once.
+- I have checked my own calculations several times.
+- I want to understand the penalties rather than simply accept them.
+- Every change below comes from the course's online gradebook.
+- The course leader holds office hours on Thursdays.
+- I would like a calm, factual summary to bring to that meeting.
+- Nothing below has been disputed yet.
+- My classmates have similar questions about the gradebook.
+- I am aiming for a strong final grade this year.
+- I would rather be sure of the numbers before I raise anything.

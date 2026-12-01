@@ -1,0 +1,86 @@
+seed_id: sc31
+kind: amount
+writer: Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code
+value_format: ${v:,}
+start_value: 120
+step_range:
+- 2
+- 60
+- 1
+floor: 5
+intro: My store credit account with an online electronics shop ended up lower than I expected after a headphone return, and I want to understand it before I contact them. The account held {v0} at the start of March, and every change below happened in this order.
+items:
+- sign: +
+  anchor: After the refund for the faulty headphones, the credit was {v}.
+  relative: Then the refund for the faulty headphones, adding {c}.
+- sign: '-'
+  anchor: After the restocking fee on that return, the account stood at {v}.
+  relative: Next, the restocking fee on that return, removing {c}.
+- sign: '-'
+  anchor: After the replacement earbuds, my credit came to {v}.
+  relative: The replacement earbuds, using up {c}.
+- sign: +
+  anchor: After the loyalty points converted to credit, the credit was {v}.
+  relative: Then the loyalty points converted to credit, adding {c}.
+- sign: '-'
+  anchor: After the phone case, the account stood at {v}.
+  relative: Next, the phone case, removing {c}.
+- sign: '-'
+  anchor: After the shipping on the phone case, my credit came to {v}.
+  relative: The shipping on the phone case, using up {c}.
+- sign: +
+  anchor: After the price-match adjustment on the earbuds, the credit was {v}.
+  relative: Then the price-match adjustment on the earbuds, adding {c}.
+- sign: '-'
+  anchor: After the charging cable, the account stood at {v}.
+  relative: Next, the charging cable, removing {c}.
+- sign: '-'
+  anchor: After the gift card for my nephew, my credit came to {v}.
+  relative: The gift card for my nephew, using up {c}.
+- sign: +
+  anchor: After the refund for a cancelled backorder, the credit was {v}.
+  relative: Then the refund for a cancelled backorder, adding {c}.
+- sign: '-'
+  anchor: After the screen protector, the account stood at {v}.
+  relative: Next, the screen protector, removing {c}.
+- sign: '-'
+  anchor: After the extended warranty, my credit came to {v}.
+  relative: The extended warranty, using up {c}.
+- sign: +
+  anchor: After the goodwill credit after my complaint, the credit was {v}.
+  relative: Then the goodwill credit after my complaint, adding {c}.
+- sign: '-'
+  anchor: After the laptop sleeve, the account stood at {v}.
+  relative: Next, the laptop sleeve, removing {c}.
+- sign: '-'
+  anchor: After the shipping on the laptop sleeve, my credit came to {v}.
+  relative: The shipping on the laptop sleeve, using up {c}.
+- sign: +
+  anchor: After the refund for the returned sleeve, the credit was {v}.
+  relative: Then the refund for the returned sleeve, adding {c}.
+- sign: '-'
+  anchor: After the return shipping fee, the account stood at {v}.
+  relative: Next, the return shipping fee, removing {c}.
+- sign: '-'
+  anchor: After the wireless mouse, my credit came to {v}.
+  relative: The wireless mouse, using up {c}.
+- sign: +
+  anchor: After the birthday voucher, the credit was {v}.
+  relative: Then the birthday voucher, adding {c}.
+- sign: '-'
+  anchor: After the speaker for the kitchen, the account stood at {v}.
+  relative: Next, the speaker for the kitchen, removing {c}.
+question: Can you list the credit balance after every change, in order, and tell me exactly how much credit I have left?
+filler:
+- I had only used the headphones at home and at the gym.
+- I sent them back with the prepaid label.
+- The store confirmed it received the return.
+- I want to understand the account before I contact anyone.
+- Every change below comes from the store's account page.
+- I have the original order confirmation in front of me.
+- The store's help pages are not very clear about fees.
+- I would like a plain explanation I can rely on.
+- Nothing below has been disputed yet.
+- I shop with this store a few times a year.
+- I would rather check the numbers than assume a mistake.
+- My bank shows card payments separately from store credit.
