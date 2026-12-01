@@ -858,3 +858,15 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - **Not visible from here:** the smoke outputs (jobs 11441096–8 ran; nothing fetched to the Mac). Gave a Betty command
   block (sacct, log tails, per-model records / empty / cap / EOT / throughput, projected minutes per 75k chunk vs
   the 1 h limit, disk use).
+
+### 16:49: Smoke results → ready, with 2 adjustments
+- **Smoke jobs:** 11441096/97/98 COMPLETED (~5–6 min). 200 records each, 0 empty, no `<end_of_turn>` in the text;
+  llama hit the cap 1/200. Mean output 727–799 tokens (longer than the pilot).
+- **Speed:** 18.8k / 12.7k / 9.9k tok/s at 200 concurrent requests, so the projection is 54 / 79 / 93 min per 75k
+  chunk (pessimistic, since full chunks fill 512 concurrent requests), against a 1 h `#SBATCH --time`.
+  - Advised `--time=02:00:00` on the sbatch command line (the 2 h limit already worked for the pilot jobs).
+- **Disk:** ~2.0–2.3 GB per model for the main set (~6.4 GB), ~8.9 GB for the expansion.
+  - The space guard caps in-flight output per output dir (env/max_gb; the runbook default is 1.5 GB), so set
+    betty_steps/env/max_gb = 8 before submitting.
+  - Home quota 50 GB (36.5 GB used on 11-30), so run the main set, fetch + clear, then the expansion.
+  - `quota` is not on Betty: use `df -h ~` / `du -sh ~/mife`.
