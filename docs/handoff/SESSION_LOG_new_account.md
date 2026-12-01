@@ -838,3 +838,11 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - Tests in `tests/difficulty/test_verifymain.py` (4 pass).
   - End-to-end check on the real step inputs with synthetic responses: test prompts skipped, rows = Σk.
   - Commands added to the amendment.
+
+### 14:22: Mac build passed; staged to Betty; next = smoke tests
+- `build_steps_main.sh`: ALL CHECKS PASS. Local commit 7e858d9 ("Step rebuild inputs frozen").
+- The push failed: the Mac branch tracks `claude/project-thread-sg1u0u`. Advised
+  `git pull --rebase origin difficulty-dataset && git push origin HEAD:difficulty-dataset`.
+- Both stage pushes succeeded (code sha OK; the inputs check is quiet on success, and set -e would have stopped on a
+  mismatch).
+- Gave the Betty smoke-test commands (3 models, MAXREC=200, chunk 0).
