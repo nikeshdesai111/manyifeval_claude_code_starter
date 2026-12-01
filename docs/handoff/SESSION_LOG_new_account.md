@@ -800,3 +800,13 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     rises.
 - **Offered:** a cheap code-only check (s02 vs s40, length-matched, ~10 min GPU per model) if Nicky wants
   evidence rather than a guess.
+
+### 13:03: Build the main dataset with wider, untested step levels and submit without a pilot?
+- **Advice only:** not beyond 20 steps.
+  - As built, each scenario has 20 items, so more steps means writing more items per scenario, a new length match
+    and new truncation risk, all untested, with the full compute budget riding on it.
+  - The pilot also suggests little gain past 6 steps.
+- **If more separation is wanted, stay inside the tested range:** s02 / s12 / s20 instead of s02 / s06 / s20 (s06 ≈
+  s02 in violations: 43.0 vs 42.9). Record it as a dated deviation from the pilot's level rule before generating.
+  Still run the usual 200-record smoke test per model, including Gemma-9B, which was never smoke-tested on the main
+  build.
