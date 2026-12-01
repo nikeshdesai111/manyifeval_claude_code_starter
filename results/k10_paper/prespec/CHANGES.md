@@ -68,3 +68,12 @@
   Spec `pilots/results_page_v2/PRESPEC_task_decomposition.md` (sha256 df71663b9710...), written before it was run, after the
   TEST task tables were seen; code `pilots/results_page_v2/task_decomposition.py`. No frozen predictor, setting,
   metric or weighting changed.
+
+- 2026-12-01 19:20 UTC. Exploratory addition, not a change to the frozen analysis: Nicky asked whether the probe's task
+  advantage comes from detecting rule-task awkwardness. Awkwardness = distance of the model's rule-free response
+  (20 per task, same weights and decoding) from compliance with each exact rule (official verifier pass rate, and a
+  continuous distance). Test: share of the H2-vs-B2 interaction-residual edge closed by adding awkwardness to B2
+  (per-type stacking, OOF by CV fold on TRAIN, TRAIN coefficients applied to TEST). Spec
+  `pilots/awkwardness/PRESPEC_awkwardness.md` (sha256 025586d3f0e3...), written before any rule-free response was generated,
+  after the TEST task results were seen; code `pilots/awkwardness/code/`. No frozen predictor, setting, metric or
+  weighting changed.
