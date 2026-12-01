@@ -5,11 +5,13 @@
 #                                                        #   3 full jobs one after another; nothing else to do until done
 #   bash pilots/awkwardness/code/run_mac.sh status       # squeue + record counts on Betty
 #   bash pilots/awkwardness/code/run_mac.sh finish       # after the jobs: fetch + score + tests + TRAIN + TEST
-# Single steps: smoke (smoke job only), submit-full (full jobs only), score, analyze.
+# Single steps: push (re-push inputs/code without rebuilding), smoke (smoke job only), submit-full (full jobs only), score, analyze.
 # Optional: PY=... (default .venv/bin/python), HK_HF_CACHE=... (Betty weights dir, passed to sbatch as for K10).
 set -euo pipefail
 PY="${PY:-.venv/bin/python}"
 B="${BETTY:-desai7@login.betty.parcc.upenn.edu}"
+# One Betty login (one Duo prompt) is reused for 60 min by every ssh/rsync call below (OpenSSH connection sharing).
+SSHO="-o ControlMaster=auto -o ControlPath=$HOME/.ssh/cm-%C -o ControlPersist=60m"
 R="${BETTY_REPO:-mife/repo}"
 C=pilots/awkwardness/code
 MODELS=(gemma2b llama gemma9b)
@@ -21,19 +23,22 @@ build)
   for m in "${MODELS[@]}"; do $PY $C/build.py tokenize --model "$m"; done
   bash $C/stage.sh push
   ;;
+push)
+  bash $C/stage.sh push
+  ;;
 smoke)
-  ssh "$B" "cd $R && sbatch --export=$EXP,MAXREC=50 $C/awk.sbatch gemma2b"
+  ssh $SSHO "$B" "cd $R && sbatch --export=$EXP,MAXREC=50 $C/awk.sbatch gemma2b"
   echo "check with: bash $C/run_mac.sh status   (then delete nothing: the full run resumes and skips the 50 records)"
   ;;
 submit)
-  ssh "$B" "cd $R && j0=\$(sbatch --parsable --export=$EXP,MAXREC=50 $C/awk.sbatch gemma2b) && \
+  ssh $SSHO "$B" "cd $R && j0=\$(sbatch --parsable --export=$EXP,MAXREC=50 $C/awk.sbatch gemma2b) && \
     j1=\$(sbatch --parsable --export=$EXP --dependency=afterok:\$j0 --kill-on-invalid-dep=yes $C/awk.sbatch gemma2b) && \
     j2=\$(sbatch --parsable --export=$EXP --dependency=afterok:\$j0,afterany:\$j1 --kill-on-invalid-dep=yes $C/awk.sbatch llama) && \
     j3=\$(sbatch --parsable --export=$EXP --dependency=afterok:\$j0,afterany:\$j2 --kill-on-invalid-dep=yes $C/awk.sbatch gemma9b) && \
     echo smoke \$j0, then full: gemma2b \$j1, llama \$j2, gemma9b \$j3"
   ;;
 submit-full)
-  ssh "$B" "cd $R && j1=\$(sbatch --parsable --export=$EXP $C/awk.sbatch gemma2b) && \
+  ssh $SSHO "$B" "cd $R && j1=\$(sbatch --parsable --export=$EXP $C/awk.sbatch gemma2b) && \
     j2=\$(sbatch --parsable --export=$EXP --dependency=afterany:\$j1 $C/awk.sbatch llama) && \
     j3=\$(sbatch --parsable --export=$EXP --dependency=afterany:\$j2 $C/awk.sbatch gemma9b) && echo jobs \$j1 \$j2 \$j3"
   ;;
@@ -42,7 +47,7 @@ finish)
   bash "$0" analyze
   ;;
 status)
-  ssh "$B" "squeue -u \$USER -n mife-awk; cd $R && for m in ${MODELS[*]}; do ls pilots/awkwardness/data/generations/\$m/shard_*.parquet 2>/dev/null | wc -l | xargs echo \$m shards:; done; tail -n 3 logs/mife-awk_*.out 2>/dev/null | tail -n 20"
+  ssh $SSHO "$B" "squeue -u \$USER -n mife-awk; cd $R && for m in ${MODELS[*]}; do ls pilots/awkwardness/data/generations/\$m/shard_*.parquet 2>/dev/null | wc -l | xargs echo \$m shards:; done; tail -n 3 logs/mife-awk_*.out 2>/dev/null | tail -n 20"
   ;;
 score)
   for m in "${MODELS[@]}"; do
