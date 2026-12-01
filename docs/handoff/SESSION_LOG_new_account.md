@@ -774,3 +774,19 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   - Distractors would double prompts, need a new writing round + pilot, and threaten the Dec 3–4 deadline.
 - Revisit only if the step-strength pilot also fails, or as a later separate pilot of a different, stronger
   manipulation.
+
+### 12:54-12:58: Betty login fix; step-strength pilot results
+- **Login:** ssh was denied. Advised GlobalProtect + `/usr/bin/kinit desai7@UPENN.EDU` (the conda kinit writes a
+  cache macOS ssh can't read). Worked.
+- **Jobs:** 11405028/29/30 all COMPLETED (5–8 min). Fetched and analysed on the Mac with stepstrength_pilot.sh.
+- **Pre-registered result:**
+  - primary AME s20 vs s02 = **+3.26 pp, 90% CI [1.58, 4.67]**; without the token covariate +2.57 [0.97, 4.19].
+    **FAILS** the ≥ 5 pp rule (the CI is above 0, but the effect is below 5).
+  - Per model: Llama +6.71 [3.08, 10.52] passes; Gemma-9B +3.82 [1.23, 5.34]; Gemma-2B −1.27 [−5.0, 2.46].
+  - Level selection: s20 (final levels s02/s06/s20).
+  - Manipulation check: Gemma-2B accuracy 1–5% at every level (floor); Gemma-9B 68/45/38/48 and Llama 60/43/48/50,
+    not monotone (s20 is easier than s12 for both). Response tokens are flat.
+  - Raw violations by rule level, s02 → s20: easy 33.4 → 34.3, medium 45.5 → 49.2, hard 49.9 → 55.0 (the effect
+    grows with rule difficulty).
+- **Advice:** the decision is Nicky's. The pre-registered gate is not met. If going ahead, record it as a dated
+  deviation with the numbers above.
