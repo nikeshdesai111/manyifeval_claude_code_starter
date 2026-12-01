@@ -66,9 +66,31 @@ COVERAGE_SEEDS = 400   # sampler seeds tried for pair coverage
 
 
 INPUTS_NAME = "inputs"            # "inputs_testexp" after use_expansion()
+MAIN_INPUTS_NAME = "inputs"       # the main input set that expand reads
+EXP_INPUTS_NAME = "inputs_testexp"
 EXP_VERSION = "difficulty-main-a-testexp-2026-11-30"
 EXP_RUN_NAME = "difficulty_main_a_testexp_20261130"   # distinct run name -> distinct engine and sample seeds
 EXP_CHUNKS = 45                   # 666,000 x 5 = 3,330,000 records -> 74,000 per chunk (main: 75,000)
+
+# Step-task rebuild (docs/amendment_main_build_steps_2026-12-01.md): 3 code-controlled reasoning tasks per group at
+# 2 / 12 / 20 dependent steps (steptasks.py), distractors removed; the frozen pools, split and chain orders of
+# b317022 are reused unchanged (--reuse-pools). Own input sets, version, run names (so own sample seeds) and chunks.
+STEP_TASK_KEYS = [("reasoning", "s02"), ("reasoning", "s12"), ("reasoning", "s20")]
+STEPS = False
+
+
+def use_steps() -> None:
+    """Switch every stage to the step-task rebuild. Call before use_expansion()."""
+    global TASK_KEYS, VERSION, RUN_NAME, INPUTS_NAME, MAIN_INPUTS_NAME, EXP_INPUTS_NAME, N_CHUNKS
+    global EXP_VERSION, EXP_RUN_NAME, EXP_CHUNKS, STEPS
+    STEPS = True
+    TASK_KEYS = list(STEP_TASK_KEYS)
+    VERSION, RUN_NAME = "difficulty-main-steps-2026-12-01", "difficulty_main_steps_20261201"
+    INPUTS_NAME = MAIN_INPUTS_NAME = "inputs_steps"
+    EXP_INPUTS_NAME = "inputs_steps_testexp"
+    N_CHUNKS = 16                 # 240,000 x 5 = 1,200,000 records -> 75,000 per chunk (as the frozen build)
+    EXP_VERSION, EXP_RUN_NAME = "difficulty-main-steps-testexp-2026-12-01", "difficulty_main_steps_testexp_20261201"
+    EXP_CHUNKS = 23               # 333,000 x 5 = 1,665,000 records -> about 72,400 per chunk
 
 
 def out_dir(dry: bool, name: str | None = None) -> Path:
@@ -78,7 +100,7 @@ def out_dir(dry: bool, name: str | None = None) -> Path:
 def use_expansion() -> None:
     """Switch tokenize/check to the TEST expansion input set (own version, run name and chunk count)."""
     global INPUTS_NAME, VERSION, RUN_NAME, N_CHUNKS
-    INPUTS_NAME, VERSION, RUN_NAME, N_CHUNKS = "inputs_testexp", EXP_VERSION, EXP_RUN_NAME, EXP_CHUNKS
+    INPUTS_NAME, VERSION, RUN_NAME, N_CHUNKS = EXP_INPUTS_NAME, EXP_VERSION, EXP_RUN_NAME, EXP_CHUNKS
 
 
 def sha(s: str) -> str:
@@ -308,7 +330,7 @@ def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None, reuse_poo
                                   "task_id": t["task_id"], "version": VERSION})
     P, R = pd.DataFrame(prompts), pd.DataFrame(rules)
     assert P.prompt_id.is_unique and P.prompt_sha256.is_unique
-    assert len(P) == 32 * 6 * 2500, len(P)
+    assert len(P) == 32 * len(TASK_KEYS) * 2500, len(P)
     P.to_parquet(out / "prompts.parquet")
     R.to_parquet(out / "prompt_rules.parquet")
     (out / "pools.jsonl").write_text("".join(json.dumps(p, default=str) + "\n" for p in pool_rows))
@@ -327,6 +349,7 @@ def design_stage(tasks_dir: Path | None, dry: bool, compat_judge=None, reuse_poo
                "test_pools_per_type_level": {f"{a}|{b}": n for (a, b), n in sorted(tl.items())},
                "level_mix_per_pool": {p["seed_id"]: p["level_mix"] for p in pools},
                "compat_judge": compat_judge is not None, "reused_pools": str(reuse_pools) if reuse_pools else None,
+               "task_keys": [list(k) for k in TASK_KEYS], "step_tasks": STEPS,
                "pool_attempts": {p["seed_id"]: p["attempts"] for p in pools},
                "prompts_sha256": fsha(out / "prompts.parquet"), "prompt_rules_sha256": fsha(out / "prompt_rules.parquet"),
                "pools_sha256": fsha(out / "pools.jsonl")}
@@ -385,7 +408,7 @@ def expand_stage(dry: bool, mode: str = "williams") -> dict:
     """Build inputs_testexp/ from the frozen main pools.jsonl (TEST pools only). Same prompt schema as design_stage plus
     is_original / subset_label; the frozen main inputs are only read, and their checksums are verified first."""
     use_final_catalog()
-    main = out_dir(dry, "inputs")
+    main = out_dir(dry, MAIN_INPUTS_NAME)
     D = json.loads((main / "design_summary.json").read_text())
     assert fsha(main / "pools.jsonl") == D["pools_sha256"], "frozen pools.jsonl changed"
     assert fsha(main / "prompts.parquet") == D["prompts_sha256"], "frozen prompts.parquet changed"
@@ -610,6 +633,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["split", "design", "expand", "tokenize", "check"])
     ap.add_argument("--test-expansion", action="store_true", help="tokenize/check the inputs_testexp set")
+    ap.add_argument("--steps", action="store_true",
+                    help="step-task rebuild (3 reasoning tasks at 2/12/20 steps; inputs_steps, inputs_steps_testexp)")
     ap.add_argument("--test-orderings", choices=["williams", "full", "one"], default="williams",
                     help="expand: orderings of the extra TEST subsets (K10 adopted williams)")
     ap.add_argument("--tasks-dir", default="data/difficulty/tasks_main")
@@ -622,6 +647,12 @@ def main() -> None:
     a = ap.parse_args()
     if a.limit_seeds and not a.dry_run:
         raise SystemExit("--limit-seeds is for dry runs only")
+    if a.steps:
+        use_steps()
+        if a.stage == "design" and not a.dry_run and not a.reuse_pools:
+            raise SystemExit("--steps design keeps the frozen pools: pass --reuse-pools data/difficulty/main/inputs/pools.jsonl")
+        if a.stage == "design" and a.compat:
+            raise SystemExit("--steps reuses the frozen, already judged pools; --compat is not used")
     if a.test_expansion and a.stage in ("tokenize", "check"):
         use_expansion()
     if a.stage == "expand":

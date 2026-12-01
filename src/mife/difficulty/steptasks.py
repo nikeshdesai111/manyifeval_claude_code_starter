@@ -13,6 +13,9 @@ assembled text contains exactly the expected numbers in the expected order; the 
 answer recomputed from the chain equals the stored answer.
 
     PYTHONPATH=src python -m mife.difficulty.steptasks build --levels 2 6 12 20      # -> data/difficulty/tasks_steps/
+Main rebuild (2026-12-01; docs/amendment_main_build_steps_2026-12-01.md), the 32 main seeds at the chosen levels:
+    PYTHONPATH=src python -m mife.difficulty.steptasks build --specs-dir configs/difficulty/step_tasks_main \
+        --levels 2 12 20 --out data/difficulty/tasks_steps_main
 """
 from __future__ import annotations
 
@@ -230,7 +233,12 @@ def main() -> None:
     ap.add_argument("--levels", type=int, nargs="+", default=[2, 6, 12, 20])
     ap.add_argument("--seeds", nargs="+")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--specs-dir", default=None,
+                    help="spec folder (default configs/difficulty/step_tasks; main rebuild: configs/difficulty/step_tasks_main)")
     a = ap.parse_args()
+    if a.specs_dir:
+        global SPECS
+        SPECS = ROOT / a.specs_dir
     if a.step == "check":
         for sid in a.seeds or sorted(p.stem for p in SPECS.glob("*.yaml")):
             print(sid, check_templates(load_spec(sid)) or "ok")

@@ -92,3 +92,22 @@ def test_williams_rows_balance():
 def math_factorial(k):
     import math
     return math.factorial(k)
+
+
+def test_step_rebuild_switch():
+    """Step-task rebuild (2026-12-01): 3 reasoning tasks at 2/12/20 steps, own input sets, run names and chunks; the
+    frozen build's defaults are untouched until use_steps() is called."""
+    import importlib
+    mb = importlib.reload(MB)
+    assert mb.TASK_KEYS[0] == ("distractors", "easy") and mb.INPUTS_NAME == "inputs" and mb.N_CHUNKS == 32
+    mb.use_steps()
+    try:
+        assert mb.TASK_KEYS == [("reasoning", "s02"), ("reasoning", "s12"), ("reasoning", "s20")]
+        assert (mb.INPUTS_NAME, mb.MAIN_INPUTS_NAME, mb.N_CHUNKS) == ("inputs_steps", "inputs_steps", 16)
+        assert mb.RUN_NAME != "difficulty_main_a_20261130"
+        assert len(mb.synthetic_tasks("sc01")) == 3
+        mb.use_expansion()
+        assert (mb.INPUTS_NAME, mb.N_CHUNKS) == ("inputs_steps_testexp", 23)
+        assert mb.RUN_NAME == "difficulty_main_steps_testexp_20261201"
+    finally:
+        importlib.reload(MB)
