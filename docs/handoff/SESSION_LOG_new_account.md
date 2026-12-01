@@ -790,3 +790,13 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     grows with rule difficulty).
 - **Advice:** the decision is Nicky's. The pre-registered gate is not met. If going ahead, record it as a dated
   deviation with the numbers above.
+
+### 13:00: Would wider step gaps give an effect?
+- **Advice only:** probably only a little.
+  - Accuracy plateaus at ~45–50% from 6 to 20 steps (Llama, Gemma-9B) and response length is flat, so models do
+    not treat 20 steps as more work. Gemma-2B is at the floor at every level.
+  - Linear extrapolation (+3.3 pp over 18 steps) needs ~30+ steps for 5 pp. Beyond 20 steps the generator needs
+    more items, so prompts get longer (a length confound unless the short levels are padded) and truncation risk
+    rises.
+- **Offered:** a cheap code-only check (s02 vs s40, length-matched, ~10 min GPU per model) if Nicky wants
+  evidence rather than a guess.
