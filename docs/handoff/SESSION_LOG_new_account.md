@@ -764,3 +764,13 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   (−2.2 pp; Gemma-2B −5.0, the wrong direction; longer responses a confound). Groups become 3 reasoning tasks
   (easy/medium/hard), like K10. The frozen 32 × 6 main build still contains distractor tasks, so it needs
   rebuilding once the new reasoning tasks pass the pilot.
+
+### 12:53: Add distractors back now that Claude writes the tasks?
+- **Advice only, nothing changed:** focus on reasoning.
+  - The distractor failure looks like the mechanism, not the writing: 0/4/8 distractors is easy to verify, and the
+    effect reversed (Gemma-2B −5.0, Gemma-9B −4.8).
+  - The reasoning failure was a writing/fidelity problem (0% of hard tasks were real 5-step), which Claude + code
+    control fixes.
+  - Distractors would double prompts, need a new writing round + pilot, and threaten the Dec 3–4 deadline.
+- Revisit only if the step-strength pilot also fails, or as a later separate pilot of a different, stronger
+  manipulation.
