@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc29-rea-s02",
+  "seed_id": "sc29",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I run a small candle shop from home, and orders keep missing the courier, so I want to look closely at a normal shipping day. I start work in the garage at 8:00, and every job below happens in this order. Most of my stock sits in the garage, and the rest is in the spare room. The supplier delivery often blocks the hallway for days. Picking from the garage is slow, because boxes must be moved first. Several orders have missed the courier over recent weeks. Nothing below overlaps, because I work alone. I want to see where the day really goes. The courier will not wait if the boxes are not ready. I would like a plain timeline to reorganise my space. Every job below is part of a normal shipping day. My customers have been patient so far. I am thinking about renting a small storage unit. I would rather fix the workflow than keep apologising. The check of overnight orders: from 8:15 to 8:30. Then the printing of shipping labels, from 8:35 to 9:00. Next, the clearing of the hallway boxes, from 9:15 to 9:45. After that, the unpacking of the supplier delivery, from 9:55 to 10:05. The shelving of new stock in the spare room: from 10:20 to 10:35. Then the coffee break, from 10:50 to 11:15. Next, the picking of orders from the garage, from 11:25 to 11:35. After that, the picking of orders from the spare room, from 11:50 to 12:20. The wrapping of the candles: from 12:30 to 12:40. Then the packing of the boxes, from 12:50 to 13:20. Next, the lunch break, from 13:25 to 13:55. After that, the labelling of the boxes, from 14:05 to 14:30. The stacking of boxes by the door: from 14:40 to 15:10. Then the reply to customer emails, from 15:25 to 15:45. Next, the courier collection, from 15:50 to 16:15. After that, the update of the stock spreadsheet, from 16:20 to 16:45. The cleaning of the pouring area: from 17:00 to 17:30. Then the pouring of a new batch, from 17:40 to 17:55. The labelling of the new jars: starting 10 minutes after the pouring ends and lasting 30 minutes. Then the lock-up of the garage, beginning 10 minutes after the jar labelling finishes and taking 25 minutes. Can you write out my shipping day with a start and finish time for every job, in order, and tell me exactly what time I lock up the garage?",
+  "answer": "19:10",
+  "answer_value": 1150,
+  "kind": "time",
+  "n_words": 412,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc29-rea-s12",
+  "seed_id": "sc29",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I run a small candle shop from home, and orders keep missing the courier, so I want to look closely at a normal shipping day. I start work in the garage at 8:00, and every job below happens in this order. Most of my stock sits in the garage, and the rest is in the spare room. The supplier delivery often blocks the hallway for days. Picking from the garage is slow, because boxes must be moved first. Several orders have missed the courier over recent weeks. Nothing below overlaps, because I work alone. The check of overnight orders: from 8:15 to 8:30. Then the printing of shipping labels, from 8:35 to 9:00. Next, the clearing of the hallway boxes, from 9:15 to 9:45. After that, the unpacking of the supplier delivery, from 9:55 to 10:05. The shelving of new stock in the spare room: from 10:20 to 10:35. Then the coffee break, from 10:50 to 11:15. Next, the picking of orders from the garage, from 11:25 to 11:35. After that, the picking of orders from the spare room, from 11:50 to 12:20. Next, the wrapping of the candles, starting 10 minutes after the spare room picking and running for 10 minutes. The packing of the boxes: starting 10 minutes after the wrapping ends and lasting 30 minutes. Then the lunch break, beginning 5 minutes after the packing finishes and taking 30 minutes. Next, the labelling of the boxes, starting 10 minutes after lunch and running for 25 minutes. The stacking of boxes by the door: starting 10 minutes after the labelling ends and lasting 30 minutes. Then the reply to customer emails, beginning 15 minutes after the stacking finishes and taking 20 minutes. Next, the courier collection, starting 5 minutes after the email replies and running for 25 minutes. The update of the stock spreadsheet: starting 5 minutes after the collection ends and lasting 25 minutes. Then the cleaning of the pouring area, beginning 15 minutes after the spreadsheet update finishes and taking 30 minutes. Next, the pouring of a new batch, starting 10 minutes after the cleaning and running for 15 minutes. The labelling of the new jars: starting 10 minutes after the pouring ends and lasting 30 minutes. Then the lock-up of the garage, beginning 10 minutes after the jar labelling finishes and taking 25 minutes. Can you write out my shipping day with a start and finish time for every job, in order, and tell me exactly what time I lock up the garage?",
+  "answer": "19:10",
+  "answer_value": 1150,
+  "kind": "time",
+  "n_words": 418,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc29-rea-s20",
+  "seed_id": "sc29",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I run a small candle shop from home, and orders keep missing the courier, so I want to look closely at a normal shipping day. I start work in the garage at 8:00, and every job below happens in this order. The check of overnight orders: starting 15 minutes after I start work ends and lasting 15 minutes. Then the printing of shipping labels, beginning 5 minutes after the order check finishes and taking 25 minutes. Next, the clearing of the hallway boxes, starting 15 minutes after the label printing and running for 30 minutes. The unpacking of the supplier delivery: starting 10 minutes after the hallway clearing ends and lasting 10 minutes. Then the shelving of new stock in the spare room, beginning 15 minutes after the unpacking finishes and taking 15 minutes. Next, the coffee break, starting 15 minutes after the shelving and running for 25 minutes. The picking of orders from the garage: starting 10 minutes after the coffee break ends and lasting 10 minutes. Then the picking of orders from the spare room, beginning 15 minutes after the garage picking finishes and taking 30 minutes. Next, the wrapping of the candles, starting 10 minutes after the spare room picking and running for 10 minutes. The packing of the boxes: starting 10 minutes after the wrapping ends and lasting 30 minutes. Then the lunch break, beginning 5 minutes after the packing finishes and taking 30 minutes. Next, the labelling of the boxes, starting 10 minutes after lunch and running for 25 minutes. The stacking of boxes by the door: starting 10 minutes after the labelling ends and lasting 30 minutes. Then the reply to customer emails, beginning 15 minutes after the stacking finishes and taking 20 minutes. Next, the courier collection, starting 5 minutes after the email replies and running for 25 minutes. The update of the stock spreadsheet: starting 5 minutes after the collection ends and lasting 25 minutes. Then the cleaning of the pouring area, beginning 15 minutes after the spreadsheet update finishes and taking 30 minutes. Next, the pouring of a new batch, starting 10 minutes after the cleaning and running for 15 minutes. The labelling of the new jars: starting 10 minutes after the pouring ends and lasting 30 minutes. Then the lock-up of the garage, beginning 10 minutes after the jar labelling finishes and taking 25 minutes. Can you write out my shipping day with a start and finish time for every job, in order, and tell me exactly what time I lock up the garage?",
+  "answer": "19:10",
+  "answer_value": 1150,
+  "kind": "time",
+  "n_words": 424,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

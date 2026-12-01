@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc06-rea-s02",
+  "seed_id": "sc06",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My checking account ended the month much lower than I expected, and I want to understand exactly how it got there. The account opened the month at $1,800, and every change below happened in this order. After my monthly salary, the balance was $2,125. After the transfer into my savings account, the account stood at $2,105. After the rent payment, the balance came to $2,060. After the phone plan renewal, the balance was $2,000. After the refund from the online clothing store, the account stood at $2,195. After the weekly grocery shop, the balance came to $1,875. After the fuel stop on the way to work, the balance was $1,515. After the annual insurance premium, the account stood at $1,275. After my friend paying me back for concert tickets, the balance came to $1,525. After the second grocery shop, the balance was $1,345. After the streaming subscriptions, the account stood at $1,130. After the credit card statement paid in full, the balance came to $1,110. After the cashback reward from my bank, the balance was $1,500. After the dinner out for my sister's birthday, the account stood at $1,200. After the third grocery shop, the balance came to $990. After the gym membership fee, the balance was $640. After the small freelance payment for a logo design, the account stood at $785. After the repair to my bike, the balance came to $715. Then the last grocery shop of the month, taking away $390. Next, the water and electricity bill, removing $105. Can you list the balance after every change, in order, and tell me exactly how much was in the account at the end of the month?",
+  "answer": "$220",
+  "answer_value": 220,
+  "kind": "amount",
+  "n_words": 278,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc06-rea-s12",
+  "seed_id": "sc06",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My checking account ended the month much lower than I expected, and I want to understand exactly how it got there. The account opened the month at $1,800, and every change below happened in this order. I had assumed my salary would cover the bills and leave something over. I have the bank statement open in front of me. After my monthly salary, the balance was $2,125. After the transfer into my savings account, the account stood at $2,105. After the rent payment, the balance came to $2,060. After the phone plan renewal, the balance was $2,000. After the refund from the online clothing store, the account stood at $2,195. After the weekly grocery shop, the balance came to $1,875. After the fuel stop on the way to work, the balance was $1,515. After the annual insurance premium, the account stood at $1,275. My friend paying me back for concert tickets, adding $250. Then the second grocery shop, taking away $180. Next, the streaming subscriptions, removing $215. The credit card statement paid in full, using up $20. Then the cashback reward from my bank, adding $390. Next, the dinner out for my sister's birthday, removing $300. The third grocery shop, using up $210. Then the gym membership fee, taking away $350. Next, the small freelance payment for a logo design, bringing in $145. The repair to my bike, using up $70. Then the last grocery shop of the month, taking away $390. Next, the water and electricity bill, removing $105. Can you list the balance after every change, in order, and tell me exactly how much was in the account at the end of the month?",
+  "answer": "$220",
+  "answer_value": 220,
+  "kind": "amount",
+  "n_words": 276,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc06-rea-s20",
+  "seed_id": "sc06",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My checking account ended the month much lower than I expected, and I want to understand exactly how it got there. The account opened the month at $1,800, and every change below happened in this order. I had assumed my salary would cover the bills and leave something over. I have the bank statement open in front of me. Every change below comes straight from that statement. I want to understand where the money went before I change anything. Then my monthly salary, adding $325. Next, the transfer into my savings account, removing $20. The rent payment, using up $45. Then the phone plan renewal, taking away $60. Next, the refund from the online clothing store, bringing in $195. The weekly grocery shop, using up $320. Then the fuel stop on the way to work, taking away $360. Next, the annual insurance premium, removing $240. My friend paying me back for concert tickets, adding $250. Then the second grocery shop, taking away $180. Next, the streaming subscriptions, removing $215. The credit card statement paid in full, using up $20. Then the cashback reward from my bank, adding $390. Next, the dinner out for my sister's birthday, removing $300. The third grocery shop, using up $210. Then the gym membership fee, taking away $350. Next, the small freelance payment for a logo design, bringing in $145. The repair to my bike, using up $70. Then the last grocery shop of the month, taking away $390. Next, the water and electricity bill, removing $105. Can you list the balance after every change, in order, and tell me exactly how much was in the account at the end of the month?",
+  "answer": "$220",
+  "answer_value": 220,
+  "kind": "amount",
+  "n_words": 278,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

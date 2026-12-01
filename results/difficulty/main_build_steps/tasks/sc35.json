@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc35-rea-s02",
+  "seed_id": "sc35",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm the purchasing coordinator for a small clinic, and I want to track our supply budget as this month's orders go through. The budget held $3,000 at the start of the month, and every change below happens in this order. After the printer cartridge set, the budget held $2,655. After the adjustable desk chair, the budget stood at $2,405. After the box of exam gloves, what was left came to $2,030. After the credit for a cancelled order, the budget held $2,070. After the cleaning supplies, the budget stood at $1,755. After the first aid restock, what was left came to $1,470. After the paper towels, the budget held $1,430. After the supplier's rebate, the budget stood at $1,695. After the replacement thermometer, what was left came to $1,665. After the waiting room magazines, the budget held $1,595. After the hand sanitiser refills, the budget stood at $1,460. After the refund for a damaged delivery, what was left came to $1,585. After the label printer tape, the budget held $1,215. After the bandage restock, the budget stood at $965. After the coffee for the staff room, what was left came to $615. After the transfer from the equipment budget, the budget held $905. After the blood pressure cuff, the budget stood at $780. After the storage bins, what was left came to $580. Then the express shipping fee, taking away $185. Next, the stationery order, removing $220. Can you list the remaining budget after every change, in order, and tell me exactly how much budget is left at the end of the month?",
+  "answer": "$175",
+  "answer_value": 175,
+  "kind": "amount",
+  "n_words": 263,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc35-rea-s12",
+  "seed_id": "sc35",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm the purchasing coordinator for a small clinic, and I want to track our supply budget as this month's orders go through. The budget held $3,000 at the start of the month, and every change below happens in this order. Every order has a priority that I set myself. Some orders must arrive by fixed dates. The supplier ships quickly if I confirm before the cutoff. After the printer cartridge set, the budget held $2,655. After the adjustable desk chair, the budget stood at $2,405. After the box of exam gloves, what was left came to $2,030. After the credit for a cancelled order, the budget held $2,070. After the cleaning supplies, the budget stood at $1,755. After the first aid restock, what was left came to $1,470. After the paper towels, the budget held $1,430. After the supplier's rebate, the budget stood at $1,695. The replacement thermometer, using up $30. Then the waiting room magazines, taking away $70. Next, the hand sanitiser refills, removing $135. The refund for a damaged delivery, adding $125. Then the label printer tape, taking away $370. Next, the bandage restock, removing $250. The coffee for the staff room, using up $350. Then the transfer from the equipment budget, adding $290. Next, the blood pressure cuff, removing $125. The storage bins, using up $200. Then the express shipping fee, taking away $185. Next, the stationery order, removing $220. Can you list the remaining budget after every change, in order, and tell me exactly how much budget is left at the end of the month?",
+  "answer": "$175",
+  "answer_value": 175,
+  "kind": "amount",
+  "n_words": 259,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc35-rea-s20",
+  "seed_id": "sc35",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm the purchasing coordinator for a small clinic, and I want to track our supply budget as this month's orders go through. The budget held $3,000 at the start of the month, and every change below happens in this order. Every order has a priority that I set myself. Some orders must arrive by fixed dates. The supplier ships quickly if I confirm before the cutoff. I want to know what is left before I place the next orders. Every change below comes from our purchasing system. Then the printer cartridge set, taking away $345. Next, the adjustable desk chair, removing $250. The box of exam gloves, using up $375. Then the credit for a cancelled order, adding $40. Next, the cleaning supplies, removing $315. The first aid restock, using up $285. Then the paper towels, taking away $40. Next, the supplier's rebate, bringing in $265. The replacement thermometer, using up $30. Then the waiting room magazines, taking away $70. Next, the hand sanitiser refills, removing $135. The refund for a damaged delivery, adding $125. Then the label printer tape, taking away $370. Next, the bandage restock, removing $250. The coffee for the staff room, using up $350. Then the transfer from the equipment budget, adding $290. Next, the blood pressure cuff, removing $125. The storage bins, using up $200. Then the express shipping fee, taking away $185. Next, the stationery order, removing $220. Can you list the remaining budget after every change, in order, and tell me exactly how much budget is left at the end of the month?",
+  "answer": "$175",
+  "answer_value": 175,
+  "kind": "amount",
+  "n_words": 260,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

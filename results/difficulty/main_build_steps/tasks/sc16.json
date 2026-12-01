@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc16-rea-s02",
+  "seed_id": "sc16",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My Organisational Behaviour course keeps a running points total, and my final standing came out lower than I expected. I want to trace it before I talk to the course leader. My total opened the term at 40 points, and every change below happened in this order. After the mark for the first seminar quiz, my total was 70 points. After the participation credit for the early weeks, my running total stood at 77 points. After the penalty for a missed attendance check, my points came to 50 points. After the mark for the reading reflection, my total was 81 points. After the mark for the group presentation, my running total stood at 86 points. After the late penalty on the reflection, my points came to 78 points. After the mark for the midterm essay, my total was 116 points. After the second seminar quiz, my running total stood at 133 points. After the deduction for missing references in the essay, my points came to 102 points. After the peer review credit, my total was 141 points. After the mark for the case-study draft, my running total stood at 150 points. After the late penalty on the case-study report, my points came to 121 points. After the mark for the case-study report, my total was 152 points. After the third seminar quiz, my running total stood at 178 points. After the correction after the marker rechecked my quiz, my points came to 138 points. After the bonus for the optional workshop, my total was 140 points. After the participation credit for the later weeks, my running total stood at 178 points. After the penalty for a second missed check, my points came to 172 points. Then the mark for the final reflection, adding 9 points. Next, the course leader's adjustment for a marking error, bringing in 6 points. Can you list my running total after every change, in order, and tell me exactly how many points I ended the term with?",
+  "answer": "187 points",
+  "answer_value": 187,
+  "kind": "amount",
+  "n_words": 331,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc16-rea-s12",
+  "seed_id": "sc16",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My Organisational Behaviour course keeps a running points total, and my final standing came out lower than I expected. I want to trace it before I talk to the course leader. My total opened the term at 40 points, and every change below happened in this order. The marker's feedback says my analysis was solid. The course policy applies penalties for every late day. My group's shared file would not upload on time once. After the mark for the first seminar quiz, my total was 70 points. After the participation credit for the early weeks, my running total stood at 77 points. After the penalty for a missed attendance check, my points came to 50 points. After the mark for the reading reflection, my total was 81 points. After the mark for the group presentation, my running total stood at 86 points. After the late penalty on the reflection, my points came to 78 points. After the mark for the midterm essay, my total was 116 points. After the second seminar quiz, my running total stood at 133 points. The deduction for missing references in the essay, using up 31 points. Then the peer review credit, adding 39 points. Next, the mark for the case-study draft, bringing in 9 points. The late penalty on the case-study report, using up 29 points. Then the mark for the case-study report, adding 31 points. Next, the third seminar quiz, bringing in 26 points. The correction after the marker rechecked my quiz, using up 40 points. Then the bonus for the optional workshop, adding 2 points. Next, the participation credit for the later weeks, bringing in 38 points. The penalty for a second missed check, using up 6 points. Then the mark for the final reflection, adding 9 points. Next, the course leader's adjustment for a marking error, bringing in 6 points. Can you list my running total after every change, in order, and tell me exactly how many points I ended the term with?",
+  "answer": "187 points",
+  "answer_value": 187,
+  "kind": "amount",
+  "n_words": 331,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc16-rea-s20",
+  "seed_id": "sc16",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My Organisational Behaviour course keeps a running points total, and my final standing came out lower than I expected. I want to trace it before I talk to the course leader. My total opened the term at 40 points, and every change below happened in this order. The marker's feedback says my analysis was solid. The course policy applies penalties for every late day. My group's shared file would not upload on time once. I have checked my own calculations several times. I want to understand the penalties rather than simply accept them. Then the mark for the first seminar quiz, adding 30 points. Next, the participation credit for the early weeks, bringing in 7 points. The penalty for a missed attendance check, using up 27 points. Then the mark for the reading reflection, adding 31 points. Next, the mark for the group presentation, bringing in 5 points. The late penalty on the reflection, using up 8 points. Then the mark for the midterm essay, adding 38 points. Next, the second seminar quiz, bringing in 17 points. The deduction for missing references in the essay, using up 31 points. Then the peer review credit, adding 39 points. Next, the mark for the case-study draft, bringing in 9 points. The late penalty on the case-study report, using up 29 points. Then the mark for the case-study report, adding 31 points. Next, the third seminar quiz, bringing in 26 points. The correction after the marker rechecked my quiz, using up 40 points. Then the bonus for the optional workshop, adding 2 points. Next, the participation credit for the later weeks, bringing in 38 points. The penalty for a second missed check, using up 6 points. Then the mark for the final reflection, adding 9 points. Next, the course leader's adjustment for a marking error, bringing in 6 points. Can you list my running total after every change, in order, and tell me exactly how many points I ended the term with?",
+  "answer": "187 points",
+  "answer_value": 187,
+  "kind": "amount",
+  "n_words": 329,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

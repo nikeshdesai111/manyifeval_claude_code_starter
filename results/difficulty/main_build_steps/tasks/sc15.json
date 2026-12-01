@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc15-rea-s02",
+  "seed_id": "sc15",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm on holiday on an island and I've set aside Wednesday to sort out my bookings before the free-change deadlines pass. I sit down at the guesthouse desk at 8:00, and every task below happens in this order. I can still change most bookings for free if I act today. I would like to finish the paperwork before the afternoon heat. The guesthouse has a quiet desk by the window. Nothing below overlaps, since I handle every task myself. The airline's phone line can be slow in the morning. I want the plan written down so I do not forget anything. My sister is helping me decide whether to keep the hotel. The restaurant is happy to move my reservation if needed. I am trying to keep this holiday stress free. Every confirmation will go into the same folder on my phone. The village is a short walk from the guesthouse. I would like to enjoy the evening without thinking about bookings. The check of my booking emails: from 8:10 to 8:25. Then the call to the airline about my inter-island flight, from 8:35 to 9:00. Next, the online change of the flight, from 9:15 to 9:35. After that, the confirmation email check, from 9:45 to 10:10. The call to the destination hotel: from 10:15 to 10:30. Then the review of the hotel's cancellation terms, from 10:35 to 10:45. Next, the coffee break on the terrace, from 10:50 to 11:00. After that, the comparison of rental car offers, from 11:10 to 11:40. The call to the rental car company: from 11:50 to 12:10. Then the walk to the cash machine, from 12:20 to 12:45. Next, the lunch at the beach bar, from 13:00 to 13:25. After that, the message to the dinner restaurant, from 13:35 to 13:50. The booking of the airport taxi: from 14:00 to 14:20. Then the printout of every confirmation, from 14:35 to 15:05. Next, the swim in the bay, from 15:15 to 15:30. After that, the shower and change, from 15:45 to 16:15. The call home to my sister: from 16:20 to 16:30. Then the packing of my day bag for Thursday, from 16:40 to 16:55. The final check of all bookings: starting 5 minutes after the packing ends and lasting 10 minutes. Then the walk to dinner in the village, beginning 5 minutes after the final check finishes and taking 30 minutes. Can you lay out my Wednesday with a start and finish time for every task, in order, and tell me exactly what time I finish the walk to dinner?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 426,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc15-rea-s12",
+  "seed_id": "sc15",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm on holiday on an island and I've set aside Wednesday to sort out my bookings before the free-change deadlines pass. I sit down at the guesthouse desk at 8:00, and every task below happens in this order. I can still change most bookings for free if I act today. I would like to finish the paperwork before the afternoon heat. The guesthouse has a quiet desk by the window. Nothing below overlaps, since I handle every task myself. The airline's phone line can be slow in the morning. The check of my booking emails: from 8:10 to 8:25. Then the call to the airline about my inter-island flight, from 8:35 to 9:00. Next, the online change of the flight, from 9:15 to 9:35. After that, the confirmation email check, from 9:45 to 10:10. The call to the destination hotel: from 10:15 to 10:30. Then the review of the hotel's cancellation terms, from 10:35 to 10:45. Next, the coffee break on the terrace, from 10:50 to 11:00. After that, the comparison of rental car offers, from 11:10 to 11:40. Next, the call to the rental car company, starting 10 minutes after the comparison and running for 20 minutes. The walk to the cash machine: starting 10 minutes after the rental call ends and lasting 25 minutes. Then the lunch at the beach bar, beginning 15 minutes after the walk finishes and taking 25 minutes. Next, the message to the dinner restaurant, starting 10 minutes after lunch and running for 15 minutes. The booking of the airport taxi: starting 10 minutes after the restaurant message ends and lasting 20 minutes. Then the printout of every confirmation, beginning 15 minutes after the taxi booking finishes and taking 30 minutes. Next, the swim in the bay, starting 10 minutes after the printout and running for 15 minutes. The shower and change: starting 15 minutes after the swim ends and lasting 30 minutes. Then the call home to my sister, beginning 5 minutes after the shower finishes and taking 10 minutes. Next, the packing of my day bag for Thursday, starting 10 minutes after the call home and running for 15 minutes. The final check of all bookings: starting 5 minutes after the packing ends and lasting 10 minutes. Then the walk to dinner in the village, beginning 5 minutes after the final check finishes and taking 30 minutes. Can you lay out my Wednesday with a start and finish time for every task, in order, and tell me exactly what time I finish the walk to dinner?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 424,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc15-rea-s20",
+  "seed_id": "sc15",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm on holiday on an island and I've set aside Wednesday to sort out my bookings before the free-change deadlines pass. I sit down at the guesthouse desk at 8:00, and every task below happens in this order. The check of my booking emails: starting 10 minutes after I sit down at the desk ends and lasting 15 minutes. Then the call to the airline about my inter-island flight, beginning 10 minutes after the email check finishes and taking 25 minutes. Next, the online change of the flight, starting 15 minutes after the airline call and running for 20 minutes. The confirmation email check: starting 10 minutes after the flight change ends and lasting 25 minutes. Then the call to the destination hotel, beginning 5 minutes after the confirmation check finishes and taking 15 minutes. Next, the review of the hotel's cancellation terms, starting 5 minutes after the hotel call and running for 10 minutes. The coffee break on the terrace: starting 5 minutes after that review ends and lasting 10 minutes. Then the comparison of rental car offers, beginning 10 minutes after the coffee break finishes and taking 30 minutes. Next, the call to the rental car company, starting 10 minutes after the comparison and running for 20 minutes. The walk to the cash machine: starting 10 minutes after the rental call ends and lasting 25 minutes. Then the lunch at the beach bar, beginning 15 minutes after the walk finishes and taking 25 minutes. Next, the message to the dinner restaurant, starting 10 minutes after lunch and running for 15 minutes. The booking of the airport taxi: starting 10 minutes after the restaurant message ends and lasting 20 minutes. Then the printout of every confirmation, beginning 15 minutes after the taxi booking finishes and taking 30 minutes. Next, the swim in the bay, starting 10 minutes after the printout and running for 15 minutes. The shower and change: starting 15 minutes after the swim ends and lasting 30 minutes. Then the call home to my sister, beginning 5 minutes after the shower finishes and taking 10 minutes. Next, the packing of my day bag for Thursday, starting 10 minutes after the call home and running for 15 minutes. The final check of all bookings: starting 5 minutes after the packing ends and lasting 10 minutes. Then the walk to dinner in the village, beginning 5 minutes after the final check finishes and taking 30 minutes. Can you lay out my Wednesday with a start and finish time for every task, in order, and tell me exactly what time I finish the walk to dinner?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 436,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

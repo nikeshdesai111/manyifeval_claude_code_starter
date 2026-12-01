@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc34-rea-s02",
+  "seed_id": "sc34",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My running shoes show as delivered but never arrived, and I want to understand the parcel's journey on delivery day before I contact the store. The parcel left the regional depot at 6:00, and every tracking event below happened in this order. The tracking page says the parcel was left at the front door. I was at work all afternoon, and nothing was on my porch. My neighbour has not seen a box either. The building manager has no packages logged for my flat. I need the shoes for my training, so I want this solved quickly. Every event below comes from the detailed tracking history. Nothing below has been explained by the courier yet. I would like a clear timeline to send to the store. The store's help page asks for the tracking details. My old shoes no longer give me the support I need. I would rather understand the facts than guess. I plan to contact the store tomorrow morning. The transfer to the city sorting centre: from 6:10 to 6:40. Then the scan-in at the sorting centre, from 6:50 to 7:10. Next, the sorting onto the local route, from 7:20 to 7:45. After that, the loading onto the delivery van, from 7:50 to 8:15. The van's departure check: from 8:30 to 8:55. Then the drive to the first neighbourhood, from 9:00 to 9:10. Next, the stops in the first neighbourhood, from 9:25 to 9:55. After that, the driver's break, from 10:00 to 10:30. The drive to my area: from 10:35 to 10:50. Then the stops on the streets near mine, from 10:55 to 11:15. Next, the attempted delivery at the building next door, from 11:20 to 11:45. After that, the stop at my building, from 11:50 to 12:00. The delivery photo upload: from 12:10 to 12:30. Then the drive to the next street, from 12:40 to 12:50. Next, the remaining stops on the route, from 12:55 to 13:20. After that, the return drive to the sorting centre, from 13:30 to 13:50. The end-of-route scan: from 14:00 to 14:30. Then the exception review by the depot, from 14:35 to 14:45. The customer service note on my parcel: starting 5 minutes after the exception review ends and lasting 25 minutes. Then the final status update, beginning 10 minutes after the service note finishes and taking 10 minutes. Can you list every tracking event with a start and finish time, in order, and tell me exactly what time the final status update was finished?",
+  "answer": "15:35",
+  "answer_value": 935,
+  "kind": "time",
+  "n_words": 414,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc34-rea-s12",
+  "seed_id": "sc34",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My running shoes show as delivered but never arrived, and I want to understand the parcel's journey on delivery day before I contact the store. The parcel left the regional depot at 6:00, and every tracking event below happened in this order. The tracking page says the parcel was left at the front door. I was at work all afternoon, and nothing was on my porch. My neighbour has not seen a box either. The building manager has no packages logged for my flat. I need the shoes for my training, so I want this solved quickly. The transfer to the city sorting centre: from 6:10 to 6:40. Then the scan-in at the sorting centre, from 6:50 to 7:10. Next, the sorting onto the local route, from 7:20 to 7:45. After that, the loading onto the delivery van, from 7:50 to 8:15. The van's departure check: from 8:30 to 8:55. Then the drive to the first neighbourhood, from 9:00 to 9:10. Next, the stops in the first neighbourhood, from 9:25 to 9:55. After that, the driver's break, from 10:00 to 10:30. Next, the drive to my area, starting 5 minutes after the break and running for 15 minutes. The stops on the streets near mine: starting 5 minutes after the drive to my area ends and lasting 20 minutes. Then the attempted delivery at the building next door, beginning 5 minutes after the nearby stops finishes and taking 25 minutes. Next, the stop at my building, starting 5 minutes after the attempted delivery and running for 10 minutes. The delivery photo upload: starting 10 minutes after the stop at my building ends and lasting 20 minutes. Then the drive to the next street, beginning 10 minutes after the photo upload finishes and taking 10 minutes. Next, the remaining stops on the route, starting 5 minutes after the next drive and running for 25 minutes. The return drive to the sorting centre: starting 10 minutes after the remaining stops ends and lasting 20 minutes. Then the end-of-route scan, beginning 10 minutes after the return drive finishes and taking 30 minutes. Next, the exception review by the depot, starting 5 minutes after the end-of-route scan and running for 10 minutes. The customer service note on my parcel: starting 5 minutes after the exception review ends and lasting 25 minutes. Then the final status update, beginning 10 minutes after the service note finishes and taking 10 minutes. Can you list every tracking event with a start and finish time, in order, and tell me exactly what time the final status update was finished?",
+  "answer": "15:35",
+  "answer_value": 935,
+  "kind": "time",
+  "n_words": 430,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc34-rea-s20",
+  "seed_id": "sc34",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My running shoes show as delivered but never arrived, and I want to understand the parcel's journey on delivery day before I contact the store. The parcel left the regional depot at 6:00, and every tracking event below happened in this order. The transfer to the city sorting centre: starting 10 minutes after the parcel left the depot ends and lasting 30 minutes. Then the scan-in at the sorting centre, beginning 10 minutes after the transfer finishes and taking 20 minutes. Next, the sorting onto the local route, starting 10 minutes after the scan-in and running for 25 minutes. The loading onto the delivery van: starting 5 minutes after the sorting ends and lasting 25 minutes. Then the van's departure check, beginning 15 minutes after the loading finishes and taking 25 minutes. Next, the drive to the first neighbourhood, starting 5 minutes after the departure check and running for 10 minutes. The stops in the first neighbourhood: starting 15 minutes after that drive ends and lasting 30 minutes. Then the driver's break, beginning 5 minutes after those stops finishes and taking 30 minutes. Next, the drive to my area, starting 5 minutes after the break and running for 15 minutes. The stops on the streets near mine: starting 5 minutes after the drive to my area ends and lasting 20 minutes. Then the attempted delivery at the building next door, beginning 5 minutes after the nearby stops finishes and taking 25 minutes. Next, the stop at my building, starting 5 minutes after the attempted delivery and running for 10 minutes. The delivery photo upload: starting 10 minutes after the stop at my building ends and lasting 20 minutes. Then the drive to the next street, beginning 10 minutes after the photo upload finishes and taking 10 minutes. Next, the remaining stops on the route, starting 5 minutes after the next drive and running for 25 minutes. The return drive to the sorting centre: starting 10 minutes after the remaining stops ends and lasting 20 minutes. Then the end-of-route scan, beginning 10 minutes after the return drive finishes and taking 30 minutes. Next, the exception review by the depot, starting 5 minutes after the end-of-route scan and running for 10 minutes. The customer service note on my parcel: starting 5 minutes after the exception review ends and lasting 25 minutes. Then the final status update, beginning 10 minutes after the service note finishes and taking 10 minutes. Can you list every tracking event with a start and finish time, in order, and tell me exactly what time the final status update was finished?",
+  "answer": "15:35",
+  "answer_value": 935,
+  "kind": "time",
+  "n_words": 432,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

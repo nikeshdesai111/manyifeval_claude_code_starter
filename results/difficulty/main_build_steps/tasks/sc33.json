@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc33-rea-s02",
+  "seed_id": "sc33",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I run a small online boutique, and my assistant and I have set aside Thursday for customer follow-ups and parcels. We open the studio at 8:00, and every task below happens in this order. Our return window is counted from the delivery day. My assistant only sends messages on weekdays. I want the buyer to have time to reply before the window closes. The outfits were packed carefully and sent with a note. Nothing below overlaps, because we work through the list together. The post office closes early on Thursdays. I would like the day to feel calm and organised. Every task below is part of our weekly routine. The new collection photos need natural light. The wholesale buyer is an important customer. I want to plan the follow-ups for the whole week. We would rather finish early than rush the packing. The check of delivery confirmations: from 8:05 to 8:15. Then the friendly check-in message to the wholesale buyer, from 8:25 to 8:45. Next, the reply to overnight customer questions, from 8:55 to 9:20. After that, the packing of new orders, from 9:30 to 9:40. The photos of the new collection: from 9:45 to 10:05. Then the coffee break, from 10:20 to 10:30. Next, the upload of the new photos, from 10:35 to 10:50. After that, the review of open exchange requests, from 10:55 to 11:15. The call with the wholesale buyer: from 11:20 to 11:50. Then the notes from that call, from 12:00 to 12:15. Next, the lunch break, from 12:30 to 12:50. After that, the steaming of the returned outfits, from 13:00 to 13:10. The restocking of the returned outfits: from 13:20 to 13:30. Then the newsletter draft, from 13:45 to 14:00. Next, the drop-off at the post office, from 14:05 to 14:25. After that, the update of the order tracker, from 14:40 to 15:05. The social media posts: from 15:20 to 15:40. Then the plan for next week's follow-ups, from 15:55 to 16:20. The tidy-up of the studio: starting 15 minutes after the plan ends and lasting 15 minutes. Then the lock-up of the studio, beginning 5 minutes after the tidy-up finishes and taking 25 minutes. Can you write out our Thursday with a start and finish time for every task, in order, and tell me exactly what time we lock up the studio?",
+  "answer": "17:20",
+  "answer_value": 1040,
+  "kind": "time",
+  "n_words": 388,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc33-rea-s12",
+  "seed_id": "sc33",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I run a small online boutique, and my assistant and I have set aside Thursday for customer follow-ups and parcels. We open the studio at 8:00, and every task below happens in this order. Our return window is counted from the delivery day. My assistant only sends messages on weekdays. I want the buyer to have time to reply before the window closes. The outfits were packed carefully and sent with a note. Nothing below overlaps, because we work through the list together. The check of delivery confirmations: from 8:05 to 8:15. Then the friendly check-in message to the wholesale buyer, from 8:25 to 8:45. Next, the reply to overnight customer questions, from 8:55 to 9:20. After that, the packing of new orders, from 9:30 to 9:40. The photos of the new collection: from 9:45 to 10:05. Then the coffee break, from 10:20 to 10:30. Next, the upload of the new photos, from 10:35 to 10:50. After that, the review of open exchange requests, from 10:55 to 11:15. Next, the call with the wholesale buyer, starting 5 minutes after the exchange review and running for 30 minutes. The notes from that call: starting 10 minutes after the buyer call ends and lasting 15 minutes. Then the lunch break, beginning 15 minutes after the notes finishes and taking 20 minutes. Next, the steaming of the returned outfits, starting 10 minutes after lunch and running for 10 minutes. The restocking of the returned outfits: starting 10 minutes after the steaming ends and lasting 10 minutes. Then the newsletter draft, beginning 15 minutes after the restocking finishes and taking 15 minutes. Next, the drop-off at the post office, starting 5 minutes after the newsletter draft and running for 20 minutes. The update of the order tracker: starting 15 minutes after the drop-off ends and lasting 25 minutes. Then the social media posts, beginning 15 minutes after the tracker update finishes and taking 20 minutes. Next, the plan for next week's follow-ups, starting 15 minutes after the posts and running for 25 minutes. The tidy-up of the studio: starting 15 minutes after the plan ends and lasting 15 minutes. Then the lock-up of the studio, beginning 5 minutes after the tidy-up finishes and taking 25 minutes. Can you write out our Thursday with a start and finish time for every task, in order, and tell me exactly what time we lock up the studio?",
+  "answer": "17:20",
+  "answer_value": 1040,
+  "kind": "time",
+  "n_words": 400,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc33-rea-s20",
+  "seed_id": "sc33",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I run a small online boutique, and my assistant and I have set aside Thursday for customer follow-ups and parcels. We open the studio at 8:00, and every task below happens in this order. The check of delivery confirmations: starting 5 minutes after we open the studio ends and lasting 10 minutes. Then the friendly check-in message to the wholesale buyer, beginning 10 minutes after the delivery check finishes and taking 20 minutes. Next, the reply to overnight customer questions, starting 10 minutes after the buyer message and running for 25 minutes. The packing of new orders: starting 10 minutes after the overnight replies ends and lasting 10 minutes. Then the photos of the new collection, beginning 5 minutes after the packing finishes and taking 20 minutes. Next, the coffee break, starting 15 minutes after the photo shoot and running for 10 minutes. The upload of the new photos: starting 5 minutes after the coffee break ends and lasting 15 minutes. Then the review of open exchange requests, beginning 5 minutes after the upload finishes and taking 20 minutes. Next, the call with the wholesale buyer, starting 5 minutes after the exchange review and running for 30 minutes. The notes from that call: starting 10 minutes after the buyer call ends and lasting 15 minutes. Then the lunch break, beginning 15 minutes after the notes finishes and taking 20 minutes. Next, the steaming of the returned outfits, starting 10 minutes after lunch and running for 10 minutes. The restocking of the returned outfits: starting 10 minutes after the steaming ends and lasting 10 minutes. Then the newsletter draft, beginning 15 minutes after the restocking finishes and taking 15 minutes. Next, the drop-off at the post office, starting 5 minutes after the newsletter draft and running for 20 minutes. The update of the order tracker: starting 15 minutes after the drop-off ends and lasting 25 minutes. Then the social media posts, beginning 15 minutes after the tracker update finishes and taking 20 minutes. Next, the plan for next week's follow-ups, starting 15 minutes after the posts and running for 25 minutes. The tidy-up of the studio: starting 15 minutes after the plan ends and lasting 15 minutes. Then the lock-up of the studio, beginning 5 minutes after the tidy-up finishes and taking 25 minutes. Can you write out our Thursday with a start and finish time for every task, in order, and tell me exactly what time we lock up the studio?",
+  "answer": "17:20",
+  "answer_value": 1040,
+  "kind": "time",
+  "n_words": 411,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

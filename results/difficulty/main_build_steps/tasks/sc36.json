@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc36-rea-s02",
+  "seed_id": "sc36",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm the planner for a wedding, and I need to give the bride and groom a clear account of how the day actually ran. The bridal party arrived at the venue at 7:00, and every part of the day below happened in this order. A road closure held up the officiant that morning. The photographer decided to add more family shots. The bride and groom have asked for a plain account they can rely on. I want to explain the delays without blaming anyone. Every time below comes from my own notes on the day. Nothing below overlapped, since the guests moved together. The coaches waited for the photos to finish. The venue staff were flexible about the dinner timing. I would like the account to be calm and factual. The guests were understanding about the delays. I plan to send the account with my final invoice. I would rather be transparent than vague. Hair and makeup: from 7:15 to 7:35. Then the photographer's getting-ready shots, from 7:40 to 8:10. Next, the wait for the delayed officiant, from 8:25 to 8:55. After that, the ceremony, from 9:00 to 9:15. The confetti exit: from 9:30 to 9:55. Then the family group photos, from 10:05 to 10:35. Next, the extra group shots the photographer added, from 10:50 to 11:00. After that, the boarding of the coaches, from 11:10 to 11:20. The coach drive to the reception venue: from 11:25 to 11:35. Then the drinks reception, from 11:50 to 12:05. Next, the seating of the guests, from 12:15 to 12:25. After that, the grand entrance, from 12:40 to 13:05. The welcome speech by the bride's father: from 13:15 to 13:35. Then the starter course, from 13:50 to 14:05. Next, the main course, from 14:10 to 14:25. After that, the best man's speech, from 14:35 to 14:55. The dessert course: from 15:05 to 15:35. Then the cake cutting, from 15:40 to 16:10. The first dance: starting 5 minutes after the cake cutting ends and lasting 20 minutes. Then the opening of the dance floor, beginning 15 minutes after the first dance finishes and taking 20 minutes. Can you list every part of the day with a start and finish time, in order, and tell me exactly what time the dance floor opening finished?",
+  "answer": "17:10",
+  "answer_value": 1030,
+  "kind": "time",
+  "n_words": 379,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc36-rea-s12",
+  "seed_id": "sc36",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm the planner for a wedding, and I need to give the bride and groom a clear account of how the day actually ran. The bridal party arrived at the venue at 7:00, and every part of the day below happened in this order. A road closure held up the officiant that morning. The photographer decided to add more family shots. The bride and groom have asked for a plain account they can rely on. I want to explain the delays without blaming anyone. Every time below comes from my own notes on the day. Hair and makeup: from 7:15 to 7:35. Then the photographer's getting-ready shots, from 7:40 to 8:10. Next, the wait for the delayed officiant, from 8:25 to 8:55. After that, the ceremony, from 9:00 to 9:15. The confetti exit: from 9:30 to 9:55. Then the family group photos, from 10:05 to 10:35. Next, the extra group shots the photographer added, from 10:50 to 11:00. After that, the boarding of the coaches, from 11:10 to 11:20. Next, the coach drive to the reception venue, starting 5 minutes after the boarding and running for 10 minutes. The drinks reception: starting 15 minutes after the coach drive ends and lasting 15 minutes. Then the seating of the guests, beginning 10 minutes after the drinks reception finishes and taking 10 minutes. Next, the grand entrance, starting 15 minutes after the seating and running for 25 minutes. The welcome speech by the bride's father: starting 10 minutes after the grand entrance ends and lasting 20 minutes. Then the starter course, beginning 15 minutes after the welcome speech finishes and taking 15 minutes. Next, the main course, starting 5 minutes after the starter and running for 15 minutes. The best man's speech: starting 10 minutes after the main course ends and lasting 20 minutes. Then the dessert course, beginning 10 minutes after the best man's speech finishes and taking 30 minutes. Next, the cake cutting, starting 5 minutes after dessert and running for 30 minutes. The first dance: starting 5 minutes after the cake cutting ends and lasting 20 minutes. Then the opening of the dance floor, beginning 15 minutes after the first dance finishes and taking 20 minutes. Can you list every part of the day with a start and finish time, in order, and tell me exactly what time the dance floor opening finished?",
+  "answer": "17:10",
+  "answer_value": 1030,
+  "kind": "time",
+  "n_words": 394,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc36-rea-s20",
+  "seed_id": "sc36",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm the planner for a wedding, and I need to give the bride and groom a clear account of how the day actually ran. The bridal party arrived at the venue at 7:00, and every part of the day below happened in this order. Hair and makeup: starting 15 minutes after the bridal party arrived ends and lasting 20 minutes. Then the photographer's getting-ready shots, beginning 5 minutes after hair and makeup finishes and taking 30 minutes. Next, the wait for the delayed officiant, starting 15 minutes after those shots and running for 30 minutes. The ceremony: starting 5 minutes after the wait ends and lasting 15 minutes. Then the confetti exit, beginning 15 minutes after the ceremony finishes and taking 25 minutes. Next, the family group photos, starting 10 minutes after the confetti exit and running for 30 minutes. The extra group shots the photographer added: starting 15 minutes after the family photos ends and lasting 10 minutes. Then the boarding of the coaches, beginning 10 minutes after the extra shots finishes and taking 10 minutes. Next, the coach drive to the reception venue, starting 5 minutes after the boarding and running for 10 minutes. The drinks reception: starting 15 minutes after the coach drive ends and lasting 15 minutes. Then the seating of the guests, beginning 10 minutes after the drinks reception finishes and taking 10 minutes. Next, the grand entrance, starting 15 minutes after the seating and running for 25 minutes. The welcome speech by the bride's father: starting 10 minutes after the grand entrance ends and lasting 20 minutes. Then the starter course, beginning 15 minutes after the welcome speech finishes and taking 15 minutes. Next, the main course, starting 5 minutes after the starter and running for 15 minutes. The best man's speech: starting 10 minutes after the main course ends and lasting 20 minutes. Then the dessert course, beginning 10 minutes after the best man's speech finishes and taking 30 minutes. Next, the cake cutting, starting 5 minutes after dessert and running for 30 minutes. The first dance: starting 5 minutes after the cake cutting ends and lasting 20 minutes. Then the opening of the dance floor, beginning 15 minutes after the first dance finishes and taking 20 minutes. Can you list every part of the day with a start and finish time, in order, and tell me exactly what time the dance floor opening finished?",
+  "answer": "17:10",
+  "answer_value": 1030,
+  "kind": "time",
+  "n_words": 402,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

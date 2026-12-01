@@ -1,0 +1,131 @@
+{
+ "version": "difficulty-main-steps-testexp-2026-12-01",
+ "run_name": "difficulty_main_steps_testexp_20261201",
+ "max_model_len": 4096,
+ "n_chunks": 23,
+ "prompts_sha256": "b5495b363e5d3f19716e1a27c7e0c999522897f24151b2d1894afb603214946e",
+ "n_samples": 5,
+ "catalog_file": "rule_levels_final.yaml",
+ "catalog_sha256": "be5727358792b23eed329f48f972e0be227700ea5d99ae54c2e4f0eb532be0f0",
+ "checker_version": "difficulty-checkers-v1",
+ "dry_run": false,
+ "limit_seeds": null,
+ "models": {
+  "gemma2b": {
+   "hf_id": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 333000,
+   "n_responses": 1665000,
+   "max_input_tokens": 928,
+   "mean_input_tokens": 693.2,
+   "max_input_tokens_by_k": {
+    "2": 797,
+    "3": 829,
+    "4": 853,
+    "5": 874,
+    "6": 894,
+    "7": 911,
+    "8": 928
+   },
+   "train_chunks": [],
+   "responses_per_chunk": {
+    "min": 72390,
+    "max": 72395
+   },
+   "worklist_sha256": "7c50acf25da43c21d6bc50a3d1dee368c151762c4182c77eb2f793a65e80f80c",
+   "tokenized_sha256": "534672de30c8c03012e4056b119f6a179f9424d9324e0ed72b2410656130905d"
+  },
+  "llama": {
+   "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [],
+   "extra_stop_tokens": [],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "n_prompts": 333000,
+   "n_responses": 1665000,
+   "max_input_tokens": 876,
+   "mean_input_tokens": 665.2,
+   "max_input_tokens_by_k": {
+    "2": 740,
+    "3": 772,
+    "4": 803,
+    "5": 824,
+    "6": 844,
+    "7": 861,
+    "8": 876
+   },
+   "train_chunks": [],
+   "responses_per_chunk": {
+    "min": 72390,
+    "max": 72395
+   },
+   "worklist_sha256": "b681be84d015c1f894b282b00885d9314f5aafb75fbb875944c72a53a48baadf",
+   "tokenized_sha256": "57bc141235b6eab8a601c154c95f88603152904f068057593cb58f771ff5a2e5"
+  },
+  "gemma9b": {
+   "hf_id": "google/gemma-2-9b-it",
+   "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 333000,
+   "n_responses": 1665000,
+   "max_input_tokens": 928,
+   "mean_input_tokens": 693.2,
+   "max_input_tokens_by_k": {
+    "2": 797,
+    "3": 829,
+    "4": 853,
+    "5": 874,
+    "6": 894,
+    "7": 911,
+    "8": 928
+   },
+   "train_chunks": [],
+   "responses_per_chunk": {
+    "min": 72390,
+    "max": 72395
+   },
+   "worklist_sha256": "d6416bd37b28e8d5c2d6049b042c41331256748d905fc90fe1e5ebe18fab5d87",
+   "tokenized_sha256": "534672de30c8c03012e4056b119f6a179f9424d9324e0ed72b2410656130905d"
+  }
+ }
+}

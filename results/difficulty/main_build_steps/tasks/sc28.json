@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc28-rea-s02",
+  "seed_id": "sc28",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I run a small online leather wallet shop, and I'm planning my next production order against the stock in my warehouse. The warehouse held 1,500 wallets at the start of September, and every change below happens in this order. After the first week of online sales, the warehouse held 1,400 wallets. After the late delivery from the previous order, the stock stood at 1,525 wallets. After the second week of online sales, the stock came to 1,505 wallets. After the wholesale order for a menswear store, the warehouse held 1,405 wallets. After the returns that passed inspection, the stock stood at 1,460 wallets. After the third week of online sales, the stock came to 1,425 wallets. After the wallets used as samples, the warehouse held 1,380 wallets. After the small top-up order from the local maker, the stock stood at 1,400 wallets. After the fourth week of online sales, the stock came to 1,265 wallets. After the flash sale, the warehouse held 1,225 wallets. After the second batch of returns that passed inspection, the stock stood at 1,240 wallets. After the fifth week of online sales, the stock came to 1,075 wallets. After the corporate gift order, the warehouse held 925 wallets. After the stock found in the overflow room, the stock stood at 1,015 wallets. After the sixth week of online sales, the stock came to 895 wallets. After the wallets damaged in storage, the warehouse held 755 wallets. After the second top-up order from the local maker, the stock stood at 905 wallets. After the seventh week of online sales, the stock came to 780 wallets. Then the order for the holiday market, taking away 105 wallets. Next, the eighth week of online sales, removing 165 wallets. Can you list the warehouse stock after every change, in order, and tell me exactly how many wallets are left at the end?",
+  "answer": "510 wallets",
+  "answer_value": 510,
+  "kind": "amount",
+  "n_words": 312,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc28-rea-s12",
+  "seed_id": "sc28",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I run a small online leather wallet shop, and I'm planning my next production order against the stock in my warehouse. The warehouse held 1,500 wallets at the start of September, and every change below happens in this order. Last season I ran short and lost several sales. My overseas workshop needs several weeks to produce an order. After the first week of online sales, the warehouse held 1,400 wallets. After the late delivery from the previous order, the stock stood at 1,525 wallets. After the second week of online sales, the stock came to 1,505 wallets. After the wholesale order for a menswear store, the warehouse held 1,405 wallets. After the returns that passed inspection, the stock stood at 1,460 wallets. After the third week of online sales, the stock came to 1,425 wallets. After the wallets used as samples, the warehouse held 1,380 wallets. After the small top-up order from the local maker, the stock stood at 1,400 wallets. The fourth week of online sales, using up 135 wallets. Then the flash sale, taking away 40 wallets. Next, the second batch of returns that passed inspection, bringing in 15 wallets. The fifth week of online sales, using up 165 wallets. Then the corporate gift order, taking away 150 wallets. Next, the stock found in the overflow room, bringing in 90 wallets. The sixth week of online sales, using up 120 wallets. Then the wallets damaged in storage, taking away 140 wallets. Next, the second top-up order from the local maker, bringing in 150 wallets. The seventh week of online sales, using up 125 wallets. Then the order for the holiday market, taking away 105 wallets. Next, the eighth week of online sales, removing 165 wallets. Can you list the warehouse stock after every change, in order, and tell me exactly how many wallets are left at the end?",
+  "answer": "510 wallets",
+  "answer_value": 510,
+  "kind": "amount",
+  "n_words": 310,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc28-rea-s20",
+  "seed_id": "sc28",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I run a small online leather wallet shop, and I'm planning my next production order against the stock in my warehouse. The warehouse held 1,500 wallets at the start of September, and every change below happens in this order. Last season I ran short and lost several sales. My overseas workshop needs several weeks to produce an order. Sea freight and customs add more time after production. Then the first week of online sales, taking away 100 wallets. Next, the late delivery from the previous order, bringing in 125 wallets. The second week of online sales, using up 20 wallets. Then the wholesale order for a menswear store, taking away 100 wallets. Next, the returns that passed inspection, bringing in 55 wallets. The third week of online sales, using up 35 wallets. Then the wallets used as samples, taking away 45 wallets. Next, the small top-up order from the local maker, bringing in 20 wallets. The fourth week of online sales, using up 135 wallets. Then the flash sale, taking away 40 wallets. Next, the second batch of returns that passed inspection, bringing in 15 wallets. The fifth week of online sales, using up 165 wallets. Then the corporate gift order, taking away 150 wallets. Next, the stock found in the overflow room, bringing in 90 wallets. The sixth week of online sales, using up 120 wallets. Then the wallets damaged in storage, taking away 140 wallets. Next, the second top-up order from the local maker, bringing in 150 wallets. The seventh week of online sales, using up 125 wallets. Then the order for the holiday market, taking away 105 wallets. Next, the eighth week of online sales, removing 165 wallets. Can you list the warehouse stock after every change, in order, and tell me exactly how many wallets are left at the end?",
+  "answer": "510 wallets",
+  "answer_value": 510,
+  "kind": "amount",
+  "n_words": 304,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

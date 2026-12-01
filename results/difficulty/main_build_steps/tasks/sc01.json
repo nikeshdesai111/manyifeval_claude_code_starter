@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc01-rea-s02",
+  "seed_id": "sc01",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I coordinate the rollout of a new scheduling tool for our customer support team, and my manager wants a clear explanation of how cutover day ran. The project room opened at 8:00, and every step below happened in this order, back to back. My manager wants a plain account that she can forward to her director. The support leads have asked to see the same timeline. Nothing in the list overlapped, because the same small crew handled every step. I kept notes during the day, so the order below is reliable. The vendor's engineer joined us remotely for most of the day. Customers were told in advance that replies might be slower than usual. The old system stayed available in read-only mode the whole time. I would like the explanation to be factual rather than defensive. Our director is mainly interested in when the team was fully back to normal. The crew agreed to stay until everything was finished. Every step was logged in the shared rollout channel as it happened. The kickoff briefing with the support leads: from 8:15 to 8:45. Then the final backup of the old system, from 8:55 to 9:15. Next, the freeze on new ticket assignments, from 9:30 to 9:45. After that, the export of open tickets, from 9:50 to 10:00. The data import into the new tool: from 10:10 to 10:35. Then the spot check of imported tickets, from 10:40 to 10:50. Next, the permissions setup for agents, from 11:05 to 11:30. After that, the test login round with team leads, from 11:40 to 11:55. The fix for the broken shift templates: from 12:05 to 12:35. Then the retest of the shift templates, from 12:40 to 12:55. Next, the lunch break for the rollout crew, from 13:00 to 13:10. After that, the training session for the morning shift, from 13:25 to 13:55. The training session for the afternoon shift: from 14:10 to 14:35. Then the switch of the phone queue to the new tool, from 14:40 to 14:50. Next, the live monitoring window, from 14:55 to 15:25. After that, the review of the first live tickets, from 15:35 to 15:45. The patch for the notification settings: from 15:55 to 16:05. Then the sign-off call with the vendor, from 16:10 to 16:35. The handover note to the evening shift: starting 10 minutes after the vendor call ends and lasting 30 minutes. Then the wrap-up meeting with my manager, beginning 10 minutes after the handover note finishes and taking 20 minutes. Can you list the start and finish time of every step, in order, and tell me exactly what time the wrap-up meeting with my manager finished?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 441,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc01-rea-s12",
+  "seed_id": "sc01",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I coordinate the rollout of a new scheduling tool for our customer support team, and my manager wants a clear explanation of how cutover day ran. The project room opened at 8:00, and every step below happened in this order, back to back. My manager wants a plain account that she can forward to her director. The support leads have asked to see the same timeline. Nothing in the list overlapped, because the same small crew handled every step. I kept notes during the day, so the order below is reliable. The kickoff briefing with the support leads: from 8:15 to 8:45. Then the final backup of the old system, from 8:55 to 9:15. Next, the freeze on new ticket assignments, from 9:30 to 9:45. After that, the export of open tickets, from 9:50 to 10:00. The data import into the new tool: from 10:10 to 10:35. Then the spot check of imported tickets, from 10:40 to 10:50. Next, the permissions setup for agents, from 11:05 to 11:30. After that, the test login round with team leads, from 11:40 to 11:55. Next, the fix for the broken shift templates, starting 10 minutes after the test logins and running for 30 minutes. The retest of the shift templates: starting 5 minutes after the template fix ends and lasting 15 minutes. Then the lunch break for the rollout crew, beginning 5 minutes after the retest finishes and taking 10 minutes. Next, the training session for the morning shift, starting 15 minutes after lunch and running for 30 minutes. The training session for the afternoon shift: starting 15 minutes after the morning training ends and lasting 25 minutes. Then the switch of the phone queue to the new tool, beginning 5 minutes after the afternoon training finishes and taking 10 minutes. Next, the live monitoring window, starting 5 minutes after the queue switch and running for 30 minutes. The review of the first live tickets: starting 10 minutes after the monitoring window ends and lasting 10 minutes. Then the patch for the notification settings, beginning 10 minutes after the ticket review finishes and taking 10 minutes. Next, the sign-off call with the vendor, starting 5 minutes after the notification patch and running for 25 minutes. The handover note to the evening shift: starting 10 minutes after the vendor call ends and lasting 30 minutes. Then the wrap-up meeting with my manager, beginning 10 minutes after the handover note finishes and taking 20 minutes. Can you list the start and finish time of every step, in order, and tell me exactly what time the wrap-up meeting with my manager finished?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 436,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc01-rea-s20",
+  "seed_id": "sc01",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I coordinate the rollout of a new scheduling tool for our customer support team, and my manager wants a clear explanation of how cutover day ran. The project room opened at 8:00, and every step below happened in this order, back to back. The kickoff briefing with the support leads: starting 15 minutes after the project room opened ends and lasting 30 minutes. Then the final backup of the old system, beginning 10 minutes after the kickoff briefing finishes and taking 20 minutes. Next, the freeze on new ticket assignments, starting 15 minutes after the backup and running for 15 minutes. The export of open tickets: starting 5 minutes after the ticket freeze ends and lasting 10 minutes. Then the data import into the new tool, beginning 10 minutes after the export finishes and taking 25 minutes. Next, the spot check of imported tickets, starting 5 minutes after the import and running for 10 minutes. The permissions setup for agents: starting 15 minutes after the spot check ends and lasting 25 minutes. Then the test login round with team leads, beginning 10 minutes after the permissions setup finishes and taking 15 minutes. Next, the fix for the broken shift templates, starting 10 minutes after the test logins and running for 30 minutes. The retest of the shift templates: starting 5 minutes after the template fix ends and lasting 15 minutes. Then the lunch break for the rollout crew, beginning 5 minutes after the retest finishes and taking 10 minutes. Next, the training session for the morning shift, starting 15 minutes after lunch and running for 30 minutes. The training session for the afternoon shift: starting 15 minutes after the morning training ends and lasting 25 minutes. Then the switch of the phone queue to the new tool, beginning 5 minutes after the afternoon training finishes and taking 10 minutes. Next, the live monitoring window, starting 5 minutes after the queue switch and running for 30 minutes. The review of the first live tickets: starting 10 minutes after the monitoring window ends and lasting 10 minutes. Then the patch for the notification settings, beginning 10 minutes after the ticket review finishes and taking 10 minutes. Next, the sign-off call with the vendor, starting 5 minutes after the notification patch and running for 25 minutes. The handover note to the evening shift: starting 10 minutes after the vendor call ends and lasting 30 minutes. Then the wrap-up meeting with my manager, beginning 10 minutes after the handover note finishes and taking 20 minutes. Can you list the start and finish time of every step, in order, and tell me exactly what time the wrap-up meeting with my manager finished?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 447,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

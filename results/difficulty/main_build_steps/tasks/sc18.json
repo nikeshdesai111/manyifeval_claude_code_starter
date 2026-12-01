@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc18-rea-s02",
+  "seed_id": "sc18",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm on a student team building a game prototype, and we have booked a lab for a full build day before our deadline. We meet in the lab at 8:00, and every task below happens in this order, with all of us together. Our module leader will mark the playable build on the deadline day. The design document has to come first, because everything depends on it. The outside players have agreed to come to the lab. Nothing below overlaps, because we work through the list as a team. We would like the plan to be realistic about breaks. The lab has enough computers for every team member. Our teaching assistant may drop by in the afternoon. We want to share the plan in our group chat tonight. Every task below has an owner, but we all stay in the room. The coffee machine in the lab building is reliable. We would rather finish late than upload a broken build. This is the last full day we have together before the deadline. The stand-up meeting: from 8:10 to 8:20. Then the review of the design document, from 8:25 to 8:50. Next, the fix to the movement controls, from 9:00 to 9:10. After that, the test of the jump mechanic, from 9:25 to 9:35. The tuning of the jump height: from 9:40 to 10:00. Then the coffee break, from 10:10 to 10:30. Next, the import of the new level art, from 10:45 to 11:10. After that, the lighting pass on the level, from 11:25 to 11:55. The sound effects pass: from 12:05 to 12:30. Then the lunch break, from 12:35 to 12:55. Next, the build of the playable version, from 13:10 to 13:40. After that, the internal playtest, from 13:50 to 14:05. The bug triage: from 14:15 to 14:30. Then the fixes for the worst bugs, from 14:40 to 15:00. Next, the playtest with outside players, from 15:10 to 15:20. After that, the survey of the players, from 15:35 to 16:05. The summary of the playtest results: from 16:20 to 16:35. Then the final build, from 16:50 to 17:20. The upload to the module page: starting 5 minutes after the final build ends and lasting 20 minutes. Then the tidy-up of the lab, beginning 10 minutes after the upload finishes and taking 30 minutes. Can you write out our build day with a start and finish time for every task, in order, and tell me exactly what time we finish tidying the lab?",
+  "answer": "18:25",
+  "answer_value": 1105,
+  "kind": "time",
+  "n_words": 412,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc18-rea-s12",
+  "seed_id": "sc18",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm on a student team building a game prototype, and we have booked a lab for a full build day before our deadline. We meet in the lab at 8:00, and every task below happens in this order, with all of us together. Our module leader will mark the playable build on the deadline day. The design document has to come first, because everything depends on it. The outside players have agreed to come to the lab. Nothing below overlaps, because we work through the list as a team. We would like the plan to be realistic about breaks. The stand-up meeting: from 8:10 to 8:20. Then the review of the design document, from 8:25 to 8:50. Next, the fix to the movement controls, from 9:00 to 9:10. After that, the test of the jump mechanic, from 9:25 to 9:35. The tuning of the jump height: from 9:40 to 10:00. Then the coffee break, from 10:10 to 10:30. Next, the import of the new level art, from 10:45 to 11:10. After that, the lighting pass on the level, from 11:25 to 11:55. Next, the sound effects pass, starting 10 minutes after the lighting pass and running for 25 minutes. The lunch break: starting 5 minutes after the sound pass ends and lasting 20 minutes. Then the build of the playable version, beginning 15 minutes after lunch finishes and taking 30 minutes. Next, the internal playtest, starting 10 minutes after the build and running for 15 minutes. The bug triage: starting 10 minutes after the internal playtest ends and lasting 15 minutes. Then the fixes for the worst bugs, beginning 10 minutes after the bug triage finishes and taking 20 minutes. Next, the playtest with outside players, starting 10 minutes after the bug fixes and running for 10 minutes. The survey of the players: starting 15 minutes after the outside playtest ends and lasting 30 minutes. Then the summary of the playtest results, beginning 15 minutes after the survey finishes and taking 15 minutes. Next, the final build, starting 15 minutes after the summary and running for 30 minutes. The upload to the module page: starting 5 minutes after the final build ends and lasting 20 minutes. Then the tidy-up of the lab, beginning 10 minutes after the upload finishes and taking 30 minutes. Can you write out our build day with a start and finish time for every task, in order, and tell me exactly what time we finish tidying the lab?",
+  "answer": "18:25",
+  "answer_value": 1105,
+  "kind": "time",
+  "n_words": 412,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc18-rea-s20",
+  "seed_id": "sc18",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm on a student team building a game prototype, and we have booked a lab for a full build day before our deadline. We meet in the lab at 8:00, and every task below happens in this order, with all of us together. The stand-up meeting: starting 10 minutes after we meet in the lab ends and lasting 10 minutes. Then the review of the design document, beginning 5 minutes after the stand-up finishes and taking 25 minutes. Next, the fix to the movement controls, starting 10 minutes after the design review and running for 10 minutes. The test of the jump mechanic: starting 15 minutes after the controls fix ends and lasting 10 minutes. Then the tuning of the jump height, beginning 5 minutes after the jump test finishes and taking 20 minutes. Next, the coffee break, starting 10 minutes after the tuning and running for 20 minutes. The import of the new level art: starting 15 minutes after the coffee break ends and lasting 25 minutes. Then the lighting pass on the level, beginning 15 minutes after the art import finishes and taking 30 minutes. Next, the sound effects pass, starting 10 minutes after the lighting pass and running for 25 minutes. The lunch break: starting 5 minutes after the sound pass ends and lasting 20 minutes. Then the build of the playable version, beginning 15 minutes after lunch finishes and taking 30 minutes. Next, the internal playtest, starting 10 minutes after the build and running for 15 minutes. The bug triage: starting 10 minutes after the internal playtest ends and lasting 15 minutes. Then the fixes for the worst bugs, beginning 10 minutes after the bug triage finishes and taking 20 minutes. Next, the playtest with outside players, starting 10 minutes after the bug fixes and running for 10 minutes. The survey of the players: starting 15 minutes after the outside playtest ends and lasting 30 minutes. Then the summary of the playtest results, beginning 15 minutes after the survey finishes and taking 15 minutes. Next, the final build, starting 15 minutes after the summary and running for 30 minutes. The upload to the module page: starting 5 minutes after the final build ends and lasting 20 minutes. Then the tidy-up of the lab, beginning 10 minutes after the upload finishes and taking 30 minutes. Can you write out our build day with a start and finish time for every task, in order, and tell me exactly what time we finish tidying the lab?",
+  "answer": "18:25",
+  "answer_value": 1105,
+  "kind": "time",
+  "n_words": 417,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc38-rea-s02",
+  "seed_id": "sc38",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm putting together the run-of-show for our charity's annual fundraising dinner, and I'd like help checking it. The setup crew arrives at 12:00, and every item below happens in this order. Our CEO's welcome speech has to happen before the food is served. The kitchen needs time to clear the main course before the auction. Stage staff prefer to start the auction promptly. Nothing below overlaps, because everything happens on the same stage. Volunteers will guide guests between the bar and the tables. I want the printed programme to match the announcements exactly. The venue manager has asked for the final schedule this week. Every item below has been agreed with the people involved. Our donors appreciate an evening that runs on time. The band is happy to shorten its set if needed. I would like the plan to be easy to read at a glance. Last year the evening drifted, so I am being careful. The table setup: from 12:05 to 12:25. Then the sound check, from 12:30 to 12:40. Next, the auction lot display, from 12:45 to 13:10. After that, the volunteer briefing, from 13:15 to 13:35. The doors opening and guest arrival: from 13:45 to 14:10. Then the drinks reception, from 14:15 to 14:35. Next, the guest seating, from 14:45 to 14:55. After that, the CEO's welcome speech, from 15:00 to 15:25. The starter service: from 15:35 to 15:45. Then the video about our programmes, from 15:55 to 16:05. Next, the main course service, from 16:10 to 16:30. After that, the clearing of the main course, from 16:35 to 16:55. The live auction: from 17:05 to 17:30. Then the dessert service, from 17:40 to 18:00. Next, the speech by a programme participant, from 18:10 to 18:20. After that, the pledge appeal, from 18:30 to 18:55. The raffle draw: from 19:05 to 19:30. Then the thank-you from the chair, from 19:40 to 20:00. The band's closing set: starting 5 minutes after the thank-you ends and lasting 25 minutes. Then the farewell and coat collection, beginning 5 minutes after the closing set finishes and taking 20 minutes. Can you give me the full run-of-show with a start and finish time for every item, in order, and tell me exactly what time the farewell finishes?",
+  "answer": "20:55",
+  "answer_value": 1255,
+  "kind": "time",
+  "n_words": 375,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc38-rea-s12",
+  "seed_id": "sc38",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm putting together the run-of-show for our charity's annual fundraising dinner, and I'd like help checking it. The setup crew arrives at 12:00, and every item below happens in this order. Our CEO's welcome speech has to happen before the food is served. The kitchen needs time to clear the main course before the auction. Stage staff prefer to start the auction promptly. Nothing below overlaps, because everything happens on the same stage. Volunteers will guide guests between the bar and the tables. The table setup: from 12:05 to 12:25. Then the sound check, from 12:30 to 12:40. Next, the auction lot display, from 12:45 to 13:10. After that, the volunteer briefing, from 13:15 to 13:35. The doors opening and guest arrival: from 13:45 to 14:10. Then the drinks reception, from 14:15 to 14:35. Next, the guest seating, from 14:45 to 14:55. After that, the CEO's welcome speech, from 15:00 to 15:25. Next, the starter service, starting 10 minutes after the welcome speech and running for 10 minutes. The video about our programmes: starting 10 minutes after the starter service ends and lasting 10 minutes. Then the main course service, beginning 5 minutes after the video finishes and taking 20 minutes. Next, the clearing of the main course, starting 5 minutes after the main course and running for 20 minutes. The live auction: starting 10 minutes after the clearing ends and lasting 25 minutes. Then the dessert service, beginning 10 minutes after the auction finishes and taking 20 minutes. Next, the speech by a programme participant, starting 10 minutes after dessert and running for 10 minutes. The pledge appeal: starting 10 minutes after that speech ends and lasting 25 minutes. Then the raffle draw, beginning 10 minutes after the pledge appeal finishes and taking 25 minutes. Next, the thank-you from the chair, starting 10 minutes after the raffle draw and running for 20 minutes. The band's closing set: starting 5 minutes after the thank-you ends and lasting 25 minutes. Then the farewell and coat collection, beginning 5 minutes after the closing set finishes and taking 20 minutes. Can you give me the full run-of-show with a start and finish time for every item, in order, and tell me exactly what time the farewell finishes?",
+  "answer": "20:55",
+  "answer_value": 1255,
+  "kind": "time",
+  "n_words": 374,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc38-rea-s20",
+  "seed_id": "sc38",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm putting together the run-of-show for our charity's annual fundraising dinner, and I'd like help checking it. The setup crew arrives at 12:00, and every item below happens in this order. The table setup: starting 5 minutes after the setup crew arrives ends and lasting 20 minutes. Then the sound check, beginning 5 minutes after the table setup finishes and taking 10 minutes. Next, the auction lot display, starting 5 minutes after the sound check and running for 25 minutes. The volunteer briefing: starting 5 minutes after the lot display ends and lasting 20 minutes. Then the doors opening and guest arrival, beginning 10 minutes after the briefing finishes and taking 25 minutes. Next, the drinks reception, starting 5 minutes after the arrival and running for 20 minutes. The guest seating: starting 10 minutes after the drinks reception ends and lasting 10 minutes. Then the CEO's welcome speech, beginning 5 minutes after the seating finishes and taking 25 minutes. Next, the starter service, starting 10 minutes after the welcome speech and running for 10 minutes. The video about our programmes: starting 10 minutes after the starter service ends and lasting 10 minutes. Then the main course service, beginning 5 minutes after the video finishes and taking 20 minutes. Next, the clearing of the main course, starting 5 minutes after the main course and running for 20 minutes. The live auction: starting 10 minutes after the clearing ends and lasting 25 minutes. Then the dessert service, beginning 10 minutes after the auction finishes and taking 20 minutes. Next, the speech by a programme participant, starting 10 minutes after dessert and running for 10 minutes. The pledge appeal: starting 10 minutes after that speech ends and lasting 25 minutes. Then the raffle draw, beginning 10 minutes after the pledge appeal finishes and taking 25 minutes. Next, the thank-you from the chair, starting 10 minutes after the raffle draw and running for 20 minutes. The band's closing set: starting 5 minutes after the thank-you ends and lasting 25 minutes. Then the farewell and coat collection, beginning 5 minutes after the closing set finishes and taking 20 minutes. Can you give me the full run-of-show with a start and finish time for every item, in order, and tell me exactly what time the farewell finishes?",
+  "answer": "20:55",
+  "answer_value": 1255,
+  "kind": "time",
+  "n_words": 381,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

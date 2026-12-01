@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc10-rea-s02",
+  "seed_id": "sc10",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm organising my bills this month so that nothing important is missed, and I want to follow my checking balance as each payment goes out. The account holds $950 today, and every change below happens in this order. After the car insurance payment, the balance is $878. After my paycheck, the account stands at $1,010. After the electric bill, my balance comes to $895. After the cell phone plan, the balance is $767. After the grocery shop, the account stands at $674. After the refund for a returned jacket, my balance comes to $792. After the internet bill, the balance is $645. After the fuel for the week, the account stands at $580. After the minimum card payment, my balance comes to $440. After the payment from my weekend tutoring, the balance is $483. After the water bill, the account stands at $366. After the second grocery shop, my balance comes to $324. After the streaming subscription, the balance is $253. After my roommate's share of the electric bill, the account stands at $330. After the bus pass, my balance comes to $316. After the pharmacy visit, the balance is $180. After the third grocery shop, the account stands at $31. After the cash I deposit from selling old textbooks, my balance comes to $69. Then the gym fee, taking away $19. Next, the transfer into savings, removing $21. Can you list the balance after every payment and deposit, in order, and tell me exactly how much is in the account at the end?",
+  "answer": "$29",
+  "answer_value": 29,
+  "kind": "amount",
+  "n_words": 254,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc10-rea-s12",
+  "seed_id": "sc10",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm organising my bills this month so that nothing important is missed, and I want to follow my checking balance as each payment goes out. The account holds $950 today, and every change below happens in this order. Last year a missed payment cost me more than I expected. I want a clear plan rather than guessing. After the car insurance payment, the balance is $878. After my paycheck, the account stands at $1,010. After the electric bill, my balance comes to $895. After the cell phone plan, the balance is $767. After the grocery shop, the account stands at $674. After the refund for a returned jacket, my balance comes to $792. After the internet bill, the balance is $645. After the fuel for the week, the account stands at $580. The minimum card payment, using up $140. Then the payment from my weekend tutoring, adding $43. Next, the water bill, removing $117. The second grocery shop, using up $42. Then the streaming subscription, taking away $71. Next, my roommate's share of the electric bill, bringing in $77. The bus pass, using up $14. Then the pharmacy visit, taking away $136. Next, the third grocery shop, removing $149. The cash I deposit from selling old textbooks, adding $38. Then the gym fee, taking away $19. Next, the transfer into savings, removing $21. Can you list the balance after every payment and deposit, in order, and tell me exactly how much is in the account at the end?",
+  "answer": "$29",
+  "answer_value": 29,
+  "kind": "amount",
+  "n_words": 248,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc10-rea-s20",
+  "seed_id": "sc10",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm organising my bills this month so that nothing important is missed, and I want to follow my checking balance as each payment goes out. The account holds $950 today, and every change below happens in this order. Last year a missed payment cost me more than I expected. I want a clear plan rather than guessing. Car insurance comes first, because a lapse would be expensive to fix. The other bills follow in the order of their due dates. Then the car insurance payment, taking away $72. Next, my paycheck, bringing in $132. The electric bill, using up $115. Then the cell phone plan, taking away $128. Next, the grocery shop, removing $93. The refund for a returned jacket, adding $118. Then the internet bill, taking away $147. Next, the fuel for the week, removing $65. The minimum card payment, using up $140. Then the payment from my weekend tutoring, adding $43. Next, the water bill, removing $117. The second grocery shop, using up $42. Then the streaming subscription, taking away $71. Next, my roommate's share of the electric bill, bringing in $77. The bus pass, using up $14. Then the pharmacy visit, taking away $136. Next, the third grocery shop, removing $149. The cash I deposit from selling old textbooks, adding $38. Then the gym fee, taking away $19. Next, the transfer into savings, removing $21. Can you list the balance after every payment and deposit, in order, and tell me exactly how much is in the account at the end?",
+  "answer": "$29",
+  "answer_value": 29,
+  "kind": "amount",
+  "n_words": 253,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

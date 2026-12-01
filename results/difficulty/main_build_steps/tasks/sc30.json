@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc30-rea-s02",
+  "seed_id": "sc30",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I run a small catering business, and this Monday several urgent matters are competing for my time. I unlock the kitchen at 8:00, and every task below happens in this order. The bakery slot is only held for a short time. A late supplier payment would stop our flour deliveries. My regular driver has called in sick for Friday. The wedding client has already approved the cake design. Nothing below overlaps, because I handle every task myself. My staff are busy with orders all day. I would like a plan I can follow without second guessing. Every task below must be done today. The venue manager prefers calls to emails. Our delivery van is due for a quick check. I want to leave the kitchen ready for Tuesday. I would rather be organised than rushed. The check of messages and orders: from 8:05 to 8:15. Then the call to confirm the wedding cake deposit, from 8:30 to 8:40. Next, the payment of the cake deposit, from 8:45 to 9:15. After that, the call to a stand-in driver for Friday, from 9:30 to 9:50. The review of the supplier invoice: from 9:55 to 10:15. Then the payment of the supplier invoice, from 10:20 to 10:45. Next, the coffee break, from 10:50 to 11:10. After that, the staff briefing, from 11:15 to 11:35. The stock count in the cold room: from 11:50 to 12:05. Then the order of flour and butter, from 12:15 to 12:40. Next, the lunch break, from 12:45 to 13:10. After that, the tasting with the wedding client, from 13:15 to 13:40. The planning of Friday's delivery route: from 13:50 to 14:10. Then the call with the venue manager, from 14:25 to 14:55. Next, the van check with the mechanic, from 15:10 to 15:30. After that, the update of the kitchen rota, from 15:45 to 16:00. The reply to customer emails: from 16:15 to 16:30. Then the prep list for Tuesday, from 16:40 to 17:10. The cleaning check of the kitchen: starting 5 minutes after the prep list ends and lasting 20 minutes. Then the lock-up of the kitchen, beginning 15 minutes after the cleaning check finishes and taking 25 minutes. Can you lay out my Monday with a start and finish time for every task, in order, and tell me exactly what time I lock up the kitchen?",
+  "answer": "18:15",
+  "answer_value": 1095,
+  "kind": "time",
+  "n_words": 390,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc30-rea-s12",
+  "seed_id": "sc30",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I run a small catering business, and this Monday several urgent matters are competing for my time. I unlock the kitchen at 8:00, and every task below happens in this order. The bakery slot is only held for a short time. A late supplier payment would stop our flour deliveries. My regular driver has called in sick for Friday. The wedding client has already approved the cake design. Nothing below overlaps, because I handle every task myself. My staff are busy with orders all day. The check of messages and orders: from 8:05 to 8:15. Then the call to confirm the wedding cake deposit, from 8:30 to 8:40. Next, the payment of the cake deposit, from 8:45 to 9:15. After that, the call to a stand-in driver for Friday, from 9:30 to 9:50. The review of the supplier invoice: from 9:55 to 10:15. Then the payment of the supplier invoice, from 10:20 to 10:45. Next, the coffee break, from 10:50 to 11:10. After that, the staff briefing, from 11:15 to 11:35. Next, the stock count in the cold room, starting 15 minutes after the briefing and running for 15 minutes. The order of flour and butter: starting 10 minutes after the stock count ends and lasting 25 minutes. Then the lunch break, beginning 5 minutes after the flour order finishes and taking 25 minutes. Next, the tasting with the wedding client, starting 5 minutes after lunch and running for 25 minutes. The planning of Friday's delivery route: starting 10 minutes after the tasting ends and lasting 20 minutes. Then the call with the venue manager, beginning 15 minutes after the route planning finishes and taking 30 minutes. Next, the van check with the mechanic, starting 15 minutes after the venue call and running for 20 minutes. The update of the kitchen rota: starting 15 minutes after the van check ends and lasting 15 minutes. Then the reply to customer emails, beginning 15 minutes after the rota update finishes and taking 15 minutes. Next, the prep list for Tuesday, starting 10 minutes after the email replies and running for 30 minutes. The cleaning check of the kitchen: starting 5 minutes after the prep list ends and lasting 20 minutes. Then the lock-up of the kitchen, beginning 15 minutes after the cleaning check finishes and taking 25 minutes. Can you lay out my Monday with a start and finish time for every task, in order, and tell me exactly what time I lock up the kitchen?",
+  "answer": "18:15",
+  "answer_value": 1095,
+  "kind": "time",
+  "n_words": 414,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc30-rea-s20",
+  "seed_id": "sc30",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I run a small catering business, and this Monday several urgent matters are competing for my time. I unlock the kitchen at 8:00, and every task below happens in this order. The check of messages and orders: starting 5 minutes after I unlock the kitchen ends and lasting 10 minutes. Then the call to confirm the wedding cake deposit, beginning 15 minutes after the message check finishes and taking 10 minutes. Next, the payment of the cake deposit, starting 5 minutes after the cake call and running for 30 minutes. The call to a stand-in driver for Friday: starting 15 minutes after the deposit payment ends and lasting 20 minutes. Then the review of the supplier invoice, beginning 5 minutes after the driver call finishes and taking 20 minutes. Next, the payment of the supplier invoice, starting 5 minutes after the invoice review and running for 25 minutes. The coffee break: starting 5 minutes after the invoice payment ends and lasting 20 minutes. Then the staff briefing, beginning 5 minutes after the coffee break finishes and taking 20 minutes. Next, the stock count in the cold room, starting 15 minutes after the briefing and running for 15 minutes. The order of flour and butter: starting 10 minutes after the stock count ends and lasting 25 minutes. Then the lunch break, beginning 5 minutes after the flour order finishes and taking 25 minutes. Next, the tasting with the wedding client, starting 5 minutes after lunch and running for 25 minutes. The planning of Friday's delivery route: starting 10 minutes after the tasting ends and lasting 20 minutes. Then the call with the venue manager, beginning 15 minutes after the route planning finishes and taking 30 minutes. Next, the van check with the mechanic, starting 15 minutes after the venue call and running for 20 minutes. The update of the kitchen rota: starting 15 minutes after the van check ends and lasting 15 minutes. Then the reply to customer emails, beginning 15 minutes after the rota update finishes and taking 15 minutes. Next, the prep list for Tuesday, starting 10 minutes after the email replies and running for 30 minutes. The cleaning check of the kitchen: starting 5 minutes after the prep list ends and lasting 20 minutes. Then the lock-up of the kitchen, beginning 15 minutes after the cleaning check finishes and taking 25 minutes. Can you lay out my Monday with a start and finish time for every task, in order, and tell me exactly what time I lock up the kitchen?",
+  "answer": "18:15",
+  "answer_value": 1095,
+  "kind": "time",
+  "n_words": 422,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

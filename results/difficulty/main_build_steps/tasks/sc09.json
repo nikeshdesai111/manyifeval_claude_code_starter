@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc09-rea-s02",
+  "seed_id": "sc09",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My replacement Visa card keeps getting declined, and I want to check my prepaid travel balance, which the bank moved onto the new card. The balance was $900 when the new card arrived, and every change below happened in this order. After the coffee shop payment that went through, the card balance was $841. After the refund of a declined hotel hold, the balance stood at $866. After the train ticket bought at the station, the card held $725. After the pharmacy purchase, the card balance was $650. After the top-up from my checking account, the balance stood at $685. After the museum tickets, the card held $627. After the lunch near the museum, the card balance was $561. After the refund of a taxi fare charged by mistake, the balance stood at $663. After the evening taxi, the card held $638. After the supermarket shop, the card balance was $504. After the second top-up from my checking account, the balance stood at $550. After the hotel's final bill, the card held $435. After the airport bus, the card balance was $393. After the airport snack, the balance stood at $341. After the bank's goodwill credit for the declines, the card held $406. After the duty-free purchase, the card balance was $376. After the parking fee back home, the balance stood at $247. After the grocery run on the way home, the card held $99. Then the refund from the museum for a cancelled tour, adding $132. Next, the dinner on my first night back, removing $16. Can you list the card balance after every change, in order, and tell me exactly how much is on the card now?",
+  "answer": "$215",
+  "answer_value": 215,
+  "kind": "amount",
+  "n_words": 279,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc09-rea-s12",
+  "seed_id": "sc09",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My replacement Visa card keeps getting declined, and I want to check my prepaid travel balance, which the bank moved onto the new card. The balance was $900 when the new card arrived, and every change below happened in this order. I reported my previous card as lost through the bank's app. The bank's help page says a new card stays pending until it is activated. After the coffee shop payment that went through, the card balance was $841. After the refund of a declined hotel hold, the balance stood at $866. After the train ticket bought at the station, the card held $725. After the pharmacy purchase, the card balance was $650. After the top-up from my checking account, the balance stood at $685. After the museum tickets, the card held $627. After the lunch near the museum, the card balance was $561. After the refund of a taxi fare charged by mistake, the balance stood at $663. The evening taxi, using up $25. Then the supermarket shop, taking away $134. Next, the second top-up from my checking account, bringing in $46. The hotel's final bill, using up $115. Then the airport bus, taking away $42. Next, the airport snack, removing $52. The bank's goodwill credit for the declines, adding $65. Then the duty-free purchase, taking away $30. Next, the parking fee back home, removing $129. The grocery run on the way home, using up $148. Then the refund from the museum for a cancelled tour, adding $132. Next, the dinner on my first night back, removing $16. Can you list the card balance after every change, in order, and tell me exactly how much is on the card now?",
+  "answer": "$215",
+  "answer_value": 215,
+  "kind": "amount",
+  "n_words": 281,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc09-rea-s20",
+  "seed_id": "sc09",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My replacement Visa card keeps getting declined, and I want to check my prepaid travel balance, which the bank moved onto the new card. The balance was $900 when the new card arrived, and every change below happened in this order. I reported my previous card as lost through the bank's app. The bank's help page says a new card stays pending until it is activated. I log in to the app with my fingerprint whenever I check anything. Then the coffee shop payment that went through, taking away $59. Next, the refund of a declined hotel hold, bringing in $25. The train ticket bought at the station, using up $141. Then the pharmacy purchase, taking away $75. Next, the top-up from my checking account, bringing in $35. The museum tickets, using up $58. Then the lunch near the museum, taking away $66. Next, the refund of a taxi fare charged by mistake, bringing in $102. The evening taxi, using up $25. Then the supermarket shop, taking away $134. Next, the second top-up from my checking account, bringing in $46. The hotel's final bill, using up $115. Then the airport bus, taking away $42. Next, the airport snack, removing $52. The bank's goodwill credit for the declines, adding $65. Then the duty-free purchase, taking away $30. Next, the parking fee back home, removing $129. The grocery run on the way home, using up $148. Then the refund from the museum for a cancelled tour, adding $132. Next, the dinner on my first night back, removing $16. Can you list the card balance after every change, in order, and tell me exactly how much is on the card now?",
+  "answer": "$215",
+  "answer_value": 215,
+  "kind": "amount",
+  "n_words": 278,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

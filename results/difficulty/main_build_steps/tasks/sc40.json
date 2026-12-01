@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc40-rea-s02",
+  "seed_id": "sc40",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I coordinate weddings for our event company, and I'm tracking the budget for a wedding whose date is fixed, as the first decisions are made and the first bookings go through. The bride and groom want a running record they can check at any time. The budget held $30,000 at the start of planning, and every change below happens in this order. After the venue deposit, the budget held $28,750. After the wedding insurance, the budget stood at $27,850. After the save-the-date cards, what remains comes to $27,450. After the parents' contribution, the budget held $29,550. After the photographer's booking fee, the budget stood at $27,050. After the florist's deposit, what remains comes to $25,300. After the cake tasting, the budget held $22,500. After the refund from a cancelled band, the budget stood at $25,200. After the new band's deposit, what remains comes to $22,350. After the invitations, the budget held $20,700. After the rings, the budget stood at $18,950. After the grandparents' gift, what remains comes to $21,550. After the transport booking, the budget held $19,100. After the legal paperwork fees, the budget stood at $18,950. After the dress alterations, what remains comes to $18,250. After the venue's early-booking discount, the budget held $18,550. After the catering deposit, the budget stood at $16,800. After the lighting hire, what remains comes to $15,800. Then the officiant's fee, taking away $2,800. Next, the favours for the guests, removing $1,950. Can you list the remaining budget after every change, in order, and tell me exactly how much of the budget is left at the end?",
+  "answer": "$11,050",
+  "answer_value": 11050,
+  "kind": "amount",
+  "n_words": 263,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc40-rea-s12",
+  "seed_id": "sc40",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I coordinate weddings for our event company, and I'm tracking the budget for a wedding whose date is fixed, as the first decisions are made and the first bookings go through. The bride and groom want a running record they can check at any time. The budget held $30,000 at the start of planning, and every change below happens in this order. The wedding date is fixed and cannot move. The bride and groom only answer questions that need their input. After the venue deposit, the budget held $28,750. After the wedding insurance, the budget stood at $27,850. After the save-the-date cards, what remains comes to $27,450. After the parents' contribution, the budget held $29,550. After the photographer's booking fee, the budget stood at $27,050. After the florist's deposit, what remains comes to $25,300. After the cake tasting, the budget held $22,500. After the refund from a cancelled band, the budget stood at $25,200. The new band's deposit, using up $2,850. Then the invitations, taking away $1,650. Next, the rings, removing $1,750. The grandparents' gift, adding $2,600. Then the transport booking, taking away $2,450. Next, the legal paperwork fees, removing $150. The dress alterations, using up $700. Then the venue's early-booking discount, adding $300. Next, the catering deposit, removing $1,750. The lighting hire, using up $1,000. Then the officiant's fee, taking away $2,800. Next, the favours for the guests, removing $1,950. Can you list the remaining budget after every change, in order, and tell me exactly how much of the budget is left at the end?",
+  "answer": "$11,050",
+  "answer_value": 11050,
+  "kind": "amount",
+  "n_words": 256,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc40-rea-s20",
+  "seed_id": "sc40",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I coordinate weddings for our event company, and I'm tracking the budget for a wedding whose date is fixed, as the first decisions are made and the first bookings go through. The bride and groom want a running record they can check at any time. The budget held $30,000 at the start of planning, and every change below happens in this order. The wedding date is fixed and cannot move. The bride and groom only answer questions that need their input. Our backlog covers many topics, from flowers to legal documents. Venues need a confirmed date and guest count before a hold. Then the venue deposit, taking away $1,250. Next, the wedding insurance, removing $900. The save-the-date cards, using up $400. Then the parents' contribution, adding $2,100. Next, the photographer's booking fee, removing $2,500. The florist's deposit, using up $1,750. Then the cake tasting, taking away $2,800. Next, the refund from a cancelled band, bringing in $2,700. The new band's deposit, using up $2,850. Then the invitations, taking away $1,650. Next, the rings, removing $1,750. The grandparents' gift, adding $2,600. Then the transport booking, taking away $2,450. Next, the legal paperwork fees, removing $150. The dress alterations, using up $700. Then the venue's early-booking discount, adding $300. Next, the catering deposit, removing $1,750. The lighting hire, using up $1,000. Then the officiant's fee, taking away $2,800. Next, the favours for the guests, removing $1,950. Can you list the remaining budget after every change, in order, and tell me exactly how much of the budget is left at the end?",
+  "answer": "$11,050",
+  "answer_value": 11050,
+  "kind": "amount",
+  "n_words": 259,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

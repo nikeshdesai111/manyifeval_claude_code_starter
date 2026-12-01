@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc20-rea-s02",
+  "seed_id": "sc20",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I have a maths quiz, a lab report, a history essay and group slides due soon, so I've set aside Saturday as a study day. I sit down at my desk at 7:30, and every block below happens in this order. The lab report and the slides depend on the same results. My group partner needs the slides in time to rehearse. The essay is worth the most, so I want enough time for it. Nothing below overlaps, because I work on each subject in turn. I keep my phone in another room while I study. My parents have promised to keep the house quiet. I would like a realistic plan with proper breaks. The maths quiz covers material I already know well. I want to print the plan and stick it above my desk. Every block below has a clear goal. I would rather finish early than stay up late. This plan should also help me on future weekends. The review of maths quiz topics: from 7:35 to 7:45. Then the practice questions for the quiz, from 7:50 to 8:05. Next, the stretch break, from 8:15 to 8:25. After that, the lab report results section, from 8:30 to 9:00. The lab report discussion section: from 9:05 to 9:20. Then the snack break, from 9:30 to 9:50. Next, the lab report conclusion, from 10:00 to 10:25. After that, the essay outline, from 10:30 to 10:55. The lunch break: from 11:05 to 11:30. Then the essay introduction, from 11:45 to 12:05. Next, the first essay body paragraph, from 12:15 to 12:30. After that, the walk around the block, from 12:45 to 12:55. The second essay body paragraph: from 13:05 to 13:15. Then the essay conclusion, from 13:20 to 13:40. Next, the slide outline for the group presentation, from 13:55 to 14:25. After that, the dinner break, from 14:30 to 14:40. The slide charts from the lab results: from 14:55 to 15:10. Then the message to my group partner, from 15:15 to 15:25. The proofread of the essay: starting 10 minutes after the message ends and lasting 25 minutes. Then the packing of my school bag, beginning 5 minutes after the proofread finishes and taking 25 minutes. Can you write out my study day with a start and finish time for every block, in order, and tell me exactly what time I finish packing my bag?",
+  "answer": "16:30",
+  "answer_value": 990,
+  "kind": "time",
+  "n_words": 394,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc20-rea-s12",
+  "seed_id": "sc20",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I have a maths quiz, a lab report, a history essay and group slides due soon, so I've set aside Saturday as a study day. I sit down at my desk at 7:30, and every block below happens in this order. The lab report and the slides depend on the same results. My group partner needs the slides in time to rehearse. The essay is worth the most, so I want enough time for it. Nothing below overlaps, because I work on each subject in turn. I keep my phone in another room while I study. The review of maths quiz topics: from 7:35 to 7:45. Then the practice questions for the quiz, from 7:50 to 8:05. Next, the stretch break, from 8:15 to 8:25. After that, the lab report results section, from 8:30 to 9:00. The lab report discussion section: from 9:05 to 9:20. Then the snack break, from 9:30 to 9:50. Next, the lab report conclusion, from 10:00 to 10:25. After that, the essay outline, from 10:30 to 10:55. Next, the lunch break, starting 10 minutes after the outline and running for 25 minutes. The essay introduction: starting 15 minutes after lunch ends and lasting 20 minutes. Then the first essay body paragraph, beginning 10 minutes after the introduction finishes and taking 15 minutes. Next, the walk around the block, starting 15 minutes after that paragraph and running for 10 minutes. The second essay body paragraph: starting 10 minutes after the walk ends and lasting 10 minutes. Then the essay conclusion, beginning 5 minutes after the second paragraph finishes and taking 20 minutes. Next, the slide outline for the group presentation, starting 15 minutes after the essay conclusion and running for 30 minutes. The dinner break: starting 5 minutes after the slide outline ends and lasting 10 minutes. Then the slide charts from the lab results, beginning 15 minutes after dinner finishes and taking 15 minutes. Next, the message to my group partner, starting 5 minutes after the slide charts and running for 10 minutes. The proofread of the essay: starting 10 minutes after the message ends and lasting 25 minutes. Then the packing of my school bag, beginning 5 minutes after the proofread finishes and taking 25 minutes. Can you write out my study day with a start and finish time for every block, in order, and tell me exactly what time I finish packing my bag?",
+  "answer": "16:30",
+  "answer_value": 990,
+  "kind": "time",
+  "n_words": 400,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc20-rea-s20",
+  "seed_id": "sc20",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I have a maths quiz, a lab report, a history essay and group slides due soon, so I've set aside Saturday as a study day. I sit down at my desk at 7:30, and every block below happens in this order. The review of maths quiz topics: starting 5 minutes after I sit down at my desk ends and lasting 10 minutes. Then the practice questions for the quiz, beginning 5 minutes after the maths review finishes and taking 15 minutes. Next, the stretch break, starting 10 minutes after the practice questions and running for 10 minutes. The lab report results section: starting 5 minutes after the stretch break ends and lasting 30 minutes. Then the lab report discussion section, beginning 5 minutes after the results section finishes and taking 15 minutes. Next, the snack break, starting 10 minutes after the discussion section and running for 20 minutes. The lab report conclusion: starting 10 minutes after the snack break ends and lasting 25 minutes. Then the essay outline, beginning 5 minutes after the conclusion finishes and taking 25 minutes. Next, the lunch break, starting 10 minutes after the outline and running for 25 minutes. The essay introduction: starting 15 minutes after lunch ends and lasting 20 minutes. Then the first essay body paragraph, beginning 10 minutes after the introduction finishes and taking 15 minutes. Next, the walk around the block, starting 15 minutes after that paragraph and running for 10 minutes. The second essay body paragraph: starting 10 minutes after the walk ends and lasting 10 minutes. Then the essay conclusion, beginning 5 minutes after the second paragraph finishes and taking 20 minutes. Next, the slide outline for the group presentation, starting 15 minutes after the essay conclusion and running for 30 minutes. The dinner break: starting 5 minutes after the slide outline ends and lasting 10 minutes. Then the slide charts from the lab results, beginning 15 minutes after dinner finishes and taking 15 minutes. Next, the message to my group partner, starting 5 minutes after the slide charts and running for 10 minutes. The proofread of the essay: starting 10 minutes after the message ends and lasting 25 minutes. Then the packing of my school bag, beginning 5 minutes after the proofread finishes and taking 25 minutes. Can you write out my study day with a start and finish time for every block, in order, and tell me exactly what time I finish packing my bag?",
+  "answer": "16:30",
+  "answer_value": 990,
+  "kind": "time",
+  "n_words": 408,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

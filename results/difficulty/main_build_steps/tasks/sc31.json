@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc31-rea-s02",
+  "seed_id": "sc31",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My store credit account with an online electronics shop ended up lower than I expected after a headphone return, and I want to understand it before I contact them. The account held $120 at the start of March, and every change below happened in this order. After the refund for the faulty headphones, the credit was $176. After the restocking fee on that return, the account stood at $167. After the replacement earbuds, my credit came to $136. After the loyalty points converted to credit, the credit was $150. After the phone case, the account stood at $105. After the shipping on the phone case, my credit came to $65. After the price-match adjustment on the earbuds, the credit was $90. After the charging cable, the account stood at $46. After the gift card for my nephew, my credit came to $26. After the refund for a cancelled backorder, the credit was $51. After the screen protector, the account stood at $48. After the extended warranty, my credit came to $19. After the goodwill credit after my complaint, the credit was $37. After the laptop sleeve, the account stood at $29. After the shipping on the laptop sleeve, my credit came to $16. After the refund for the returned sleeve, the credit was $68. After the return shipping fee, the account stood at $55. After the wireless mouse, my credit came to $31. Then the birthday voucher, adding $48. Next, the speaker for the kitchen, removing $59. Can you list the credit balance after every change, in order, and tell me exactly how much credit I have left?",
+  "answer": "$20",
+  "answer_value": 20,
+  "kind": "amount",
+  "n_words": 268,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc31-rea-s12",
+  "seed_id": "sc31",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My store credit account with an online electronics shop ended up lower than I expected after a headphone return, and I want to understand it before I contact them. The account held $120 at the start of March, and every change below happened in this order. I had only used the headphones at home and at the gym. I sent them back with the prepaid label. After the refund for the faulty headphones, the credit was $176. After the restocking fee on that return, the account stood at $167. After the replacement earbuds, my credit came to $136. After the loyalty points converted to credit, the credit was $150. After the phone case, the account stood at $105. After the shipping on the phone case, my credit came to $65. After the price-match adjustment on the earbuds, the credit was $90. After the charging cable, the account stood at $46. The gift card for my nephew, using up $20. Then the refund for a cancelled backorder, adding $25. Next, the screen protector, removing $3. The extended warranty, using up $29. Then the goodwill credit after my complaint, adding $18. Next, the laptop sleeve, removing $8. The shipping on the laptop sleeve, using up $13. Then the refund for the returned sleeve, adding $52. Next, the return shipping fee, removing $13. The wireless mouse, using up $24. Then the birthday voucher, adding $48. Next, the speaker for the kitchen, removing $59. Can you list the credit balance after every change, in order, and tell me exactly how much credit I have left?",
+  "answer": "$20",
+  "answer_value": 20,
+  "kind": "amount",
+  "n_words": 261,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc31-rea-s20",
+  "seed_id": "sc31",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My store credit account with an online electronics shop ended up lower than I expected after a headphone return, and I want to understand it before I contact them. The account held $120 at the start of March, and every change below happened in this order. I had only used the headphones at home and at the gym. I sent them back with the prepaid label. The store confirmed it received the return. I want to understand the account before I contact anyone. Every change below comes from the store's account page. Then the refund for the faulty headphones, adding $56. Next, the restocking fee on that return, removing $9. The replacement earbuds, using up $31. Then the loyalty points converted to credit, adding $14. Next, the phone case, removing $45. The shipping on the phone case, using up $40. Then the price-match adjustment on the earbuds, adding $25. Next, the charging cable, removing $44. The gift card for my nephew, using up $20. Then the refund for a cancelled backorder, adding $25. Next, the screen protector, removing $3. The extended warranty, using up $29. Then the goodwill credit after my complaint, adding $18. Next, the laptop sleeve, removing $8. The shipping on the laptop sleeve, using up $13. Then the refund for the returned sleeve, adding $52. Next, the return shipping fee, removing $13. The wireless mouse, using up $24. Then the birthday voucher, adding $48. Next, the speaker for the kitchen, removing $59. Can you list the credit balance after every change, in order, and tell me exactly how much credit I have left?",
+  "answer": "$20",
+  "answer_value": 20,
+  "kind": "amount",
+  "n_words": 266,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

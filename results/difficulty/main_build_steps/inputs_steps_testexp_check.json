@@ -1,0 +1,51 @@
+{
+ "prompts_sha256_ok": true,
+ "n_prompts": 333000,
+ "seeds": 12,
+ "tasks": 36,
+ "configs_per_task": {
+  "min": 9250,
+  "max": 9250
+ },
+ "split_seeds": {
+  "test": 12
+ },
+ "pair_coverage": true,
+ "gemma2b": {
+  "worklist_sha_ok": true,
+  "tokenized_sha_ok": true,
+  "records": 1665000,
+  "expected_records": 1665000,
+  "unique_record_keys": true,
+  "all_prompts_tokenized": true,
+  "spans_match_k": true,
+  "max_input_plus_new": 2976,
+  "train_before_test": true,
+  "chunks": 23
+ },
+ "llama": {
+  "worklist_sha_ok": true,
+  "tokenized_sha_ok": true,
+  "records": 1665000,
+  "expected_records": 1665000,
+  "unique_record_keys": true,
+  "all_prompts_tokenized": true,
+  "spans_match_k": true,
+  "max_input_plus_new": 2924,
+  "train_before_test": true,
+  "chunks": 23
+ },
+ "gemma9b": {
+  "worklist_sha_ok": true,
+  "tokenized_sha_ok": true,
+  "records": 1665000,
+  "expected_records": 1665000,
+  "unique_record_keys": true,
+  "all_prompts_tokenized": true,
+  "spans_match_k": true,
+  "max_input_plus_new": 2976,
+  "train_before_test": true,
+  "chunks": 23
+ },
+ "all_pass": true
+}

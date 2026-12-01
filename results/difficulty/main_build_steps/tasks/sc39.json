@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc39-rea-s02",
+  "seed_id": "sc39",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I coordinate a conference tour across several venues, and a mistake in our venue sheet affected the deposit invoices. I want to trace the deposit account exactly. The account held \u20ac40,000 at the start of the season, and every change below happened in this order. After the deposit for the opening venue, the account held \u20ac37,900. After the deposit for the riverside hall, the account stood at \u20ac37,550. After the refund of a deposit charged to the wrong country, the deposit account came to \u20ac39,400. After the deposit for the university theatre, the account held \u20ac35,500. After the bank fee for the foreign transfer, the account stood at \u20ac32,900. After the sponsor's contribution, the deposit account came to \u20ac35,650. After the deposit for the harbour centre, the account held \u20ac34,900. After the deposit for the old library, the account stood at \u20ac33,900. After the refund of a second wrongly invoiced deposit, the deposit account came to \u20ac35,000. After the deposit for the garden pavilion, the account held \u20ac31,250. After the second bank fee, the account stood at \u20ac27,350. After the broker's correction credit, the deposit account came to \u20ac28,050. After the deposit for the city museum, the account held \u20ac27,850. After the deposit for the conference hotel, the account stood at \u20ac24,550. After the refund of a third wrongly invoiced deposit, the deposit account came to \u20ac28,400. After the deposit for the art school, the account held \u20ac25,050. After the late-payment charge from a venue, the account stood at \u20ac22,050. After the second sponsor contribution, the deposit account came to \u20ac23,850. Then the deposit for the closing venue, taking away \u20ac900. Next, the third bank fee, removing \u20ac450. Can you list the account balance after every change, in order, and tell me exactly how much the deposit account holds at the end?",
+  "answer": "\u20ac22,500",
+  "answer_value": 22500,
+  "kind": "amount",
+  "n_words": 302,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc39-rea-s12",
+  "seed_id": "sc39",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I coordinate a conference tour across several venues, and a mistake in our venue sheet affected the deposit invoices. I want to trace the deposit account exactly. The account held \u20ac40,000 at the start of the season, and every change below happened in this order. The broker's export filled the country column with its head-office country. The correct country for every venue is in a separate column. Several invoices were raised against the wrong country. After the deposit for the opening venue, the account held \u20ac37,900. After the deposit for the riverside hall, the account stood at \u20ac37,550. After the refund of a deposit charged to the wrong country, the deposit account came to \u20ac39,400. After the deposit for the university theatre, the account held \u20ac35,500. After the bank fee for the foreign transfer, the account stood at \u20ac32,900. After the sponsor's contribution, the deposit account came to \u20ac35,650. After the deposit for the harbour centre, the account held \u20ac34,900. After the deposit for the old library, the account stood at \u20ac33,900. The refund of a second wrongly invoiced deposit, adding \u20ac1,100. Then the deposit for the garden pavilion, taking away \u20ac3,750. Next, the second bank fee, removing \u20ac3,900. The broker's correction credit, adding \u20ac700. Then the deposit for the city museum, taking away \u20ac200. Next, the deposit for the conference hotel, removing \u20ac3,300. The refund of a third wrongly invoiced deposit, adding \u20ac3,850. Then the deposit for the art school, taking away \u20ac3,350. Next, the late-payment charge from a venue, removing \u20ac3,000. The second sponsor contribution, adding \u20ac1,800. Then the deposit for the closing venue, taking away \u20ac900. Next, the third bank fee, removing \u20ac450. Can you list the account balance after every change, in order, and tell me exactly how much the deposit account holds at the end?",
+  "answer": "\u20ac22,500",
+  "answer_value": 22500,
+  "kind": "amount",
+  "n_words": 300,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc39-rea-s20",
+  "seed_id": "sc39",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I coordinate a conference tour across several venues, and a mistake in our venue sheet affected the deposit invoices. I want to trace the deposit account exactly. The account held \u20ac40,000 at the start of the season, and every change below happened in this order. The broker's export filled the country column with its head-office country. The correct country for every venue is in a separate column. Several invoices were raised against the wrong country. I want to understand the account before I report to finance. Every change below comes from the bank statement. Then the deposit for the opening venue, taking away \u20ac2,100. Next, the deposit for the riverside hall, removing \u20ac350. The refund of a deposit charged to the wrong country, adding \u20ac1,850. Then the deposit for the university theatre, taking away \u20ac3,900. Next, the bank fee for the foreign transfer, removing \u20ac2,600. The sponsor's contribution, adding \u20ac2,750. Then the deposit for the harbour centre, taking away \u20ac750. Next, the deposit for the old library, removing \u20ac1,000. The refund of a second wrongly invoiced deposit, adding \u20ac1,100. Then the deposit for the garden pavilion, taking away \u20ac3,750. Next, the second bank fee, removing \u20ac3,900. The broker's correction credit, adding \u20ac700. Then the deposit for the city museum, taking away \u20ac200. Next, the deposit for the conference hotel, removing \u20ac3,300. The refund of a third wrongly invoiced deposit, adding \u20ac3,850. Then the deposit for the art school, taking away \u20ac3,350. Next, the late-payment charge from a venue, removing \u20ac3,000. The second sponsor contribution, adding \u20ac1,800. Then the deposit for the closing venue, taking away \u20ac900. Next, the third bank fee, removing \u20ac450. Can you list the account balance after every change, in order, and tell me exactly how much the deposit account holds at the end?",
+  "answer": "\u20ac22,500",
+  "answer_value": 22500,
+  "kind": "amount",
+  "n_words": 297,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

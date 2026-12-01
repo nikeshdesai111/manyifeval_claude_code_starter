@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc08-rea-s02",
+  "seed_id": "sc08",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm setting up a monthly budget for the first time since moving into my new place, and I want to track how much of my pay is left as each bill goes out. My pay of $4,200 lands at the start of the month, and every change below happens in this order. After the rent payment, I have $4,005 left. After the renters insurance, what remains is $3,985. After the phone plan, the money left comes to $3,815. After the first grocery shop, I have $3,720 left. After the deposit refund from my old landlord, what remains is $3,785. After the car loan payment, the money left comes to $3,680. After the fuel for the week, I have $3,670 left. After the student loan minimum, what remains is $3,535. After the second grocery shop, the money left comes to $3,505. After the money my sister sends for her share of a gift, I have $3,745 left. After the birthday gift for our mother, what remains is $3,635. After the electricity bill, the money left comes to $3,355. After the internet bill, I have $3,065 left. After the third grocery shop, what remains is $2,855. After the sale of my old desk online, the money left comes to $3,065. After the new desk chair, I have $2,780 left. After the bus pass top-up, what remains is $2,525. After the last grocery shop, the money left comes to $2,370. Then the transfer into my emergency fund, taking away $280. Next, the takeaway on the last Friday, removing $200. Can you show how much is left after every change, in order, and tell me exactly how much I have at the end of the month?",
+  "answer": "$1,890",
+  "answer_value": 1890,
+  "kind": "amount",
+  "n_words": 282,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc08-rea-s12",
+  "seed_id": "sc08",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm setting up a monthly budget for the first time since moving into my new place, and I want to track how much of my pay is left as each bill goes out. My pay of $4,200 lands at the start of the month, and every change below happens in this order. My sister suggested a spreadsheet, though I have never built a spreadsheet before. I want to stop guessing where my money goes each month. After the rent payment, I have $4,005 left. After the renters insurance, what remains is $3,985. After the phone plan, the money left comes to $3,815. After the first grocery shop, I have $3,720 left. After the deposit refund from my old landlord, what remains is $3,785. After the car loan payment, the money left comes to $3,680. After the fuel for the week, I have $3,670 left. After the student loan minimum, what remains is $3,535. The second grocery shop, using up $30. Then the money my sister sends for her share of a gift, adding $240. Next, the birthday gift for our mother, removing $110. The electricity bill, using up $280. Then the internet bill, taking away $290. Next, the third grocery shop, removing $210. The sale of my old desk online, adding $210. Then the new desk chair, taking away $285. Next, the bus pass top-up, removing $255. The last grocery shop, using up $155. Then the transfer into my emergency fund, taking away $280. Next, the takeaway on the last Friday, removing $200. Can you show how much is left after every change, in order, and tell me exactly how much I have at the end of the month?",
+  "answer": "$1,890",
+  "answer_value": 1890,
+  "kind": "amount",
+  "n_words": 279,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc08-rea-s20",
+  "seed_id": "sc08",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm setting up a monthly budget for the first time since moving into my new place, and I want to track how much of my pay is left as each bill goes out. My pay of $4,200 lands at the start of the month, and every change below happens in this order. My sister suggested a spreadsheet, though I have never built a spreadsheet before. I want to stop guessing where my money goes each month. Every bill below is due in the order listed. I would like the plan to be simple enough to repeat every month. Then the rent payment, taking away $195. Next, the renters insurance, removing $20. The phone plan, using up $170. Then the first grocery shop, taking away $95. Next, the deposit refund from my old landlord, bringing in $65. The car loan payment, using up $105. Then the fuel for the week, taking away $10. Next, the student loan minimum, removing $135. The second grocery shop, using up $30. Then the money my sister sends for her share of a gift, adding $240. Next, the birthday gift for our mother, removing $110. The electricity bill, using up $280. Then the internet bill, taking away $290. Next, the third grocery shop, removing $210. The sale of my old desk online, adding $210. Then the new desk chair, taking away $285. Next, the bus pass top-up, removing $255. The last grocery shop, using up $155. Then the transfer into my emergency fund, taking away $280. Next, the takeaway on the last Friday, removing $200. Can you show how much is left after every change, in order, and tell me exactly how much I have at the end of the month?",
+  "answer": "$1,890",
+  "answer_value": 1890,
+  "kind": "amount",
+  "n_words": 285,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

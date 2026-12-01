@@ -1,0 +1,386 @@
+{
+ "version": "difficulty-main-steps-2026-12-01",
+ "run_name": "difficulty_main_steps_20261201",
+ "seed": 2026113001,
+ "sampler_seed": 2026113001,
+ "dry_run": false,
+ "catalog_file": "rule_levels_final.yaml",
+ "catalog_sha256": "339d5b54d2165c991ebe0c7508e1b1fbac0c89f3e9bec8ba9ea39a7165dce1e7",
+ "checker_version": "difficulty-checkers-v1",
+ "coa_sha256": "b21a238530b5de44f7c533effae2865c8b92b88186dc013cfddfee25d5f45c9a",
+ "split": {
+  "sc01": "train",
+  "sc03": "test",
+  "sc04": "test",
+  "sc05": "train",
+  "sc06": "train",
+  "sc08": "test",
+  "sc09": "train",
+  "sc10": "train",
+  "sc11": "test",
+  "sc13": "train",
+  "sc14": "train",
+  "sc15": "test",
+  "sc16": "train",
+  "sc18": "train",
+  "sc19": "train",
+  "sc20": "test",
+  "sc21": "train",
+  "sc23": "train",
+  "sc24": "test",
+  "sc25": "train",
+  "sc26": "train",
+  "sc28": "train",
+  "sc29": "train",
+  "sc30": "test",
+  "sc31": "test",
+  "sc33": "train",
+  "sc34": "test",
+  "sc35": "train",
+  "sc36": "test",
+  "sc38": "test",
+  "sc39": "train",
+  "sc40": "train"
+ },
+ "n_prompts": 240000,
+ "n_rule_rows": 1757760,
+ "prompts_per_k": {
+  "1": 960,
+  "2": 1920,
+  "3": 5760,
+  "4": 11520,
+  "5": 19200,
+  "6": 28800,
+  "7": 40320,
+  "8": 53760,
+  "9": 69120,
+  "10": 8640
+ },
+ "prompts_per_split": {
+  "train": 150000,
+  "test": 90000
+ },
+ "pair_coverage": {
+  "n_pairs": 66,
+  "n_failing": 0,
+  "failing": []
+ },
+ "pools_per_type": {
+  "train": {
+   "semicolons": 13,
+   "exclamations": 14,
+   "postscript": 18,
+   "conjunctions": 18,
+   "markdown_table": 18,
+   "divider_lines": 17,
+   "no_consecutive_initial": 17,
+   "unique_words": 18,
+   "distinct_emoji": 18,
+   "longest_word": 18,
+   "questions": 13,
+   "parentheticals": 18
+  },
+  "test": {
+   "exclamations": 8,
+   "semicolons": 8,
+   "parentheticals": 10,
+   "no_consecutive_initial": 11,
+   "longest_word": 11,
+   "distinct_emoji": 11,
+   "unique_words": 10,
+   "divider_lines": 11,
+   "postscript": 11,
+   "conjunctions": 11,
+   "questions": 8,
+   "markdown_table": 10
+  }
+ },
+ "test_pools_per_type_level": {
+  "conjunctions|easy": 3,
+  "conjunctions|hard": 4,
+  "conjunctions|medium": 4,
+  "distinct_emoji|easy": 3,
+  "distinct_emoji|hard": 4,
+  "distinct_emoji|medium": 4,
+  "divider_lines|easy": 3,
+  "divider_lines|hard": 4,
+  "divider_lines|medium": 4,
+  "exclamations|easy": 2,
+  "exclamations|hard": 3,
+  "exclamations|medium": 3,
+  "longest_word|easy": 4,
+  "longest_word|hard": 4,
+  "longest_word|medium": 3,
+  "markdown_table|easy": 4,
+  "markdown_table|hard": 3,
+  "markdown_table|medium": 3,
+  "no_consecutive_initial|easy": 4,
+  "no_consecutive_initial|hard": 3,
+  "no_consecutive_initial|medium": 4,
+  "parentheticals|easy": 3,
+  "parentheticals|hard": 3,
+  "parentheticals|medium": 4,
+  "postscript|easy": 4,
+  "postscript|hard": 3,
+  "postscript|medium": 4,
+  "questions|easy": 3,
+  "questions|hard": 2,
+  "questions|medium": 3,
+  "semicolons|easy": 2,
+  "semicolons|hard": 3,
+  "semicolons|medium": 3,
+  "unique_words|easy": 3,
+  "unique_words|hard": 4,
+  "unique_words|medium": 3
+ },
+ "level_mix_per_pool": {
+  "sc01": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc03": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc04": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc05": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc06": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc08": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc09": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc10": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc11": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc13": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc14": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc15": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc16": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc18": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc19": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc20": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc21": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc23": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc24": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc25": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc26": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc28": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc29": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc30": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc31": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc33": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc34": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc35": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc36": {
+   "easy": 4,
+   "medium": 3,
+   "hard": 3
+  },
+  "sc38": {
+   "easy": 3,
+   "medium": 4,
+   "hard": 3
+  },
+  "sc39": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  },
+  "sc40": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 4
+  }
+ },
+ "compat_judge": false,
+ "reused_pools": "/Users/nickydesai/Documents/manyifeval_difficulty/data/difficulty/main/inputs/pools.jsonl",
+ "task_keys": [
+  [
+   "reasoning",
+   "s02"
+  ],
+  [
+   "reasoning",
+   "s12"
+  ],
+  [
+   "reasoning",
+   "s20"
+  ]
+ ],
+ "step_tasks": true,
+ "pool_attempts": {
+  "sc01": 1,
+  "sc03": 1,
+  "sc04": 1,
+  "sc05": 3,
+  "sc06": 1,
+  "sc08": 1,
+  "sc09": 1,
+  "sc10": 1,
+  "sc11": 1,
+  "sc13": 1,
+  "sc14": 1,
+  "sc15": 1,
+  "sc16": 1,
+  "sc18": 1,
+  "sc19": 1,
+  "sc20": 3,
+  "sc21": 1,
+  "sc23": 1,
+  "sc24": 5,
+  "sc25": 1,
+  "sc26": 1,
+  "sc28": 1,
+  "sc29": 1,
+  "sc30": 1,
+  "sc31": 1,
+  "sc33": 3,
+  "sc34": 1,
+  "sc35": 1,
+  "sc36": 2,
+  "sc38": 1,
+  "sc39": 1,
+  "sc40": 1
+ },
+ "prompts_sha256": "dd38546ac30080433f41ea759c9a68aeb0f6f5e49e8ff3965eb2f0c9fa7e3475",
+ "prompt_rules_sha256": "9216176f31a72cde54fcdefc7c5f399aa0c3d106ca2f8bb71488590132651c34",
+ "pools_sha256": "addc8e77962ea87e5394afd9c182eabdb3ee487c319c3e08ec2e8cc37c46db6d",
+ "tasks_sha256": {
+  "sc01": "502f307b3189681266316fc0b1fee844c9c8cb629bd92c7d26e8b55bb5b62467",
+  "sc03": "132494411aa928e9d5dc6b0c0f19c38cc6a68b632e3bc30ac161790b4e2e4c36",
+  "sc04": "1f404cc950d6647aa708921f958826ddc8843b6b2db1a9e708b2dc3db8e90c4d",
+  "sc05": "7ab3698e5ba4099125738c67e89da7b16824e0f5c31fe94bbeea01c7d33fd4cb",
+  "sc06": "4cec429e38a3ddca16c2fa2c98b1222376da126c5d0c4d4a7ce0f52dc6e1d8c4",
+  "sc08": "6f3b77945873e37784ba65f9af1ec9401ee7dee7519c0540ab85f9e363047878",
+  "sc09": "9f4de0b78a6b9e6727d3344d529ffad2b5d33bce88ce544da5b1a8e3f843c92f",
+  "sc10": "730fad7f1d00bfc294e0fbf551f3a68f194fbd681a2bd8be8fcd628a5b7e5ef0",
+  "sc11": "13128d7c0bf078fa62dc17d15abdb7fdc3a6deb76f427e1980346511a192ad33",
+  "sc13": "a36a9103b57252ff540aeea7b0e7ad0df0ceeddcbc4db79a1f1ec63093c1a631",
+  "sc14": "1a121ed2fabc094f4957131c154e4c05a50d612c154211d2320d79a057a66d9c",
+  "sc15": "25681f0c479b4c60a051cd2b12bad3ece133a696f1927e9469f5a5a2a7541a74",
+  "sc16": "12c69195572c579135c811863d66c4c67fc34c8c4f9347a2fd6ea925dae92e23",
+  "sc18": "1237c7bbd16927ee6a85c34614aa09c2e8f712366d6b314c6319c3c0de91765b",
+  "sc19": "f4655add96bf1ca64cc0e1cd5f1156213a012e533c151af4f4062257d2228219",
+  "sc20": "cf69a0cdaa07b789ed3c48b72a49b0165a3c7aeb78d9dbb8c283d47204d82362",
+  "sc21": "54f137f8663b870effdf9a4ea1c752d46ff29c19a03d22eccf8d80af3ef18a47",
+  "sc23": "721a9cc2de694029b66bdf73f079f71bc07f89c1f133f4ed134f99020e027123",
+  "sc24": "753334f0ef384cbdb474f658e70a383d46258b5d943a4547a1691f60d3ac8728",
+  "sc25": "838bb47297dfcf195d865355f1ecf6e582c93230e211349345a4695b6a94d115",
+  "sc26": "5437fe73f3c8dedc42f7da76556bb1415fe324c98e9c347a13c2ad77f1b9779c",
+  "sc28": "b3933d62fef677ae8bd8d3e963d714bc1578c5f7915e827d509a3902e9f7b2a3",
+  "sc29": "49f9c6a69d8cab6a60574e08fe4b9ae21f96b7184500b92c457212ed2af50fe8",
+  "sc30": "7c2fbf9af41aa026712e3f80f617a56d26988c2b838b75bf9db8e93097be180b",
+  "sc31": "65107a7729221e0f37efb3e423e2c6d46e15429387a80158090da86b2c6b96c9",
+  "sc33": "72435d446326d4acd90bbccf9dd5bb4373be9c86d8eadb61ea8ee78d2576f873",
+  "sc34": "6121cf704bf66fb31798444f460c4a30c27518b35cffda2964e7257a08982bfa",
+  "sc35": "b945ee8bda5d0765b2cf65301a72634a5705e76ef03ac1805a252d0558e729f1",
+  "sc36": "2d1014abf27bdd472d8b7cc838afae9c7f840a9da0c53c0f646ffbdb7edb4688",
+  "sc38": "99e5cf9d9e2c0fad82488b64b17cba10835ff42cbae1ed39a570d06565adccfe",
+  "sc39": "e2e31aaa4166aba4aed394e1fd0b0a9de5fe0fda30a3b6186ace11bdd23398d7",
+  "sc40": "06c81f727d2c36defca6952b687d8cb43a57be3ba59fbae45fa170d1f97985aa"
+ }
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc11-rea-s02",
+  "seed_id": "sc11",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm driving from Harbor City to Pine Valley on Saturday with a friend, dropping her in Ridgeview on the way, and I want to understand our day properly. We leave my driveway at 8:00, and every leg and stop below happens in this order. My friend does not have a car of her own. She offered to pay for gas, and I want to understand what is fair. I was going to Pine Valley regardless of her plans. My sedan is economical on the highway. We agreed to keep the stops short so we arrive in daylight. Nothing below overlaps, since we travel together the whole way. The weather forecast for Saturday is clear. I would like to send her the plan the night before. The coast highway is usually quiet in the morning. Her aunt has promised to be home when we arrive. I want the timeline to be honest about how long the detour adds. We both prefer a relaxed pace to a rushed day. The drive to the gas station on the ring road: from 8:15 to 8:25. Then the fuel stop, from 8:40 to 9:10. Next, the drive along the coast highway, from 9:15 to 9:30. After that, the coffee stop at the lookout, from 9:40 to 10:00. The drive to the Ridgeview turnoff: from 10:10 to 10:20. Then the detour into Ridgeview, from 10:35 to 11:05. Next, the drop-off at my friend's aunt's house, from 11:15 to 11:40. After that, the drive back to the main route, from 11:55 to 12:05. The stretch through the forest park: from 12:15 to 12:40. Then the stop at the farm stand, from 12:45 to 13:15. Next, the drive over the mountain pass, from 13:25 to 13:45. After that, the lunch at the roadside diner, from 14:00 to 14:20. The drive down into the valley: from 14:35 to 14:55. Then the stop at the river viewpoint, from 15:00 to 15:25. Next, the drive past the lake, from 15:30 to 16:00. After that, the second fuel stop, from 16:05 to 16:35. The drive into the Pine Valley outskirts: from 16:50 to 17:05. Then the grocery stop for the cabin, from 17:15 to 17:35. The last drive to the cabin: starting 5 minutes after the grocery stop ends and lasting 25 minutes. Then the unpacking at the cabin, beginning 10 minutes after the last drive finishes and taking 15 minutes. Can you write out our whole day with a start and finish time for every leg and stop, in order, and tell me exactly what time we finish unpacking at the cabin?",
+  "answer": "18:30",
+  "answer_value": 1110,
+  "kind": "time",
+  "n_words": 431,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc11-rea-s12",
+  "seed_id": "sc11",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm driving from Harbor City to Pine Valley on Saturday with a friend, dropping her in Ridgeview on the way, and I want to understand our day properly. We leave my driveway at 8:00, and every leg and stop below happens in this order. My friend does not have a car of her own. She offered to pay for gas, and I want to understand what is fair. I was going to Pine Valley regardless of her plans. My sedan is economical on the highway. We agreed to keep the stops short so we arrive in daylight. The drive to the gas station on the ring road: from 8:15 to 8:25. Then the fuel stop, from 8:40 to 9:10. Next, the drive along the coast highway, from 9:15 to 9:30. After that, the coffee stop at the lookout, from 9:40 to 10:00. The drive to the Ridgeview turnoff: from 10:10 to 10:20. Then the detour into Ridgeview, from 10:35 to 11:05. Next, the drop-off at my friend's aunt's house, from 11:15 to 11:40. After that, the drive back to the main route, from 11:55 to 12:05. Next, the stretch through the forest park, starting 10 minutes after the drive back and running for 25 minutes. The stop at the farm stand: starting 5 minutes after the forest stretch ends and lasting 30 minutes. Then the drive over the mountain pass, beginning 10 minutes after the farm stand stop finishes and taking 20 minutes. Next, the lunch at the roadside diner, starting 15 minutes after the pass and running for 20 minutes. The drive down into the valley: starting 15 minutes after lunch ends and lasting 20 minutes. Then the stop at the river viewpoint, beginning 5 minutes after the valley drive finishes and taking 25 minutes. Next, the drive past the lake, starting 5 minutes after the viewpoint stop and running for 30 minutes. The second fuel stop: starting 5 minutes after the lake drive ends and lasting 30 minutes. Then the drive into the Pine Valley outskirts, beginning 15 minutes after the second fuel stop finishes and taking 15 minutes. Next, the grocery stop for the cabin, starting 10 minutes after that drive and running for 20 minutes. The last drive to the cabin: starting 5 minutes after the grocery stop ends and lasting 25 minutes. Then the unpacking at the cabin, beginning 10 minutes after the last drive finishes and taking 15 minutes. Can you write out our whole day with a start and finish time for every leg and stop, in order, and tell me exactly what time we finish unpacking at the cabin?",
+  "answer": "18:30",
+  "answer_value": 1110,
+  "kind": "time",
+  "n_words": 437,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc11-rea-s20",
+  "seed_id": "sc11",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm driving from Harbor City to Pine Valley on Saturday with a friend, dropping her in Ridgeview on the way, and I want to understand our day properly. We leave my driveway at 8:00, and every leg and stop below happens in this order. The drive to the gas station on the ring road: starting 15 minutes after we leave my driveway ends and lasting 10 minutes. Then the fuel stop, beginning 15 minutes after that drive finishes and taking 30 minutes. Next, the drive along the coast highway, starting 5 minutes after the fuel stop and running for 15 minutes. The coffee stop at the lookout: starting 10 minutes after the coast drive ends and lasting 20 minutes. Then the drive to the Ridgeview turnoff, beginning 10 minutes after the coffee stop finishes and taking 10 minutes. Next, the detour into Ridgeview, starting 15 minutes after that drive and running for 30 minutes. The drop-off at my friend's aunt's house: starting 10 minutes after the detour ends and lasting 25 minutes. Then the drive back to the main route, beginning 15 minutes after the drop-off finishes and taking 10 minutes. Next, the stretch through the forest park, starting 10 minutes after the drive back and running for 25 minutes. The stop at the farm stand: starting 5 minutes after the forest stretch ends and lasting 30 minutes. Then the drive over the mountain pass, beginning 10 minutes after the farm stand stop finishes and taking 20 minutes. Next, the lunch at the roadside diner, starting 15 minutes after the pass and running for 20 minutes. The drive down into the valley: starting 15 minutes after lunch ends and lasting 20 minutes. Then the stop at the river viewpoint, beginning 5 minutes after the valley drive finishes and taking 25 minutes. Next, the drive past the lake, starting 5 minutes after the viewpoint stop and running for 30 minutes. The second fuel stop: starting 5 minutes after the lake drive ends and lasting 30 minutes. Then the drive into the Pine Valley outskirts, beginning 15 minutes after the second fuel stop finishes and taking 15 minutes. Next, the grocery stop for the cabin, starting 10 minutes after that drive and running for 20 minutes. The last drive to the cabin: starting 5 minutes after the grocery stop ends and lasting 25 minutes. Then the unpacking at the cabin, beginning 10 minutes after the last drive finishes and taking 15 minutes. Can you write out our whole day with a start and finish time for every leg and stop, in order, and tell me exactly what time we finish unpacking at the cabin?",
+  "answer": "18:30",
+  "answer_value": 1110,
+  "kind": "time",
+  "n_words": 442,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

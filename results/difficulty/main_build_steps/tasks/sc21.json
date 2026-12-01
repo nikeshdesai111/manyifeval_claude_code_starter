@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc21-rea-s02",
+  "seed_id": "sc21",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My landlord is in a dispute with my flatmate over our rent deposit, and I want to trace exactly how the deposit account moved. The deposit held $1,500 when we moved in, and every change below happened in this order. After the charge for a lost key, the deposit held $1,250. After the interest credited by the deposit scheme, the deposit stood at $1,440. After the deduction for carpet cleaning, the deposit came to $1,255. After the charge for a broken blind, the deposit held $1,170. After the refund after we proved the blind was already broken, the deposit stood at $1,185. After the boiler service fee, the deposit came to $960. After the charge for repainting a scuffed wall, the deposit held $790. After the second interest credit, the deposit stood at $835. After the deduction for a cracked tile, the deposit came to $790. After the charge for garden tidying, the deposit held $590. After the refund after the garden photos were checked, the deposit stood at $795. After the charge for a missing lamp, the deposit came to $555. After the oven cleaning fee, the deposit held $500. After the refund for the lamp found in storage, the deposit stood at $535. After the charge for replacing smoke alarm batteries, the deposit came to $300. After the deduction for a stained mattress, the deposit held $170. After the third interest credit, the deposit stood at $325. After the admin fee for the dispute, the deposit came to $285. Then the charge for a late rent day, taking away $230. Next, the adjudicator's correction in our favour, bringing in $165. Can you list the deposit balance after every change, in order, and tell me exactly how much the deposit holds now?",
+  "answer": "$220",
+  "answer_value": 220,
+  "kind": "amount",
+  "n_words": 293,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc21-rea-s12",
+  "seed_id": "sc21",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My landlord is in a dispute with my flatmate over our rent deposit, and I want to trace exactly how the deposit account moved. The deposit held $1,500 when we moved in, and every change below happened in this order. I am the named contact for repairs in our lease. The landlord rarely replies to written requests. After the charge for a lost key, the deposit held $1,250. After the interest credited by the deposit scheme, the deposit stood at $1,440. After the deduction for carpet cleaning, the deposit came to $1,255. After the charge for a broken blind, the deposit held $1,170. After the refund after we proved the blind was already broken, the deposit stood at $1,185. After the boiler service fee, the deposit came to $960. After the charge for repainting a scuffed wall, the deposit held $790. After the second interest credit, the deposit stood at $835. The deduction for a cracked tile, using up $45. Then the charge for garden tidying, taking away $200. Next, the refund after the garden photos were checked, bringing in $205. The charge for a missing lamp, using up $240. Then the oven cleaning fee, taking away $55. Next, the refund for the lamp found in storage, bringing in $35. The charge for replacing smoke alarm batteries, using up $235. Then the deduction for a stained mattress, taking away $130. Next, the third interest credit, bringing in $155. The admin fee for the dispute, using up $40. Then the charge for a late rent day, taking away $230. Next, the adjudicator's correction in our favour, bringing in $165. Can you list the deposit balance after every change, in order, and tell me exactly how much the deposit holds now?",
+  "answer": "$220",
+  "answer_value": 220,
+  "kind": "amount",
+  "n_words": 289,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc21-rea-s20",
+  "seed_id": "sc21",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My landlord is in a dispute with my flatmate over our rent deposit, and I want to trace exactly how the deposit account moved. The deposit held $1,500 when we moved in, and every change below happened in this order. I am the named contact for repairs in our lease. The landlord rarely replies to written requests. Every change below comes from the deposit scheme's statement. My flatmate and I paid the deposit together. Then the charge for a lost key, taking away $250. Next, the interest credited by the deposit scheme, bringing in $190. The deduction for carpet cleaning, using up $185. Then the charge for a broken blind, taking away $85. Next, the refund after we proved the blind was already broken, bringing in $15. The boiler service fee, using up $225. Then the charge for repainting a scuffed wall, taking away $170. Next, the second interest credit, bringing in $45. The deduction for a cracked tile, using up $45. Then the charge for garden tidying, taking away $200. Next, the refund after the garden photos were checked, bringing in $205. The charge for a missing lamp, using up $240. Then the oven cleaning fee, taking away $55. Next, the refund for the lamp found in storage, bringing in $35. The charge for replacing smoke alarm batteries, using up $235. Then the deduction for a stained mattress, taking away $130. Next, the third interest credit, bringing in $155. The admin fee for the dispute, using up $40. Then the charge for a late rent day, taking away $230. Next, the adjudicator's correction in our favour, bringing in $165. Can you list the deposit balance after every change, in order, and tell me exactly how much the deposit holds now?",
+  "answer": "$220",
+  "answer_value": 220,
+  "kind": "amount",
+  "n_words": 291,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

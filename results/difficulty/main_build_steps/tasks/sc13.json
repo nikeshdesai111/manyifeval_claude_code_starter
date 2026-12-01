@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc13-rea-s02",
+  "seed_id": "sc13",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My friend and I are planning our Saturday in a coastal town, and we want the whole day written out. We leave the hotel at 8:00, and every activity below happens in this order. Neither of us has been to this coast before. The ferry only runs at weekends, so Saturday is our island day. The museum is open every day except Monday. We would like to keep the day relaxed rather than packed. Nothing below overlaps, because we do everything together. The hotel staff recommended the seafood restaurant. We want to print the plan and keep it in a pocket. Comfortable shoes are a must for the island hike. My friend has a cooking class on Friday, so Saturday is our main day. We will carry water and sunscreen all day. The forecast promises sunshine with a light breeze. We would like to know the plan is realistic before we book dinner. The walk to the harbour: from 8:10 to 8:30. Then the breakfast at the harbour cafe, from 8:35 to 8:45. Next, the walk along the pier, from 8:50 to 9:20. After that, the queue for the island ferry, from 9:30 to 9:50. The ferry crossing to the island: from 9:55 to 10:25. Then the hike to the island lighthouse, from 10:30 to 10:55. Next, the lighthouse tour, from 11:05 to 11:20. After that, the picnic on the cliffs, from 11:30 to 11:50. The walk down to the cove: from 12:00 to 12:20. Then the swim at the cove, from 12:25 to 12:50. Next, the walk back to the island jetty, from 13:05 to 13:15. After that, the return ferry crossing, from 13:20 to 13:40. The visit to the old fort museum: from 13:55 to 14:15. Then the ice cream break on the promenade, from 14:20 to 14:45. Next, the browse through the market stalls, from 14:50 to 15:00. After that, the rest back at the hotel, from 15:05 to 15:35. The walk to the seafood restaurant: from 15:50 to 16:10. Then dinner at the seafood restaurant, from 16:25 to 16:35. The sunset walk on the beach: starting 15 minutes after dinner ends and lasting 25 minutes. Then the walk back to the hotel, beginning 10 minutes after the sunset walk finishes and taking 10 minutes. Can you write out our whole Saturday with a start and finish time for every activity, in order, and tell me exactly what time we get back to the hotel?",
+  "answer": "17:35",
+  "answer_value": 1055,
+  "kind": "time",
+  "n_words": 408,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc13-rea-s12",
+  "seed_id": "sc13",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My friend and I are planning our Saturday in a coastal town, and we want the whole day written out. We leave the hotel at 8:00, and every activity below happens in this order. Neither of us has been to this coast before. The ferry only runs at weekends, so Saturday is our island day. The museum is open every day except Monday. We would like to keep the day relaxed rather than packed. Nothing below overlaps, because we do everything together. The walk to the harbour: from 8:10 to 8:30. Then the breakfast at the harbour cafe, from 8:35 to 8:45. Next, the walk along the pier, from 8:50 to 9:20. After that, the queue for the island ferry, from 9:30 to 9:50. The ferry crossing to the island: from 9:55 to 10:25. Then the hike to the island lighthouse, from 10:30 to 10:55. Next, the lighthouse tour, from 11:05 to 11:20. After that, the picnic on the cliffs, from 11:30 to 11:50. Next, the walk down to the cove, starting 10 minutes after the picnic and running for 20 minutes. The swim at the cove: starting 5 minutes after the walk to the cove ends and lasting 25 minutes. Then the walk back to the island jetty, beginning 15 minutes after the swim finishes and taking 10 minutes. Next, the return ferry crossing, starting 5 minutes after the jetty walk and running for 20 minutes. The visit to the old fort museum: starting 15 minutes after the return crossing ends and lasting 20 minutes. Then the ice cream break on the promenade, beginning 5 minutes after the museum visit finishes and taking 25 minutes. Next, the browse through the market stalls, starting 5 minutes after the ice cream break and running for 10 minutes. The rest back at the hotel: starting 5 minutes after the market browse ends and lasting 30 minutes. Then the walk to the seafood restaurant, beginning 15 minutes after the rest finishes and taking 20 minutes. Next, dinner at the seafood restaurant, starting 15 minutes after that walk and running for 10 minutes. The sunset walk on the beach: starting 15 minutes after dinner ends and lasting 25 minutes. Then the walk back to the hotel, beginning 10 minutes after the sunset walk finishes and taking 10 minutes. Can you write out our whole Saturday with a start and finish time for every activity, in order, and tell me exactly what time we get back to the hotel?",
+  "answer": "17:35",
+  "answer_value": 1055,
+  "kind": "time",
+  "n_words": 414,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc13-rea-s20",
+  "seed_id": "sc13",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My friend and I are planning our Saturday in a coastal town, and we want the whole day written out. We leave the hotel at 8:00, and every activity below happens in this order. The walk to the harbour: starting 10 minutes after we leave the hotel ends and lasting 20 minutes. Then the breakfast at the harbour cafe, beginning 5 minutes after the harbour walk finishes and taking 10 minutes. Next, the walk along the pier, starting 5 minutes after breakfast and running for 30 minutes. The queue for the island ferry: starting 10 minutes after the pier walk ends and lasting 20 minutes. Then the ferry crossing to the island, beginning 5 minutes after the ferry queue finishes and taking 30 minutes. Next, the hike to the island lighthouse, starting 5 minutes after the crossing and running for 25 minutes. The lighthouse tour: starting 10 minutes after the hike ends and lasting 15 minutes. Then the picnic on the cliffs, beginning 10 minutes after the tour finishes and taking 20 minutes. Next, the walk down to the cove, starting 10 minutes after the picnic and running for 20 minutes. The swim at the cove: starting 5 minutes after the walk to the cove ends and lasting 25 minutes. Then the walk back to the island jetty, beginning 15 minutes after the swim finishes and taking 10 minutes. Next, the return ferry crossing, starting 5 minutes after the jetty walk and running for 20 minutes. The visit to the old fort museum: starting 15 minutes after the return crossing ends and lasting 20 minutes. Then the ice cream break on the promenade, beginning 5 minutes after the museum visit finishes and taking 25 minutes. Next, the browse through the market stalls, starting 5 minutes after the ice cream break and running for 10 minutes. The rest back at the hotel: starting 5 minutes after the market browse ends and lasting 30 minutes. Then the walk to the seafood restaurant, beginning 15 minutes after the rest finishes and taking 20 minutes. Next, dinner at the seafood restaurant, starting 15 minutes after that walk and running for 10 minutes. The sunset walk on the beach: starting 15 minutes after dinner ends and lasting 25 minutes. Then the walk back to the hotel, beginning 10 minutes after the sunset walk finishes and taking 10 minutes. Can you write out our whole Saturday with a start and finish time for every activity, in order, and tell me exactly what time we get back to the hotel?",
+  "answer": "17:35",
+  "answer_value": 1055,
+  "kind": "time",
+  "n_words": 423,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

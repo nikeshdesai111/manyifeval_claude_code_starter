@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc24-rea-s02",
+  "seed_id": "sc24",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "The bedroom window in my rented flat keeps cracking, and the landlord says the repairs are coming out of the maintenance fund I contribute to. I want to trace exactly how the fund moved. The fund held $1,200 in March, and every change below happened in this order. After the first glass replacement, the fund held $1,080. After my monthly contribution, the fund stood at $1,245. After the contractor's call-out fee, the fund came to $1,050. After the new blind fitted in March, the fund held $905. After the neighbour's contribution, the fund stood at $950. After the second glass replacement, the fund came to $930. After the window seal repair, the fund held $815. After my next monthly contribution, the fund stood at $980. After the safety film on the glass, the fund came to $765. After the third glass replacement, the fund held $580. After the refund from the glazier under warranty, the fund stood at $630. After the blind adjustment, the fund came to $600. After the inspection by a second contractor, the fund held $550. After the neighbour's next contribution, the fund stood at $625. After the rubber stop fitted to the blind bar, the fund came to $585. After the cleaning after the repairs, the fund held $345. After my contribution for the summer, the fund stood at $550. After the replacement of the sill trim, the fund came to $445. Then the admin charge from the letting agent, taking away $70. Next, the agent's goodwill credit, bringing in $130. Can you list the fund balance after every change, in order, and tell me exactly how much the fund holds now?",
+  "answer": "$505",
+  "answer_value": 505,
+  "kind": "amount",
+  "n_words": 276,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc24-rea-s12",
+  "seed_id": "sc24",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "The bedroom window in my rented flat keeps cracking, and the landlord says the repairs are coming out of the maintenance fund I contribute to. I want to trace exactly how the fund moved. The fund held $1,200 in March, and every change below happened in this order. Every crack starts in the same lower corner of the pane. The cracks only appear after I lower the blind fully at night. After the first glass replacement, the fund held $1,080. After my monthly contribution, the fund stood at $1,245. After the contractor's call-out fee, the fund came to $1,050. After the new blind fitted in March, the fund held $905. After the neighbour's contribution, the fund stood at $950. After the second glass replacement, the fund came to $930. After the window seal repair, the fund held $815. After my next monthly contribution, the fund stood at $980. The safety film on the glass, using up $215. Then the third glass replacement, taking away $185. Next, the refund from the glazier under warranty, bringing in $50. The blind adjustment, using up $30. Then the inspection by a second contractor, taking away $50. Next, the neighbour's next contribution, bringing in $75. The rubber stop fitted to the blind bar, using up $40. Then the cleaning after the repairs, taking away $240. Next, my contribution for the summer, bringing in $205. The replacement of the sill trim, using up $105. Then the admin charge from the letting agent, taking away $70. Next, the agent's goodwill credit, bringing in $130. Can you list the fund balance after every change, in order, and tell me exactly how much the fund holds now?",
+  "answer": "$505",
+  "answer_value": 505,
+  "kind": "amount",
+  "n_words": 278,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc24-rea-s20",
+  "seed_id": "sc24",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "The bedroom window in my rented flat keeps cracking, and the landlord says the repairs are coming out of the maintenance fund I contribute to. I want to trace exactly how the fund moved. The fund held $1,200 in March, and every change below happened in this order. Every crack starts in the same lower corner of the pane. The cracks only appear after I lower the blind fully at night. The flat next door has the same blind and no cracks. Then the first glass replacement, taking away $120. Next, my monthly contribution, bringing in $165. The contractor's call-out fee, using up $195. Then the new blind fitted in March, taking away $145. Next, the neighbour's contribution, bringing in $45. The second glass replacement, using up $20. Then the window seal repair, taking away $115. Next, my next monthly contribution, bringing in $165. The safety film on the glass, using up $215. Then the third glass replacement, taking away $185. Next, the refund from the glazier under warranty, bringing in $50. The blind adjustment, using up $30. Then the inspection by a second contractor, taking away $50. Next, the neighbour's next contribution, bringing in $75. The rubber stop fitted to the blind bar, using up $40. Then the cleaning after the repairs, taking away $240. Next, my contribution for the summer, bringing in $205. The replacement of the sill trim, using up $105. Then the admin charge from the letting agent, taking away $70. Next, the agent's goodwill credit, bringing in $130. Can you list the fund balance after every change, in order, and tell me exactly how much the fund holds now?",
+  "answer": "$505",
+  "answer_value": 505,
+  "kind": "amount",
+  "n_words": 274,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

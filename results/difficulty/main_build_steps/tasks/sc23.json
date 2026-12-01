@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc23-rea-s02",
+  "seed_id": "sc23",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I'm moving into my first rented flat, and I've planned the whole first day of setting it up. I get the keys from the landlord at 8:00, and every job below happens in this order, back to back. I have never organised a home by myself before. I do not want to lose my deposit at the final inspection. The landlord has agreed to fix the dripping kitchen tap soon. Nothing below overlaps, because I am doing everything alone. The oven has heavy grease build-up from the last tenant. A friend lent me a van for the morning. I would like a plan that keeps me calm. Every job below is something I can do myself. The hardware shop is a short walk away. I want to sleep in a clean flat on the first night. My parents will call if they do not hear from me. I plan to keep this list as a record of the move. The walk-through with photos of every room: from 8:10 to 8:40. Then the meter readings, from 8:45 to 9:15. Next, the call to open the electricity account, from 9:25 to 9:50. After that, the call to open the water account, from 10:00 to 10:30. The cleaning of the kitchen cupboards: from 10:35 to 10:50. Then the degreasing of the oven, from 10:55 to 11:20. Next, the cleaning of the bathroom, from 11:35 to 11:55. After that, the lunch break, from 12:05 to 12:25. The unloading of the borrowed van: from 12:35 to 13:00. Then the return of the van, from 13:05 to 13:25. Next, the bed assembly, from 13:30 to 13:40. After that, the desk assembly, from 13:50 to 14:20. The unpacking of the kitchen boxes: from 14:35 to 15:00. Then the trip to the hardware shop, from 15:05 to 15:25. Next, the fitting of curtains, from 15:40 to 15:50. After that, the vacuuming of every room, from 16:05 to 16:15. The shower and change: from 16:25 to 16:35. Then the dinner of takeaway noodles, from 16:45 to 16:55. The making of the bed: starting 10 minutes after dinner ends and lasting 15 minutes. Then the message to my parents, beginning 15 minutes after the bed making finishes and taking 10 minutes. Can you write out my first day with a start and finish time for every job, in order, and tell me exactly what time I send the message to my parents?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 402,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc23-rea-s12",
+  "seed_id": "sc23",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I'm moving into my first rented flat, and I've planned the whole first day of setting it up. I get the keys from the landlord at 8:00, and every job below happens in this order, back to back. I have never organised a home by myself before. I do not want to lose my deposit at the final inspection. The landlord has agreed to fix the dripping kitchen tap soon. Nothing below overlaps, because I am doing everything alone. The oven has heavy grease build-up from the last tenant. The walk-through with photos of every room: from 8:10 to 8:40. Then the meter readings, from 8:45 to 9:15. Next, the call to open the electricity account, from 9:25 to 9:50. After that, the call to open the water account, from 10:00 to 10:30. The cleaning of the kitchen cupboards: from 10:35 to 10:50. Then the degreasing of the oven, from 10:55 to 11:20. Next, the cleaning of the bathroom, from 11:35 to 11:55. After that, the lunch break, from 12:05 to 12:25. Next, the unloading of the borrowed van, starting 10 minutes after lunch and running for 25 minutes. The return of the van: starting 5 minutes after the unloading ends and lasting 20 minutes. Then the bed assembly, beginning 5 minutes after the van return finishes and taking 10 minutes. Next, the desk assembly, starting 10 minutes after the bed assembly and running for 30 minutes. The unpacking of the kitchen boxes: starting 15 minutes after the desk assembly ends and lasting 25 minutes. Then the trip to the hardware shop, beginning 5 minutes after the kitchen unpacking finishes and taking 20 minutes. Next, the fitting of curtains, starting 15 minutes after the shop trip and running for 10 minutes. The vacuuming of every room: starting 15 minutes after the curtain fitting ends and lasting 10 minutes. Then the shower and change, beginning 10 minutes after the vacuuming finishes and taking 10 minutes. Next, the dinner of takeaway noodles, starting 10 minutes after the shower and running for 10 minutes. The making of the bed: starting 10 minutes after dinner ends and lasting 15 minutes. Then the message to my parents, beginning 15 minutes after the bed making finishes and taking 10 minutes. Can you write out my first day with a start and finish time for every job, in order, and tell me exactly what time I send the message to my parents?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 405,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc23-rea-s20",
+  "seed_id": "sc23",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I'm moving into my first rented flat, and I've planned the whole first day of setting it up. I get the keys from the landlord at 8:00, and every job below happens in this order, back to back. The walk-through with photos of every room: starting 10 minutes after I get the keys ends and lasting 30 minutes. Then the meter readings, beginning 5 minutes after the walk-through finishes and taking 30 minutes. Next, the call to open the electricity account, starting 10 minutes after the meter readings and running for 25 minutes. The call to open the water account: starting 10 minutes after the electricity call ends and lasting 30 minutes. Then the cleaning of the kitchen cupboards, beginning 5 minutes after the water call finishes and taking 15 minutes. Next, the degreasing of the oven, starting 5 minutes after the cupboard cleaning and running for 25 minutes. The cleaning of the bathroom: starting 15 minutes after the oven cleaning ends and lasting 20 minutes. Then the lunch break, beginning 10 minutes after the bathroom cleaning finishes and taking 20 minutes. Next, the unloading of the borrowed van, starting 10 minutes after lunch and running for 25 minutes. The return of the van: starting 5 minutes after the unloading ends and lasting 20 minutes. Then the bed assembly, beginning 5 minutes after the van return finishes and taking 10 minutes. Next, the desk assembly, starting 10 minutes after the bed assembly and running for 30 minutes. The unpacking of the kitchen boxes: starting 15 minutes after the desk assembly ends and lasting 25 minutes. Then the trip to the hardware shop, beginning 5 minutes after the kitchen unpacking finishes and taking 20 minutes. Next, the fitting of curtains, starting 15 minutes after the shop trip and running for 10 minutes. The vacuuming of every room: starting 15 minutes after the curtain fitting ends and lasting 10 minutes. Then the shower and change, beginning 10 minutes after the vacuuming finishes and taking 10 minutes. Next, the dinner of takeaway noodles, starting 10 minutes after the shower and running for 10 minutes. The making of the bed: starting 10 minutes after dinner ends and lasting 15 minutes. Then the message to my parents, beginning 15 minutes after the bed making finishes and taking 10 minutes. Can you write out my first day with a start and finish time for every job, in order, and tell me exactly what time I send the message to my parents?",
+  "answer": "17:45",
+  "answer_value": 1065,
+  "kind": "time",
+  "n_words": 415,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

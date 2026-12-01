@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc14-rea-s02",
+  "seed_id": "sc14",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "My checked suitcase went missing on a connecting trip, and the airline says it will reimburse essential purchases. I want to track the claim total exactly. The claim started at $60 for the essentials I bought on arrival, and every change below happened in this order. After the toothbrush and toiletries, the claim total was $106. After the phone charger, the claim stood at $154. After the change of underwear, my claim came to $206. After the airline's first partial payment, the claim total was $164. After the shirt for my meeting, the claim stood at $226. After the taxi to the airport desk, my claim came to $257. After the refund of a duplicate item I returned, the claim total was $178. After the second shirt, the claim stood at $189. After the trousers, my claim came to $245. After the airline's second partial payment, the claim total was $234. After the laundry service, the claim stood at $280. After the umbrella, my claim came to $359. After the sweater for the cold evening, the claim total was $430. After the airline's correction for an item over its limit, the claim stood at $370. After the replacement medication, my claim came to $412. After the second taxi to the airport desk, the claim total was $483. After the small travel bag, the claim stood at $500. After the airline's third partial payment, my claim came to $483. Then the socks and belt, adding $59. Next, the courier fee for sending receipts, bringing in $42. Can you list the claim total after every change, in order, and tell me exactly how much the airline still owes me at the end?",
+  "answer": "$584",
+  "answer_value": 584,
+  "kind": "amount",
+  "n_words": 280,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc14-rea-s12",
+  "seed_id": "sc14",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "My checked suitcase went missing on a connecting trip, and the airline says it will reimburse essential purchases. I want to track the claim total exactly. The claim started at $60 for the essentials I bought on arrival, and every change below happened in this order. The first agent promised a quick delivery, which did not happen. Each time I call I get a new reference number and the same promise. After the toothbrush and toiletries, the claim total was $106. After the phone charger, the claim stood at $154. After the change of underwear, my claim came to $206. After the airline's first partial payment, the claim total was $164. After the shirt for my meeting, the claim stood at $226. After the taxi to the airport desk, my claim came to $257. After the refund of a duplicate item I returned, the claim total was $178. After the second shirt, the claim stood at $189. The trousers, adding $56. Then the airline's second partial payment, taking away $11. Next, the laundry service, bringing in $46. The umbrella, adding $79. Then the sweater for the cold evening, adding $71. Next, the airline's correction for an item over its limit, removing $60. The replacement medication, adding $42. Then the second taxi to the airport desk, adding $71. Next, the small travel bag, bringing in $17. The airline's third partial payment, using up $17. Then the socks and belt, adding $59. Next, the courier fee for sending receipts, bringing in $42. Can you list the claim total after every change, in order, and tell me exactly how much the airline still owes me at the end?",
+  "answer": "$584",
+  "answer_value": 584,
+  "kind": "amount",
+  "n_words": 275,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc14-rea-s20",
+  "seed_id": "sc14",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "My checked suitcase went missing on a connecting trip, and the airline says it will reimburse essential purchases. I want to track the claim total exactly. The claim started at $60 for the essentials I bought on arrival, and every change below happened in this order. The first agent promised a quick delivery, which did not happen. Each time I call I get a new reference number and the same promise. The bag tag history shows the suitcase was loaded at my origin airport. I fly home tomorrow morning with only the clothes I am wearing. Then the toothbrush and toiletries, adding $46. Next, the phone charger, bringing in $48. The change of underwear, adding $52. Then the airline's first partial payment, taking away $42. Next, the shirt for my meeting, bringing in $62. The taxi to the airport desk, adding $31. Then the refund of a duplicate item I returned, taking away $79. Next, the second shirt, bringing in $11. The trousers, adding $56. Then the airline's second partial payment, taking away $11. Next, the laundry service, bringing in $46. The umbrella, adding $79. Then the sweater for the cold evening, adding $71. Next, the airline's correction for an item over its limit, removing $60. The replacement medication, adding $42. Then the second taxi to the airport desk, adding $71. Next, the small travel bag, bringing in $17. The airline's third partial payment, using up $17. Then the socks and belt, adding $59. Next, the courier fee for sending receipts, bringing in $42. Can you list the claim total after every change, in order, and tell me exactly how much the airline still owes me at the end?",
+  "answer": "$584",
+  "answer_value": 584,
+  "kind": "amount",
+  "n_words": 279,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]

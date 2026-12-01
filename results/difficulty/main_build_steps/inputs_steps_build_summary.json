@@ -1,0 +1,173 @@
+{
+ "version": "difficulty-main-steps-2026-12-01",
+ "run_name": "difficulty_main_steps_20261201",
+ "max_model_len": 4096,
+ "n_chunks": 16,
+ "prompts_sha256": "dd38546ac30080433f41ea759c9a68aeb0f6f5e49e8ff3965eb2f0c9fa7e3475",
+ "n_samples": 5,
+ "catalog_file": "rule_levels_final.yaml",
+ "catalog_sha256": "be5727358792b23eed329f48f972e0be227700ea5d99ae54c2e4f0eb532be0f0",
+ "checker_version": "difficulty-checkers-v1",
+ "dry_run": false,
+ "limit_seeds": null,
+ "models": {
+  "gemma2b": {
+   "hf_id": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 240000,
+   "n_responses": 1200000,
+   "max_input_tokens": 957,
+   "mean_input_tokens": 711.4,
+   "max_input_tokens_by_k": {
+    "1": 765,
+    "2": 798,
+    "3": 819,
+    "4": 842,
+    "5": 862,
+    "6": 884,
+    "7": 905,
+    "8": 926,
+    "9": 943,
+    "10": 957
+   },
+   "train_chunks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "responses_per_chunk": {
+    "min": 75000,
+    "max": 75000
+   },
+   "worklist_sha256": "285d61586e12bbc8583493a2e52758df99990074d7e1f9b1ba76c463d4f97a98",
+   "tokenized_sha256": "21030212188e682a886be0c4c9f66b1fa653dae8479cdfda7a942d35474ef7a8"
+  },
+  "llama": {
+   "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [],
+   "extra_stop_tokens": [],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "n_prompts": 240000,
+   "n_responses": 1200000,
+   "max_input_tokens": 900,
+   "mean_input_tokens": 682.9,
+   "max_input_tokens_by_k": {
+    "1": 715,
+    "2": 749,
+    "3": 769,
+    "4": 793,
+    "5": 813,
+    "6": 830,
+    "7": 853,
+    "8": 873,
+    "9": 888,
+    "10": 900
+   },
+   "train_chunks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "responses_per_chunk": {
+    "min": 75000,
+    "max": 75000
+   },
+   "worklist_sha256": "28eed48e4ea66661d4ae8d74ddd507a3f6b531908d5e99e65cdda55f7944427d",
+   "tokenized_sha256": "ae9a3515f2f9a371e3f3bace96a4ad6aa6c98c0785b93b7c564ff6522a2a8eae"
+  },
+  "gemma9b": {
+   "hf_id": "google/gemma-2-9b-it",
+   "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+   "chat_template_kwargs": {},
+   "n_samples": 5,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 240000,
+   "n_responses": 1200000,
+   "max_input_tokens": 957,
+   "mean_input_tokens": 711.4,
+   "max_input_tokens_by_k": {
+    "1": 765,
+    "2": 798,
+    "3": 819,
+    "4": 842,
+    "5": 862,
+    "6": 884,
+    "7": 905,
+    "8": 926,
+    "9": 943,
+    "10": 957
+   },
+   "train_chunks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "responses_per_chunk": {
+    "min": 75000,
+    "max": 75000
+   },
+   "worklist_sha256": "34364e4c5744f038976a2d49ac40cdf842ae8051f9b1c6b43d59bbe0f126f01c",
+   "tokenized_sha256": "21030212188e682a886be0c4c9f66b1fa653dae8479cdfda7a942d35474ef7a8"
+  }
+ }
+}

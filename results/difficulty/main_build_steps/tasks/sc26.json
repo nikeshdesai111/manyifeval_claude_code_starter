@@ -1,0 +1,56 @@
+[
+ {
+  "task_id": "sc26-rea-s02",
+  "seed_id": "sc26",
+  "mechanism": "reasoning",
+  "level": "s02",
+  "steps": 2,
+  "task_text": "I run a small hand-poured candle business, and our cedar candle keeps showing as in stock online when the shelf is empty. I want to trace the real shelf count. The shelf held 40 jars on Monday morning, and every change below happened in this order. After the website orders packed on Monday, the shelf held 26 jars. After the new batch poured on Monday afternoon, the shelf count was 47 jars. After the jars taken to the Tuesday market, the count on the shelf came to 28 jars. After the website orders packed on Tuesday, the shelf held 19 jars. After the unsold market jars brought back, the shelf count was 38 jars. After the wholesale order for the gift shop, the count on the shelf came to 25 jars. After the jars set aside as damaged, the shelf held 19 jars. After the batch poured on Wednesday, the shelf count was 46 jars. After the website orders packed on Wednesday, the count on the shelf came to 20 jars. After the jars used for product photos, the shelf held 12 jars. After the returned jars from the gift shop, the shelf count was 29 jars. After the website orders packed on Thursday, the count on the shelf came to 17 jars. After the jars taken to the Saturday market, the shelf held 11 jars. After the batch poured on Thursday, the shelf count was 26 jars. After the website orders packed on Friday, the count on the shelf came to 18 jars. After the unsold Saturday market jars, the shelf held 33 jars. After the jars given away in a giveaway, the shelf count was 12 jars. After the website orders packed on Saturday, the count on the shelf came to 7 jars. Then the batch poured on Sunday, adding 9 jars. Next, the website orders packed on Sunday, removing 2 jars. Can you list the shelf count after every change, in order, and tell me exactly how many cedar jars are on the shelf at the end of the week?",
+  "answer": "14 jars",
+  "answer_value": 14,
+  "kind": "amount",
+  "n_words": 343,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc26-rea-s12",
+  "seed_id": "sc26",
+  "mechanism": "reasoning",
+  "level": "s12",
+  "steps": 12,
+  "task_text": "I run a small hand-poured candle business, and our cedar candle keeps showing as in stock online when the shelf is empty. I want to trace the real shelf count. The shelf held 40 jars on Monday morning, and every change below happened in this order. The website stock is only updated by hand on Friday evenings. Market sales are written on paper and entered later. My packer often finds the shelf empty when she packs web orders. After the website orders packed on Monday, the shelf held 26 jars. After the new batch poured on Monday afternoon, the shelf count was 47 jars. After the jars taken to the Tuesday market, the count on the shelf came to 28 jars. After the website orders packed on Tuesday, the shelf held 19 jars. After the unsold market jars brought back, the shelf count was 38 jars. After the wholesale order for the gift shop, the count on the shelf came to 25 jars. After the jars set aside as damaged, the shelf held 19 jars. After the batch poured on Wednesday, the shelf count was 46 jars. The website orders packed on Wednesday, using up 26 jars. Then the jars used for product photos, taking away 8 jars. Next, the returned jars from the gift shop, bringing in 17 jars. The website orders packed on Thursday, using up 12 jars. Then the jars taken to the Saturday market, taking away 6 jars. Next, the batch poured on Thursday, bringing in 15 jars. The website orders packed on Friday, using up 8 jars. Then the unsold Saturday market jars, adding 15 jars. Next, the jars given away in a giveaway, removing 21 jars. The website orders packed on Saturday, using up 5 jars. Then the batch poured on Sunday, adding 9 jars. Next, the website orders packed on Sunday, removing 2 jars. Can you list the shelf count after every change, in order, and tell me exactly how many cedar jars are on the shelf at the end of the week?",
+  "answer": "14 jars",
+  "answer_value": 14,
+  "kind": "amount",
+  "n_words": 340,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ },
+ {
+  "task_id": "sc26-rea-s20",
+  "seed_id": "sc26",
+  "mechanism": "reasoning",
+  "level": "s20",
+  "steps": 20,
+  "task_text": "I run a small hand-poured candle business, and our cedar candle keeps showing as in stock online when the shelf is empty. I want to trace the real shelf count. The shelf held 40 jars on Monday morning, and every change below happened in this order. The website stock is only updated by hand on Friday evenings. Market sales are written on paper and entered later. My packer often finds the shelf empty when she packs web orders. Customers have started asking why their orders are delayed. Every change below comes from our own notes and receipts. Then the website orders packed on Monday, taking away 14 jars. Next, the new batch poured on Monday afternoon, bringing in 21 jars. The jars taken to the Tuesday market, using up 19 jars. Then the website orders packed on Tuesday, taking away 9 jars. Next, the unsold market jars brought back, bringing in 19 jars. The wholesale order for the gift shop, using up 13 jars. Then the jars set aside as damaged, taking away 6 jars. Next, the batch poured on Wednesday, bringing in 27 jars. The website orders packed on Wednesday, using up 26 jars. Then the jars used for product photos, taking away 8 jars. Next, the returned jars from the gift shop, bringing in 17 jars. The website orders packed on Thursday, using up 12 jars. Then the jars taken to the Saturday market, taking away 6 jars. Next, the batch poured on Thursday, bringing in 15 jars. The website orders packed on Friday, using up 8 jars. Then the unsold Saturday market jars, adding 15 jars. Next, the jars given away in a giveaway, removing 21 jars. The website orders packed on Saturday, using up 5 jars. Then the batch poured on Sunday, adding 9 jars. Next, the website orders packed on Sunday, removing 2 jars. Can you list the shelf count after every change, in order, and tell me exactly how many cedar jars are on the shelf at the end of the week?",
+  "answer": "14 jars",
+  "answer_value": 14,
+  "kind": "amount",
+  "n_words": 338,
+  "accepted": true,
+  "acceptance_reasons": [
+   "code checks passed (templates, numbers in order, word band)"
+  ],
+  "writer": "Claude (Claude Code session, 2026-12-01); wording templates only, numbers drawn by code",
+  "generator_version": "steptasks-v1-2026-11-30"
+ }
+]
