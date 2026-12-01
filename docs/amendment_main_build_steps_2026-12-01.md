@@ -88,6 +88,21 @@ sbatch --export=$E --array=0-22%8 pilots/difficulty_main/code/difficulty_main.sb
 
 **Disk:** the Betty home quota is 50 GB, with about 37 GB used on 2026-11-30. Each generation job has a space guard (`env/max_gb`). Fetch finished outputs to the Mac (`DM_INPUTS=... DM_OUT=... difficulty_main_stage.sh fetch`) and clear them on Betty between waves if space runs low. The old smoke outputs under `data/difficulty/main/betty/` can be fetched and removed first.
 
+## Verification of responses (added 2026-12-01)
+
+`src/mife/difficulty/verifymain.py` runs the frozen checkers (`difficulty-checkers-v1`) on every included rule of every fetched response, one row per response × rule, with no outcome-based exclusions.
+- Gemma text is cut at the first `<end_of_turn>`, and the cut is flagged per row.
+- Empty responses and responses that hit the 2,048-token cap are flagged, not dropped.
+- A response generated twice keeps its first copy, and the duplicate is reported.
+
+It reads TRAIN only by default. `--split test` is for use after the TEST prespec and Nicky's "go". The expansion set is TEST-only, so it requires `--split test`. On the Mac, after `fetch`:
+
+```bash
+for m in gemma2b llama gemma9b; do PYTHONPATH=src:.pydeps ~/Documents/manyifeval_claude_code_starter/.venv/bin/python -m mife.difficulty.verifymain --steps $m; done
+```
+
+The output goes to `data/difficulty/main/betty_steps/verification/<model>_train.parquet`, plus a summary JSON: counts, completeness against the worklist, file hashes, and TRAIN violation rates by type.
+
 ## Analysis plan changes
 
 - Task level is now `s02` / `s12` / `s20` (the numeric step count is recorded per task).
