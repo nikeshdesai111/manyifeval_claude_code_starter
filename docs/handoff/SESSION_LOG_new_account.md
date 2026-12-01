@@ -846,3 +846,15 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
 - Both stage pushes succeeded (code sha OK; the inputs check is quiet on success, and set -e would have stopped on a
   mismatch).
 - Gave the Betty smoke-test commands (3 models, MAXREC=200, chunk 0).
+
+### 16:45: Is the full difficulty dataset ready for Betty?
+- **Checked the inputs** (commit f2e3f92 on `difficulty-dataset`, pushed from the Mac): check.json all_pass for both
+  sets.
+  - 240,000 / 333,000 prompts; 2,500 / 9,250 configurations per task.
+  - 1.2M / 1.665M records per model, 16 / 23 chunks, TRAIN before TEST.
+  - All prompts tokenized; max input + 2,048 = 3,005 < 4,096.
+  - Pinned revisions; Gemma stops at token 107.
+- Staging to Betty was sha-verified earlier.
+- **Not visible from here:** the smoke outputs (jobs 11441096–8 ran; nothing fetched to the Mac). Gave a Betty command
+  block (sacct, log tails, per-model records / empty / cap / EOT / throughput, projected minutes per 75k chunk vs
+  the 1 h limit, disk use).
