@@ -753,3 +753,14 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   ensures, for a first-time audience.
 - **Done:** answered in chat; added Part 0.6 to `METHODS_EXPLAINED.md` (9 steps + a "how each factor is isolated"
   table). Facts from `pilots/high_k/DATASET_DESIGN.md`.
+
+### 2026-12-01 12:46-12:50: Where did the difficulty dataset / Betty run stop? Distractors dropped?
+- **Answered from the project's RUNNING_LOG / RUNNING_LOG_part2** (other chat) and the `difficulty-dataset` branch:
+  - The main build (480k prompts) was frozen, then PAUSED on 2026-11-30 ~13:50 and never submitted.
+  - The step-strength pilot ran on Betty (jobs 11405028/29/30, submitted 14:20 Nov 30) and was never fetched or
+    analysed.
+  - Gave the `sacct` + fetch/analyze commands.
+- **Distractors:** yes, Nicky dropped them on Nov 30 (13:48 and 13:57) after the pre-registered test failed
+  (−2.2 pp; Gemma-2B −5.0, the wrong direction; longer responses a confound). Groups become 3 reasoning tasks
+  (easy/medium/hard), like K10. The frozen 32 × 6 main build still contains distractor tasks, so it needs
+  rebuilding once the new reasoning tasks pass the pilot.
