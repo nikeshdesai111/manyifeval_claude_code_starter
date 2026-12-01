@@ -810,3 +810,19 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   s02 in violations: 43.0 vs 42.9). Record it as a dated deviation from the pilot's level rule before generating.
   Still run the usual 200-record smoke test per model, including Gemma-9B, which was never smoke-tested on the main
   build.
+
+### 13:07-13:40: Step-task rebuild of the difficulty main dataset (branch difficulty-dataset)
+- **Request:** "sure go ahead with this". Rebuild with 3 reasoning tasks per group at 2 / 12 / 20 steps, distractors
+  removed, same chains, orderings and test expansion, plus a deviation note and stage/smoke commands.
+- **Done** (commits c0d18bf, 64035ae on `difficulty-dataset`):
+  - `mainbuild.py --steps`: own input sets `inputs_steps` (240,000 prompts, 16 chunks) and `inputs_steps_testexp`
+    (333,000, 23 chunks), own run names and sample seeds; the frozen pools are reused (`--reuse-pools`).
+  - `steptasks.py --specs-dir`.
+  - 32 main-seed templates in `configs/difficulty/step_tasks_main/` (written by Claude via
+    `scripts/difficulty/make_step_specs_main.py`). All pass the generator checks; tasks are 248–447 words.
+  - Tests added; `scripts/mac/build_steps_main.sh`; `docs/amendment_main_build_steps_2026-12-01.md` (deviation:
+    levels 2/12/20 instead of the pre-registered 2/6/20; pilot failed its 5 pp gate; compat judge not re-run).
+- **Verified here** with the real tasks and the frozen pools.jsonl staged from the Mac (sha256 matches): same split,
+  pools and chain orders; 240,000 + 333,000 prompts. Tokenization and check run on the Mac.
+- Mac folder access granted to `~/Documents/manyifeval_difficulty` at Nicky's request (the first request was blocked
+  by the classifier).
