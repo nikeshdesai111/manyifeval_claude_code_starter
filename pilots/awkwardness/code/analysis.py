@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import gc
 import hashlib
-import importlib.util
 import sys
 from pathlib import Path
 
@@ -71,6 +70,14 @@ def double_center(D: pd.DataFrame, val: str) -> pd.Series:
     rm = D.groupby(["group_id", "config_id", "rule_id"])[val].transform("mean")
     gm = D.groupby(["group_id", "config_id"])[val].transform("mean")
     return D[val] - tm - rm + gm
+
+
+def cells_from_pairs(t: pd.DataFrame) -> pd.DataFrame:
+    """One row per (pool, configuration, task, rule) cell from task_pairs (as in results_page_v2/task_decomposition.py)."""
+    base = ["group_id", "config_id", "k", "slot", "rule_id", "type_id"]
+    a = t[base + ["prompt_a", "task_a"]].rename(columns={"prompt_a": "prompt_id", "task_a": "task_key"})
+    b = t[base + ["prompt_b", "task_b"]].rename(columns={"prompt_b": "prompt_id", "task_b": "task_key"})
+    return pd.concat([a, b]).drop_duplicates(["group_id", "config_id", "task_key", "rule_id"]).reset_index(drop=True)
 
 
 def full_configs(D: pd.DataFrame) -> pd.DataFrame:
@@ -269,10 +276,7 @@ def run() -> None:
     if SPLIT == "test":
         assert coef_path.exists() and (TABLES / "awk_scores_train.csv").exists(), "run the TRAIN split first"
         CO = pd.read_csv(coef_path)
-    spec = importlib.util.spec_from_file_location("task_decomposition", AWK.parent / "results_page_v2" / "task_decomposition.py")
-    TD = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(TD)
-    cells_tp = TD.cells_from_pairs(matches.load("task_pairs"))
+    cells_tp = cells_from_pairs(matches.load("task_pairs"))
     cells = load_cells(GENS)
     fog = kdata.fold_of_group()
     rel, sc, bt, coefs = [], [], [], []

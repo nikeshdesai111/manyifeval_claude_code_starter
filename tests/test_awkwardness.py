@@ -154,3 +154,12 @@ def test_zscore_uses_train_constants_only():
     df = pd.DataFrame({"type_id": ["t"] * 4, "split": ["train", "train", "test", "test"], "v": [0.0, 2.0, 100.0, 200.0]})
     z = A_.zscore_train(df, "v")
     assert np.isclose(z.iloc[0], -1 / np.std([0, 2], ddof=1)) and z.iloc[3] > 100
+
+
+def test_cells_from_pairs_one_row_per_cell():
+    _, _, A_ = mods()
+    t = pd.DataFrame({"group_id": ["g"] * 2, "config_id": ["c"] * 2, "k": [1, 1], "slot": [1, 1], "rule_id": ["r", "r"],
+                      "type_id": ["x", "x"], "prompt_a": ["p1", "p1"], "task_a": [1, 1], "prompt_b": ["p2", "p3"],
+                      "task_b": [2, 3]})
+    C = A_.cells_from_pairs(t)
+    assert sorted(C.task_key) == [1, 2, 3] and len(C) == 3

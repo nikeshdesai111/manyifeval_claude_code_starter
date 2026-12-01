@@ -9,6 +9,9 @@ rule interaction residuals.
 
 All Mac commands from the repo root with `PYTHONPATH=src` (the repo venv). Betty commands from `~/mife/repo`.
 
+Shortcut: `bash pilots/awkwardness/code/run_mac.sh build | smoke | submit | status | score | analyze` runs the steps
+below in groups from the Mac (it uses ssh for the Betty steps).
+
 | # | where | command | what it does |
 |---|---|---|---|
 | 1 | Mac | `python pilots/awkwardness/code/build.py tasks` | 216 task texts (`data/inputs/tasks.parquet`) |
