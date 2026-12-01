@@ -826,3 +826,15 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
   pools and chain orders; 240,000 + 333,000 prompts. Tokenization and check run on the Mac.
 - Mac folder access granted to `~/Documents/manyifeval_difficulty` at Nicky's request (the first request was blocked
   by the classifier).
+
+### 13:54-14:10: Deterministic rule checkers; main-build verify script
+- **Answered:** rules are checked by the frozen deterministic checkers `difficulty-checkers-v1` (checkers.py + text.py
+  definitions, pinned NLTK punkt and emoji), with 27 unit tests. The main build had no verify step yet, only the
+  pilot's.
+- **Built (commit on `difficulty-dataset`):** `src/mife/difficulty/verifymain.py`.
+  - One row per response × rule (K10 schema adapted); Gemma `<end_of_turn>` cut flagged; empty and cap-hit
+    responses flagged; duplicates reported.
+  - TRAIN only by default; TEST needs `--split test` (after the prespec and "go"); the expansion set is TEST-only.
+  - Tests in `tests/difficulty/test_verifymain.py` (4 pass).
+  - End-to-end check on the real step inputs with synthetic responses: test prompts skipped, rows = Σk.
+  - Commands added to the amendment.
