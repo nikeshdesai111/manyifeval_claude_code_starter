@@ -870,3 +870,10 @@ Context source: `HANDOFF.md`, uploaded 2026-11-29. Key repo files: `CLAUDE.md`, 
     betty_steps/env/max_gb = 8 before submitting.
   - Home quota 50 GB (36.5 GB used on 11-30), so run the main set, fetch + clear, then the expansion.
   - `quota` is not on Betty: use `df -h ~` / `du -sh ~/mife`.
+
+### 16:52: Handoff file for Claude Code
+- **Request:** all context in one md file for a Claude Code session.
+- **Done:** `docs/handoff/HANDOFF_difficulty_steps_2026-12-01.md` on `difficulty-dataset`. Covers status, design, build
+  check, smoke results, the 2 required settings (time limit, max_gb), rules (ask before Betty, TEST sealed, frozen
+  inputs, logging), ordered commands (submit, monitor, check, fetch/clear, verify, expansion, features), gotchas,
+  caveats and a file map. Sent to Nicky.
