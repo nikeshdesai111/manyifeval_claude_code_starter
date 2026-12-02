@@ -253,3 +253,9 @@ Ranked by value for the paper and by how directly the data supports them. All us
   tables labelled; old page versions and heatmaps archived under `pilots/results_page_v2/archive/`; build order in
   `pilots/results_page_v2/BUILD.md`. Page version 30. Committed as d3aef32 on `claude/results-page-v2` (worktree
   `~/Documents/manyifeval_results_page_v2`), not pushed.
+- **Completion pass done (2026-12-02).** Every review item not covered by steps 1–8 (spec
+  `pilots/results_page_v2/PRESPEC_completion.md`, sha256 058fefef…; tables `tables/comp_*`). Page version 31 with a
+  paper-readiness ledger; `results/k10_paper/PAPER_LEDGER.md`. Remaining known limits are listed in the ledger (22 test
+  pools; exploratory claims await the difficulty confirmation; one decoding setting). Not done, by design: a formal
+  model x factor interaction test (model differences rest on the paired per-type tests) and a decoding-temperature
+  pilot (new generation; stated as a caveat instead).

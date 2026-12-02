@@ -14,6 +14,9 @@ stages; re-running only the first stage reverts the review changes.
    6. `insert_new_claims.py` — "What else the data show" section, N1–N4 (`PRESPEC_new_claims_N1_N4.md`)
    7. `cleanup_page.py` — removes superseded content (demean-then-correlate rows, the original card B curve
       appendix, raw correlation rows) and labels pointwise tables.
+   8. `fig_sizes.py`, `insert_completion_a.py`, `insert_completion_b.py` — completion pass (`PRESPEC_completion.md`):
+      noise-corrected error cuts, per-type size figures with jackknife-t, multiplicity notes, Evaluation 1 additions,
+      variance split, leave-type-out, truncation, and the paper-readiness ledger (`ledger.py`).
    Earlier position RMS correction: `fig_position_ordercorr.py` and `src/mife/k10paper/ev/position_rms_ordercorr.py`.
 
 Superseded analyses kept for the audit trail (not shown on the page): `position_risk_control.py` and the

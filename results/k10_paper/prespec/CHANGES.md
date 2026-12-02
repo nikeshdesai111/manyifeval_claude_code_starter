@@ -143,3 +143,14 @@
   `results/k10_paper/prespec/CONFIRMATION_difficulty_2026-12-02.md` (+ `.sha256`) before any difficulty data was read
   (generation still running). It does not unlock the difficulty TEST loaders; it is meant to be included unchanged in
   `results/difficulty/prespec/DIFFICULTY_TEST_PRESPEC.md` on the difficulty branch when the owner decides.
+
+- 2026-12-02 UTC. Completion pass (review W4 for the "where" rows, D2, D4, X1, X2, X5, X7, E1, E2, A3, X6 caveat):
+  noise-corrected error cuts and TEST subset differences, task x rule interaction with k ≥ 3 and a direct variance
+  split with a response-cross-fitted 10–90% subset, per-type sizes with jackknife-t + BH (figures regenerated),
+  Holm / BH sensitivity for Evaluation 1 and 2, Evaluation 1 macro NLL and recalibration, leave-type-out intervals,
+  truncation sensitivity, decoding caveat; paper-readiness ledger (`results/k10_paper/PAPER_LEDGER.md` and a page
+  section). Spec `pilots/results_page_v2/PRESPEC_completion.md` (sha256 058fefef…) frozen before any run; code
+  `completion_a.py`, `completion_b.py`, `fig_sizes.py`, `insert_completion_a.py`, `insert_completion_b.py`; tables
+  `tables/comp_*`. Changed claims: weak companion pairs (probe slightly worse than the baseline), task high − low
+  (concentration holds on test only for Gemma-9B), per-type counts (12/14/14 companion, 12/13/12 task, 11/12/10
+  position), leave-two-types-out not detectable on train for Llama and Gemma-9B. Nothing frozen changed.
