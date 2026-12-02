@@ -259,3 +259,6 @@ Ranked by value for the paper and by how directly the data supports them. All us
   pools; exploratory claims await the difficulty confirmation; one decoding setting). Not done, by design: a formal
   model x factor interaction test (model differences rest on the paired per-type tests) and a decoding-temperature
   pilot (new generation; stated as a caveat instead).
+- **Scope narrowed (2026-12-02, owner decision).** All attention analyses removed from the page (A2; comparisons #3, #4,
+  #7, #8); primary comparisons are #1 and #2, secondary #5 and #6. With these families every significant primary
+  Evaluation 1 and 2 result survives Holm. Earlier notes in this review about the attention probe are historical.

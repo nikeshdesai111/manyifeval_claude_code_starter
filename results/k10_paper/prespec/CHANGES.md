@@ -154,3 +154,12 @@
   `tables/comp_*`. Changed claims: weak companion pairs (probe slightly worse than the baseline), task high − low
   (concentration holds on test only for Gemma-9B), per-type counts (12/14/14 companion, 12/13/12 task, 11/12/10
   position), leave-two-types-out not detectable on train for Llama and Gemma-9B. Nothing frozen changed.
+
+- 2026-12-02 UTC. Owner decision: all attention analyses removed. Page: comparisons #3 B2 → A2, #4 H2 → A2,
+  #7 B2 → B2+A, #8 B2+H → B2+H+A, the A2 / B2+H+A predictor rows, the attention rows of the encompassing, Evaluation 1
+  additions, N1 and N4 tables, and every attention sentence removed (38 table rows); no Objective 2 mention existed.
+  Script `pilots/results_page_v2/remove_attention.py`. Multiplicity sensitivity recomputed for the narrowed families
+  (`tables/comp_multiplicity_noattn.csv`): Evaluation 1 6 of 6 primary survive Holm, 12 of 12 BH; Evaluation 2 23 of 23
+  significant primary cells survive Holm across 24, 43 of 43 significant cells survive BH across 48. Difficulty
+  confirmation amended (`CONFIRMATION_difficulty_AMENDMENT_2026-12-02.md`, S4 removed). Nothing frozen changed;
+  computed attention tables stay on disk but are not shown.
