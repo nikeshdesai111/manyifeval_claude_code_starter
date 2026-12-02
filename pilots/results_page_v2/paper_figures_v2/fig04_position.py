@@ -12,7 +12,7 @@ Sources: results/k10_paper/test/tables/pos2_slot_deviation.csv, pos2_ends_by_k.c
 hyg_pertype_test.csv
 """
 import numpy as np
-from common import C, G, fk, read, assert_ci, type_rows, dodge, save
+from common import C, G, fk, read, assert_ci, type_rows, type_summary, stack_and_tall, dodge, save
 
 d = read("pos2_slot_deviation.csv", "tt"); e = read("pos2_ends_by_k.csv", "tt")
 sg = read("sig_position_last_mid_test.csv").query("contrast == 'last_mid'").set_index("generator")
@@ -21,8 +21,8 @@ assert_ci(d, "dev_pp", "lo", "hi", "slot"); assert_ci(e, "pp", "lo", "hi", "ends
 print("pooled last-mid:", sg.pp.round(2).to_dict(), "holm p:", sg.p_holm.to_dict())
 assert (sg.lo > 0).all() and (sg.p_holm < 0.05).all()
 
-fig, axs = fk.new_figure("full", ncols=3, height="m", width_ratios=[1, 1, 1.2], extra_h_in=0.6)
-ax = axs[0]
+fig, axA, axB, axC = stack_and_tall(height=3.15, extra_h_in=0.5)
+ax = axA
 for gi, g in enumerate(G):
     x = d[(d.generator == g) & (d.k == 10)].sort_values("slot")
     xs = x.slot + dodge(gi, step=0.2)
@@ -33,7 +33,7 @@ fk.ref_line(ax, 0, "h")
 ax.set_xticks([1, 2, 5, 9, 10], ["1\nfirst", "2", "5", "9", "10\nlast"]); ax.set_xlim(0.5, 10.5)
 ax.set_xlabel("Target's slot ($k$ = 10)"); ax.set_ylabel("Risk − context mean (pts)")
 ax.set_title("Risk by slot"); fk.panel_label(ax, "A")
-ax = axs[1]
+ax = axB
 for gi, g in enumerate(G):
     x = e[(e.generator == g) & (e.contrast == "last_mid")].sort_values("k")
     xs = x.k + dodge(gi, step=0.2)
@@ -47,8 +47,9 @@ fk.ref_line(ax, 0, "h")
 ax.set_xticks([3, 5, 7, 9, 12], ["3", "5", "7", "9", "pooled"]); ax.set_xlim(2.5, 12.8)
 ax.set_xlabel("Rules in the prompt, $k$"); ax.set_ylabel("Last − middle slots (pts)")
 ax.set_title("Last vs middle"); fk.panel_label(ax, "B")
-ax = axs[2]
+ax = axC
 type_rows(ax, H, "est_pp", "lo", "hi", sig="sig", xlabel="Last − middle, pooled over $k$ (pts)")
+print("C counts:", type_summary(ax, H, "est_pp", "sig"))
 ax.set_title("Per rule type"); fk.panel_label(ax, "C")
 fk.model_legend(fig, short=True, extra=fk.sig_keys("C: significant (BH)", "C: not significant"))
 save(fig, "fig04_position")

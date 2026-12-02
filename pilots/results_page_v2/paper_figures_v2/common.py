@@ -59,6 +59,29 @@ def type_rows(ax, df, value, lo, hi, sig=None, order=None, xlabel="", zero=True,
     return order
 
 
+def stack_and_tall(height=3.0, extra_h_in=0.55, width_ratios=(1, 1.2)):
+    """Two stacked panels on the left (A over B) and one tall per-type panel on the right (C), so a 15-type dot plot
+    gets the full figure height instead of one short row."""
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(fk.WIDTH["full"], height + extra_h_in), layout="constrained")
+    ax = fig.subplot_mosaic([["A", "C"], ["B", "C"]], width_ratios=list(width_ratios))
+    return fig, ax["A"], ax["B"], ax["C"]
+
+
+def type_summary(ax, df, value, sig):
+    """Per-model median over types (thin model-coloured line) and a count of positive vs significant estimates, so open
+    markers are not read as 'no effect'. Returns the counts."""
+    for g in G:
+        ax.axvline(df[df.generator == g][value].median(), color=fk.model_color(g), lw=0.8, alpha=0.55, zorder=0)
+    pos, n, ns = int((df[value] > 0).sum()), len(df), int(df[sig].sum())
+    nt = df.type_id.nunique()
+    ax.set_ylim(nt + 0.75, -0.6)                       # one spare row below the last type for the count
+    ax.text(0.98, nt + 0.25, f"{pos} of {n} estimates > 0;  {ns} significant after BH", transform=ax.get_yaxis_transform(),
+            ha="right", va="center", fontsize=5.8, color=C["muted"], zorder=5,
+            bbox=dict(fc="white", ec="none", pad=1.2))
+    return pos, n, ns
+
+
 def save(fig, name, width="full"):
     info = fk.save(fig, OUT / name)
     import subprocess

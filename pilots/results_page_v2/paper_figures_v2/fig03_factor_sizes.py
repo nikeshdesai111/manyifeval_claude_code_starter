@@ -21,7 +21,7 @@ print("median per type:\n", med.round(1))
 assert all(med.loc["task", g] > med.loc["companion", g] > med.loc["position", g] for g in G)
 
 FAC = [("position", "Position: move it"), ("companion", "Companion: swap one"), ("task", "Task: change it")]
-fig, axs = fk.new_figure("full", ncols=3, height="l", width_ratios=[1, 1, 1], extra_h_in=0.55, sharey=True, sharex=True)
+fig, axs = fk.new_figure("full", ncols=3, height=3.15, width_ratios=[1, 1, 1], extra_h_in=0.55, sharey=True, sharex=True)
 order = fk.type_order(s.type_id)
 for i, (ax, (fac, title)) in enumerate(zip(axs, FAC)):
     d = s[s.factor == fac]
@@ -32,7 +32,7 @@ for i, (ax, (fac, title)) in enumerate(zip(axs, FAC)):
     if i:
         ax.tick_params(labelleft=False)
     ax.set_title(title, fontsize=7); fk.panel_label(ax, "ABC"[i])
-    ax.set_xlim(0, 62); ax.set_xticks([0, 20, 40, 60])
+    ax.set_xlim(0, 66); ax.set_xticks([0, 20, 40, 60])
     ax.grid(axis="x")
 fk.model_legend(fig, short=True, extra=fk.sig_keys("detectable (BH)", "not detectable") +
                 [(fk.mpl.lines.Line2D([], [], color=C["muted"], lw=0.8), "type median")])
