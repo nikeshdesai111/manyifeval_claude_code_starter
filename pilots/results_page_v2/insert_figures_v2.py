@@ -1,0 +1,198 @@
+"""Review step 10 (2026-12-02): put the redesigned paper figures into the results page cards (v35 -> v36).
+
+Each old figure is replaced by its redesigned counterpart in the card that holds its tests; figures with no old
+counterpart are inserted beside their tests; every figure is tagged "proposed: main text" or "proposed: appendix".
+Also fixes the N3 wording (slot vs arrangement are comparable magnitudes, not the same estimand) and adds a
+figure-to-test overview. No numbers in the page text change. Refuses to run twice.
+
+Figures come from paper_figures_v2/outputs (built by paper_figures_v2/build_all.py) and are copied to
+page/figures/v36/. The v35 page is archived in archive/page_versions/.
+"""
+import re
+import shutil
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PAGE = HERE / "page" / "index.html"
+SRC = HERE / "paper_figures_v2" / "outputs"
+DST = HERE / "page" / "figures" / "v36"
+MARK = "<!-- figures v36 -->"
+
+s = PAGE.read_text()
+assert MARK not in s, "insert_figures_v2.py already applied"
+
+# ----------------------------------------------------------------- figure registry (story order)
+# id: (file, placement, label, title)
+F = {
+    "fig1": ("fig01_design", "main", "Main 1", "Design"),
+    "fig2": ("fig02_failure", "main", "Main 2", "More rules, more violations"),
+    "fig3": ("fig03_factor_sizes", "main", "Main 3", "How much each change moves a rule's risk"),
+    "fig4": ("fig04_position", "main", "Main 4", "The last rule is the riskiest"),
+    "fig6": ("fig06_increasing_k", "main", "Main 5", "Every added rule raises the others' risk"),
+    "fig9": ("fig09_probes", "main", "Main 6", "The hidden state beats strong text baselines"),
+    "fig10": ("fig10_order_choice", "main", "Main 7", "Choosing the rule order with the probe"),
+    "figA4": ("figA4_slot_profiles", "app", "Appendix", "Slot profiles at every k"),
+    "figA2": ("figA2_last_mid_type_k", "app", "Appendix", "Last minus middle by rule type and k"),
+    "figA5": ("figA5_strict_curve", "app", "Appendix", "Strict-prefix append curve"),
+    "fig7": ("fig07_companions", "app", "Appendix", "Companions that matter in every model"),
+    "figA3": ("figA3_companion_heatmaps", "app", "Appendix", "Companion effects, every cell"),
+    "fig8": ("fig08_task", "app", "Appendix", "The task changes which rules break"),
+    "figA6": ("figA6_task_families", "app", "Appendix", "Task families"),
+    "figA1": ("figA1_where_probe_wins", "app", "Appendix", "Where H2 beats B2"),
+    "fig5": ("fig05_ordering", "app", "Appendix", "Order matters beyond the rule's own slot"),
+}
+NARROW = {"fig7", "figA6"}
+
+CAP = {
+    "fig1": "Each of 72 pools pairs three tasks with ten verifiable rules; a prompt is one task plus an ordered subset of k = 1–10 rules, answered 5 times per model and scored by deterministic verifiers. Four matched contrasts each change one thing: (A) the target's slot, (B) adding a rule, scoring the rules already there, (C) one companion rule, (D) the task. Before generation, text baselines (B1 = S+P, B2 = S+P+R; open markers in later figures) and hidden-state probes (H1 = S+H, H2 = S+R+H; filled) predict each rule's risk. Fitted on 50 pools, reported on the 22 test pools.",
+    "fig2": "(A) Per-rule violation rate by k. (B) Responses that follow every rule (dots) and the share predicted if each rule failed independently at its own rate (line; from the other four responses of each prompt); they differ by at most 0.14 pts averaged over k, so the collapse is per-rule risks multiplying. (C) Change from alone (k = 1) to among 10 rules per type, same exact rules; filled = significant after BH across 45 type × model tests. 35 of 45 estimates are positive and 13 significant: open means the interval still includes 0 (some types have 6–8 pools), not \"unaffected\". Thin lines: median over types. A, B: pool bootstrap; C: delete-one-pool jackknife-t.",
+    "fig3": "Noise-adjusted RMS change in a rule's violation probability when only its slot changes (sampling noise and the variation between orderings within a slot removed), when one companion is swapped, or when the same ordered rules go with another of the pool's tasks; common axis. Vertical lines: median over the 15 types (position 6.7 / 10.5 / 7.6, companion 13.9 / 18.3 / 14.2, task 24.9 / 32.1 / 27.6 pts). Filled: size detectably above 0 (jackknife-t, BH across 45 tests). The ordering of the three is shown as magnitudes, not tested.",
+    "fig4": "(A) Risk at each slot minus the context mean, k = 10. (B) Last minus middle by k, and pooled over k = 3–10 (+1.7 / +2.1 / +1.3 pts; sign-flip permutation, Holm across models). (C) Last minus middle per type, pooled over k; filled = significant after BH across 45 tests (23 of 45; 35 of 45 positive). Thin lines: median over types. A, B: pool bootstrap; C: jackknife-t.",
+    "figA4": "Risk at each slot minus the mean over all slots, every k, test pools, 95% pool-bootstrap bands. The last-slot rise appears at every k; Gemma-9B also has a first-slot excess from k = 5.",
+    "figA2": "Last minus middle slots by type and k (pts). Dot: pointwise 95% pool-bootstrap interval excludes 0 (not adjusted; the adjusted per-type tests are in Main 4C). Types with 6–8 pools are noisy.",
+    "figA5": "Rules appended at the end (the first k rules keep their order). Solid with band: the other rules already there (21 of 21 step × model intervals above 0); dashed: the rule that was last before the append; dotted grey: all rules already there. 9 → 10 cannot be measured this way. Descriptive: it mixes in the end-of-list effect; the position-balanced measure and its shape test are Main 5.",
+    "fig6": "Change in a rule's risk when one rule is added (k → k + 1), averaged over orderings that put it in a middle slot. Solid with band: test; dashed: training pools. Mean cost 1.8 / 2.4 / 1.4 pts per added rule; trend +0.20 pts per step for Llama and −0.14 for Gemma-2B (both Holm-significant), no clear trend for Gemma-9B. All 42 step × model × split intervals are above 0.",
+    "fig7": "The 10 target–companion cells significant with the same sign in all three models on test (additive model, effect vs the median companion; BH within model over cells with ≥ 6 pools). Filled: also significant in all three on the training pools (7 of 10). Pool bootstrap with the model refitted in each resample.",
+    "figA3": "Every target × companion cell, effect vs the median companion (pts). Dot: BH q < 0.05 within the model. Dark grey: not tested (fewer than 6 pools, the same type, or never in the same prompt). Colour scale capped at ±20 pts; a few cells reach 52 pts.",
+    "fig8": "(A) One unselected test pool (the first by ID, g03), Llama: each line is one rule's violation rate under the pool's three tasks; the lines cross instead of running parallel. (B) All pools, k ≥ 3: noise-corrected SD of the task effect shared by a configuration's rules (square: 8.2 / 9.8 / 8.2 pts) and of the rule-specific part (circle: 18.9 / 22.0 / 21.1 pts). B: pool bootstrap.",
+    "figA6": "Each family's task minus the pool's other two tasks, same exact rule configurations (pts). Filled: pointwise 95% pool-bootstrap interval excludes 0 (6 of 18). Grey band: ±2 pts equivalence margin, which no family is shown to meet. Family is confounded with the particular task texts, so this is descriptive.",
+    "fig9": "(A) NLL reduction per response–rule outcome when the hidden state replaces (#1, #2) or is added to (#5, #6) the text embeddings; #2 B2 → H2 is primary (0.033 / 0.032 / 0.035 nats); pre-specified, read pointwise. (B) Share of B2's noise-free error on the matched shifts removed by H2. (C) Encompassing β: weight on H2's predicted shift with B2's in the same regression, same type and B2-predicted risk (0 = adds nothing, 1 = full-size). (D) Noise-free variance explained, B2 (open) → H2 (filled). B–D exploratory. Predictive evidence, not causal.",
+    "figA1": "Share of B2's noise-free error removed by H2 within subsets of each contrast, and the paired difference between subsets. Strong companion pairs and high-interaction task types were chosen on the training pools. The early (2→3…5→6) and late (5→6…8→9) steps share 5→6, as specified. Pool bootstrap, pointwise.",
+    "fig10": "(A) Fall in the per-rule violation rate versus a random ordering when the ordering with the lowest predicted risk is chosen by B2 (open) or H2 (filled); grey bar: leave-one-response-out oracle. Share of the oracle gain 44 → 63% / 54 → 70% / 49 → 60%. (B) Paired H2 − B2 gain by k; dashed: training pools. Pool bootstrap, pointwise.",
+    "fig5": "(A) Noise-adjusted RMS change when only the rule's slot changes (square: 11.2 / 12.9 / 11.1 pts) and when only the other rules' order changes with the target's slot fixed (circle: 13.3 / 16.5 / 16.5 pts), k ≥ 3. The slot size weights rule types equally and the arrangement size weights contexts equally: comparable magnitudes, not a formal test. (B) Noise-free variance explained by B2 (open) and H2 (filled) within cells of the same type, k, slot and B2-predicted risk; slot shifts from matched pairs (k = 3–7).",
+}
+
+
+def fig(fid):
+    file, place, label, title = F[fid]
+    tag = (f'<span class="figtag main">Proposed: main text · {label}</span>' if place == "main"
+           else '<span class="figtag app">Proposed: appendix</span>')
+    cls = ' class="v36 narrow"' if fid in NARROW else ' class="v36"'
+    return (f'<figure id="{fid}"{cls}>{tag}<img src="figures/v36/{file}.png" alt="{title}. {CAP[fid][:180]}" loading="lazy">'
+            f'<figcaption><b>{title}.</b> {CAP[fid]}</figcaption></figure>')
+
+
+def pointer(text):
+    return f'<p class="note figpointer">{text}</p>'
+
+
+def replace_once(old, new):
+    global s
+    n = s.count(old)
+    assert n == 1, f"expected one match, found {n}: {old[:90]!r}"
+    s = s.replace(old, new)
+
+
+def figure_block(src):
+    m = list(re.finditer(r'<figure><img src="figures/' + re.escape(src) + r'"[^>]*>.*?</figure>', s, re.S))
+    assert len(m) == 1, f"{src}: {len(m)} figure blocks"
+    return m[0].group(0)
+
+
+def insert_before(anchor, new, nth_from=None):
+    global s
+    i = s.index(anchor) if nth_from is None else s.index(anchor, nth_from)
+    s = s[:i] + new + s[i:]
+
+
+# ----------------------------------------------------------------- swaps inside the cards
+replace_once(figure_block("f0_failure_by_k.png"), fig("fig2"))
+replace_once(figure_block("A_slot_curves.png"), fig("fig4"))
+replace_once(figure_block("A_last_mid_type_k_heat.png"), fig("figA2"))
+replace_once(figure_block("A_pos2_ends.png"), fig("figA4"))
+replace_once(figure_block("A_position_sensitivity_sig.png"),
+             pointer('Per-type position sizes are panel A of <a href="#fig3">Main 3</a> (with the verdict), on a common axis with the companion and task sizes.'))
+replace_once(figure_block("B_load_curve.png"), fig("figA5"))
+replace_once(figure_block("B_subset_curve.png"), fig("fig6"))
+replace_once(figure_block("C_companion_sensitivity_sig.png"),
+             pointer('Per-type companion sizes are panel B of <a href="#fig3">Main 3</a> (with the verdict).'))
+heat = s[s.index('<figure><img src="figures/C_heat_llama.png"'):]
+heat = heat[:heat.index('<figure><img src="figures/C_heat_gemma9b.png"')]
+heat += figure_block("C_heat_gemma9b.png")
+replace_once(heat, fig("figA3"))
+replace_once('Bold = significant within the model (bootstrap p, Benjamini–Hochberg over cells with ≥ 6 pools). Grey cell = fewer than 6 pools. Blank = the two rules never appear together (exclusive families). Colours clipped at ±25 pts; numbers are exact.',
+             'Dot = significant within the model (bootstrap p, Benjamini–Hochberg over cells with ≥ 6 pools). Dark grey = not tested (fewer than 6 pools, the same type, or the two rules never appear together). Colours capped at ±20 pts; exact values for the robust cells are in the table above.')
+replace_once(figure_block("D_task_dots.png"), fig("fig8"))
+replace_once(figure_block("D_task_sensitivity_family.png"),
+             pointer('Per-type task sizes are panel C of <a href="#fig3">Main 3</a> (with the verdict); the family differences are below.') + fig("figA6"))
+replace_once(figure_block("D_task_distribution.png"), "")
+
+# ----------------------------------------------------------------- figures beside tests that had none
+c = s.index("<h3>Which companion pairs matter in every model?</h3>")
+i = s.index("</table></div>", c) + len("</table></div>")
+s = s[:i] + fig("fig7") + s[i:]
+
+replace_once("<h2>Can a probe tell which rules will break?</h2>", "<h2>Can a probe tell which rules will break?</h2>" + fig("fig9"))
+m = s.index('<section id="more"')
+end_pred = s.rindex("</div></section>", 0, m)
+s = s[:end_pred] + fig("figA1") + s[end_pred:]
+
+def end_of_box_before(h3):
+    j = s.index(h3)
+    return s.rindex('</div><div class="keybox', 0, j)
+
+k = end_of_box_before("<h3>N3. The order")
+s = s[:k] + fig("fig10") + s[k:]
+k = end_of_box_before("<h3>N2. Do failures")
+s = s[:k] + fig("fig5") + s[k:]
+k = end_of_box_before("<h3>N4.")
+s = s[:k] + pointer('The independence prediction is drawn against the observed all-followed shares in panel B of <a href="#fig2">Main 2</a>.') + s[k:]
+
+# verdict: the factor-size synthesis, then the design diagram and the figure plan in a new section
+replace_once('This is why a forecast has to be per rule and per prompt.</div>\n</div></div></section>',
+             'This is why a forecast has to be per rule and per prompt.</div>\n' + fig("fig3") + '</div></div></section>')
+
+# ----------------------------------------------------------------- N3 wording
+replace_once("That is somewhat larger than moving the rule itself between slots, measured the same way (all types pooled, k ≥ 3, sampling and ordering noise removed): 11.2 / 12.9 / 11.1 pts",
+             "That is somewhat larger than moving the rule itself between slots, also a noise-adjusted RMS (all types pooled, k ≥ 3, sampling and ordering noise removed): 11.2 / 12.9 / 11.1 pts. The two are comparable magnitudes rather than the same estimand: the slot size weights rule types equally and the arrangement size weights contexts equally")
+
+# ----------------------------------------------------------------- figure plan section (after the verdict)
+CARD = {"fig1": "Design", "fig2": "The failure", "fig3": "Verdict", "fig4": "A Position", "figA4": "A Position",
+        "figA2": "A Position", "figA5": "B Increasing k", "fig6": "B Increasing k", "fig7": "C Companion",
+        "figA3": "C Companion", "fig8": "D Task", "figA6": "D Task", "fig9": "Predictors", "figA1": "Predictors",
+        "fig10": "N1 Order choice", "fig5": "N3 Arrangement"}
+TEST = {"fig1": "—", "fig2": "Pool bootstrap; N2 independence; per-type jackknife-t + BH",
+        "fig3": "Per-type RMS sizes, jackknife-t + BH (sizes pre-specified)",
+        "fig4": "Sign-flip permutation, Holm; per-type jackknife-t + BH", "figA4": "Descriptive",
+        "figA2": "Pointwise, descriptive", "figA5": "Descriptive", "fig6": "Frozen shape test, Holm",
+        "fig7": "Additive model, BH within model", "figA3": "Additive model, BH within model",
+        "fig8": "Variance split (noise-corrected)", "figA6": "Pointwise; TOST ±2 pts",
+        "fig9": "Eval 1 pre-specified; error cut, encompassing β, R²true", "figA1": "Error cut by subset, pointwise",
+        "fig10": "Exact off-policy over observed orderings; LOO oracle", "fig5": "Noise-adjusted RMS; encompassing R²true"}
+rows = "".join(f'<tr><td><a href="#{fid}">{F[fid][3]}</a></td><td>{"<b>Main text</b> · " + F[fid][2][5:] if F[fid][1] == "main" else "Appendix"}</td>'
+               f"<td>{CARD[fid]}</td><td>{TEST[fid]}</td></tr>"
+               for fid in ["fig1", "fig2", "fig3", "fig4", "fig6", "fig9", "fig10", "figA4", "figA2", "fig5", "figA5", "fig7", "figA3", "fig8", "figA6", "figA1"])
+plan = f"""<section id="figplan"><div class="wrap"><h2>Paper figures (proposed placement)</h2>
+<p>The redesigned figures sit in the cards beside the tests they show. Each is tagged as proposed for the main text or the appendix, following the story: violations grow with k (Main 2) → what moves a rule's risk, and by how much (Main 3, then position in Main 4 and adding a rule in Main 5) → the model's own state predicts it (Main 6) → and that is useful for choosing the order (Main 7). Companion, task, arrangement and the "where probes win" detail support the story from the appendix; Main 3 already shows the companion and task sizes. Placement is a proposal; the paper outline decides.</p>
+{fig("fig1")}
+<div class="scroll"><table class="figplan"><thead><tr><th>Figure</th><th>Proposed</th><th>Card</th><th>Tests shown</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">Figures are built by <code>paper_figures_v2/build_all.py</code> from the same saved tables as the cards (NeurIPS widths, PDF + PNG). Markers: in predictor figures open = text baseline, filled = hidden-state probe; elsewhere filled = significant after the stated correction. Models: Llama orange, Gemma-2B light blue, Gemma-9B dark blue (checked under colour-vision simulation).</p>
+</div></section>
+"""
+insert_before('<section id="k">', plan)
+replace_once('<a href="#verdict">Verdict</a>', '<a href="#verdict">Verdict</a><a href="#figplan">Paper figures</a>')
+
+# ----------------------------------------------------------------- style + marker
+css = ("<style>figure.v36{padding:14px}figure.v36 img{width:100%;max-width:900px;margin:0 auto}"
+       "figure.v36.narrow img{max-width:640px}"
+       ".figtag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:4px 8px;border-radius:4px;margin-bottom:10px}"
+       ".figtag.main{background:#1F4E8C;color:#fff}.figtag.app{border:1px solid #C3C8D0;color:#4B5260;background:#fff}"
+       "figure.v36 figcaption{color:#3A3F47}p.figpointer{border-left:3px solid var(--line);padding-left:10px}"
+       "table.figplan td{white-space:normal}</style>")
+replace_once("</style>", "</style>" + css + MARK) if s.count("</style>") == 1 else None
+if MARK not in s:
+    i = s.index("</style>") + len("</style>")
+    s = s[:i] + css + MARK + s[i:]
+
+# ----------------------------------------------------------------- checks and write
+for old in ["f0_failure_by_k", "A_slot_curves", "A_last_mid_type_k_heat", "A_pos2_ends", "A_position_sensitivity_sig",
+            "B_load_curve.png", "B_subset_curve", "C_companion_sensitivity_sig", "C_heat_", "D_task_dots",
+            "D_task_sensitivity_family", "D_task_distribution"]:
+    assert f'src="figures/{old}' not in s, f"old figure still referenced: {old}"
+for fid in F:
+    assert s.count(f'<figure id="{fid}"') == 1, fid
+DST.mkdir(parents=True, exist_ok=True)
+for file, *_ in F.values():
+    shutil.copy2(SRC / f"{file}.png", DST / f"{file}.png")
+PAGE.write_text(s)
+print("v36 written:", len(F), "figures,", s.count("figpointer"), "pointers")

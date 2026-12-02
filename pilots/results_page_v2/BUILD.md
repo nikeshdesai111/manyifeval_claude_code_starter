@@ -18,6 +18,10 @@ stages; re-running only the first stage reverts the review changes.
       noise-corrected error cuts, per-type size figures with jackknife-t, multiplicity notes, Evaluation 1 additions,
       variance split, leave-type-out, truncation, and the paper-readiness ledger (`ledger.py`).
    9. `remove_attention.py` — removes every attention analysis (A2; #3, #4, #7, #8) per the owner's decision of 2026-12-02.
+   10. `insert_figures_v2.py` — v36: replaces every card figure with the redesigned paper figure from
+       `paper_figures_v2/` (run `paper_figures_v2/build_all.py` first; files copied to `page/figures/v36/`), adds the
+       figures that had no page counterpart beside their tests, tags each "proposed: main text / appendix", adds the
+       "Paper figures" overview, and corrects the N3 slot-vs-arrangement wording. Text numbers are unchanged.
    Earlier position RMS correction: `fig_position_ordercorr.py` and `src/mife/k10paper/ev/position_rms_ordercorr.py`.
 
 Superseded analyses kept for the audit trail (not shown on the page): `position_risk_control.py` and the

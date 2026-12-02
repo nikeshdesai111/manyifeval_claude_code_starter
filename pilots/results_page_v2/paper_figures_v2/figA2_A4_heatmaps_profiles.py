@@ -7,7 +7,7 @@ Source: results/k10_paper/test/tables/pos2_ends_type_k.csv (contrast last_mid).
 
 A3 Companion effects for every target × companion type cell: target's violation risk with that companion present
 relative to the median companion (pts; additive model). Dot: significant after BH within the model (cells with ≥ 6
-pools); dark grey: fewer than 6 pools or target = companion (not tested). Colour scale capped at ±20 pts (a few cells exceed it, up to 52 pts;
+pools); dark grey: not tested (fewer than 6 pools, the same type, or never in the same prompt). Colour scale capped at ±20 pts (a few cells exceed it, up to 52 pts;
 arrows on the colour bar). Source: tables/companion_additive_theta_test.csv.
 
 A4 Slot profile at every k: target's violation risk at each slot minus its mean over all slots (pts), test pools, 95%
