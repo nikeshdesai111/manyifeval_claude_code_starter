@@ -248,4 +248,8 @@ Ranked by value for the paper and by how directly the data supports them. All us
   N2 near-independence within [0.90, 1.10]; N3 arrangement; N4 R²_true gain; Evaluation 1 #2), jackknife-t on 12 TEST
   pools, Holm across the family; 5 secondary checks. It is not placed in the difficulty worktree (that would satisfy
   the file check of its TEST loaders); the owner decides when to include it in `DIFFICULTY_TEST_PRESPEC.md`.
-- Next: step 8 (final cleanup and commit).
+- **Step 8 done (2026-12-02).** Superseded content removed from the page (demean-then-correlate rows and tables in the
+  four "why" boxes, raw correlation rows, the original card B curve appendix with its old shape test); pointwise
+  tables labelled; old page versions and heatmaps archived under `pilots/results_page_v2/archive/`; build order in
+  `pilots/results_page_v2/BUILD.md`. Page version 30. Committed as d3aef32 on `claude/results-page-v2` (worktree
+  `~/Documents/manyifeval_results_page_v2`), not pushed.
