@@ -1099,7 +1099,7 @@ def predictors():
         rows.append(row)
     e1 = B.table(["Comparison"] + [f"{GS[g]}: NLL reduction [95% CI]" for g in G], rows, "e1")
     PL = [("REF_structure", "Structure only"), ("B1", "B1 = S+P (prompt embedding)"), ("B2", "B2 = S+P+R (+ rule embedding)"),
-          ("H1", "H1 = S+P+H (hidden state)"), ("H2", "H2 = S+P+R+H"), ("RCAP", "A2 = S+R+A (attention)"),
+          ("H1", "H1 = S+H (hidden state in place of the prompt embedding)"), ("H2", "H2 = S+R+H (+ rule embedding)"), ("RCAP", "A2 = S+R+A (attention)"),
           ("B2+H1+A1", "B2+H+A (everything)")]
     mrows = []
     for pr, lab in PL:
