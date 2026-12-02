@@ -1,0 +1,136 @@
+{
+ "version": "difficulty-cv-2026-12-01",
+ "seed": 20261201,
+ "rule": "Rule (fixed before any label is read; uses manifest metadata only): each of the 4 task types has exactly 5 TRAIN groups, so every fold gets one group of each task type (4 groups per fold). Within each task type the 5 groups are put in a seeded random order (numpy default_rng(SEED), task types in sorted order) and dealt to folds 0..4. Domains are not constrained (8 domains over 20 groups cannot be balanced exactly); their per-fold counts are recorded.",
+ "n_groups": 20,
+ "fold_group_counts": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "folds": [
+  [
+   "sc13",
+   "sc19",
+   "sc21",
+   "sc25"
+  ],
+  [
+   "sc06",
+   "sc09",
+   "sc33",
+   "sc40"
+  ],
+  [
+   "sc18",
+   "sc26",
+   "sc29",
+   "sc35"
+  ],
+  [
+   "sc05",
+   "sc16",
+   "sc23",
+   "sc39"
+  ],
+  [
+   "sc01",
+   "sc10",
+   "sc14",
+   "sc28"
+  ]
+ ],
+ "fold_of_group": {
+  "sc21": 0,
+  "sc06": 1,
+  "sc26": 2,
+  "sc16": 3,
+  "sc01": 4,
+  "sc13": 0,
+  "sc33": 1,
+  "sc18": 2,
+  "sc23": 3,
+  "sc28": 4,
+  "sc25": 0,
+  "sc40": 1,
+  "sc35": 2,
+  "sc05": 3,
+  "sc10": 4,
+  "sc19": 0,
+  "sc09": 1,
+  "sc29": 2,
+  "sc39": 3,
+  "sc14": 4
+ },
+ "n_prompts_per_fold": [
+  30000,
+  30000,
+  30000,
+  30000,
+  30000
+ ],
+ "task_types_per_fold": [
+  [
+   "explanation",
+   "planning",
+   "prioritization",
+   "troubleshooting"
+  ],
+  [
+   "explanation",
+   "planning",
+   "prioritization",
+   "troubleshooting"
+  ],
+  [
+   "explanation",
+   "planning",
+   "prioritization",
+   "troubleshooting"
+  ],
+  [
+   "explanation",
+   "planning",
+   "prioritization",
+   "troubleshooting"
+  ],
+  [
+   "explanation",
+   "planning",
+   "prioritization",
+   "troubleshooting"
+  ]
+ ],
+ "domains_per_fold": [
+  {
+   "home": 2,
+   "school": 1,
+   "travel": 1
+  },
+  {
+   "event_organizing": 1,
+   "personal_finance": 2,
+   "shopping_orders": 1
+  },
+  {
+   "school": 1,
+   "shopping_orders": 1,
+   "small_business": 2
+  },
+  {
+   "event_organizing": 1,
+   "home": 1,
+   "school": 1,
+   "workplace": 1
+  },
+  {
+   "personal_finance": 1,
+   "small_business": 1,
+   "travel": 1,
+   "workplace": 1
+  }
+ ],
+ "created": "2026-12-01T19:04:05-0500"
+}
