@@ -1,0 +1,334 @@
+<title>K10 Paper Figures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one reading column of figure plates (white, like the printed page) with captions set as paper captions; a sticky index rail on wide screens. */
+:root{
+  --bg:#F5F6F8; --fg:#1C1F24; --muted:#5D6470; --line:#DADDE2; --plate:#FFFFFF; --accent:#1F4E8C; --chip:#E9ECF1; --warn:#9A4A00;
+  --llama:#A84A00; --g2:#2F6FA8; --g9:#1F4E8C;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171C;--fg:#E6E8EC;--muted:#A0A7B2;--line:#2C313A;--plate:#FFFFFF;--accent:#8DB6EA;--chip:#232831;--warn:#F0A060;--llama:#F08A45;--g2:#9CC9EF;--g9:#8DB6EA;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171C;--fg:#E6E8EC;--muted:#A0A7B2;--line:#2C313A;--plate:#FFFFFF;--accent:#8DB6EA;--chip:#232831;--warn:#F0A060;--llama:#F08A45;--g2:#9CC9EF;--g9:#8DB6EA;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:13px}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+nav a{color:var(--muted);text-decoration:none;display:block;padding:2px 0}
+nav a:hover,nav a:focus-visible{color:var(--fg)}
+nav .grp{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+main{min-width:0;display:grid;gap:44px}
+h1{font:600 34px/1.15 var(--display);margin:0 0 8px;text-wrap:balance}
+h2{font:600 22px/1.25 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 18px/1.3 var(--display);margin:0;text-wrap:balance}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--accent)}
+.lede{color:var(--muted);max-width:72ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:500 12px/1 var(--body);padding:5px 8px;border-radius:4px;background:var(--chip);color:var(--fg)}
+.chip.pre{outline:1px solid var(--accent);color:var(--accent);background:transparent}
+.chip.exp{outline:1px dashed var(--muted);background:transparent;color:var(--muted)}
+.chip.desc{background:transparent;outline:1px solid var(--line);color:var(--muted)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 28px;font-size:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:14px}
+.key b{font-weight:600}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+figure{margin:0;display:grid;gap:12px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px}
+.num{font:600 13px/1 var(--mono);color:var(--muted)}
+.plate{background:var(--plate);border:1px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto}
+.plate img{display:block;width:100%;max-width:880px;height:auto;margin:0 auto}
+.plate.narrow img{max-width:660px}
+figcaption{font-size:14px;line-height:1.55;display:grid;gap:6px}
+figcaption .claim{font-weight:600;font-size:15px}
+figcaption .stats,figcaption .src{color:var(--muted)}
+figcaption .src code{font:12px/1.4 var(--mono);word-break:break-all}
+details{border-left:2px solid var(--line);padding:2px 0 2px 14px;font-size:14px}
+summary{cursor:pointer;color:var(--muted);font-weight:500}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details[open] summary{margin-bottom:6px}
+.nums{font-variant-numeric:tabular-nums}
+.ll{color:var(--llama);font-weight:600}.g2{color:var(--g2);font-weight:600}.g9{color:var(--g9);font-weight:600}
+table{border-collapse:collapse;font-size:13.5px;min-width:560px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.tbl{overflow-x:auto}
+.note{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--plate);color:#1C1F24}
+.note h3{margin-bottom:6px}
+ul{margin:0 0 10px;padding-left:20px;max-width:76ch}
+li{margin-bottom:4px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<nav aria-label="Figures">
+  <div class="grp">Start</div>
+  <ol><li><a href="#about">About this version</a></li><li><a href="#key">How to read</a></li></ol>
+  <div class="grp">Main text (proposed)</div>
+  <ol>
+    <li><a href="#f1">1 Design</a></li><li><a href="#f2">2 Failure grows with k</a></li><li><a href="#f3">3 Factor sizes</a></li>
+    <li><a href="#f4">4 Position</a></li><li><a href="#f5">5 Ordering beyond slot</a></li><li><a href="#f6">6 Adding a rule</a></li>
+    <li><a href="#f7">7 Companions</a></li><li><a href="#f8">8 Task</a></li><li><a href="#f9">9 Predictors</a></li><li><a href="#f10">10 Choosing the order</a></li>
+  </ol>
+  <div class="grp">Appendix</div>
+  <ol><li><a href="#a1">A1 Where H2 wins</a></li><li><a href="#a2">A2 Last − middle by type</a></li><li><a href="#a3">A3 Companion heatmaps</a></li><li><a href="#a4">A4 Slot profiles</a></li></ol>
+  <div class="grp">Review</div>
+  <ol><li><a href="#issues">Issues found</a></li><li><a href="#placement">Placement</a></li><li><a href="#open">Open decisions</a></li><li><a href="#repro">Reproduce</a></li></ol>
+</nav>
+
+<main>
+<section id="about">
+  <h1>K10 Paper Figures</h1>
+  <p class="lede">Redesigned figures for the K10 instruction-following paper: 10 proposed main figures and 4 appendix figures, all on the 22 held-out test pools with the 50 training pools as replication. Every number is read from a saved table by the figure's script, which also checks that the data still support the stated takeaway. No new statistical analysis was run and no result was left out.</p>
+  <p class="lede">The previous results page (v35, with all tables and the paper-readiness ledger) is unchanged and archived: <a href="https://claude.ai/artifact/3ivGJVSs7uo7u9SKV6v5rH">open the v35 results page</a>. This page covers figures only. Main-text and appendix placement here are recommendations; the decision belongs in FIGURE_PLAN.md.</p>
+  <div class="meta"><span class="chip">Llama-3.1-8B · Gemma-2-2B · Gemma-2-9B</span><span class="chip">22 test pools · 50 train pools</span><span class="chip">Built 2026-12-02</span></div>
+</section>
+
+<section id="key">
+  <h2>How to read the figures</h2>
+  <div class="key">
+    <div><b>Models</b><br><span class="sw" style="background:#D55E00"></span>Llama-3.1-8B<br><span class="sw" style="background:#7FB8E6"></span>Gemma-2-2B<br><span class="sw" style="background:#1F4E8C"></span>Gemma-2-9B<br><span style="color:var(--muted);font-size:13px">Checked under protan, deutan and tritan simulation; smallest colour difference ΔE00 = 36.</span></div>
+    <div><b>Open and filled markers</b><br>Probe figures (5, 9, 10): open = text baseline (B1, B2), filled = hidden-state probe (H1, H2).<br>Other figures: filled = significant after the stated correction; the legend always says which.</div>
+    <div><b>Intervals</b><br>95% percentile intervals from 10,000 bootstrap resamples of the 22 test pools, unless a caption says delete-one-pool jackknife-t (per-type estimates). Solid = test; dashed = training pools.</div>
+    <div><b>Status</b><br><span class="chip pre">Pre-specified</span> fixed before the test set was opened.<br><span class="chip exp">Exploratory</span> spec hashed before the run; replicated on training pools.<br><span class="chip desc">Descriptive</span> no test.</div>
+  </div>
+</section>
+
+<!-- ============================== MAIN ============================== -->
+<section id="f1"><figure>
+  <div class="head"><span class="num">FIG 1</span><h3>Design</h3><span class="chip desc">Diagram</span></div>
+  <div class="plate"><img src="figures/fig01_design.png" alt="Design diagram: a pool of 3 tasks and 10 rules produces prompts of k ordered rules with 5 responses each; four contrasts each change one thing; text baselines and hidden-state probes predict each rule's risk before generation."></div>
+  <figcaption>
+    <span class="claim">Four matched contrasts each change one thing about a prompt; predictors see only the prompt.</span>
+    <span>Each of 72 pools pairs three tasks with ten verifiable rules. A prompt is one task followed by an ordered subset of k = 1–10 of the pool's rules. Each prompt gets 5 sampled responses per model, and deterministic verifiers score every rule, so a rule's outcome is its violation rate over the 5 responses. The contrasts change (A) the target's slot, (B) the number of rules (scoring the rules already there), (C) one companion rule, (D) the task. Before any response exists, text baselines (B1 = S+P, B2 = S+P+R) and hidden-state probes (H1 = S+H, H2 = S+R+H) predict each rule's risk. Predictors are fitted on 50 pools and reported on the 22 held-out test pools.</span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> boxes of text; the contrasts were written as codes (12[3]4 → 124[3]) that readers had to decode; no pool or split; H1 and B1 missing; did not set up the open/filled encoding used later.</p>
+    <p><b>New:</b> each contrast is drawn as before/after rule strips with the changed rule outlined and the target dark, so what is held fixed is visible. Adds the pool structure, the 5-response outcome, all four predictors with a key to S, P, R, H, the train/test split and the primary comparisons. Markers ○/● match every later probe figure.</p>
+    <p><b>Remaining:</b> task names in the diagram are illustrative ("story · email · poem"); replace with a real pool's tasks if the paper prefers.</p>
+  </details>
+</figure></section>
+
+<section id="f2"><figure>
+  <div class="head"><span class="num">FIG 2</span><h3>More rules, more violations</h3><span class="chip desc">A descriptive</span><span class="chip exp">B, C exploratory</span></div>
+  <div class="plate"><img src="figures/fig02_failure.png" alt="Three panels: per-rule violation rate rising with k; share of responses following every rule falling on a log scale with an independence prediction line; per-type change from k=1 to k=10."></div>
+  <figcaption>
+    <span class="claim">Per-rule violations roughly double from 1 to 10 rules, and almost no response follows all ten because per-rule risks multiply.</span>
+    <span class="nums">(A) Per-rule violation rate by k: <span class="ll">15.8 → 29.6%</span>, <span class="g2">25.7 → 45.9%</span>, <span class="g9">13.2 → 25.9%</span>. (B) Share of responses following every rule (dots, log scale) falls to 1.5 / 0.1 / 3.8% at k = 10; the line is the share predicted if each rule failed independently at its own rate (estimated from the other four responses of each prompt). Averaged over k, observed and predicted differ by at most 0.14 pts (0.14 / 0.00 / 0.03), so the collapse is multiplication, not a few badly broken responses. (C) Change from alone (k = 1) to among 10 rules for each rule type, same exact rules; filled = significant after Benjamini–Hochberg across the 45 type × model tests.</span>
+    <span class="stats">Hierarchical means (equal weight per k, pool, task, prompt). A, B: pool bootstrap intervals. C: delete-one-pool jackknife-t (21 df). Specs: PRESPEC_new_claims_N1_N4.md (N2), PRESPEC_inference_hygiene.md.</span>
+    <span class="src">Sources: <code>results/k10_paper/test/tables/failure_by_k.csv</code>, <code>tables/n2_clustering_test.csv</code>, <code>tables/hyg_pertype_test.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> panel B showed the collapse without explaining it; panel C was dumbbells with no uncertainty and model identity carried by colour alone.</p>
+    <p><b>New:</b> B adds the independence prediction from the N2 analysis, which explains the collapse in one glance. C plots the paired change with jackknife-t intervals and BH fill, in the fixed type order used across all figures, with end labels on A instead of a legend lookup.</p>
+  </details>
+</figure></section>
+
+<section id="f3"><figure>
+  <div class="head"><span class="num">FIG 3</span><h3>How much each change moves a rule's risk</h3><span class="chip pre">Sizes pre-specified</span><span class="chip exp">Ordering correction, tests exploratory</span><span class="chip">New synthesis</span></div>
+  <div class="plate"><img src="figures/fig03_factor_sizes.png" alt="Three side-by-side per-type dot plots on a common 0 to 62 point axis for position, companion and task sizes."></div>
+  <figcaption>
+    <span class="claim">Changing the task moves a rule's risk most, swapping a companion next, and moving the rule least, in every model.</span>
+    <span class="nums">Noise-adjusted RMS change in a rule's violation probability when only its slot changes (sampling noise and the variation between orderings within a slot removed), when one companion is swapped, or when the same ordered rules go with another of the pool's tasks. Vertical lines: median over the 15 types. Medians: position <span class="ll">6.7</span> / <span class="g2">10.5</span> / <span class="g9">7.6</span>, companion 13.9 / 18.3 / 14.2, task 24.9 / 32.1 / 27.6 pts. Filled: size detectably above zero (jackknife-t, BH across 45 type × model tests).</span>
+    <span class="stats">Per-type mean squares with delete-one-pool jackknife-t intervals over the 22 test pools, shown as RMS with lower ends clipped at 0. Spec: PRESPEC_completion.md (F3).</span>
+    <span class="src">Source: <code>tables/comp_sizes_test.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> three separate figures on the page, each with its own axis, so the paper's central descriptive comparison (task ≫ companion > position) had to be assembled from memory.</p>
+    <p><b>New:</b> one figure, three panels sharing a 0–62 pt axis and the type order, so the ordering of factor sizes reads directly; median lines give the summary without hiding per-type spread.</p>
+    <p><b>Remaining:</b> the three sizes are comparable magnitudes, not a formal test of task > companion > position (none was pre-specified). Caption wording should keep that.</p>
+  </details>
+</figure></section>
+
+<section id="f4"><figure>
+  <div class="head"><span class="num">FIG 4</span><h3>The last rule is the riskiest</h3><span class="chip exp">Exploratory</span></div>
+  <div class="plate"><img src="figures/fig04_position.png" alt="Slot deviation curves at k=10, last minus middle by k with pooled estimates, and per-type last minus middle."></div>
+  <figcaption>
+    <span class="claim">The last rule in the list is the riskiest in every model, but which rule types are affected, and in which direction, depends on type and model.</span>
+    <span class="nums">(A) Risk at each slot minus the context mean, k = 10 (same task, rule set and target; only the target's slot changes). (B) Last minus middle slots by k, with the estimate pooled over k = 3–10 at right: <span class="ll">+1.7</span> / <span class="g2">+2.1</span> / <span class="g9">+1.3</span> pts (sign-flip permutation over pools, Holm across models, all p ≤ 0.001). (C) Last minus middle per type, pooled over k; filled = significant after BH across 45 type × model tests. Quotation rules move opposite to the average.</span>
+    <span class="stats">A, B: pool bootstrap intervals. C: jackknife-t. The contrast was chosen after the test set was opened; replicated on the training pools.</span>
+    <span class="src">Sources: <code>results/k10_paper/test/tables/pos2_slot_deviation.csv</code>, <code>pos2_ends_by_k.csv</code>; <code>tables/sig_position_last_mid_test.csv</code>, <code>hyg_pertype_test.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> 27 small slot-curve panels on a shared 10–50% axis that flattened every profile, plus a separate four-panel figure for the ends.</p>
+    <p><b>New:</b> one representative k as deviations from the context mean, the by-k contrast with its tested pooled value, and the per-type breakdown that carries the heterogeneity. The full grid moves to A4.</p>
+  </details>
+</figure></section>
+
+<section id="f5"><figure>
+  <div class="head"><span class="num">FIG 5</span><h3>Order matters beyond the rule's own slot</h3><span class="chip exp">Exploratory</span><span class="chip">New figure</span></div>
+  <div class="plate"><img src="figures/fig05_ordering.png" alt="Dumbbells comparing slot and arrangement effect sizes per model, and variance explained by B2 versus H2 for slot and arrangement shifts."></div>
+  <figcaption>
+    <span class="claim">How the other rules are arranged moves a rule's risk about as much as its own slot does, and only the hidden-state probe tracks either.</span>
+    <span class="nums">(A) Noise-adjusted RMS change when only the rule's slot changes (square: <span class="ll">11.2</span> / <span class="g2">12.9</span> / <span class="g9">11.1</span> pts, k ≥ 3) and when only the order of the other rules changes with the target's slot fixed (circle: 13.3 / 16.5 / 16.5 pts). (B) Share of the noise-free variation in these shifts explained by B2 (open) and H2 (filled), within cells of the same type, k, slot and B2-predicted risk. Slot shifts from matched pairs (only the target moves, k = 3–7): B2 0.5 / 2.1 / −0.9%, H2 13.0 / 13.3 / 11.1%. Arrangement: B2 3.0 / 2.6 / 8.2%, H2 17.0 / 27.2 / 33.9%.</span>
+    <span class="stats">Both sizes remove binomial noise, but the slot size weights rule types equally and the arrangement size weights contexts equally. Read them as comparable magnitudes; no formal slot-vs-arrangement test was run. Pool bootstrap intervals. Specs: PRESPEC_new_claims_N1_N4.md (N3), PRESPEC_encompassing.md, PRESPEC_matched_position.md.</span>
+    <span class="src">Sources: <code>results/k10_paper/test/tables/position_rms_ordercorr_summary_placebo.csv</code> (observed_k3plus), <code>tables/n3_arrangement_test.csv</code>, <code>tables/encompassing_test.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> only text and a table on the page, and the text said slot and arrangement were "measured the same way" (see <a href="#issues">Issues found</a>).</p>
+    <p><b>New:</b> one figure puts the two order effects next to each other and shows what each predictor captures, with B2 → H2 drawn as a dumbbell so the gain is the visible length.</p>
+  </details>
+</figure></section>
+
+<section id="f6"><figure>
+  <div class="head"><span class="num">FIG 6</span><h3>Every added rule raises the others' risk</h3><span class="chip exp">Exploratory</span></div>
+  <div class="plate"><img src="figures/fig06_increasing_k.png" alt="Three panels, one per model: change in risk of existing rules when a rule is added, by k, with test band and training line."></div>
+  <figcaption>
+    <span class="claim">Adding a rule raises the risk of the rules already there at every step in every model; the cost grows with k for Llama and shrinks for Gemma-2B.</span>
+    <span class="nums">Change in a rule's violation risk when one rule is added (k → k + 1), averaging over orderings that put it in a middle slot, so end effects cancel. Mean cost <span class="ll">1.8</span> / <span class="g2">2.4</span> / <span class="g9">1.4</span> pts per added rule. Linear trend +0.20 pts per step for Llama (Holm p = 0.001), −0.14 for Gemma-2B (p = 0.006), −0.05 for Gemma-9B (not significant). All 42 step × model × split intervals are above zero.</span>
+    <span class="stats">One pre-registered shape test (orthogonal polynomials over seven steps; Holm across the six trend and curvature tests per split). Pool bootstrap bands. Specs: PRESPEC_subset_append.md, PRESPEC_append_trend.md.</span>
+    <span class="src">Sources: <code>tables/append_trend_steps_{test,train}.csv</code>, <code>append_trend_shape_{test,train}.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> the curve without the tested trend, beside a strict-prefix curve that is confounded with position and misses steps on train.</p>
+    <p><b>New:</b> small multiples per model (the overlaid lines crossed), test band with the training line, and the pre-registered trend estimate annotated in each panel. The strict-prefix curve stays on the archived page.</p>
+  </details>
+</figure></section>
+
+<section id="f7"><figure>
+  <div class="head"><span class="num">FIG 7</span><h3>A few companions matter in every model</h3><span class="chip exp">Exploratory</span></div>
+  <div class="plate narrow"><img src="figures/fig07_companions.png" alt="Dot plot of ten target-companion cells significant in all three models, relative to the median companion."></div>
+  <figcaption>
+    <span class="claim">Ten specific companion rules change a target rule's risk in all three models; the largest, a title rule, raises a quotation rule's risk by about 30–50 pts.</span>
+    <span class="nums">Effect of a given companion on the target's violation risk, relative to the median companion for that target (additive model fitted to every strict one-companion swap). Shown: the 10 target–companion cells significant with the same sign in all three models on test; 52 / 49 / 28 of 154 cells are significant per model. Filled: also significant in all three models on the training pools (7 of 10).</span>
+    <span class="stats">BH within each model over cells with ≥ 6 pools; pool bootstrap with the model refitted in each resample. One effect per companion explains 92 / 91 / 83% of the noise-free variation in pair shifts. Spec: PRESPEC_companion_additive.md.</span>
+    <span class="src">Sources: <code>tables/companion_additive_theta_{test,train}.csv</code>, <code>companion_additive_additivity_test.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> three full-page heatmaps; the robust finding (ten cells in every model) was not visible.</p>
+    <p><b>New:</b> the robust cells as a dot plot with intervals, ordered by effect, with train replication encoded by fill. The heatmaps remain as A3.</p>
+    <p><b>Remaining:</b> here fill means "also significant on train", a third meaning of open/filled (see <a href="#open">Open decisions</a>).</p>
+  </details>
+</figure></section>
+
+<section id="f8"><figure>
+  <div class="head"><span class="num">FIG 8</span><h3>The task changes which rules break</h3><span class="chip desc">A descriptive</span><span class="chip exp">B exploratory</span></div>
+  <div class="plate"><img src="figures/fig08_task.png" alt="Left: one pool's rules plotted across its three tasks, lines crossing. Right: shared versus rule-specific task standard deviation per model."></div>
+  <figcaption>
+    <span class="claim">Most of the task effect is specific to the rule: a task makes some rules riskier and others safer, rather than making everything harder.</span>
+    <span class="nums">(A) One test pool, unselected (the first by ID, g03), Llama: each line is one rule's violation rate under each of the pool's three tasks. If a task were simply harder, the lines would be parallel; they cross. (B) Across all pools (k ≥ 3): noise-corrected SD of the task effect shared by all of a configuration's rules (square: <span class="ll">8.2</span> / <span class="g2">9.8</span> / <span class="g9">8.2</span> pts) and of the rule-specific part, the task × rule interaction (circle: 18.9 / 22.0 / 21.1 pts).</span>
+    <span class="stats">B: pool bootstrap intervals. Spec: PRESPEC_completion.md (F2).</span>
+    <span class="src">Sources: <code>results/k10_paper/test/tables/task_rule_rates.csv</code>, <code>tables/comp_varsplit_test.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> two figures (task dots and a distribution) that both said "rules move a lot between tasks", without separating difficulty from rule-specific effects.</p>
+    <p><b>New:</b> a concrete example the reader can see, chosen by a fixed rule (first pool by ID) to avoid cherry-picking, beside the variance decomposition that generalises it.</p>
+  </details>
+</figure></section>
+
+<section id="f9"><figure>
+  <div class="head"><span class="num">FIG 9</span><h3>The hidden state beats strong text baselines</h3><span class="chip pre">A pre-specified</span><span class="chip exp">B–D exploratory</span></div>
+  <div class="plate"><img src="figures/fig09_probes.png" alt="Two by two panels: NLL reduction for four comparisons; noise-free error removed per factor; encompassing beta per factor; variance explained by B2 and H2 per factor."></div>
+  <figcaption>
+    <span class="claim">Before generating, the model's hidden state predicts which rules it will break, and how that risk shifts under each change, better than text embeddings.</span>
+    <span class="nums">(A) NLL reduction per response–rule outcome when the hidden state replaces (#1, #2) or is added to (#5, #6) the text embeddings. #2 B2 → H2 (primary): <span class="ll">0.033</span> / <span class="g2">0.032</span> / <span class="g9">0.035</span> nats; every interval is above zero. (B) Share of B2's noise-free squared error on the matched shifts that H2 removes: position 15.5 / 19.3 / 16.5%, adding a rule 12.8 / 6.8 / 14.1%, companion 9.0 / 8.8 / 9.6%, task 20.5 / 10.8 / 16.7%. (C) Weight on H2's predicted shift with B2's in the same regression, within cells of the same type and B2-predicted risk (0 = adds nothing, 1 = full-size shift): 0.69–1.03. (D) Noise-free variance explained, B2 (open) → H2 (filled).</span>
+    <span class="stats">A is pre-specified and read pointwise; all six primary contrasts also survive Holm. B–D: specs PRESPEC_completion.md, PRESPEC_encompassing.md. Pool bootstrap intervals.</span>
+    <span class="src">Sources: <code>results/k10_paper/test/tables/eval1_contrasts.csv</code>; <code>tables/comp_errorcut_test.csv</code>, <code>encompassing_test.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> four narrow panels in a row; panel A mixed four comparisons with no emphasis on the primary one.</p>
+    <p><b>New:</b> 2 × 2 so each panel has room; #2 is bold and first; each panel is tagged pre-specified or exploratory; β has reference lines at 0 and 1 so "adds information" and "full-size" read directly.</p>
+    <p><b>Remaining:</b> this is predictive evidence. That H2 tracks the shifts does not show the hidden state causes them.</p>
+  </details>
+</figure></section>
+
+<section id="f10"><figure>
+  <div class="head"><span class="num">FIG 10</span><h3>Choosing the rule order with the probe</h3><span class="chip exp">Exploratory</span></div>
+  <div class="plate"><img src="figures/fig10_order_choice.png" alt="Left: violation-rate cut versus random order for B2 and H2 with an oracle bar. Right: H2 minus B2 gain by k."></div>
+  <figcaption>
+    <span class="claim">Ordering the rules by H2's predictions recovers 60–70% of what an oracle could gain, against 44–54% for the text baseline.</span>
+    <span class="nums">Every rule set was answered under several orderings, so choosing one is scored on observed outcomes, with no simulation. (A) Fall in the per-rule violation rate versus a random ordering when the ordering with the lowest predicted risk is chosen by B2 (open) or H2 (filled); grey bar: leave-one-response-out oracle (orders chosen on 4 responses, scored on the 5th). Share of the oracle gain: <span class="ll">44 → 63%</span>, <span class="g2">54 → 70%</span>, <span class="g9">49 → 60%</span>. (B) Paired H2 − B2 difference by k; it grows with k for Llama and Gemma-2B.</span>
+    <span class="stats">Pool bootstrap intervals, pointwise. H2 − B2 overall is above zero on test and train for every model. Spec: PRESPEC_new_claims_N1_N4.md (N1).</span>
+    <span class="src">Source: <code>tables/n1_order_choice_{test,train}.csv</code></span>
+  </figcaption>
+  <details><summary>Redesign notes</summary>
+    <p><b>Old:</b> bars plus a separate share panel; the hatched oracle bar competed with the results.</p>
+    <p><b>New:</b> the oracle is a quiet grey ceiling behind the dots, the B2 → H2 gain is the dumbbell length, and the share of oracle is a direct label. Panel B adds the paired difference by k from the same table.</p>
+  </details>
+</figure></section>
+
+<!-- ============================== APPENDIX ============================== -->
+<section id="a1"><figure>
+  <div class="head"><span class="num">FIG A1</span><h3>Where H2 beats B2</h3><span class="chip exp">Exploratory</span><span class="chip">New figure</span></div>
+  <div class="plate"><img src="figures/figA1_where_probe_wins.png" alt="Noise-free error removed by subset for each contrast, and the paired difference between subsets."></div>
+  <figcaption>
+    <span class="claim">H2's advantage is not the last slot and is concentrated in companion swaps that involve a strong pair.</span>
+    <span>(A) Share of B2's noise-free error removed by H2 within subsets: position pairs with or without the last slot; adding a rule, for the rule that was last and for the other rules at early (2→3…5→6) and late (5→6…8→9) steps; companion swaps with a strong pair or only weak pairs; task shifts of high- or low-interaction types. Strong pairs and high types were chosen on the training pools. (B) Paired difference between the subsets. On weak-only companion swaps H2 is slightly worse than B2.</span>
+    <span class="stats">Pool bootstrap, pointwise. The early and late steps share 5→6, as specified (PRESPEC_completion.md F1), which makes their difference conservative.</span>
+    <span class="src">Sources: <code>tables/comp_errorcut_test.csv</code>, <code>comp_errorcut_diff_test.csv</code></span>
+  </figcaption>
+</figure></section>
+
+<section id="a2"><figure>
+  <div class="head"><span class="num">FIG A2</span><h3>Last minus middle by rule type and k</h3><span class="chip desc">Descriptive</span></div>
+  <div class="plate"><img src="figures/figA2_last_mid_type_k.png" alt="Three heatmaps of last minus middle slots by rule type and k, one per model."></div>
+  <figcaption>
+    <span>Cell: the target's risk in the last slot minus its mean over the middle slots (pts). Dot: pointwise 95% pool-bootstrap interval excludes 0; no multiplicity correction. Types with 6–8 pools are noisy. The white line separates parameter-free from parameterised types.</span>
+    <span class="src">Source: <code>results/k10_paper/test/tables/pos2_ends_type_k.csv</code> (last_mid)</span>
+  </figcaption>
+</figure></section>
+
+<section id="a3"><figure>
+  <div class="head"><span class="num">FIG A3</span><h3>Companion effects, every cell</h3><span class="chip exp">Exploratory</span></div>
+  <div class="plate"><img src="figures/figA3_companion_heatmaps.png" alt="Three target by companion heatmaps of the additive companion effect, one per model."></div>
+  <figcaption>
+    <span>Target's risk with each companion present, relative to the median companion (pts). Dot: BH q &lt; 0.05 within the model. Dark grey: fewer than 6 pools, or target = companion (not tested). The colour scale is capped at ±20 pts; a few cells reach 52 pts (arrows on the colour bar).</span>
+    <span class="src">Source: <code>tables/companion_additive_theta_test.csv</code></span>
+  </figcaption>
+</figure></section>
+
+<section id="a4"><figure>
+  <div class="head"><span class="num">FIG A4</span><h3>Slot profiles at every k</h3><span class="chip desc">Descriptive</span></div>
+  <div class="plate"><img src="figures/figA4_slot_profiles.png" alt="Nine small panels, k from 2 to 10, each showing risk deviation by slot for three models."></div>
+  <figcaption>
+    <span>Target's risk at each slot minus its mean over all slots (pts), test pools, 95% pool-bootstrap bands. The last-slot rise appears at every k; Gemma-9B also shows a first-slot excess from k = 5.</span>
+    <span class="src">Source: <code>results/k10_paper/test/tables/pos2_slot_deviation.csv</code></span>
+  </figcaption>
+</figure></section>
+
+<!-- ============================== REVIEW ============================== -->
+<section id="issues">
+  <h2>Issues found during the review</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Issue</th><th>Where</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Slot and arrangement effects were described as "measured the same way". They are both noise-adjusted RMS, but the slot size weights rule types equally and the arrangement size weights contexts equally, so they estimate different quantities.</td><td>v35 page (N3 card), my earlier summary, the audit note</td><td>Fixed here (Fig 5 caption) and in the audit note. The v35 page still has the old wording; correct it there before the paper uses it.</td></tr>
+      <tr><td>The old blue / teal / purple model colours failed a deuteranopia simulation (two models nearly identical, ΔE00 ≈ 0.5).</td><td>v35 page, first-draft figures</td><td>Replaced with orange / light blue / dark blue (worst ΔE00 36 under every simulation).</td></tr>
+      <tr><td>Early and late "adding a rule" subsets overlap at the 5→6 step.</td><td>Error-cut subsets (A1)</td><td>As specified; not a bug. Stated in the A1 caption.</td></tr>
+      <tr><td>Gemma-2B's light blue has 2.1:1 contrast on white.</td><td>All figures</td><td>Mitigated: text uses a darker variant, and markers, direct labels and position carry identity. Acceptable for print.</td></tr>
+      <tr><td>No numerical mismatches between figures, page and tables. Estimates outside their intervals occur only in rows already documented (strict-control encompassing, additivity bootstrap), and none is plotted.</td><td>All source tables</td><td>Verified. Each script checks every plotted estimate against its interval and its takeaway.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="placement">
+  <h2>Placement recommendation</h2>
+  <p>Ten main figures is too many for a 9-page NeurIPS paper. A six-figure main text keeps the argument intact:</p>
+  <ul>
+    <li><b>Main:</b> 1 Design, 2 Failure, 3 Factor sizes, 4 Position, 9 Predictors, 10 Choosing the order.</li>
+    <li><b>Appendix or merge:</b> 5 Ordering beyond slot (or fold 5A into Fig 4 as a fourth panel), 6 Adding a rule (one sentence plus the numbers in text carries it), 7 Companions and 8 Task (Fig 3 already shows their size; these explain them).</li>
+    <li><b>Redundant with the v35 page:</b> the strict-prefix curve and the task dot/distribution plots are not redrawn; they stay on the archived page.</li>
+  </ul>
+</section>
+
+<section id="open">
+  <h2>Open decisions for you</h2>
+  <ul>
+    <li><b>Open/filled has three meanings.</b> Predictor (B vs H) in Figs 5, 9, 10; significance in Figs 2, 3, 4, A1–A3; train replication in Fig 7. Each legend states it, and no figure mixes two meanings. A stricter alternative is to keep fill for predictors only and mark significance with a bold interval line.</li>
+    <li><b>Fig 3 as a claim.</b> Task ≫ companion > position is shown as magnitudes; the paper should not call it a tested ordering.</li>
+    <li><b>Fig 8A example pool.</b> g03 is the first test pool by ID. Choosing a pool on another fixed rule is fine; choosing the clearest one is not.</li>
+    <li><b>Predictive vs causal.</b> Figs 5, 9 and A1 show that the hidden state predicts risk shifts. Their captions avoid saying it represents or causes them; keep that in the text.</li>
+    <li><b>FIGURE_PLAN.md</b> is still to be written together; the placement above is input to it.</li>
+  </ul>
+</section>
+
+<section id="repro">
+  <h2>Reproduce</h2>
+  <p>All scripts are in <code>pilots/results_page_v2/paper_figures_v2/</code>; one command rebuilds every figure, runs the print-size checks (exact width, embedded TrueType fonts, minimum 5.5 pt text) and stops on the first failure:</p>
+  <div class="note"><code style="font-family:var(--mono);font-size:13px">.venv/bin/python pilots/results_page_v2/paper_figures_v2/build_all.py</code></div>
+  <p style="margin-top:10px">Outputs: PDF (Type 42 fonts) and 300-dpi PNG in <code>paper_figures_v2/outputs/</code>, at NeurIPS widths (5.5 in full, 4.1 in for Fig 7). Style and colours come from the scientific-figures skill (<code>.claude/skills/scientific-figures/</code>). The first-draft figures and the v35 page are archived under <code>pilots/results_page_v2/archive/</code>.</p>
+</section>
+</main>
+</div>
