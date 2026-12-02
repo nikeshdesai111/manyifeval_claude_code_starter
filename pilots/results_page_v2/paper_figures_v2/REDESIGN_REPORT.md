@@ -1,5 +1,15 @@
 # K10 figure redesign: report (2026-12-02)
 
+> **Superseded labels and placement (2026-12-02).** Figure numbers in this report (Fig 1–10, A1–A4) are the redesign's
+> working numbers. The files have since been renamed to descriptive stems, and the proposed paper labels (Figure 1–7,
+> A1–A9, Table 1–2) live in `figure_registry.py`. Mapping: Fig 1 → design (Figure 1), Fig 2 → failure (Figure 2),
+> Fig 3 → factor_sizes (Figure 3), Fig 4 → position (Figure 4), Fig 5 → ordering_beyond_slot (Figure A3),
+> Fig 6 → increasing_k (Figure A5), Fig 7 → companions (Figure A6), Fig 8 → task (Figure 5), Fig 9 → predictors
+> (Figure 6), Fig 10 → order_choice (Figure 7), A1 → where_probe_wins (Figure A9), A2 → last_mid_type_k (Figure A1),
+> A3 → companion_heatmaps (Figure A7), A4 → slot_profiles (Figure A2); new: strict_curve (Figure A4),
+> task_families (Figure A8). Section 3 (placement) is superseded by `../placement_audit/PLACEMENT_AUDIT.md`.
+
+
 Page: https://claude.ai/artifact/KSbSB8egy2shFH3RHoNMza (new; private until shared). The v35 results page
 (https://claude.ai/artifact/3ivGJVSs7uo7u9SKV6v5rH) is unchanged. Scripts, outputs and the audit are in this folder;
 `build_all.py` rebuilds everything and stops on the first failed check. The data audit and the decision table for each

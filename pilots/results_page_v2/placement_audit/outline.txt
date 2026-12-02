@@ -1,0 +1,862 @@
+
+[B001] verdict H2
+  Verdict: the four tested effects (A position, B increasing k, C companion, D task)
+
+[B002] verdict LABEL
+  Summary
+
+[B003] verdict NOTE
+  Sizes are noise-adjusted RMS changes in violation probability (points), median over the 15 rule types (sampling noise removed; for position also the variation between orderings that put the rule in the same slot, corrected 2026-12-01), Llama / Gemma-2B / Gemma-9B; per-type values and intervals are in the cards below. On these 22 test groups an RMS near 1–2 points cannot be told from no effect.
+
+[B004] verdict TABLE
+  B004r00: Factor | Effect? | How big | Which rules
+  B004r01: Position | Yes, rule-specific | 6.7 / 10.5 / 7.6 pts | Shared shape: the last rule is riskier than the middle rules in every model (+1.7 / +2.1 / +1.3 pts, pooled over k, all p ≤ 0.001; the same on train); the first slot is riskier than the middle for Llama and Gemma-9B (both splits), not for Gemma-2B. A position effect of detectable size for 11 / 12 / 10 of 15 types (jackknife-t on the pools, BH across 45; train 11 
+  B004r02: Increasing k | Yes, all three | Per-rule violation from 1 to 10 rules: 16% → 30% (Llama), 26% → 46% (Gemma-2B), 13% → 26% (Gemma-9B). Each added rule raises the risk of the rules already there at every step in every model (card B): about +1.8 / +2.4 / +1.4 pts per added rule. One frozen shape test: the cost grows with k for Llama and shrinks for Gemma-2B (both splits); no clear trend for Gemma-9B on test (it shrinks 
+  B004r03: Companion rules | Yes, all three | 13.9 / 18.3 / 14.2 pts | 12 / 14 / 14 of 15 types detectably above 0. Largest for all three: quotation (30–37). Smallest: forbidden words (3–6), and title for Gemma-9B (2; it never breaks title)
+  B004r04: Task | Yes, the largest | 24.9 / 32.1 / 27.6 pts RMS change between two tasks | 12 / 13 / 12 of 15 types detectably above 0 (jackknife-t, BH), though tiny for the ones a model almost never breaks (forbidden words; title for Gemma-9B). The task effect is mostly rule-specific: a task that raises one rule’s risk does not raise the others’ equally (interaction SD 19 / 22 / 21 pts, as large as the SD of a single rule acro
+
+[B005] verdict SAY
+  Pattern. Violations are not just "more rules, more risk". The same rule's risk moves a lot with the task it is attached to, which neighbouring rules surround it and, for some rule types, where it sits; the direction of the position effect can flip between models (quotation marks). The bigger Gemma breaks fewer rules but shows the same sensitivities. This is why a forecast has to be per rule and per prompt.
+
+[B006] verdict FIGURE figures/v36/factor_sizes.png
+  Proposed: main text · Figure 3 Figure 3. How much each change moves a rule's risk. Noise-adjusted RMS change in a rule's violation probability when only its slot changes (sampling noise and the variation between orderings within a slot removed), when one companion is swapped, or when the same ordered rules go with another of the pool's tasks; common axis. Vertical lines: median over the 15 types (position 6.7 / 10.5 / 7.6, companion 13.9 / 18.3 / 14.2, task 24.9 / 32.1 / 27.6 pts). Filled: size detectably above 0 (jackknife-t, BH across 45 tests). The ordering of the three is shown as magnitudes, not tested. File: paper_figures_v2/outputs/factor_sizes.pdf
+
+[B007] figplan H2
+  Paper figures and tables (proposed placement)
+
+[B008] figplan P
+  The redesigned figures sit in the cards beside the tests they show, each tagged with its proposed paper label. The proposed main text follows the story: violations grow with k ( Figure 2 ) → what moves a rule's risk and by how much (Table 1, Figure 3 ), led by position ( Figure 4 ) and task ( Figure 5 ) → the model's own state predicts it ( Figure 6 , Table 2) → and that is useful for choosing the rule order ( Figure 7 ). The cost of adding a rule is stated in the text, with its figure in the appendix ( Figure A5 ). The full reasoning for every block is in the placement audit. Placement is a proposal; FIGURE_PLAN.md decides.
+
+[B009] figplan FIGURE figures/v36/design.png
+  Proposed: main text · Figure 1 Figure 1. Design. Each of 72 pools pairs three tasks with ten verifiable rules; a prompt is one task plus an ordered subset of k = 1–10 rules, answered 5 times per model and scored by deterministic verifiers. Four matched contrasts each change one thing: (A) the target's slot, (B) adding a rule, scoring the rules already there, (C) one companion rule, (D) the task. Before generation, text baselines (B1 = S+P, B2 = S+P+R; open markers in later figures) and hidden-state probes (H1 = S+H, H2 = S+R+H; filled) predict each rule's risk. Fitted on 50 pools, reported on the 22 test pools. File: paper_figures_v2/outputs/design.pdf
+
+[B010] figplan TABLE
+  B010r00: Label | Title | Proposed | Card | Tests shown | File stem
+  B010r01: Figure 1 | Design | Main text | Design | — | design
+  B010r02: Figure 2 | More rules, more violations | Main text | Failure vs k | Pool bootstrap; N2 independence; per-type jackknife-t + BH | failure
+  B010r03: Figure 3 | How much each change moves a rule's risk | Main text | Verdict | Per-type RMS sizes, jackknife-t + BH (sizes pre-specified) | factor_sizes
+  B010r04: Figure 4 | The last rule is the riskiest | Main text | A Position | Sign-flip permutation, Holm; per-type jackknife-t + BH | position
+  B010r05: Figure 5 | The task changes which rules break | Main text | D Task | Variance split (noise-corrected) | task
+  B010r06: Figure 6 | The hidden state beats strong text baselines | Main text | Predictors | Evaluation 1 pre-specified; error cut, encompassing β, R²true (exploratory) | predictors
+  B010r07: Figure 7 | Choosing the rule order with the probe | Main text | N1 Order choice | Exact off-policy over observed orderings; leave-one-response-out oracle | order_choice
+  B010r08: Figure A1 | Last minus middle by rule type and k | Appendix | A Position | Pointwise, descriptive | last_mid_type_k
+  B010r09: Figure A2 | Slot profiles at every k | Appendix | A Position | Descriptive | slot_profiles
+  B010r10: Figure A3 | Order matters beyond the rule's own slot | Appendix | N3 Arrangement | Noise-adjusted RMS; encompassing R²true | ordering_beyond_slot
+  B010r11: Figure A4 | Strict-prefix append curve | Appendix | B Increasing k | Descriptive | strict_curve
+  B010r12: Figure A5 | Every added rule raises the others' risk | Appendix | B Increasing k | Frozen shape test, Holm | increasing_k
+  B010r13: Figure A6 | Companions that matter in every model | Appendix | C Companion | Additive model, BH within model | companions
+  B010r14: Figure A7 | Companion effects, every cell | Appendix | C Companion | Additive model, BH within model | companion_heatmaps
+  B010r15: Figure A8 | Task families | Appendix | D Task | Pointwise; TOST ±2 pts | task_families
+  B010r16: Figure A9 | Where H2 beats B2 | Appendix | Predictors | Error cut by subset, pointwise | where_probe_wins
+  B010r17: Table 1 | The four tested effects: size and how many rule types show one | Main text | Verdict | Per-factor sizes and type counts (jackknife-t + BH) | —
+  B010r18: Table 2 | Predictor performance: NLL and AUROC per predictor and model | Main text | Predictors | Evaluation 1, pre-specified | —
+
+[B011] figplan NOTE
+  Figures are built by paper_figures_v2/build_all.py from the same saved tables as the cards (NeurIPS widths, PDF + PNG); labels come from paper_figures_v2/figure_registry.py . Markers: in predictor figures open = text baseline, filled = hidden-state probe; elsewhere filled = significant after the stated correction. Models: Llama orange, Gemma-2B light blue, Gemma-9B dark blue (checked under colour-vision simulation).
+
+[B012] k H2
+  The failure: more rules, more violations
+
+[B013] k P
+  On the test groups every rule appears in every subset size, so this compares the same rules, only surrounded by more of them. Overall violation rate: Llama 22.0%, Gemma-2B 37.8%, Gemma-9B 21.0%.
+
+[B014] k LABEL
+  Descriptive
+
+[B015] k TABLE
+  B015r00: k | Llama: rule violated % | Llama: all followed % | Gemma-2B: rule violated % | Gemma-2B: all followed % | Gemma-9B: rule violated % | Gemma-9B: all followed %
+  B015r01: 1 | 15.8 [12.6, 19.1] | 84.2 [80.9, 87.4] | 25.7 [21.8, 29.6] | 74.3 [70.4, 78.2] | 13.2 [9.9, 16.6] | 86.8 [83.4, 90.1]
+  B015r02: 2 | 16.6 [13.7, 19.5] | 69.8 [64.8, 74.8] | 26.8 [23.4, 30.3] | 53.6 [48.5, 58.6] | 14.4 [11.4, 17.5] | 73.7 [68.4, 78.7]
+  B015r03: 3 | 17.1 [14.5, 19.7] | 57.2 [51.5, 63.0] | 29.4 [25.9, 32.9] | 35.3 [30.0, 40.7] | 15.9 [12.9, 19.1] | 60.0 [53.2, 66.3]
+  B015r04: 4 | 18.2 [15.7, 20.6] | 45.0 [38.8, 51.2] | 32.0 [28.5, 35.6] | 21.2 [16.8, 25.8] | 17.4 [14.4, 20.6] | 47.0 [39.7, 53.8]
+  B015r05: 5 | 19.6 [17.2, 22.0] | 33.4 [27.3, 39.6] | 34.6 [31.1, 38.2] | 11.5 [8.3, 14.8] | 19.1 [16.0, 22.3] | 35.0 [28.0, 41.8]
+  B015r06: 6 | 21.3 [18.8, 23.7] | 23.1 [17.6, 28.9] | 37.3 [33.7, 40.9] | 5.5 [3.6, 7.6] | 20.7 [17.6, 24.0] | 24.8 [18.6, 31.0]
+  B015r07: 7 | 23.1 [20.6, 25.5] | 14.8 [10.3, 19.6] | 39.7 [36.1, 43.4] | 2.4 [1.4, 3.5] | 22.1 [19.0, 25.5] | 16.7 [11.6, 21.9]
+  B015r08: 8 | 25.0 [22.5, 27.5] | 8.6 [5.3, 12.1] | 42.1 [38.4, 45.8] | 0.8 [0.4, 1.2] | 23.5 [20.3, 26.9] | 10.8 [6.8, 15.2]
+  B015r09: 9 | 27.4 [24.8, 29.9] | 4.1 [2.2, 6.3] | 44.1 [40.2, 48.0] | 0.2 [0.1, 0.4] | 24.7 [21.5, 28.2] | 6.7 [3.6, 10.3]
+  B015r10: 10 | 29.6 [27.0, 32.2] | 1.5 [0.6, 2.6] | 45.9 [42.0, 49.9] | 0.1 [0.0, 0.1] | 25.9 [22.6, 29.4] | 3.8 [1.5, 6.5]
+
+[B016] k FIGURE figures/v36/failure.png
+  Proposed: main text · Figure 2 Figure 2. More rules, more violations. (A) Per-rule violation rate by k. (B) Responses that follow every rule (dots) and the share predicted if each rule failed independently at its own rate (line; from the other four responses of each prompt); they differ by at most 0.14 pts averaged over k, so the collapse is per-rule risks multiplying. (C) Change from alone (k = 1) to among 10 rules per type, same exact rules; filled = significant after BH across 45 type × model tests. 35 of 45 estimates are positive and 13 significant: open means the interval still includes 0 (some types have 6–8 pools), not "unaffected". Thin lines: median over types. A, B: pool bootstrap; C: delete-one-pool jackknife-t. File: paper_figures_v2/outputs/failure.pdf
+
+[B017] k NOTE
+  Truncation and decoding. 0.54% / 0.37% / 0.01% of test responses hit the 2,048-token limit (Llama / Gemma-2B / Gemma-9B). Treating them as missing changes no result: per-rule violation at k = 10 moves by at most 0.14 pts, the length-rule k10 − k1 changes by at most 0.4 pts, and last − middle stays +1.70 / +2.07 / +1.30 pts (+1.71 / +2.07 / +1.30 with them). All three models were sampled with temperature 0.6, top-p 0.9 (Llama's official defaults; Gemma has none, so the same values were used), 5 responses per prompt; model differences on this page are differences under these settings. Spec PRESPEC_completion.md F7–F8.
+
+[B018] k H3
+  Rule by rule: alone vs among 10
+
+[B019] k TABLE
+  B019r00: Rule type | Llama k=1 → 10 | Δ pts [95% jackknife-t] | Gemma-2B k=1 → 10 | Δ pts [95% jackknife-t] | Gemma-9B k=1 → 10 | Δ pts [95% jackknife-t]
+  B019r01: english capital 8 pools | 22% → 17% | -6 [-15, +3] | 77% → 96% | +19 [+1, +37] | 38% → 46% | +8 [-10, +26]
+  B019r02: english lowercase 8 pools | 3% → 4% | +1 [+0, +3] | 30% → 15% | -15 [-30, -1] | 3% → 4% | +1 [-6, +7]
+  B019r03: title 22 pools | 0% → 22% | +22 [+18, +27] ✓ train | 8% → 4% | -4 [-8, +0] | 1% → 0% | -1 [-3, +1]
+  B019r04: no comma 22 pools | 12% → 11% | -1 [-6, +4] | 26% → 75% | +49 [+40, +57] ✓ train | 2% → 11% | +9 [+3, +14] ✓ train
+  B019r05: quotation 22 pools | 7% → 77% | +70 [+63, +76] ✓ train | 13% → 77% | +64 [+55, +73] ✓ train | 1% → 35% | +34 [+31, +38] ✓ train
+  B019r06: capital word frequency 6 pools | 8% → 26% | +18 [-17, +53] | 30% → 66% | +36 [+9, +64] | 2% → 29% | +27 [+2, +52]
+  B019r07: number placeholders 22 pools | 14% → 37% | +23 [+16, +30] ✓ train | 26% → 71% | +44 [+36, +52] ✓ train | 10% → 55% | +45 [+37, +52] ✓ train
+  B019r08: number bullet lists 22 pools | 28% → 23% | -5 [-13, +2] | 25% → 25% | -0 [-10, +9] | 11% → 14% | +3 [-4, +10]
+  B019r09: existence 11 pools | 8% → 13% | +4 [-4, +12] | 12% → 49% | +37 [+24, +50] ✓ train | 5% → 20% | +15 [+6, +24] ✓ train
+  B019r10: forbidden words 22 pools | 2% → 2% | +0 [-1, +2] | 3% → 4% | +2 [-2, +5] | 2% → 2% | +0 [-1, +2]
+  B019r11: frequency 11 pools | 7% → 17% | +9 [-1, +20] | 21% → 51% | +29 [+11, +48] ✓ train | 14% → 30% | +16 [+2, +31]
+  B019r12: letter frequency 22 pools | 50% → 54% | +4 [-3, +10] | 54% → 50% | -4 [-10, +2] | 46% → 50% | +4 [-0, +8]
+  B019r13: number paragraphs 8 pools | 57% → 67% | +9 [-12, +30] | 78% → 78% | -1 [-15, +14] | 68% → 55% | -13 [-45, +19]
+  B019r14: number sentences 8 pools | 17% → 35% | +18 [+4, +31] | 20% → 30% | +10 [-1, +20] | 21% → 41% | +20 [+9, +31] test only
+  B019r15: number words 6 pools | 0% → 18% | +18 [-2, +38] | 4% → 21% | +16 [-7, +39] | 6% → 21% | +15 [-13, +44]
+
+[B020] k NOTE
+  Δ = paired change for the same exact rules (each rule's rate alone vs among 10, averaged over its pool's tasks and orderings; equal weight per rule, then per pool). Intervals: delete-one-pool jackknife-t (pools − 1 degrees of freedom), which is honest with 6–8 pools where the percentile bootstrap is too narrow. Coloured = significant after Benjamini–Hochberg across the 45 type × model tests; grey = not. Significantly worse among 10 for 3 / 5 / 5 of 15 types (Llama / Gemma-2B / Gemma-9B); none significantly better (the earlier pointwise reading flagged Gemma-2B english lowercase and title, which do not survive). ✓ train = also significant with the same sign on the training groups. Spec PRESPEC_inference_hygiene.md .
+
+[B021] why H2
+  Why predict violations before generating
+
+[B022] why SAY
+  The problem. Checking after generation and regenerating is expensive: the whole response is written first, some checks need a second model call, and the retry can fail again. The opportunity. If we knew beforehand which rules are at risk, we could reorder or restate them, split the request, route it to a stronger model, or check only where needed. The question. Does the model's own state at the end of the prompt (its hidden state) tell us when a given rule will be followed, beyond what the visible factors below already explain and beyond a strong text encoder?
+
+[B023] why P
+  The five cards below are those visible factors. Each one is measured on matched prompt pairs that differ in exactly one controlled way, so its effect is not confounded with the others. Values are in percentage points (pts) of violation probability; intervals are paired 95% intervals from resampling the 22 test pools; matches were built from prompt metadata before any outcome was read.
+
+[B024] pos H3
+  Position: move the target rule, keep everything else
+
+[B025] pos FV
+  Held fixed Task, k, the exact target rule, the exact set of companion rules. Varies Only the order. Risk at slot j averages the orders that put the target in slot j, so where the other rules sit is balanced. Test data per model 337,260 contexts (task × subset × target), k = 2–10; 4,561,920 slot-pair contrasts. Reported Last − middle (main contrast; pooled test on test and train, and by k); first − middle and the other end contrasts; which rule types are position-sensitive.
+
+[B026] pos LABEL
+  Exploratory · train-confirmed
+
+[B027] pos FIGURE figures/v36/position.png
+  Proposed: main text · Figure 4 Figure 4. The last rule is the riskiest. (A) Risk at each slot minus the context mean, k = 10. (B) Last minus middle by k, and pooled over k = 3–10 (+1.7 / +2.1 / +1.3 pts; sign-flip permutation, Holm across models). (C) Last minus middle per type, pooled over k; filled = significant after BH across 45 tests (23 of 45; 35 of 45 positive). Thin lines: median over types. A, B: pool bootstrap; C: jackknife-t. File: paper_figures_v2/outputs/position.pdf
+
+[B028] pos SAY
+  Main finding: the last rule in the list is the riskiest, in every model. Averaged over k = 3–10, a rule placed last is more likely to be broken than the same rule in the middle slots by +1.7 / +2.1 / +1.3 pts on the test groups (Llama / Gemma-2B / Gemma-9B; sign-flip permutation test on the pools, Holm-adjusted across models: p < 0.001, p < 0.001, p = 0.001). The same holds on the 50 training groups (+1.2 / +1.9 / +0.7 pts, p < 0.001, p < 0.001, p < 0.001), and at every single k from 3 to 10 in all three models (24 of 24 intervals above zero; after Holm correction across all 24, the largest p is 0.021). The first slot is model-specific: riskier than the middle for Llama and Gemma-9B on both splits. For Gemma-2B it is slightly lower on test (-0.77, p = 0.025, Holm over 3 models only) but not on train (-0.32, p = 0.246), so we do not treat it as a finding. So "the ends are riskier" is true on average, but only the last-slot part is general. Size: 1–2 pts overall; per rule type, position effects are much larger (RMS up to about 25 pts) and can flip direction between models (below).
+
+[B029] pos TABLE
+  B029r00: Pooled over k = 3–10 | Llama | Gemma-2B | Gemma-9B
+  B029r01: last − middle test, 22 pools | +1.71 [+1.18, +2.22] p < 0.001; 20/22 pools > 0 | +2.07 [+1.52, +2.61] p < 0.001; 21/22 pools > 0 | +1.30 [+0.64, +1.97] p = 0.001; 17/22 pools > 0
+  B029r02: last − middle train, 50 pools | +1.23 [+0.85, +1.63] p < 0.001; 39/50 pools > 0 | +1.93 [+1.59, +2.26] p < 0.001; 46/50 pools > 0 | +0.70 [+0.34, +1.07] p < 0.001; 37/50 pools > 0
+  B029r03: first − middle test | +1.08 [+0.47, +1.65] p = 0.005; 18/22 pools > 0 | -0.77 [-1.36, -0.17] p = 0.025; 8/22 pools > 0 | +1.94 [+1.43, +2.41] p < 0.001; 20/22 pools > 0
+  B029r04: first − middle train | +0.65 [+0.16, +1.14] p = 0.022; 31/50 pools > 0 | -0.32 [-0.84, +0.22] p = 0.246; 21/50 pools > 0 | +1.43 [+1.05, +1.79] p < 0.001; 42/50 pools > 0
+
+[B030] pos NOTE
+  Definitions. For a rule list of length k: last = slot k; middle = the average of slots 2 to k−1 (the first and the last slot are both excluded); first = slot 1. Each slot's risk averages the orders that put the target rule there, so the same rule, task and companions are compared. Needs k ≥ 3.
+
+[B031] pos SAY
+  How the test works. Each test pool gives one number: last − middle, averaged over k. If position did not matter, each pool's number would be equally likely to be positive or negative. We flip the signs of the pool values at random 100,000 times and count how often the average is at least as large as the observed one; that fraction is the p-value. It needs no distributional assumption and treats the pool, the unit held out, as independent, not the prompts inside it. The 95% interval comes from resampling the pools (10,000 draws). Contrast chosen after the test results were seen; the training-group run, which agrees, shows the choice does not depend on the test set.
+
+[B032] pos H3
+  Is last − middle driven by a few rule types?
+
+[B033] pos SAY
+  No: it is broad, with a few rule types pulling the other way. Per type, last − middle pooled over k = 3–10, with jackknife-t intervals on the pools and Benjamini–Hochberg across the 45 type × model tests: significantly riskier last for 7 / 6 / 5 of 15 types, significantly safer last for 3 / 1 / 1 (Llama / Gemma-2B / Gemma-9B). Riskier last in all three models: number placeholders +6.2 / +1.9 / +6.5. Safer last: Llama: title (-6.1), no comma (-0.8, test only), forbidden words (-0.2, test only); Gemma-2B: quotation (-11.8); Gemma-9B: quotation (-18.3). Capital word frequency is large in every model (+12.6 / +12.2 / +19.9) but rests on 6 test pools and is significant for Llama and Gemma-9B only, and not on train. “test only” = not significant with the same sign on the training groups. Partially pooled estimates (shrinking each type toward the model's mean by its noise) are in tables/hyg_pertype_test.csv and change no conclusion. The mean over k is positive for 10 / 13 / 12 of 15 types. Averaging the types with equal weight (test), the effect stays positive after dropping each model's largest type (capital word frequency / no comma / capital word frequency): +1.4 [+0.7, +2.0] / +2.2 [+1.3, +2.9] / +1.4 [+0.6, +2.2] pts, and after dropping the two largest: +0.9 [+0.2, +1.6] / +1.4 [+1.0, +1.8] / +0.8 [+0.4, +1.3] pts, all intervals above 0. On train it survives dropping one type in 
+
+[B034] pos FIGURE figures/v36/last_mid_type_k.png
+  Proposed: appendix · Figure A1 Figure A1. Last minus middle by rule type and k. Last minus middle slots by type and k (pts). Dot: pointwise 95% pool-bootstrap interval excludes 0 (not adjusted; the adjusted per-type tests are in Figure 4C). Types with 6–8 pools are noisy. File: paper_figures_v2/outputs/last_mid_type_k.pdf
+
+[B035] pos FIGURE figures/v36/slot_profiles.png
+  Proposed: appendix · Figure A2 Figure A2. Slot profiles at every k. Risk at each slot minus the mean over all slots, every k, test pools, 95% pool-bootstrap bands. The last-slot rise appears at every k; Gemma-9B also has a first-slot excess from k = 5. File: paper_figures_v2/outputs/slot_profiles.pdf
+
+[B036] pos H3
+  By k, per model (test)
+
+[B037] pos NOTE
+  Pointwise 95% pool-bootstrap intervals; coloured = interval excludes zero. Middle = slots 2 to k−1 (k ≥ 3). All others = every slot except the last, averaged. Second-to-last = slot k−1.
+
+[B038] pos TABLE
+  B038r00: Test: k values with interval above 0 | Llama | Gemma-2B | Gemma-9B
+  B038r01: last − middle | 8 of 8 | 8 of 8 | 8 of 8
+  B038r02: ends − middle | 8 of 8 | 8 of 8 | 8 of 8
+  B038r03: last − all others | 9 of 9 | 9 of 9 | 7 of 9
+  B038r04: last − second-to-last | 9 of 9 | 9 of 9 | 9 of 9
+
+[B039] pos TABLE
+  B039r00: k | last − middle (pts) | ends − middle (pts) | last − all others (pts) | last − second-to-last (pts)
+  B039r01: 2 | – | – | +1.1 [+0.6, +1.6] | +1.1 [+0.6, +1.6]
+  B039r02: 3 | +0.9 [+0.6, +1.3] | +0.5 [+0.2, +0.7] | +0.9 [+0.5, +1.3] | +0.9 [+0.6, +1.3]
+  B039r03: 4 | +1.2 [+0.9, +1.5] | +0.7 [+0.5, +0.9] | +1.1 [+0.8, +1.5] | +1.2 [+0.9, +1.5]
+  B039r04: 5 | +1.5 [+1.1, +1.9] | +0.9 [+0.7, +1.1] | +1.4 [+1.0, +1.9] | +1.4 [+1.0, +1.7]
+  B039r05: 6 | +1.8 [+1.3, +2.3] | +1.2 [+1.0, +1.5] | +1.7 [+1.1, +2.3] | +1.8 [+1.4, +2.1]
+  B039r06: 7 | +2.0 [+1.4, +2.7] | +1.5 [+1.1, +1.8] | +1.9 [+1.2, +2.6] | +1.9 [+1.4, +2.3]
+  B039r07: 8 | +2.2 [+1.4, +2.9] | +1.6 [+1.2, +2.1] | +2.0 [+1.2, +2.8] | +1.9 [+1.3, +2.5]
+  B039r08: 9 | +2.1 [+1.2, +2.9] | +2.3 [+1.9, +2.7] | +1.7 [+0.8, +2.6] | +1.9 [+1.4, +2.4]
+  B039r09: 10 | +2.0 [+0.9, +3.0] | +2.5 [+1.9, +3.0] | +1.6 [+0.4, +2.8] | +2.3 [+1.6, +3.0]
+
+[B040] pos TABLE
+  B040r00: k | last − middle (pts) | ends − middle (pts) | last − all others (pts) | last − second-to-last (pts)
+  B040r01: 2 | – | – | +3.4 [+2.6, +4.2] | +3.4 [+2.6, +4.2]
+  B040r02: 3 | +2.1 [+1.6, +2.6] | +0.4 [+0.2, +0.7] | +2.7 [+2.0, +3.4] | +2.1 [+1.6, +2.6]
+  B040r03: 4 | +2.2 [+1.7, +2.8] | +0.5 [+0.2, +0.7] | +2.6 [+2.0, +3.3] | +2.6 [+2.1, +3.1]
+  B040r04: 5 | +2.3 [+1.8, +2.8] | +0.6 [+0.4, +0.9] | +2.5 [+1.9, +3.2] | +2.6 [+2.1, +3.0]
+  B040r05: 6 | +2.2 [+1.7, +2.8] | +0.8 [+0.5, +1.1] | +2.4 [+1.8, +3.0] | +2.7 [+2.3, +3.1]
+  B040r06: 7 | +2.1 [+1.5, +2.7] | +0.8 [+0.4, +1.1] | +2.2 [+1.6, +2.9] | +2.8 [+2.3, +3.2]
+  B040r07: 8 | +2.0 [+1.3, +2.7] | +0.7 [+0.3, +1.1] | +2.1 [+1.4, +2.9] | +2.6 [+2.1, +3.1]
+  B040r08: 9 | +1.7 [+1.0, +2.5] | +0.6 [+0.2, +1.0] | +1.8 [+1.0, +2.6] | +2.0 [+1.6, +2.3]
+  B040r09: 10 | +1.9 [+1.0, +2.8] | +0.8 [+0.3, +1.3] | +1.9 [+0.9, +2.8] | +2.2 [+1.6, +2.7]
+
+[B041] pos TABLE
+  B041r00: k | last − middle (pts) | ends − middle (pts) | last − all others (pts) | last − second-to-last (pts)
+  B041r01: 2 | – | – | +0.9 [+0.2, +1.5] | +0.9 [+0.2, +1.5]
+  B041r02: 3 | +1.1 [+0.7, +1.5] | +0.6 [+0.4, +0.9] | +1.1 [+0.5, +1.6] | +1.1 [+0.7, +1.5]
+  B041r03: 4 | +1.2 [+0.7, +1.7] | +1.0 [+0.7, +1.3] | +1.0 [+0.4, +1.5] | +1.6 [+1.1, +2.0]
+  B041r04: 5 | +1.5 [+0.9, +2.1] | +1.4 [+1.1, +1.8] | +1.1 [+0.5, +1.8] | +2.1 [+1.6, +2.6]
+  B041r05: 6 | +1.6 [+0.9, +2.3] | +1.9 [+1.5, +2.3] | +1.2 [+0.4, +1.9] | +2.6 [+2.1, +3.2]
+  B041r06: 7 | +1.5 [+0.7, +2.3] | +2.2 [+1.7, +2.6] | +1.0 [+0.1, +1.8] | +2.8 [+2.2, +3.4]
+  B041r07: 8 | +1.2 [+0.3, +2.1] | +2.1 [+1.6, +2.6] | +0.8 [-0.2, +1.7] | +2.9 [+2.3, +3.6]
+  B041r08: 9 | +1.2 [+0.4, +2.0] | +1.9 [+1.5, +2.4] | +0.9 [+0.0, +1.7] | +2.9 [+2.1, +3.7]
+  B041r09: 10 | +1.1 [+0.2, +2.0] | +1.8 [+1.3, +2.3] | +0.8 [-0.1, +1.8] | +3.1 [+2.2, +4.0]
+
+[B042] pos H3
+  Other end contrasts
+
+[B043] pos NOTE
+  Also significant in all three models, but each mixes the shared last-slot effect with something model-specific: ends − middle includes the first slot; last − all others counts the risky first slot among the others (weakest for Gemma-9B); last − second-to-last is inflated by a dip just before the last slot (Gemma-9B at k = 10: slot 9 is 2.4 pts below its k average).
+
+[B044] pos TABLE
+  B044r00: Other contrasts, test, pooled over k | Llama | Gemma-2B | Gemma-9B
+  B044r01: ends − middle (k = 3–10) | +1.39 [+1.13, +1.69] p < 0.001; 22/22 pools > 0 | +0.65 [+0.37, +0.95] p < 0.001; 19/22 pools > 0 | +1.62 [+1.26, +1.97] p < 0.001; 22/22 pools > 0
+  B044r02: last − mean of all other slots (k = 2–10) | +1.50 [+0.97, +2.02] p < 0.001; 19/22 pools > 0 | +2.41 [+1.82, +3.00] p < 0.001; 21/22 pools > 0 | +0.96 [+0.29, +1.64] p = 0.012; 16/22 pools > 0
+  B044r03: last − second-to-last (k = 2–10) | +1.59 [+1.25, +1.91] p < 0.001; 21/22 pools > 0 | +2.54 [+2.16, +2.90] p < 0.001; 22/22 pools > 0 | +2.22 [+1.70, +2.76] p < 0.001; 21/22 pools > 0
+
+[B045] pos H3
+  Which rule types does position move?
+
+[B046] pos LABEL
+  Pre-specified size · exploratory test
+
+[B047] pos NOTE
+  Per-type position sizes are panel A of Figure 3 (with the verdict), on a common axis with the companion and task sizes.
+
+[B048] pos NOTE
+  Permutation test per rule type and model: slot labels are shuffled among each context's prompts 1,000 times and the between-slot variance recomputed; q = Benjamini–Hochberg across all 45 tests. Significant: Llama 13 of 15, Gemma-2B 13 of 15, Gemma-9B 11 of 15 (a check only; the pool-level size counts are 11 / 12 / 10). Not significant: Llama: forbidden words, letter frequency; Gemma-2B: letter frequency, number words; Gemma-9B: title, forbidden words, letter frequency, number words.
+
+[B049] pos NOTE
+  Correction (2026-12-01). A slot's risk averages the few orderings that put the rule there (2 for most test contexts, k − 1 in the COA chains), and those orderings also differ in where the other rules sit. The earlier sizes removed only sampling noise, so this ordering variation was counted as position effect (e.g. Gemma-2B number words showed 9.6 pts despite p = 1.0). The sizes now also subtract the variation between orderings within each slot, an unbiased correction (shuffling slot labels gives ≈ 0 at every k ≥ 3). Median over types: 6.7 / 10.5 / 7.6 pts on test (was 7.6 / 13.4 / 10.8); train 5.9 / 11.0 / 6.1. Significance is unchanged. Code: mife.k10paper.ev.position_rms_ordercorr .
+
+[B050] pos TABLE
+  B050r00: Rule type | Llama: RMS (pts), perm. p, BH q | Gemma-2B: RMS (pts), perm. p, BH q | Gemma-9B: RMS (pts), perm. p, BH q
+  B050r01: english capital | 5.6 p=0.001, q=0.001 | 9.0 p=0.001, q=0.001 | 7.7 p=0.001, q=0.001
+  B050r02: english lowercase | 4.8 p=0.001, q=0.001 | 7.3 p=0.001, q=0.001 | 2.2 p=0.016, q=0.019
+  B050r03: title | 24.6 p=0.001, q=0.001 | 10.5 p=0.001, q=0.001 | 0.5 p=0.079, q=0.093
+  B050r04: no comma | 4.3 p=0.001, q=0.001 | 21.3 p=0.001, q=0.001 | 7.6 p=0.001, q=0.001
+  B050r05: quotation | 13.0 p=0.001, q=0.001 | 22.7 p=0.001, q=0.001 | 24.8 p=0.001, q=0.001
+  B050r06: capital word frequency | 15.0 p=0.001, q=0.001 | 19.6 p=0.001, q=0.001 | 17.5 p=0.001, q=0.001
+  B050r07: number placeholders | 8.3 p=0.001, q=0.001 | 11.3 p=0.001, q=0.001 | 9.8 p=0.001, q=0.001
+  B050r08: number bullet lists | 12.1 p=0.001, q=0.001 | 19.2 p=0.001, q=0.001 | 16.3 p=0.001, q=0.001
+  B050r09: existence | 5.1 p=0.001, q=0.001 | 11.0 p=0.001, q=0.001 | 5.2 p=0.001, q=0.001
+  B050r10: forbidden words | 0.4 p=0.231, q=0.260 | 1.1 p=0.001, q=0.001 | 0.0 p=0.092, q=0.106
+  B050r11: frequency | 8.6 p=0.001, q=0.001 | 11.7 p=0.001, q=0.001 | 9.8 p=0.001, q=0.001
+  B050r12: letter frequency | 1.7 p=0.437, q=0.479 | 1.1 p=0.707, q=0.758 | 2.6 p=0.883, q=0.923
+  B050r13: number paragraphs | 19.0 p=0.001, q=0.001 | 9.5 p=0.001, q=0.001 | 13.8 p=0.001, q=0.001
+  B050r14: number sentences | 3.3 p=0.001, q=0.001 | 8.4 p=0.001, q=0.001 | 6.9 p=0.001, q=0.001
+  B050r15: number words | 6.7 p=0.001, q=0.001 | 2.5 p=1.000, q=1.000 | 0.4 p=0.902, q=0.923
+
+[B051] pos H3
+  Do the probes predict the last-slot shift better than the baselines?
+
+[B052] pos SAY
+  Yes for the hidden-state probe, in every model. The observed last-slot shift these predictors try to track is +1.7 / +2.1 / +1.3 pts on test (Llama / Gemma-2B / Gemma-9B; the same numbers as the main finding above). H2 predicts the shift better than B2 (#2) in Llama, Gemma-2B, Gemma-9B on both test and train, and adding the hidden state to B2 (#6) helps in Llama, Gemma-2B, Gemma-9B on both. This is the same pattern as Evaluation 2 for position as a whole, now on the one shift we call the main position finding. Caveat: in one context the last slot averages only a few orderings (2 in most test contexts), so each context's observed shift also contains where the other rules sit; the matched-pair check at the end of this card, which moves only the rule, gives the same answer for first ↔ last at k = 5–7. No comparison is significant in opposite directions on train and test.
+
+[B053] pos TABLE
+  B053r00: Comparison | Llama: Δ-MSE ×10⁻³ (test; train below) | Gemma-2B: Δ-MSE ×10⁻³ (test; train below) | Gemma-9B: Δ-MSE ×10⁻³ (test; train below)
+  B053r01: #1 B1 → H1 | +0.81 [+0.49, +1.14] train +0.74 [+0.53, +0.97] | +1.70 [+0.85, +2.44] train +2.58 [+2.15, +3.00] | +1.03 [+0.57, +1.56] train +1.30 [+1.01, +1.62]
+  B053r02: #2 B2 → H2 | +1.14 [+0.86, +1.45] train +0.88 [+0.67, +1.09] | +2.23 [+1.74, +2.67] train +2.33 [+2.02, +2.62] | +1.36 [+0.88, +1.91] train +1.50 [+1.21, +1.81]
+  B053r03: #5 B1 → B1+H | +1.08 [+0.56, +1.59] train +1.12 [+0.82, +1.43] | +1.81 [+0.99, +2.53] train +2.62 [+2.19, +3.05] | +1.81 [+1.05, +2.68] train +2.27 [+1.76, +2.81]
+  B053r04: #6 B2 → B2+H | +1.20 [+0.96, +1.47] train +0.92 [+0.73, +1.10] | +2.30 [+1.82, +2.73] train +2.34 [+2.04, +2.64] | +1.55 [+1.08, +2.08] train +1.59 [+1.31, +1.89]
+
+[B054] pos NOTE
+  For each context (pool, task, rule subset, target rule; k = 3–10): shift = risk with the target last − mean risk in slots 2 to k−1, observed and from each predictor's predictions. Δ-MSE = comparator's mean squared error of the predicted shift minus the candidate's (×10⁻³); positive = candidate tracks the shift better. Equal weight per k, then pool, task, context; paired pool bootstrap (22 test / 50 train pools, 10,000 draws). Test uses the frozen refits; train uses out-of-fold predictions. Green = significantly better, red = significantly worse. Exploratory: written down and hashed before it was run ( pilots/results_page_v2/PRESPEC_last_slot_shift.md ), logged in CHANGES.md .
+
+[B055] pos LABEL
+  Exploratory · train-confirmed
+
+[B056] pos H3
+  Why do probes beat baselines on position?
+
+[B057] pos SAY
+  Why does the hidden-state probe beat the baseline on position? Primary test (encompassing regression, rule fixed before it was run): with the baseline's own predicted shift in the same regression, and comparing only moves of the same rule type, k and slot pair at the same predicted risk, the probe's predicted shift keeps a weight of 0.96 / 1.03 / 0.89 (Llama / Gemma-2B / Gemma-9B; all intervals above 0, same on train; 1.01 / 1.06 / 0.94 on matched pairs, where only the target moves). Under this control the baseline explains essentially none of the noise-free variation in shifts (0% / 1% / 1%), the probe 13% / 12% / 14%, and its shifts are about the right size (calibration slope 0.95 / 1.02 / 0.89). It is not the last slot: on slot pairs that do not involve the last slot the probe still removes 17.5% / 19.5% / 18.9% of the baseline's noise-free error, as much as or more than on pairs with the last slot (table below). Reading: before generating, the model's hidden state carries information about how a specific rule's risk changes when it is moved within the same prompt, beyond the rule's type and beyond its risk level.
+
+[B058] pos TABLE
+  B058r00: Primary test: encompassing regression, same rule type, cell and predicted risk (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B058r01: Weight on the probe's predicted shift, baseline in the same model (β, H2 over B2) | 0.96 [0.84, 1.08] train 1.04 [0.96, 1.14] | 1.03 [0.97, 1.09] train 1.11 [1.03, 1.20] | 0.89 [0.78, 0.99] train 0.97 [0.87, 1.08]
+  B058r02: Same, matched pairs only (only the target moves, k = 3–7) | 1.01 [0.82, 1.21] train 1.09 [1.01, 1.18] | 1.06 [0.98, 1.13] train 1.05 [0.97, 1.14] | 0.94 [0.77, 1.10] train 1.11 [0.99, 1.22]
+  B058r03: Share of noise-free variation explained, baseline B2 → probe H2 (R² true ) | 0% → 13% (gain +13 [+10, +16]) train -1% → 11% (gain +12 [+10, +15]) | 1% → 12% (gain +11 [+10, +13]) train 0% → 9% (gain +8 [+7, +9]) | 1% → 14% (gain +12 [+8, +15]) train -0% → 12% (gain +12 [+9, +14])
+  B058r04: Probe's calibration slope (1 = predicted shifts the right size) | 0.95 [0.84, 1.06] train 1.01 [0.94, 1.11] | 1.02 [0.96, 1.08] train 1.05 [0.97, 1.14] | 0.89 [0.78, 0.99] train 0.94 [0.85, 1.05]
+
+[B059] pos NOTE
+  Encompassing regression: weighted least squares of each observed shift on the predicted shifts, with fixed effects for the cell (rule type, k, slot pair) crossed with tenths of the B2-predicted risk of the two prompts (predictions, not outcomes, so the control cannot use the answer). β = weight on one predictor's shift with the other's in the same regression; β > 0 = it adds information. R² true = 1 − (MSE − noise)/(variance − noise) within cells, i.e. the share of the variation that is not binomial sampling noise. Same weights as Evaluation 2; paired pool bootstrap (22 test / 50 train pools, 10,000 draws, fixed effects re-estimated each draw). Green = interval above 0 (calibration: above 0). Reading rule fixed before the run: the "beyond type and risk" claim is kept if β (H2 over B2) has its test interval above 0 and is positive on train: kept in all three models . Spec pilots/results_page_v2/PRESPEC_encompassing.md (sha256 dead1914…), code encompassing.py .
+
+[B060] pos NOTE
+  Where the probe wins. Noise-free error removed = the probe's reduction of the baseline's squared error, as a share of the baseline's error after removing binomial sampling noise (which no predictor can remove); the raw share (noise left in the denominator, as shown before 2026-12-02) is in brackets. The raw share understates the probe and is not comparable across subsets with different noise levels; differences between subsets use the noise-free version ( PRESPEC_completion.md F1). Companion and task train subset rows are cross-fitted (the strong pairs or high types were chosen on 4 train folds and scored on the 5th; PRESPEC_crossfit_splits.md ).
+
+[B061] pos TABLE
+  B061r00: H2 vs B2 (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B061r01: (a) Noise-free error removed on pairs with the last slot | +12.8 [+9.6, +16.1] % (raw +7.6) train +15.9 [+12.3, +19.4] % (raw +10.7) | +19.2 [+15.9, +22.5] % (raw +13.0) train +22.0 [+19.6, +24.3] % (raw +16.0) | +13.6 [+9.7, +17.7] % (raw +9.3) train +17.6 [+14.4, +20.8] % (raw +12.9)
+  B061r02: (a) Noise-free error removed on pairs without the last slot | +17.5 [+14.2, +20.8] % (raw +9.7) train +21.2 [+18.5, +23.9] % (raw +13.8) | +19.5 [+17.5, +21.4] % (raw +11.8) train +17.3 [+15.7, +19.0] % (raw +11.9) | +18.9 [+14.5, +23.0] % (raw +11.9) train +15.1 [+12.7, +17.4] % (raw +10.0)
+
+[B062] pos NOTE
+  Evaluation 2 position pairs (k ≥ 3), probe H2 vs baseline B2; paired pool bootstrap, pointwise 95% intervals. Exploratory; spec PRESPEC_position_decomposition.md .
+
+[B063] pos H3
+  Check: pairs where only the rule moves
+
+[B064] pos SAY
+  The probe does track the rule's own slot, at least for k = 3–7. In the checks above, the orderings that put a rule in two different slots also differ in where the other rules sit. Here we use only pairs of prompts where the target rule moves and the other rules keep their exact order (they exist at k = 3–4 for every slot pair and at k = 5–7 for first ↔ last; none at k = 8–10). On these pairs the hidden-state probe still beats the text baseline in every model, on test and on train, in error, and in the encompassing regression (weight 1.01 / 1.06 / 0.94 beyond the baseline at the same type, k, slots and predicted risk; box below). The observed last − first shift on these pairs matches the ordering-averaged estimate for the same contexts, so the averaged design is not biased. Exploratory: spec PRESPEC_matched_position.md (sha256 33b9b1b5…) written and hashed before it was run; its decision rule (probe beats baseline on matched pairs ⇒ the slot claim may be made for k = 3–7) is met in all three models.
+
+[B065] pos TABLE
+  B065r00: Matched pairs (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B065r01: Noise-free error removed, H2 vs B2 (%), k = 3–7 | +12.8 [+7.2, +18.0] % (raw +6.2) train +17.0 [+13.8, +20.2] % (raw +9.3) | +19.5 [+16.5, +22.9] % (raw +11.3) train +20.5 [+18.2, +22.8] % (raw +12.2) | +13.6 [+9.0, +18.1] % (raw +7.9) train +19.6 [+16.6, +22.5] % (raw +11.9)
+  B065r02: Observed last − first (pts), matched vs ordering-averaged, same contexts (test) | +1.3 vs +1.2 | +3.1 vs +3.0 | +0.3 vs +0.2
+
+[B066] app H3
+  Increasing k: add one more rule at the end
+
+[B067] app FV
+  Held fixed Task and the exact ordered prefix of k rules; the new rule itself is excluded from the score. Varies One rule appended (k → k+1). Test data per model 625,680 strict prefix pairs; 2,750,880 retained-rule contrasts (test). Reported Change in risk of the rules already there, separating the rule that was last from the others; shape over k; probes vs baselines.
+
+[B068] app LABEL
+  Exploratory · train-confirmed
+
+[B069] app FIGURE figures/v36/strict_curve.png
+  Proposed: appendix · Figure A4 Figure A4. Strict-prefix append curve. Rules appended at the end (the first k rules keep their order). Solid with band: the other rules already there (21 of 21 step × model intervals above 0); dashed: the rule that was last before the append; dotted grey: all rules already there. 9 → 10 cannot be measured this way. Descriptive: it mixes in the end-of-list effect; the position-balanced measure and its shape test are Figure A5. File: paper_figures_v2/outputs/strict_curve.pdf
+
+[B070] app SAY
+  Main finding: adding a rule raises the risk of the rules already in the prompt at every step, in every model. On the clean load curve (the rules already there, excluding the one that was last), all 21 of 21 step × model intervals are above zero, and on the position-balanced primary measure below all 42 step × model × split intervals are. The size per added rule depends on the model: about +1.8 / +2.4 / +1.4 pts on average (Llama / Gemma-2B / Gemma-9B, primary measure, steps 3 → 4 to 9 → 10). Its shape is tested once on the primary measure (below): it grows with k for Llama and shrinks for Gemma-2B (both splits), with no clear trend for Gemma-9B on test. There is no general "rise, then level off". The old curve (grey) rose early mainly because it averaged in the rule that was last: that rule loses the last-slot penalty when a rule is appended, and it is a large share of the retained rules at small k (all of them at 1 → 2, half at 2 → 3).
+
+[B071] app NOTE
+  Clean curve = mean change in violation risk of the retained rules in slots 1 … k−1 when a rule is appended at slot k+1 (strict prefix pairs). This curve is descriptive (no shape tests): it still mixes in position from the end, and train (50 pools) has no strict 5 → 6 or 6 → 7 pairs because the k = 6 orderings (stacked Williams squares, since no exact COA exists at k = 6) never extend a k = 5 ordering. The shape is tested on the position-balanced primary measure below. Test 8 → 9 has only 1,320 prompt pairs. Exploratory; spec PRESPEC_append_decomposition.md , logged in CHANGES.md .
+
+[B072] app H3
+  Primary measure: every step including 9 → 10, with one frozen shape test
+
+[B073] app SAY
+  Primary measure and the one shape test. This measure compares whole rule sets (k rules vs the same rules plus one), averaging each rule's risk only over orderings that put it in a middle slot, so no end effect enters and every step from 3 → 4 to 9 → 10 exists in both splits. Every one of the 42 step × model × split intervals is above zero. Its shape is tested once per model and split, fixed before the run: the per-step costs are split into a mean (a), a linear trend (b) and a curvature (c), with Holm correction across the six trend and curvature tests in each split. Llama : the cost per added rule grows with k (b +0.20 pts per step, train +0.16, both significant). Gemma-2B : it shrinks with k (b -0.14, train -0.25, both significant). Gemma-9B : no clear trend on test (b -0.05, n.s.); it shrinks on train (-0.13). Curvature is negative on test in all three models (c -0.021 / -0.034 / -0.020, all significant after Holm): Llama's growth slows slightly at higher k and the Gemmas' cost falls faster at the end. Train does not confirm the curvature (all three near 0, n.s.), so it is test-only. What is robust: every added rule raises the others' risk, the cost grows with k for Llama and shrinks for Gemma-2B, and there is no rise followed by a plateau in any model.
+
+[B074] app FIGURE figures/v36/increasing_k.png
+  Proposed: appendix · Figure A5 Figure A5. Every added rule raises the others' risk. Change in a rule's risk when one rule is added (k → k + 1), averaged over orderings that put it in a middle slot. Solid with band: test; dashed: training pools. Mean cost 1.8 / 2.4 / 1.4 pts per added rule; trend +0.20 pts per step for Llama and −0.14 for Gemma-2B (both Holm-significant), no clear trend for Gemma-9B. All 42 step × model × split intervals are above 0. File: paper_figures_v2/outputs/increasing_k.pdf
+
+[B075] app TABLE
+  B075r00: Frozen shape test, subset append, middle slots, steps 3→4 … 9→10 | Llama (test; train below) | Gemma-2B (test; train below) | Gemma-9B (test; train below)
+  B075r01: a: mean cost per added rule (pts) | +1.76 [+1.52, +1.97] p < 0.001 train +1.61 [+1.43, +1.78] p < 0.001 | +2.38 [+2.15, +2.61] p < 0.001 train +2.31 [+2.07, +2.54] p < 0.001 | +1.44 [+1.24, +1.63] p < 0.001 train +1.39 [+1.22, +1.56] p < 0.001
+  B075r02: b: linear trend (pts per step; > 0 = cost grows with k) | +0.20 [+0.14, +0.26] Holm p = 0.001 train +0.16 [+0.11, +0.22] Holm p = 0.001 | -0.14 [-0.22, -0.06] Holm p = 0.006 train -0.25 [-0.34, -0.16] Holm p = 0.001 | -0.05 [-0.11, +0.01] Holm p = 0.142 train -0.13 [-0.20, -0.07] Holm p = 0.001
+  B075r03: c: curvature (pts per step²; < 0 = bends down at higher k) | -0.021 [-0.037, -0.005] Holm p = 0.020 train -0.022 [-0.048, +0.003] Holm p = 0.256 | -0.034 [-0.058, -0.011] Holm p = 0.020 train -0.001 [-0.042, +0.040] Holm p = 0.979 | -0.020 [-0.038, -0.002] Holm p = 0.049 train -0.012 [-0.038, +0.014] Holm p = 0.771
+
+[B076] app NOTE
+  Subset append: for each pool, task and rule set S, a rule's risk is averaged over all prompts with exactly those rules whose ordering puts it in slots 2 … k−1 (orderings are balanced, so this is position-matched); shift = risk with S plus one rule − risk with S, for every rule in S. Equal weight per pool, task and set pair; 22 test / 50 train pools, 10,000 bootstrap draws. An all-orderings version (in the tables) agrees but includes a small artificial early rise from diluted end effects. Shape test: orthogonal polynomial decomposition of the 7 per-step means (equal weight per step), a = mean, b = linear, c = quadratic, on the same 10,000 pool-bootstrap replicates; two-sided bootstrap p, Holm across the 6 b and c tests per split; the early / late window slopes used before are dropped. Exploratory; specs PRESPEC_subset_append.md and PRESPEC_append_trend.md (frozen before the shape test was run).
+
+[B077] app H3
+  Per step, the other rules (test)
+
+[B078] app TABLE
+  B078r00: Step | Llama: Δ risk of the other rules (pts) | Gemma-2B: Δ risk of the other rules (pts) | Gemma-9B: Δ risk of the other rules (pts)
+  B078r01: 2 → 3 | +0.8 [+0.2, +1.3] | +2.8 [+2.0, +3.5] | +1.7 [+1.3, +2.0]
+  B078r02: 3 → 4 | +1.1 [+0.7, +1.4] | +2.8 [+2.3, +3.2] | +1.9 [+1.6, +2.2]
+  B078r03: 4 → 5 | +1.5 [+1.2, +1.8] | +2.8 [+2.5, +3.2] | +1.9 [+1.7, +2.2]
+  B078r04: 5 → 6 | +1.8 [+1.6, +2.1] | +2.8 [+2.5, +3.0] | +1.9 [+1.7, +2.1]
+  B078r05: 6 → 7 | +1.9 [+1.6, +2.2] | +2.7 [+2.4, +3.0] | +1.8 [+1.7, +2.0]
+  B078r06: 7 → 8 | +2.1 [+1.9, +2.4] | +2.5 [+2.2, +2.8] | +1.8 [+1.6, +2.0]
+  B078r07: 8 → 9 | +2.4 [+1.9, +2.8] | +2.1 [+1.7, +2.5] | +1.6 [+1.2, +2.1]
+
+[B079] app H3
+  The rule that was last
+
+[B080] app SAY
+  The rule pushed out of last place does not get riskier. Llama: within ±1 pt of 0 at every step from 2 → 3 to 7 → 8 (equivalence test); 1 → 2 and 8 → 9 are too noisy to say. Gemma-2B: +0.6 at 2 → 3 down to -0.9 at 8 → 9. Gemma-9B: significantly safer from 5 → 6 to 7 → 8 (down to -1.6). Moving off the last slot removes the last-slot penalty (card A), which cancels or outweighs the extra load.
+
+[B081] app LABEL
+  Exploratory · train-confirmed
+
+[B082] app H3
+  Where and why do probes beat baselines on append?
+
+[B083] app SAY
+  Where and why do probes beat baselines on append? Primary test (encompassing regression, rule fixed before it was run): at the same rule type, step, slot and predicted risk, the probe keeps a weight of 0.82 / 0.69 / 0.80 beyond the baseline (all above 0, same on train) and explains 30% / 17% / 29% of the noise-free variation against 22% / 13% / 19%. Holding the appended rule's type fixed too, its weight stays positive (0.76 / 0.56 / 0.56, all above 0) but little is left to explain (probe 8% / 1% / 2%, baseline about 0), and its predicted shifts there are too large (slope 0.77 / 0.56 / 0.56). Where: the hidden-state probe removes 13% / 7% / 14% of the baseline's noise-free error on the other rules (Llama / Gemma-2B / Gemma-9B; position: 16–19%), 8–10% on the rule that was last, and the same on early and late steps (no detectable difference). Reading: how much an added rule hurts the others depends mostly on what kind of rule is added to what kind of rule; the probe's advantage on append is real but modest, and much of the predictable part is visible in the text.
+
+[B084] app TABLE
+  B084r00: Primary test: encompassing regression, same rule type, cell and predicted risk (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B084r01: Weight on the probe's predicted shift, baseline in the same model (β, H2 over B2) | 0.82 [0.74, 0.90] train 0.88 [0.81, 0.94] | 0.69 [0.61, 0.76] train 0.72 [0.65, 0.78] | 0.80 [0.74, 0.87] train 0.90 [0.82, 0.97]
+  B084r02: Same, also holding the appended rule's type fixed | 0.76 [0.68, 0.85] train 0.77 [0.71, 0.88] | 0.56 [0.47, 0.64] train 0.58 [0.50, 0.69] | 0.56 [0.46, 0.62] train 0.56 [0.47, 0.67]
+  B084r03: Share explained under that control, B2 → H2 | 0% → 8% (gain +8 [+5, +10]) train -1% → 7% (gain +8 [+6, +11]) | -0% → 1% (gain +2 [-1, +3]) train -2% → 0% (gain +2 [+0, +4]) | -1% → 2% (gain +2 [-1, +4]) train -3% → 0% (gain +3 [+1, +6])
+  B084r04: Probe's calibration slope under that control | 0.77 [0.68, 0.85] train 0.74 [0.69, 0.86] | 0.56 [0.47, 0.64] train 0.52 [0.45, 0.64] | 0.56 [0.46, 0.62] train 0.50 [0.43, 0.62]
+  B084r05: Share of noise-free variation explained, baseline B2 → probe H2 (R² true ) | 22% → 30% (gain +9 [+7, +11]) train 20% → 29% (gain +9 [+7, +10]) | 13% → 17% (gain +4 [+3, +6]) train 11% → 15% (gain +4 [+3, +6]) | 19% → 29% (gain +10 [+8, +12]) train 16% → 27% (gain +11 [+9, +13])
+  B084r06: Probe's calibration slope (1 = predicted shifts the right size) | 0.93 [0.88, 0.97] train 0.93 [0.89, 0.98] | 0.79 [0.74, 0.84] train 0.79 [0.73, 0.84] | 0.96 [0.90, 1.02] train 0.95 [0.87, 1.03]
+
+[B085] app NOTE
+  Encompassing regression: weighted least squares of each observed shift on the predicted shifts, with fixed effects for the cell (retained rule type, step, slot) crossed with tenths of the B2-predicted risk of the two prompts (predictions, not outcomes, so the control cannot use the answer). β = weight on one predictor's shift with the other's in the same regression; β > 0 = it adds information. R² true = 1 − (MSE − noise)/(variance − noise) within cells, i.e. the share of the variation that is not binomial sampling noise. Same weights as Evaluation 2; paired pool bootstrap (22 test / 50 train pools, 10,000 draws, fixed effects re-estimated each draw). Green = interval above 0 (calibration: above 0). Reading rule fixed before the run: the "beyond type and risk" claim is kept if β (H2 over B2) has its test interval above 0 and is positive on train: kept in all three models . Spec pilots/results_page_v2/PRESPEC_encompassing.md (sha256 dead1914…), code encompassing.py .
+
+[B086] app NOTE
+  Where the probe wins. Error cut = percent reduction of the baseline's mean squared error of predicted vs observed shifts, by subset. Companion and task train subset rows are cross-fitted (the strong pairs or high types were chosen on 4 train folds and scored on the 5th; PRESPEC_crossfit_splits.md ).
+
+[B087] app TABLE
+  B087r00: H2 vs B2 (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B087r01: (a) Noise-free error removed, the other rules | +12.8 [+10.2, +15.5] % (raw +4.3) train +12.9 [+11.0, +14.8] % (raw +4.4) | +6.8 [+5.0, +8.5] % (raw +2.6) train +6.7 [+5.1, +8.3] % (raw +2.7) | +14.1 [+10.8, +17.8] % (raw +5.9) train +14.1 [+11.5, +16.6] % (raw +6.1)
+  B087r02: (a) Noise-free error removed, the rule that was last | +8.3 [+5.3, +11.2] % (raw +3.6) train +10.3 [+6.1, +14.2] % (raw +4.6) | +9.2 [+6.1, +12.1] % (raw +4.5) train +5.3 [+2.5, +8.0] % (raw +2.7) | +10.1 [+6.8, +13.2] % (raw +5.1) train +12.1 [+6.1, +17.5] % (raw +6.3)
+  B087r03: (a) Noise-free error removed, other rules, early steps (2→3 … 5→6) | +12.4 [+10.1, +14.8] % (raw +4.7) train +13.1 [+10.4, +15.6] % (raw +5.2) | +6.6 [+4.7, +8.4] % (raw +2.8) train +5.7 [+3.7, +7.7] % (raw +2.7) | +14.2 [+11.0, +17.3] % (raw +6.6) train +15.6 [+12.5, +18.5] % (raw +8.0)
+  B087r04: (a) Noise-free error removed, other rules, late steps (5→6 … 8→9) | +12.9 [+9.8, +16.1] % (raw +4.0) train +12.7 [+9.7, +15.6] % (raw +3.7) | +6.7 [+4.6, +8.8] % (raw +2.2) train +8.6 [+6.3, +10.9] % (raw +2.8) | +14.2 [+10.0, +18.9] % (raw +5.3) train +11.6 [+6.2, +17.0] % (raw +4.1)
+
+[B088] app NOTE
+  Strict append pairs, retained rules; paired pool bootstrap, pointwise 95% intervals. Exploratory; spec PRESPEC_append_decomposition.md .
+
+[B089] comp H3
+  Companion: swap one neighbouring rule
+
+[B090] comp FV
+  Held fixed Task, k, the target rule and its slot, every other slot. Varies Exactly one companion rule (earlier or later than the target) is replaced by another. Test data per model 11,857,560 retained-target contrasts at k = 2–8. Reported Which rule types are companion-sensitive (permutation test); the companions that make a target riskier or safer than a typical companion in all three models (additive model); where and why probes beat baselines.
+
+[B091] comp LABEL
+  Pre-specified size · exploratory test
+
+[B092] comp SAY
+  Which neighbouring rules are present changes a rule's risk, for every rule type, in all three models. Swapping a single companion moves the target's violation risk by a noise-adjusted RMS of about 14 / 18 / 14 pts (median over types, Llama / Gemma-2B / Gemma-9B). A size above 0 is detectable for 12 / 14 / 14 of 15 types (jackknife-t on the pools, BH across 45; train 14 / 15 / 14); not detectable: Llama: english lowercase, forbidden words, number words; Gemma-2B: number words; Gemma-9B: number words. It is significant at every k (table below). Whether the swapped rule sits before or after the target matters for the Gemmas: later minus earlier is +0.2 [-0.2, +0.6] / +1.3 [+0.5, +2.0] / +2.0 [+1.4, +2.7] pts (paired pool bootstrap), so a companion placed after the target matters a little more for both Gemmas; for Llama the two sides are equal within ±1 pt (equivalence test). The effect also shrinks with k for Gemma-2B (k = 8 minus k = 2: -5.5 [-6.7, -4.3] pts) and slightly for Gemma-9B (-1.6 [-2.8, -0.5]), while for Llama no change is detected (-0.5 [-1.9, +1.0]; at most 1.9 pts, so not shown to be zero). Exploratory (computed 2026-12-01).
+
+[B093] comp NOTE
+  Per-type companion sizes are panel B of Figure 3 (with the verdict).
+
+[B094] comp NOTE
+  Significance per type: a strict response-level permutation test. In each fixed context (same task, k, target, slot and other rules, differing only in the companion at one slot), if the companion did not matter the target's responses would be interchangeable across the context's prompts; they are reshuffled 1,000 times and the between-companion variance recomputed. q = Benjamini–Hochberg over 15 types × 3 models. Every type is significant in every model on test (p = 0.001, the smallest possible with 1,000 shuffles) and on train (15 / 15 / 15 of 15). This within-context permutation test is conditional on these contexts and every type sits at its floor (p = 0.001), so it cannot rank types; the type counts on this page use the pool-level size intervals instead (jackknife-t, BH). Exploratory; spec PRESPEC_companion_decomposition.md .
+
+[B095] comp LABEL
+  Exploratory · train-confirmed
+
+[B096] comp H3
+  Which companion pairs matter in every model?
+
+[B097] comp SAY
+  Specific companions that make a target riskier or safer than a typical companion, in every model. An additive model fitted to every strict swap gives each companion one effect per target rule, measured against the median companion for that target, so one very harmful companion no longer makes the others look protective. 52 / 49 / 28 of about 154 target × companion cells with at least 6 pools are significant (Llama / Gemma-2B / Gemma-9B; bootstrap p, Benjamini–Hochberg within each model). 10 cells are significant in all three models with the same sign , and 7 of them are also significant in all three on train. By far the largest: a title rule makes a quotation rule much more likely to break (+49 / +52 / +28 pts). Several earlier “lowers” claims were only the mirror image of such a strong companion: for example letter frequency “lowering” quotation (−9 / −12 / −6 before) is -0.2 / -4.0 / -0.7 pts against a typical companion. Of the earlier significant “lowers” cells, 18 of 27 / 12 of 19 / 8 of 13 remain significantly safer. Companion effects are mostly additive: 92% / 91% / 83% of the noise-free variation in pair shifts is explained by one effect per companion (train 85% / 84% / 73%).
+
+[B098] comp TABLE
+  B098r00: Target rule | Companion present | vs a typical companion | Llama (pts) | Gemma-2B (pts) | Gemma-9B (pts) | Also in all 3 models on train?
+  B098r01: quotation | title | riskier | +49.0 | +51.8 | +28.1 | yes
+  B098r02: quotation | number paragraphs | riskier | +16.4 | +18.2 | +26.9 | yes
+  B098r03: no comma | english lowercase | safer | -4.7 | -25.9 | -5.1 | yes
+  B098r04: number sentences | no comma | riskier | +5.3 | +12.5 | +11.1 | no
+  B098r05: no comma | number words | riskier | +5.4 | +16.5 | +5.1 | yes
+  B098r06: no comma | english capital | safer | -6.4 | -13.6 | -4.7 | yes
+  B098r07: no comma | number placeholders | riskier | +10.9 | +7.6 | +2.9 | yes
+  B098r08: number bullet lists | english capital | safer | -7.2 | -5.8 | -2.9 | no
+  B098r09: letter frequency | number bullet lists | safer | -1.7 | -6.5 | -4.5 | no
+  B098r10: number placeholders | quotation | safer | -7.5 | -3.3 | -1.9 | yes
+
+[B099] comp FIGURE figures/v36/companions.png
+  Proposed: appendix · Figure A6 Figure A6. Companions that matter in every model. The 10 target–companion cells significant with the same sign in all three models on test (additive model, effect vs the median companion; BH within model over cells with ≥ 6 pools). Filled: also significant in all three on the training pools (7 of 10). Pool bootstrap with the model refitted in each resample. File: paper_figures_v2/outputs/companions.pdf
+
+[B100] comp NOTE
+  Additive model per model and target type: shift (companion X → Y) = θ Y − θ X , weighted least squares over all strict one-companion swaps (same task, k, target, slot and other rules) with the Evaluation 2 weights. Values = θ minus the median θ for that target (test, pts). In a fixed-k design a companion effect only exists relative to another companion; the median companion is the fixed yardstick. Paired pool bootstrap (22 test / 50 train pools, 10,000 draws, refitted each draw); BH over cells with ≥ 6 pools. Additivity: noise-corrected RMS of the pair-level departures from the additive fit 2.3 / 3.0 / 2.6 pts vs pair-shift RMS 8.4 / 10.3 / 6.3 pts (test); pool resampling inflates the departures, so their bootstrap intervals are conservative. Spec PRESPEC_companion_additive.md (sha256 c56ca1c1…), code companion_additive.py . The earlier relative effects (named companion vs the other eligible companions in the slot) correlate 0.91 / 0.92 / 0.94 with θ and are no longer shown.
+
+[B101] comp LABEL
+  Exploratory · train-confirmed
+
+[B102] comp H3
+  Where and why do probes beat baselines on companion swaps?
+
+[B103] comp SAY
+  Where and why do probes beat baselines on companion swaps? Primary test (encompassing regression, rule fixed before it was run): at the same target type, k, slots and predicted risk, the probe keeps a weight of 0.73 / 0.74 / 0.75 beyond the baseline (all above 0, same on train) and explains 35% / 27% / 20% of the noise-free variation against 28% / 20% / 12%; its shifts are somewhat too large (slope 0.88 / 0.84 / 0.82). Where the companion matters. “Strong” pairs were picked on the training data, so the test set never chose them (the train column is cross-fitted). On swaps involving a strong pair the hidden-state probe removes 16% / 16% / 19% of the baseline's noise-free error; on swaps involving only weak pairs it is slightly worse than the baseline (-3.6% / -4.4% / -2.6%; below 0 for Llama and Gemma-2B), so the gain is concentrated in pairs that interact (noise-free difference strong − weak +19 / +20 / +22 pts, all above 0 on test and train). Reading: the probe's advantage on companions is concentrated in the rule combinations that genuinely interact, and part of it is prompt-specific information the text baseline does not have.
+
+[B104] comp TABLE
+  B104r00: Primary test: encompassing regression, same rule type, cell and predicted risk (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B104r01: Weight on the probe's predicted shift, baseline in the same model (β, H2 over B2) | 0.73 [0.67, 0.79] train 0.83 [0.76, 0.89] | 0.74 [0.68, 0.80] train 0.74 [0.67, 0.80] | 0.75 [0.68, 0.83] train 0.80 [0.71, 0.88]
+  B104r02: Share of noise-free variation explained, baseline B2 → probe H2 (R² true ) | 28% → 35% (gain +6 [+5, +8]) train 27% → 35% (gain +7 [+6, +9]) | 20% → 27% (gain +7 [+5, +8]) train 19% → 25% (gain +6 [+4, +7]) | 12% → 20% (gain +8 [+6, +10]) train 8% → 18% (gain +10 [+7, +12])
+  B104r03: Probe's calibration slope (1 = predicted shifts the right size) | 0.88 [0.84, 0.92] train 0.93 [0.87, 0.97] | 0.84 [0.81, 0.88] train 0.83 [0.79, 0.88] | 0.82 [0.76, 0.89] train 0.78 [0.72, 0.85]
+
+[B105] comp NOTE
+  Encompassing regression: weighted least squares of each observed shift on the predicted shifts, with fixed effects for the cell (target type, k, target slot, replacement slot) crossed with tenths of the B2-predicted risk of the two prompts (predictions, not outcomes, so the control cannot use the answer). β = weight on one predictor's shift with the other's in the same regression; β > 0 = it adds information. R² true = 1 − (MSE − noise)/(variance − noise) within cells, i.e. the share of the variation that is not binomial sampling noise. Same weights as Evaluation 2; paired pool bootstrap (22 test / 50 train pools, 10,000 draws, fixed effects re-estimated each draw). Green = interval above 0 (calibration: above 0). Reading rule fixed before the run: the "beyond type and risk" claim is kept if β (H2 over B2) has its test interval above 0 and is positive on train: kept in all three models . Spec pilots/results_page_v2/PRESPEC_encompassing.md (sha256 dead1914…), code encompassing.py . The stricter control with the two swapped companion types is not shown: with that many small cells its bootstrap intervals are unreliable (some point estimates fall outside their own interval); its point estimates are similar (β 0.69 / 0.72 / 0.73).
+
+[B106] comp NOTE
+  Where the probe wins. Error cut = percent reduction of the baseline's mean squared error of predicted vs observed shifts, by subset. Companion and task train subset rows are cross-fitted (the strong pairs or high types were chosen on 4 train folds and scored on the 5th; PRESPEC_crossfit_splits.md ).
+
+[B107] comp TABLE
+  B107r00: H2 vs B2 (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B107r01: (a) Noise-free error removed on swaps involving strong pairs | +15.8 [+13.2, +18.6] % (raw +7.9) train, cross-fitted +17.1 [+14.2, +20.0] % (raw +8.9) | +15.7 [+13.3, +18.0] % (raw +8.9) train, cross-fitted +16.4 [+13.4, +19.3] % (raw +9.3) | +19.0 [+16.1, +21.9] % (raw +11.6) train, cross-fitted +21.6 [+18.8, +24.6] % (raw +13.0)
+  B107r02: (a) Noise-free error removed on swaps involving only weak pairs | -3.6 [-6.7, -0.9] % (raw -1.5) train, cross-fitted -1.5 [-4.8, +1.1] % (raw -0.7) | -4.4 [-6.9, -1.9] % (raw -2.3) train, cross-fitted -3.6 [-5.4, -2.1] % (raw -2.1) | -2.6 [-7.2, +2.0] % (raw -1.3) train, cross-fitted -0.5 [-6.2, +5.3] % (raw -0.2)
+  B107r03: (a) Difference, strong − weak (noise-free error removed) | +19.4 [+15.9, +23.3] % train, cross-fitted +18.6 [+14.7, +22.7] % | +20.0 [+16.8, +23.6] % train, cross-fitted +20.0 [+16.4, +23.8] % | +21.6 [+16.1, +27.3] % train, cross-fitted +22.0 [+15.3, +28.8] %
+
+[B108] comp NOTE
+  Strict one-companion swaps (same task, k, target, slot and other rules); paired pool bootstrap, pointwise 95% intervals. Strong-pair share of swaps: about 52% / 57% / 38%. Exploratory; specs PRESPEC_companion_decomposition.md , PRESPEC_crossfit_splits.md .
+
+[B109] comp SUMMARY
+  Appendix: full target × companion heatmaps for each model, and RMS by k and side
+
+[B110] comp NOTE
+  Each cell: how much more (red) or less (blue) likely the target rule (row) is to break with the named companion (column) than with the median companion for that target, from the additive model (test, pts). Dot = significant within the model (bootstrap p, Benjamini–Hochberg over cells with ≥ 6 pools). Dark grey = not tested (fewer than 6 pools, the same type, or the two rules never appear together). Colours capped at ±20 pts; exact values for the robust cells are in the table above.
+
+[B111] comp FIGURE figures/v36/companion_heatmaps.png
+  Proposed: appendix · Figure A7 Figure A7. Companion effects, every cell. Every target × companion cell, effect vs the median companion (pts). Dot: BH q < 0.05 within the model. Dark grey: not tested (fewer than 6 pools, the same type, or never in the same prompt). Colour scale capped at ±20 pts; a few cells reach 52 pts. File: paper_figures_v2/outputs/companion_heatmaps.pdf
+
+[B112] comp TABLE
+  B112r00: k | Llama: swap earlier | Llama: swap later | Gemma-2B: swap earlier | Gemma-2B: swap later | Gemma-9B: swap earlier | Gemma-9B: swap later
+  B112r01: 2 | 18.4 [16.5, 20.1] | 17.6 [16.2, 19.1] | 24.4 [23.0, 25.8] | 24.9 [23.8, 26.0] | 16.5 [14.7, 18.4] | 18.6 [17.3, 20.0]
+  B112r02: 3 | 17.4 [16.5, 18.1] | 17.3 [16.3, 18.3] | 22.7 [21.7, 23.9] | 23.7 [23.1, 24.3] | 16.0 [14.7, 17.3] | 17.7 [16.7, 18.8]
+  B112r03: 4 | 17.2 [16.4, 18.0] | 17.6 [16.7, 18.3] | 21.3 [20.3, 22.5] | 22.7 [22.0, 23.4] | 15.8 [14.6, 17.0] | 17.6 [16.7, 18.5]
+  B112r04: 5 | 17.2 [16.5, 18.0] | 17.6 [16.8, 18.4] | 20.3 [19.3, 21.4] | 22.0 [21.3, 22.7] | 15.7 [14.6, 16.8] | 17.7 [16.8, 18.5]
+  B112r05: 6 | 17.4 [16.6, 18.1] | 17.7 [16.9, 18.4] | 19.6 [18.7, 20.7] | 21.3 [20.5, 22.1] | 15.4 [14.4, 16.5] | 17.5 [16.7, 18.2]
+  B112r06: 7 | 17.3 [16.6, 18.0] | 17.8 [16.9, 18.6] | 19.0 [18.1, 19.9] | 20.5 [19.7, 21.4] | 15.0 [14.0, 15.9] | 17.3 [16.6, 18.0]
+  B112r07: 8 | 17.3 [16.4, 18.1] | 17.8 [16.9, 18.6] | 18.4 [17.5, 19.4] | 19.8 [19.0, 20.7] | 14.8 [13.8, 15.8] | 17.0 [16.3, 17.7]
+  B112r08: all k | 17.5 [16.7, 18.2] | 17.6 [16.8, 18.4] | 20.9 [20.0, 22.0] | 22.2 [21.6, 22.8] | 15.6 [14.5, 16.7] | 17.6 [16.8, 18.5]
+
+[B113] task H3
+  Task: same rules, different task
+
+[B114] task FV
+  Held fixed The exact ordered rule configuration. Varies The task text (three tasks per pool, from three different families). Test data per model 4,526,940 exact-rule task-pair contrasts. Reported Task sensitivity by rule type (with significance); family differences; the distribution of each rule type's violation rate across tasks.
+
+[B115] task LABEL
+  Descriptive
+
+[B116] task FIGURE figures/v36/task.png
+  Proposed: main text · Figure 5 Figure 5. The task changes which rules break. (A) One unselected test pool (the first by ID, g03), Llama: each line is one rule's violation rate under the pool's three tasks; the lines cross instead of running parallel. (B) All pools, k ≥ 3: noise-corrected SD of the task effect shared by a configuration's rules (square: 8.2 / 9.8 / 8.2 pts) and of the rule-specific part (circle: 18.9 / 22.0 / 21.1 pts). B: pool bootstrap. File: paper_figures_v2/outputs/task.pdf
+
+[B117] task SAY
+  The same rule, a different task, a very different outcome. Compare each exact rule (same wording, parameters and companions) under its pool's three tasks, averaged over the same rule configurations, so only the task differs; Figure 5A shows one pool. Half of all exact rules move by at least 12 / 15 / 10 pts between their best and worst task (Llama / Gemma-2B / Gemma-9B), and 12% / 21% / 19% move by 40 pts or more. 25 / 24 / 35 exact rules go from under 20% under one task to over 50% under another.
+
+[B118] task LABEL
+  Pre-specified size · exploratory test
+
+[B119] task SAY
+  Task is the largest factor. Attaching the same exact rules to a different task moves a rule's violation risk by a noise-adjusted RMS of about 25 / 32 / 28 pts (median over types, Llama / Gemma-2B / Gemma-9B), and a size above 0 is detectable for 12 / 13 / 12 of 15 types (jackknife-t, BH across 45; train 15 / 15 / 15); not detectable: Llama: english lowercase, forbidden words, number words; Gemma-2B: forbidden words, number words; Gemma-9B: title, forbidden words, number words. Family explains little of it: family averages are small next to the task effect, but none is shown to be negligible (equivalence within ±2 pts fails for all 18: intervals ±3–5 pts); the intervals that exclude zero are Analytical (Gemma-2B +7.7, Gemma-9B +4.4); Info (Llama -2.4); Persuasive (Gemma-2B -6.4, Gemma-9B -4.5); Transform (Llama -4.2). Family is confounded with the particular task texts (5–18 pools each), so read B as descriptive.
+
+[B120] task NOTE
+  Per-type task sizes are panel C of Figure 3 (with the verdict); the family differences are below.
+
+[B121] task FIGURE figures/v36/task_families.png
+  Proposed: appendix · Figure A8 Figure A8. Task families. Each family's task minus the pool's other two tasks, same exact rule configurations (pts). Filled: pointwise 95% pool-bootstrap interval excludes 0 (6 of 18). Grey band: ±2 pts equivalence margin, which no family is shown to meet. Family is confounded with the particular task texts, so this is descriptive. File: paper_figures_v2/outputs/task_families.pdf
+
+[B122] task NOTE
+  Significance per type in A: a strict response-level permutation test. For each pool, rule configuration and target rule, the three prompts differ only in the task; if the task did not matter, the target's responses would be interchangeable across the three prompts. They are reshuffled 1,000 times and the between-task variance recomputed; q = Benjamini–Hochberg over 15 types × 3 models. Every type is significant in every model on test (p = 0.001, the smallest possible with 1,000 shuffles) and on train (15 / 15 / 15 of 15). This within-context permutation test is conditional on these contexts and every type sits at its floor (p = 0.001), so it cannot rank types; the type counts on this page use the pool-level size intervals instead (jackknife-t, BH). Exploratory; spec PRESPEC_task_decomposition.md .
+
+[B123] task H3
+  Distribution of violation by rule type across tasks
+
+[B124] task SAY
+  What the risk of one rule looks like across tasks. Take each exact rule (same wording and parameters) under each of its pool's tasks, averaged over every test prompt that contains it. A wide spread inside a type means the task, not the rule type, decides whether that rule breaks. "Task spread" in the table is the median, over exact rules, of the gap between a rule's worst and best task in its pool. Two kinds of spread. Some types are spread out because the task matters: number placeholders task spread 29 / 49 / 59 pts; number sentences task spread 28 / 28 / 37 pts (Llama / Gemma-2B / Gemma-9B). Others are spread out because the exact rule matters: letter frequency runs from 0% to 100% within each model, yet its task spread is only 0 / 2 / 3 pts, so each exact letter-frequency rule is broken almost always or almost never whatever the task (its parameters decide). forbidden words is near 0% with almost no task spread (0 / 1 / 0 pts).
+
+[B125] task TABLE
+  B125r00: Rule type | Llama: median [IQR]; task spread | Gemma-2B: median [IQR]; task spread | Gemma-9B: median [IQR]; task spread
+  B125r01: english capital | 9% [7–15]; spread 13 | 69% [62–87]; spread 30 | 26% [17–39]; spread 23
+  B125r02: english lowercase | 1% [0–2]; spread 1 | 6% [4–21]; spread 17 | 1% [0–3]; spread 3
+  B125r03: title | 13% [4–18]; spread 12 | 3% [1–7]; spread 6 | 0% [0–0]; spread 0
+  B125r04: no comma | 3% [2–11]; spread 9 | 64% [44–82]; spread 31 | 3% [1–8]; spread 7
+  B125r05: quotation | 43% [36–53]; spread 19 | 49% [42–58]; spread 19 | 25% [20–30]; spread 15
+  B125r06: capital word frequency | 12% [3–22]; spread 22 | 64% [27–82]; spread 30 | 11% [4–26]; spread 22
+  B125r07: number placeholders | 19% [6–38]; spread 29 | 68% [27–87]; spread 49 | 38% [8–66]; spread 59
+  B125r08: number bullet lists | 14% [8–26]; spread 24 | 24% [17–32]; spread 16 | 6% [2–14]; spread 16
+  B125r09: existence | 9% [4–14]; spread 9 | 35% [20–52]; spread 34 | 13% [7–19]; spread 12
+  B125r10: forbidden words | 0% [0–1]; spread 0 | 0% [0–1]; spread 1 | 0% [0–0]; spread 0
+  B125r11: frequency | 6% [1–21]; spread 18 | 46% [9–77]; spread 29 | 18% [0–37]; spread 30
+  B125r12: letter frequency | 73% [0–100]; spread 0 | 52% [0–100]; spread 2 | 45% [0–99]; spread 3
+  B125r13: number paragraphs | 52% [40–67]; spread 15 | 89% [79–92]; spread 9 | 69% [40–83]; spread 19
+  B125r14: number sentences | 13% [8–28]; spread 28 | 15% [8–31]; spread 28 | 20% [5–45]; spread 37
+  B125r15: number words | 4% [1–9]; spread 8 | 4% [1–19]; spread 12 | 3% [0–10]; spread 5
+
+[B126] task LABEL
+  Exploratory · train-confirmed
+
+[B127] task H3
+  Does the task effect differ between rules? (task × rule interaction)
+
+[B128] task SAY
+  Does the task effect differ between rules? Yes, strongly, in every model. For each pool and rule configuration we take the 3 tasks × k rules table of violation rates and ask whether the difference between two tasks is the same for every rule (a difference in differences). It is not: the noise-corrected interaction is 19 / 22 / 21 pts (RMS, Llama / Gemma-2B / Gemma-9B), with every interval far above zero, on test and train, on the logit scale and when only rules away from 0% and 100% are kept (chosen on two responses and measured on the other three, so the selection does not use the measured outcomes). It is about as large as the task effect on a single rule itself (19 / 22 / 21 pts). Estimated directly (k ≥ 3), the part shared by all of a configuration's rules, the main task effect, is only 8 / 10 / 8 pts against 19 / 22 / 21 pts for the rule-specific part, on test and train. Both are SDs across tasks; the verdict’s 25 / 32 / 28 is the RMS change between two tasks, which is about √2 larger by construction. Reading: within one prompt, a task that raises one rule's risk does not raise the others' by the same amount; most of the task effect is specific to the rule. A single "task difficulty" number per task cannot describe it. Why a task affects one rule and not another is the question for the difficulty-controlled dataset.
+
+[B129] task TABLE
+  B129r00: Noise-corrected RMS (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B129r01: Interaction, all rules (pts) | +18.9 [+17.7, +20.1] train +19.0 [+18.0, +20.0] | +22.2 [+20.7, +23.8] train +22.2 [+21.2, +23.1] | +20.8 [+19.0, +22.7] train +20.0 [+18.9, +21.1]
+  B129r02: Interaction, rules with mean rate 10–90%, chosen on responses 1–2 and measured on 3–5 (pts) | 26.9 [25.2, 28.7] train 27.8 [26.4, 29.3] | 30.6 [28.6, 32.5] train 31.2 [29.6, 32.7] | 32.7 [30.0, 35.3] train 33.1 [31.3, 34.9]
+  B129r03: Interaction, logit scale (logit units) | +0.70 [+0.63, +0.77] train +0.71 [+0.64, +0.76] | +0.89 [+0.81, +0.98] train +0.89 [+0.83, +0.94] | +0.78 [+0.67, +0.89] train +0.73 [+0.66, +0.80]
+  B129r04: Interaction, configurations with k ≥ 3 (pts) | 18.9 [17.7, 20.2] train 19.1 [18.0, 20.0] | 22.0 [20.4, 23.6] train 21.9 [20.9, 22.8] | 21.1 [19.2, 23.0] train 20.3 [19.2, 21.4]
+  B129r05: Main task effect (task means over all of a configuration's rules), k ≥ 3 (pts) | 8.2 [7.7, 8.7] train 8.4 [7.9, 8.9] | 9.8 [8.7, 10.9] train 9.0 [8.5, 9.6] | 8.2 [7.7, 8.8] train 7.8 [7.2, 8.3]
+  B129r06: For scale: task effect on a single rule (pts) | +19.1 [+18.0, +20.2] train +19.2 [+18.2, +20.2] | +22.3 [+20.8, +23.9] train +21.9 [+21.1, +22.8] | +20.7 [+19.0, +22.4] train +19.8 [+18.7, +20.9]
+  B129r07: For scale: task effect on a single rule (logit) | +0.71 [+0.64, +0.78] train +0.72 [+0.66, +0.78] | +0.90 [+0.81, +0.98] train +0.87 [+0.83, +0.92] | +0.77 [+0.67, +0.88] train +0.72 [+0.65, +0.79]
+
+[B130] task NOTE
+  Per pool × configuration (k ≥ 2): the 3 × k table of rates is double-centred (rate − task mean − rule mean + grand mean); every difference in differences is a contrast of these residuals, and the interaction is zero exactly when all are zero. Binomial noise is removed exactly: E[Σr²] = (1 − 1/3)(1 − 1/k) Σσ², σ̂² = p(1 − p)/(n − 1); interaction variance = (Σr² − noise) / (2(k − 1)). Equal weight per k, pool and configuration; RMS = √variance; 95% pool-bootstrap intervals (22 test / 50 train pools, 10,000 draws). Logit: empirical logit with its exact binomial variance; with 5 responses it shrinks sizes, so read it as "exists or not". Task effect on a single rule = noise-corrected spread of one rule's rate across the 3 tasks, for scale only. Exploratory; spec PRESPEC_task_decomposition.md .
+
+[B131] task LABEL
+  Exploratory · train-confirmed
+
+[B132] task H3
+  Where and why do probes beat baselines on task?
+
+[B133] task SAY
+  Where and why do probes beat baselines on task? Primary test (encompassing regression, rule fixed before it was run): at the same rule type, k, slot and predicted risk, the probe keeps a weight of 0.87 / 0.89 / 0.84 beyond the baseline (all above 0, same on train; 0.85 / 0.74 / 0.81 also holding the task families fixed) and explains 26% / 15% / 20% of the noise-free variation against 8% / 5% / 2%. Where: the hidden-state probe cuts the baseline's error on task swaps by 21% / 11% / 17% of the noise-free error (Llama / Gemma-2B / Gemma-9B; types picked on the training data, train column cross-fitted); for Gemma-9B the gain is concentrated in the rule types whose risk depends most on the task (noise-free difference high − low +19 pts on test); for Llama and Gemma-2B the probe removes a similar share in both groups on test (+6 and +10, not significant), although the difference is significant on train. The interaction: the probe also predicts the rule-specific part of the task effect, which tasks hurt which rules, better than the baseline in every model (noise-free error removed 22% / 14% / 19% on configurations with k ≥ 3, all above 0, same on train). Reading: before generating, the model's state already carries which of the rules in a prompt this particular task puts at risk, information the text embeddings of the prompt and the rule only partly have.
+
+[B134] task TABLE
+  B134r00: Primary test: encompassing regression, same rule type, cell and predicted risk (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B134r01: Weight on the probe's predicted shift, baseline in the same model (β, H2 over B2) | 0.87 [0.73, 1.00] train 0.81 [0.72, 0.92] | 0.89 [0.69, 1.01] train 0.94 [0.82, 1.06] | 0.84 [0.59, 1.06] train 0.80 [0.67, 0.93]
+  B134r02: Same, also holding the pair of task families fixed | 0.85 [0.71, 0.98] train 0.84 [0.75, 0.97] | 0.74 [0.61, 0.85] train 0.97 [0.87, 1.07] | 0.81 [0.56, 1.00] train 0.85 [0.72, 1.00]
+  B134r03: Share explained under that control, B2 → H2 | 9% → 26% (gain +17 [+10, +21]) train 5% → 20% (gain +15 [+11, +20]) | 5% → 13% (gain +8 [+3, +11]) train 5% → 18% (gain +13 [+10, +17]) | 2% → 16% (gain +14 [+4, +19]) train 5% → 21% (gain +16 [+10, +21])
+  B134r04: Share of noise-free variation explained, baseline B2 → probe H2 (R² true ) | 8% → 26% (gain +18 [+12, +24]) train 3% → 18% (gain +15 [+10, +20]) | 5% → 15% (gain +10 [+4, +15]) train 4% → 16% (gain +12 [+9, +15]) | 2% → 20% (gain +18 [+7, +26]) train 4% → 19% (gain +14 [+9, +19])
+  B134r05: Probe's calibration slope (1 = predicted shifts the right size) | 0.86 [0.76, 0.98] train 0.76 [0.67, 0.87] | 0.84 [0.65, 1.00] train 0.91 [0.82, 1.00] | 0.82 [0.61, 1.00] train 0.80 [0.70, 0.91]
+
+[B135] task NOTE
+  Encompassing regression: weighted least squares of each observed shift on the predicted shifts, with fixed effects for the cell (rule type, k, slot) crossed with tenths of the B2-predicted risk of the two prompts (predictions, not outcomes, so the control cannot use the answer). β = weight on one predictor's shift with the other's in the same regression; β > 0 = it adds information. R² true = 1 − (MSE − noise)/(variance − noise) within cells, i.e. the share of the variation that is not binomial sampling noise. Same weights as Evaluation 2; paired pool bootstrap (22 test / 50 train pools, 10,000 draws, fixed effects re-estimated each draw). Green = interval above 0 (calibration: above 0). Reading rule fixed before the run: the "beyond type and risk" claim is kept if β (H2 over B2) has its test interval above 0 and is positive on train: kept in all three models . Spec pilots/results_page_v2/PRESPEC_encompassing.md (sha256 dead1914…), code encompassing.py .
+
+[B136] task NOTE
+  Where the probe wins. Error cut = percent reduction of the baseline's mean squared error of predicted vs observed shifts, by subset. Companion and task train subset rows are cross-fitted (the strong pairs or high types were chosen on 4 train folds and scored on the 5th; PRESPEC_crossfit_splits.md ).
+
+[B137] task TABLE
+  B137r00: H2 vs B2 (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B137r01: (a) Noise-free error removed, all task swaps | +20.5 [+15.3, +25.6] % (raw +14.9) train +15.1 [+9.4, +20.5] % (raw +11.3) | +10.8 [+4.3, +16.1] % (raw +8.3) train +12.4 [+8.9, +16.0] % (raw +9.6) | +16.7 [+6.2, +25.6] % (raw +13.4) train +15.1 [+9.5, +20.2] % (raw +12.0)
+  B137r02: (a) Noise-free error removed, high task-sensitivity rule types | +22.4 [+16.3, +27.5] % (raw +16.5) train, cross-fitted +19.9 [+12.7, +27.1] % (raw +15.2) | +15.4 [+7.5, +22.4] % (raw +12.0) train, cross-fitted +16.1 [+10.5, +21.2] % (raw +12.7) | +24.3 [+14.5, +32.4] % (raw +19.8) train, cross-fitted +19.1 [+12.0, +25.8] % (raw +15.4)
+  B137r03: (a) Noise-free error removed, low task-sensitivity rule types | +16.1 [+2.3, +28.9] % (raw +11.2) train, cross-fitted +0.7 [-11.5, +11.3] % (raw +0.5) | +5.2 [-3.0, +12.6] % (raw +3.9) train, cross-fitted +6.4 [+2.2, +10.5] % (raw +4.7) | +4.9 [-11.7, +18.8] % (raw +3.8) train, cross-fitted +7.5 [-0.6, +14.3] % (raw +5.8)
+  B137r04: (a) Difference, high − low (noise-free error removed) | +6.2 [-8.6, +22.0] % train, cross-fitted +19.2 [+5.7, +33.6] % | +10.2 [-0.4, +20.1] % train, cross-fitted +9.7 [+2.6, +16.4] % | +19.4 [+4.6, +36.1] % train, cross-fitted +11.6 [+1.9, +21.8] %
+  B137r05: (c) Noise-free error removed on the interaction (k ≥ 3) | +21.6 [+15.8, +26.9] % (raw +15.2) train +16.7 [+11.8, +21.3] % (raw +12.1) | +13.8 [+7.1, +19.6] % (raw +10.4) train +14.0 [+10.3, +17.7] % (raw +10.7) | +18.9 [+9.3, +27.1] % (raw +15.0) train +16.4 [+10.9, +21.5] % (raw +12.9)
+
+[B138] task NOTE
+  Task swaps: the same exact ordered rules under two of the pool's tasks. High vs low = the 15 types split per model at the median of the training-run permutation excess (cross-fitted on train). Interaction = double-centred residuals of the 3 tasks x k rules table, observed vs each predictor. Paired pool bootstrap, pointwise 95% intervals. Exploratory; specs PRESPEC_task_decomposition.md , PRESPEC_crossfit_splits.md .
+
+[B139] task SAY
+  What this dataset cannot tell us yet. Task clearly changes whether a rule is followed, and by different amounts for different rules (the interaction above). But these tasks and rules were not chosen to vary in difficulty, so we cannot say why a task makes a rule fail: the task may be hard overall, it may be hard for that particular rule, or the rule may simply be fragile. Separating these needs tasks and rules of known difficulty, which is what the next (difficulty-controlled) dataset is designed for.
+
+[B140] pred H2
+  Can a probe tell which rules will break?
+
+[B141] pred FIGURE figures/v36/predictors.png
+  Proposed: main text · Figure 6 Figure 6. The hidden state beats strong text baselines. (A) NLL reduction per response–rule outcome when the hidden state replaces (#1, #2) or is added to (#5, #6) the text embeddings; #2 B2 → H2 is primary (0.033 / 0.032 / 0.035 nats); pre-specified, read pointwise. (B) Share of B2's noise-free error on the matched shifts removed by H2. (C) Encompassing β: weight on H2's predicted shift with B2's in the same regression, same type and B2-predicted risk (0 = adds nothing, 1 = full-size). (D) Noise-free variance explained, B2 (open) → H2 (filled). B–D exploratory. Predictive evidence, not causal. File: paper_figures_v2/outputs/predictors.pdf
+
+[B142] pred H3
+  Evaluation 1: who will break which rule
+
+[B143] pred LABEL
+  Pre-specified
+
+[B144] pred SAY
+  Yes: the model's own pre-generation state predicts which rules it will break, better than strong text embeddings, in every model. The hidden-state probe beats the embedding baselines on every comparison that adds model internals (#1, #2, #5, #6: 4 of 4 in every model, all intervals above 0). The hidden-state probe H2 reaches AUROC 0.879 / 0.866 / 0.878 against 0.852 / 0.844 / 0.845 for its matched text baseline B2 (Llama / Gemma-2B / Gemma-9B).
+
+[B145] pred TABLE
+  B145r00: Comparison | Llama: NLL reduction [95% CI] | Gemma-2B: NLL reduction [95% CI] | Gemma-9B: NLL reduction [95% CI]
+  B145r01: #1 B1 → H1 | +0.051 [+0.036, +0.065] AUROC +0.048 [+0.035, +0.061]; 14/15 types | +0.044 [+0.026, +0.062] AUROC +0.045 [+0.034, +0.056]; 12/15 types | +0.055 [+0.040, +0.072] AUROC +0.053 [+0.040, +0.067]; 12/15 types
+  B145r02: #2 B2 → H2 | +0.033 [+0.026, +0.041] AUROC +0.027 [+0.021, +0.033]; 14/15 types | +0.032 [+0.026, +0.039] AUROC +0.022 [+0.016, +0.027]; 14/15 types | +0.035 [+0.025, +0.046] AUROC +0.032 [+0.025, +0.040]; 11/15 types
+  B145r03: #5 B1 → B1+H | +0.048 [+0.032, +0.064] AUROC +0.048 [+0.036, +0.060]; 11/15 types | +0.045 [+0.026, +0.063] AUROC +0.046 [+0.034, +0.056]; 12/15 types | +0.046 [+0.026, +0.065] AUROC +0.054 [+0.041, +0.068]; 11/15 types
+  B145r04: #6 B2 → B2+H | +0.025 [+0.020, +0.031] AUROC +0.022 [+0.016, +0.027]; 14/15 types | +0.031 [+0.025, +0.038] AUROC +0.021 [+0.016, +0.027]; 13/15 types | +0.032 [+0.024, +0.040] AUROC +0.030 [+0.023, +0.037]; 11/15 types
+
+[B146] pred NOTE
+  NLL reduction per response-rule outcome (positive = the candidate is better), with paired 95% intervals from resampling the 22 test pools (10,000 draws, seed 20261203), as in the frozen test pre-specification. Below each: AUROC gain and the number of the 15 rule types on which the candidate's NLL point estimate is lower (a descriptive count, not a test). Bold rows are the primary comparisons. Green = candidate significantly better; red = significantly worse. Predictors were selected on the 50 training groups and frozen before the test set was scored. Multiplicity: pointwise as pre-specified; as a sensitivity check (jackknife-t p-values), all 6 primary NLL contrasts (#1, #2 x 3 models) survive Holm, and all 12 of the 12 contrasts shown (#1, #2, #5, #6) survive Benjamini–Hochberg.
+
+[B147] pred TABLE
+  B147r00: Predictor (test) | Llama: NLL / AUROC | Gemma-2B: NLL / AUROC | Gemma-9B: NLL / AUROC
+  B147r01: Structure only | 0.424 / 0.799 | 0.545 / 0.785 | 0.423 / 0.791
+  B147r02: B1 = S+P (prompt embedding) | 0.413 / 0.814 | 0.534 / 0.794 | 0.408 / 0.814
+  B147r03: B2 = S+P+R (+ rule embedding) | 0.373 / 0.852 | 0.474 / 0.844 | 0.375 / 0.845
+  B147r04: H1 = S+H (hidden state in place of the prompt embedding) | 0.363 / 0.861 | 0.490 / 0.839 | 0.353 / 0.866
+  B147r05: H2 = S+R+H (+ rule embedding) | 0.340 / 0.879 | 0.441 / 0.866 | 0.339 / 0.878
+
+[B148] pred H3
+  Robustness: is the gain just a few rule types?
+
+[B149] pred SAY
+  No, though it is uneven. The pooled AUROC above mixes rule types with very different base rates, so a predictor gets credit just for knowing the type (structure alone reaches 0.79). Computing AUROC within each rule type and averaging over the 15 types removes that: every predictor scores lower (best about 0.75–0.77), but the gains from adding model internals are larger, not smaller (#2: +0.054 / +0.037 / +0.050 vs +0.027 / +0.022 / +0.032 pooled). The NLL gain is concentrated: 27% of Llama's H2-over-B2 gain comes from letter frequency (whose outcome is largely set by its letter and count parameters) and 36% / 34% of the Gemmas' from quotation. Dropping that one type leaves +0.027 / +0.023 / +0.026 (from +0.033 / +0.032 / +0.035). Per-type gains are significant for 8 / 6 / 6 of 15 types (pointwise 95% intervals, not adjusted). Exploratory (computed 2026-12-01); same frozen predictions and 22-pool bootstrap.
+
+[B150] pred TABLE
+  B150r00: Within-type AUROC gain (macro over 15 types) | Llama | Gemma-2B | Gemma-9B
+  B150r01: #1 B1 → H1 | +0.075 [+0.056, +0.088] 10 of 15 types significantly higher (pointwise) | +0.102 [+0.068, +0.122] 9 of 15 types significantly higher (pointwise) | +0.084 [+0.058, +0.104] 7 of 15 types significantly higher (pointwise)
+  B150r02: #2 B2 → H2 | +0.054 [+0.038, +0.067] 10 of 15 types significantly higher (pointwise) | +0.037 [+0.023, +0.052] 8 of 15 types significantly higher (pointwise) | +0.050 [+0.033, +0.068] 6 of 15 types significantly higher (pointwise)
+
+[B151] pred TABLE
+  B151r00: Within-type AUROC (macro) | Llama | Gemma-2B | Gemma-9B
+  B151r01: Structure only | 0.624 | 0.595 | 0.599
+  B151r02: B1 | 0.659 | 0.610 | 0.637
+  B151r03: B2 | 0.692 | 0.700 | 0.683
+  B151r04: H2 | 0.746 | 0.737 | 0.732
+
+[B152] pred H3
+  Robustness: is the gain calibration or a few frequent types?
+
+[B153] pred SAY
+  Neither. Averaging the NLL reduction with equal weight per rule type keeps every primary gain of the hidden-state probe over the baselines (#1, #2) above 0 in every model, on test and train. Recalibrating every predictor on the training groups (a logistic map of its predicted probability, fitted on out-of-fold predictions and applied to test) leaves the gains essentially unchanged, so they come from ranking which rules will break, not from better calibration.
+
+[B154] pred TABLE
+  B154r00: Evaluation 1 additions (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B154r01: Macro NLL reduction (equal weight per type), #1 B1 → H1 | +0.045 [+0.032, +0.057] train +0.030 [+0.020, +0.040] | +0.038 [+0.021, +0.057] train +0.044 [+0.030, +0.058] | +0.056 [+0.039, +0.073] train +0.045 [+0.030, +0.061]
+  B154r02: Macro NLL reduction (equal weight per type), #2 B2 → H2 | +0.030 [+0.022, +0.038] train +0.018 [+0.010, +0.026] | +0.024 [+0.018, +0.031] train +0.025 [+0.020, +0.029] | +0.035 [+0.022, +0.049] train +0.033 [+0.021, +0.045]
+  B154r03: NLL reduction after recalibrating every predictor (test), #1 B1 → H1 | +0.046 [+0.035, +0.057] | +0.052 [+0.039, +0.065] | +0.050 [+0.041, +0.061]
+  B154r04: NLL reduction after recalibrating every predictor (test), #2 B2 → H2 | +0.032 [+0.026, +0.038] | +0.032 [+0.027, +0.037] | +0.036 [+0.028, +0.043]
+
+[B155] pred NOTE
+  NLL per response-rule outcome; positive = candidate better. Paired 22 test / 50 train pool bootstrap, pointwise 95% intervals. Recalibration: intercept + slope on the logit, fitted per predictor and model on train out-of-fold predictions. Spec PRESPEC_completion.md F5.
+
+[B156] pred H3
+  Evaluation 2: does the predictor forecast how risk changes under A–D?
+
+[B157] pred LABEL
+  Pre-specified
+
+[B158] pred SAY
+  For forecasting how risk shifts between matched prompts, the hidden-state probe is the one that helps. H2 beats B2 (#2) on Position, Append, Companion, Task in all three models (every interval above 0). Adding the hidden state to B2 (#6) also helps on all four factors in all three models.
+
+[B159] pred TABLE
+  B159r00: Comparison | Position (Δ-MSE ×10⁻³) | Append (Δ-MSE ×10⁻³) | Companion (Δ-MSE ×10⁻³) | Task (Δ-MSE ×10⁻³)
+  B159r01: #1 B1 → H1 | Llama +1.0 [+0.4, +1.7] Gemma-2B +4.1 [+3.4, +4.8] Gemma-9B +2.1 [+1.5, +2.7] | Llama +1.3 [+0.9, +1.8] Gemma-2B -1.7 [-2.6, -0.8] Gemma-9B +1.7 [+1.3, +2.0] | Llama +1.5 [+1.0, +2.1] Gemma-2B -2.4 [-4.0, -0.7] Gemma-9B +2.1 [+1.3, +3.0] | Llama +14.0 [+9.4, +18.9] Gemma-2B -7.2 [-17.2, +2.5] Gemma-9B +13.9 [+3.5, +23.8]
+  B159r02: #2 B2 → H2 | Llama +2.0 [+1.5, +2.5] Gemma-2B +4.6 [+4.1, +5.0] Gemma-9B +2.4 [+1.9, +3.0] | Llama +1.6 [+1.2, +1.9] Gemma-2B +1.7 [+1.2, +2.2] Gemma-9B +2.0 [+1.7, +2.3] | Llama +2.0 [+1.5, +2.4] Gemma-2B +3.2 [+2.5, +4.1] Gemma-9B +2.3 [+1.7, +3.1] | Llama +13.6 [+9.6, +17.8] Gemma-2B +10.4 [+4.0, +16.3] Gemma-9B +13.3 [+4.6, +21.9]
+  B159r03: #5 B1 → B1+H | Llama +1.3 [+0.4, +2.3] Gemma-2B +4.3 [+3.6, +4.9] Gemma-9B +2.6 [+1.9, +3.4] | Llama +1.3 [+0.7, +1.9] Gemma-2B -1.3 [-2.2, -0.5] Gemma-9B +1.7 [+1.2, +2.3] | Llama +1.0 [+0.2, +1.9] Gemma-2B -1.8 [-3.4, -0.1] Gemma-9B +1.8 [+0.6, +3.2] | Llama +6.0 [+0.3, +12.0] Gemma-2B -6.4 [-16.3, +3.2] Gemma-9B +6.4 [-3.7, +15.9]
+  B159r04: #6 B2 → B2+H | Llama +2.1 [+1.6, +2.6] Gemma-2B +4.6 [+4.2, +5.1] Gemma-9B +2.6 [+2.1, +3.2] | Llama +1.7 [+1.4, +2.1] Gemma-2B +1.9 [+1.4, +2.4] Gemma-9B +2.4 [+2.1, +2.7] | Llama +2.3 [+1.9, +2.7] Gemma-2B +3.6 [+2.9, +4.4] Gemma-9B +2.9 [+2.3, +3.7] | Llama +9.4 [+7.2, +11.8] Gemma-2B +10.2 [+4.0, +15.8] Gemma-9B +10.8 [+4.1, +18.0]
+
+[B160] pred NOTE
+  Δ-MSE skill on matched contrasts (cards A–D): the candidate's reduction in squared error between predicted and observed changes in violation risk, relative to the comparator, ×10⁻³; positive = the candidate tracks the observed changes better. Macro average with the paper's weights (equal per k or transition, then pool, task, context); paired 22-pool bootstrap intervals. Green = candidate significantly better; red = significantly worse; grey = interval includes 0. Multiplicity: the frozen pre-specification reads these intervals pointwise. As a sensitivity check (jackknife-t p-values): all 43 pointwise-significant cells of the 48 shown (#1, #2, #5, #6 x 4 factors x 3 models) survive Benjamini–Hochberg, and all 23 significant primary cells (#1, #2) survive Holm across the 24 primary cells.
+
+[B161] pred FIGURE figures/v36/where_probe_wins.png
+  Proposed: appendix · Figure A9 Figure A9. Where H2 beats B2. Share of B2's noise-free error removed by H2 within subsets of each contrast, and the paired difference between subsets. Strong companion pairs and high-interaction task types were chosen on the training pools. The early (2→3…5→6) and late (5→6…8→9) steps share 5→6, as specified. Pool bootstrap, pointwise. File: paper_figures_v2/outputs/where_probe_wins.pdf
+
+[B162] more H2
+  What else the data show (2026-12-02)
+
+[B163] more NOTE
+  Four exploratory analyses written down and hashed before they were run ( PRESPEC_new_claims_N1_N4.md ), on test and replicated on the training groups.
+
+[B164] more LABEL
+  Exploratory · train-confirmed
+
+[B165] more H3
+  N1. Choosing the rule order with the probe lowers violations
+
+[B166] more SAY
+  The probe is useful, not only predictive. Every rule set was answered under several orderings, so choosing an ordering can be evaluated exactly on the observed outcomes, with no simulation. For each rule set (pool, task, exact rules; k = 2–10), pick the ordering with the lowest predicted mean risk and compare its observed violation rate with a random ordering. The hidden-state probe's choice cuts the violation rate by +2.8 / +4.1 / +2.6 pts per rule (Llama / Gemma-2B / Gemma-9B), against +1.8 / +3.1 / +2.2 for the text baseline's choice: +1.0 / +1.0 / +0.4 pts better, all above 0 on test and train. It raises the share of responses that follow every rule by +3.0 / +2.7 / +5.0 pts. An oracle that knew the outcomes (fitted on 4 responses, scored on the 5th) would gain +4.3 / +5.9 / +4.3; the probe captures 63% / 70% / 60% of that, the baseline 44% / 54% / 49%.
+
+[B167] more TABLE
+  B167r00: Choosing the ordering, gain over a random ordering (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B167r01: Violation rate cut, probe H2 (pts per rule) | +2.8 [+2.5, +3.2] train +3.1 [+2.7, +3.5] | +4.1 [+3.8, +4.4] train +4.1 [+3.8, +4.4] | +2.6 [+2.3, +2.8] train +2.5 [+2.2, +2.8]
+  B167r02: Violation rate cut, baseline B2 | +1.8 [+1.5, +2.2] train +2.0 [+1.7, +2.4] | +3.1 [+2.8, +3.4] train +3.0 [+2.7, +3.3] | +2.2 [+1.9, +2.4] train +2.1 [+1.9, +2.4]
+  B167r03: Probe minus baseline | +1.0 [+0.7, +1.3] train +1.1 [+0.8, +1.3] | +1.0 [+0.6, +1.3] train +1.1 [+0.8, +1.4] | +0.4 [+0.2, +0.7] train +0.4 [+0.1, +0.6]
+  B167r04: All rules followed, gain with H2 (pts of responses) | +3.0 [+2.1, +4.0] train +4.0 [+3.3, +4.8] | +2.7 [+2.1, +3.3] train +3.3 [+2.7, +3.9] | +5.0 [+3.7, +6.3] train +4.9 [+4.1, +5.7]
+  B167r05: Oracle gain (leave-one-response-out) | +4.3 [+3.9, +4.6] train +4.5 [+4.1, +4.9] | +5.9 [+5.5, +6.3] train +5.9 [+5.6, +6.2] | +4.3 [+4.0, +4.6] train +4.2 [+3.9, +4.6]
+  B167r06: Share of the oracle gain, H2 | 0.63 [0.58, 0.70] train 0.66 [0.59, 0.73] | 0.70 [0.64, 0.75] train 0.70 [0.65, 0.75] | 0.60 [0.55, 0.66] train 0.61 [0.55, 0.67]
+  B167r07: Share of the oracle gain, B2 | 0.44 [0.36, 0.51] train 0.45 [0.37, 0.51] | 0.54 [0.49, 0.59] train 0.51 [0.46, 0.56] | 0.49 [0.44, 0.55] train 0.52 [0.45, 0.60]
+
+[B168] more NOTE
+  Order set = pool, task and exact rule set with at least 2 observed orderings (66,858 on test). Chosen ordering = argmin of the mean predicted per-rule risk (ties averaged); gain = mean observed violation rate over the set's orderings minus the rate at the chosen one. Equal weight per k, then pool, task, set; paired pool bootstrap (22 test / 50 train pools, 10,000 draws). Test uses the frozen refits, train out-of-fold predictions. Spec PRESPEC_new_claims_N1_N4.md , code new_claims.py .
+
+[B169] more FIGURE figures/v36/order_choice.png
+  Proposed: main text · Figure 7 Figure 7. Choosing the rule order with the probe. (A) Fall in the per-rule violation rate versus a random ordering when the ordering with the lowest predicted risk is chosen by B2 (open) or H2 (filled); grey bar: leave-one-response-out oracle. Share of the oracle gain 44 → 63% / 54 → 70% / 49 → 60%. (B) Paired H2 − B2 gain by k; dashed: training pools. Pool bootstrap, pointwise. File: paper_figures_v2/outputs/order_choice.pdf
+
+[B170] more LABEL
+  Exploratory · train-confirmed
+
+[B171] more H3
+  N3. The order of the other rules matters at least as much as the rule's own slot
+
+[B172] more SAY
+  Arrangement is a factor of its own. Keep the rule set, the task, the target rule and its slot fixed, and change only the order of the other rules: the target's risk moves by a noise-adjusted RMS of 13.3 / 16.5 / 16.5 pts. That is somewhat larger than moving the rule itself between slots, also a noise-adjusted RMS (all types pooled, k ≥ 3, sampling and ordering noise removed): 11.2 / 12.9 / 11.1 pts. The two are comparable magnitudes rather than the same estimand (the slot size weights rule types equally, the arrangement size weights contexts equally); their 95% intervals do not overlap in any model (a formal paired test of the difference was not run). Part of it is who sits next to the target: in the rare pairs that keep both neighbours (0.2% of pairs) the RMS is 11.3 / 11.2 / 13.2 pts against 13.3 / 16.5 / 16.5 when a neighbour changes (difference significant in every model, both splits), but most of it remains. The probe predicts it and the baseline almost does not: in the encompassing regression (same rule type, k, slot and predicted risk) the probe's weight is 0.90 / 1.02 / 1.03 and it explains 17% / 27% / 34% of the noise-free variation, the baseline 3% / 3% / 8%.
+
+[B173] more TABLE
+  B173r00: Arrangement of the other rules (target fixed in its slot, k ≥ 3) (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B173r01: Noise-adjusted RMS change (pts) | 13.3 [12.8, 13.8] train 13.6 [13.1, 14.1] | 16.5 [15.9, 17.1] train 16.0 [15.5, 16.5] | 16.5 [15.9, 17.1] train 16.4 [15.8, 17.1]
+  B173r02: RMS, both neighbours kept | 11.3 [9.9, 12.7] train 10.7 [9.9, 11.4] | 11.2 [10.2, 12.2] train 11.0 [10.4, 11.7] | 13.2 [12.1, 14.3] train 12.5 [11.6, 13.4]
+  B173r03: RMS, a neighbour changed | 13.3 [12.8, 13.8] train 13.6 [13.1, 14.1] | 16.5 [15.9, 17.1] train 16.0 [15.5, 16.5] | 16.5 [15.9, 17.1] train 16.5 [15.8, 17.1]
+  B173r04: Probe weight beyond the baseline (β, H2 over B2) | 0.90 [0.82, 0.98] train 0.99 [0.93, 1.04] | 1.02 [0.96, 1.07] train 1.00 [0.94, 1.05] | 1.03 [0.95, 1.10] train 1.08 [1.03, 1.12]
+  B173r05: Noise-free variation explained, baseline B2 | 0.03 [0.02, 0.04] train 0.03 [0.02, 0.03] | 0.03 [0.01, 0.04] train 0.03 [0.02, 0.04] | 0.08 [0.07, 0.09] train 0.08 [0.07, 0.09]
+  B173r06: Noise-free variation explained, probe H2 | 0.17 [0.13, 0.20] train 0.19 [0.16, 0.21] | 0.27 [0.24, 0.30] train 0.27 [0.23, 0.30] | 0.34 [0.29, 0.38] train 0.35 [0.32, 0.38]
+
+[B174] more NOTE
+  Pairs = two orderings of the same position context with the target in the same slot (5.1 million on test). Shift = target's rate under ordering b minus under a; RMS = √(mean(shift² − binomial noise)). Neighbour comparison: same-neighbour pairs exist mostly at large k, so the comparison mixes k; read it as indicative. Encompassing regression as in the “why” boxes (cells = rule type, k, slot, tenths of B2-predicted risk).
+
+[B175] more FIGURE figures/v36/ordering_beyond_slot.png
+  Proposed: appendix · Figure A3 Figure A3. Order matters beyond the rule's own slot. (A) Noise-adjusted RMS change when only the rule's slot changes (square: 11.2 / 12.9 / 11.1 pts) and when only the other rules' order changes with the target's slot fixed (circle: 13.3 / 16.5 / 16.5 pts), k ≥ 3. The slot size weights rule types equally and the arrangement size weights contexts equally: comparable magnitudes, not a formal test. (B) Noise-free variance explained by B2 (open) and H2 (filled) within cells of the same type, k, slot and B2-predicted risk; slot shifts from matched pairs (k = 3–7). File: paper_figures_v2/outputs/ordering_beyond_slot.pdf
+
+[B176] more LABEL
+  Exploratory · train-confirmed
+
+[B177] more H3
+  N2. Do failures cluster within a response?
+
+[B178] more SAY
+  Hardly: given the prompt, a response's rule failures are close to independent. If some responses were simply “bad”, the number of rules a response breaks would vary across a prompt's 5 responses more than the rules' own variances add up to. The ratio is 1.04 / 0.99 / 1.01 (1 = independent): a small excess for Llama (both splits), none for the Gemmas (both slightly below 1 on train, i.e. failures very slightly spread out rather than clustered). The share of responses that follow every rule matches the independence prediction from the per-rule rates almost exactly (difference +0.14 / +0.00 / +0.03 pts). So the collapse of “all rules followed” as k grows is the per-rule risks multiplying, not a few broken responses.
+
+[B179] more TABLE
+  B179r00: Within-response clustering (test; train below) | Llama | Gemma-2B | Gemma-9B
+  B179r01: Variance ratio (1 = independent) | 1.040 [1.029, 1.052] train 1.040 [1.031, 1.049] | 0.989 [0.977, 1.002] train 0.986 [0.974, 0.997] | 1.009 [0.992, 1.027] train 0.986 [0.971, 0.999]
+  B179r02: All rules followed, observed (% of responses) | 28.6 [24.4, 32.9] train 33.1 [29.6, 36.6] | 14.5 [12.2, 16.9] train 17.6 [15.6, 19.7] | 30.9 [25.9, 35.9] train 34.3 [30.9, 37.7]
+  B179r03: All rules followed, independence prediction | 28.5 [24.3, 32.7] train 32.8 [29.4, 36.3] | 14.5 [12.2, 16.9] train 17.6 [15.6, 19.7] | 30.9 [25.9, 35.9] train 34.3 [31.0, 37.8]
+  B179r04: Observed minus prediction (pts) | +0.14 [+0.08, +0.19] train +0.22 [+0.15, +0.28] | +0.00 [-0.03, +0.03] train -0.00 [-0.04, +0.03] | +0.03 [-0.06, +0.14] train -0.07 [-0.15, -0.00]
+
+[B180] more NOTE
+  Prompts with k ≥ 2. Variance ratio = sample variance of the number of rules violated across the 5 responses over the sum of the rules' own sample variances (both unbiased; equal under independence). Independence prediction for response j = product of (1 − each rule's rate in the other 4 responses). Equal weight per k, then pool, task, prompt; pool bootstrap. Green / red = interval above / below 1 (ratio) or 0 (difference).
+
+[B181] more NOTE
+  The independence prediction is drawn against the observed all-followed shares in panel B of Figure 2 .
+
+[B182] more LABEL
+  Exploratory
+
+[B183] more H3
+  N4. How much of the real variation in risk shifts each predictor explains
+
+[B184] more SAY
+  One number per factor. R² true is the share of the variation in observed shifts that is not binomial sampling noise and that a predictor's predicted shifts explain, with no controls. The probe explains the most for every factor and model; the gap is widest for task and position.
+
+[B185] more TABLE
+  B185r00: Noise-free variation explained (test [95%]; train) | Llama | Gemma-2B | Gemma-9B
+  B185r01: Position (ordering-averaged): baseline B2 | 26% [22, 31]; train 30% | 21% [18, 23]; train 23% | 29% [25, 33]; train 34%
+  B185r02: Position (ordering-averaged): probe H2 | 37% [32, 43]; train 43% | 37% [34, 40]; train 39% | 41% [35, 46]; train 45%
+  B185r03: Position (matched pairs): baseline B2 | 28% [23, 33]; train 29% | 29% [26, 31]; train 28% | 26% [21, 30]; train 28%
+  B185r04: Position (matched pairs): probe H2 | 37% [30, 44]; train 41% | 43% [39, 46]; train 43% | 36% [29, 42]; train 42%
+  B185r05: Increasing k (append): baseline B2 | 29% [25, 33]; train 27% | 30% [27, 33]; train 27% | 24% [20, 28]; train 19%
+  B185r06: Increasing k (append): probe H2 | 38% [34, 42]; train 37% | 34% [31, 37]; train 31% | 35% [30, 40]; train 31%
+  B185r07: Companion: baseline B2 | 29% [26, 32]; train 29% | 20% [17, 23]; train 20% | 12% [9, 14]; train 8%
+  B185r08: Companion: probe H2 | 35% [32, 39]; train 36% | 27% [25, 30]; train 26% | 20% [17, 23]; train 18%
+  B185r09: Task: baseline B2 | 10% [3, 17]; train 3% | 5% [1, 8]; train 4% | 4% [-5, 10]; train 4%
+  B185r10: Task: probe H2 | 28% [21, 35]; train 18% | 15% [6, 22]; train 16% | 20% [8, 29]; train 19%
+
+[B186] more NOTE
+  R² true = 1 − (MSE − noise)/(variance − noise), from the encompassing tables (no fixed effects). Negative = worse than predicting no shift.
+
+[B187] ledger H2
+  Paper-readiness ledger
+
+[B188] ledger SAY
+  Every exhibit on this page, what it claims, how it is tested, how its intervals and multiplicity are handled, which frozen specification it follows, which splits it uses, and the table every number comes from (paths relative to pilots/results_page_v2/ unless they start with results/ ). Status: Pre-specified = fixed in the 2026-11-27 test pre-specification; Exploratory = chosen after the test set was opened, specification hashed before the run, reported with its training-group replication; Descriptive = no test. Scope: comparisons #1 B1 → H1, #2 B2 → H2 (primary) and #5 B1 → B1+H, #6 B2 → B2+H (secondary); attention analyses removed 2026-12-02. Known limits for the paper: 22 test pools (per-type estimates for 6–8-pool types are wide); exploratory claims await the frozen confirmation on the difficulty dataset; one decoding setting per model.
+
+[B189] ledger TABLE
+  B189r00: Section | Exhibit | Claim | Test | Intervals | Multiplicity | Status / spec | Splits | Source
+  B189r01: Failure | Per-rule violation and all-followed by k (table, figure) | Violation rises with k | Pool means | Pool bootstrap 95% | None (descriptive) | Descriptive | Test | results/k10_paper/test/tables/failure_by_k.csv
+  B189r02: Failure | Truncation sensitivity | Results unchanged without truncated responses | Rates with hit_max_tokens responses removed | Pool bootstrap 95% | None | Exploratory, spec frozen before run (PRESPEC_completion F7) | Test + train | tables/comp_trunc_{test,train}.csv
+  B189r03: Failure | Rule by rule: alone vs among 10 | Which types get worse among 10 | Paired k10 − k1 per type | Jackknife-t | BH within table (45) | Exploratory, spec frozen before run (PRESPEC_inference_hygiene) | Test + train | tables/hyg_pertype_*.csv (H2_k10_k1)
+  B189r04: A Position | Last − middle, pooled k = 3–10 | Last rule riskiest, every model | Pool sign-flip permutation | Pool bootstrap 95%; jackknife-t check | Holm across 3 models | Exploratory, spec frozen before run | Test + train | tables/sig_position_last_mid_*.csv
+  B189r05: A Position | Last − middle by k (24 cells) | Holds at every k | Per-k intervals | Pool bootstrap 95% | Holm across 24 | Exploratory, spec frozen before run | Test | tables/A_last_mid_by_k_holm.csv
+  B189r06: A Position | Per-type last − middle / last − first | Which types are riskier last | Per-type pooled over k | Jackknife-t | BH within table (45); paired between-model tests (BH) | Exploratory, spec frozen before run (PRESPEC_inference_hygiene) | Test + train | tables/hyg_pertype_*.csv, hyg_between_*.csv
+  B189r07: A Position | Leave-type-out | Not driven by one or two types | Equal-weight type mean, top 1 / 2 removed | Pool bootstrap 95% | None | Exploratory, spec frozen before run (PRESPEC_completion F6) | Test + train | tables/comp_loto_*.csv
+  B189r08: A Position | Position size per type (figure, table) | Position moves most types | Noise- and ordering-corrected RMS | Jackknife-t (per type) | BH across 45 (one-sided) | Pre-specified size; Exploratory, spec frozen before run correction | Test + train | tables/comp_sizes_*.csv; results/k10_paper/test/tables/position_rms_ordercorr.csv
+  B189r09: A Position | Probes on the last-slot shift (Δ-MSE) | Probes track the last-slot shift | Δ-MSE (noise-free) | Pool bootstrap 95% | Pointwise | Exploratory, spec frozen before run (PRESPEC_last_slot_shift) | Test + train | tables/last_slot_shift_*.csv
+  B189r10: A Position | Why probes win on position | Probe adds beyond baseline, type and risk | Encompassing regression (β, R²true, calibration) | Pool bootstrap 95% | Reading rule fixed in spec | Exploratory, spec frozen before run (PRESPEC_encompassing) | Test + train | tables/encompassing_*.csv
+  B189r11: A Position | Where probes win on position (error cut) | Not just the last slot | Noise-corrected error cut | Pool bootstrap 95% | Pointwise | Exploratory, spec frozen before run (PRESPEC_completion F1) | Test + train | tables/comp_errorcut_*.csv
+  B189r12: A Position | Matched pairs (only the target moves) | Probe advantage without arrangement confound | Observed shifts + encompassing β | Pool bootstrap 95% | Pointwise | Exploratory, spec frozen before run (PRESPEC_matched_position) | Test + train | tables/matched_position_*.csv
+  B189r13: B Increasing k | Strict prefix curve | Descriptive per-step change (appending at the end) | Per-step means | Pool bootstrap 95% | None (descriptive) | Exploratory, spec frozen before run | Test + train | tables/append_curve_*.csv
+  B189r14: B Increasing k | Primary measure: subset append, shape test | Every added rule raises risk; Llama grows, Gemma-2B shrinks | Orthogonal polynomial a / b / c | Pool bootstrap 95% | Holm across 6 per split | Exploratory, spec frozen before run (PRESPEC_append_trend) | Test + train | tables/append_trend_*.csv
+  B189r15: B Increasing k | The rule that was last | Pushed-out rule does not get riskier | Per-step means; TOST ±1 pt | Pool bootstrap 95% | Equivalence (TOST) | Exploratory, spec frozen before run (PRESPEC_inference_hygiene) | Test | tables/hyg_tost.csv
+  B189r16: B Increasing k | Why / where probes win on append | Probe adds beyond type, step, slot, risk | Encompassing; noise-corrected error cut | Pool bootstrap 95% | Reading rule fixed in spec | Exploratory, spec frozen before run | Test + train | tables/encompassing_*.csv, comp_errorcut_*.csv
+  B189r17: C Companion | Companion size per type (figure) | One companion swap moves risk for most types | Noise-corrected RMS | Jackknife-t (per type) | BH across 45 (one-sided) | Pre-specified size | Test + train | tables/comp_sizes_*.csv
+  B189r18: C Companion | Earlier vs later companion; k8 − k2 | Side matters for the Gemmas | Paired RMS difference; TOST | Pool bootstrap 95% | Equivalence (TOST) for 'equal' | Exploratory, spec frozen before run | Test | tables/companion_side.csv, hyg_tost.csv
+  B189r19: C Companion | Which companions matter in every model | 10 cells riskier / safer than a typical companion | Additive model vs median companion | Pool bootstrap 95% | BH within model (≥ 6 pools) | Exploratory, spec frozen before run (PRESPEC_companion_additive) | Test + train | tables/companion_additive_*.csv
+  B189r20: C Companion | Heatmaps (appendix) | Full target × companion effects | Additive model | Pool bootstrap 95% | BH within model | Exploratory, spec frozen before run | Test | tables/companion_additive_theta_test.csv
+  B189r21: C Companion | Why / where probes win on companions | Gain concentrated in interacting pairs | Encompassing; noise-corrected error cut; strong − weak | Pool bootstrap 95% | Pointwise; cross-fitted train subsets | Exploratory, spec frozen before run | Test + train | tables/encompassing_*.csv, comp_errorcut_*.csv
+  B189r22: D Task | Task size per type (figure) | Task is the largest factor | Noise-corrected RMS | Jackknife-t (per type) | BH across 45 (one-sided) | Pre-specified size | Test + train | tables/comp_sizes_*.csv
+  B189r23: D Task | Task families | Family explains little; named exceptions | Family means; TOST ±2 pts | Pool bootstrap 95% | Pointwise; equivalence fails (stated) | Pre-specified (descriptive family) | Test | results/k10_paper/test/tables/eval2_task_family.csv, tables/hyg_tost.csv
+  B189r24: D Task | Task × rule interaction and variance split | Task effect is rule-specific | Noise-corrected interaction and main-task variance, k ≥ 3; 10–90% cross-fitted on responses | Pool bootstrap 95%; jackknife-t | Pointwise | Exploratory, spec frozen before run (PRESPEC_completion F2) | Test + train | tables/comp_varsplit_*.csv
+  B189r25: D Task | Why / where probes win on task | Probe adds beyond type and risk; predicts the interaction | Encompassing; noise-corrected error cut; high − low | Pool bootstrap 95% | Pointwise; cross-fitted train subsets | Exploratory, spec frozen before run | Test + train | tables/encompassing_*.csv, comp_errorcut_*.csv
+  B189r26: Predictors | Evaluation 1 (NLL, Brier, AUROC, ECE) | Probes beat baselines on who breaks which rule | Paired contrasts | Pool bootstrap 95% (pre-specified, pointwise); jackknife-t | Pre-specified pointwise; Holm (6 primary) and BH (12) as sensitivity | Pre-specified | Test (train OOF for selection) | results/k10_paper/test/tables/eval1_*.csv, tables/comp_multiplicity.csv
+  B189r27: Predictors | Evaluation 1: within-type AUROC, macro NLL, recalibrated NLL | Gain is not base rates or calibration | Macro over types; Platt recalibration fitted on train OOF | Pool bootstrap 95% | Pointwise | Exploratory, spec frozen before run (PRESPEC_completion F5) | Test + train | tables/auroc_within_type*.csv, comp_eval1_extra_*.csv
+  B189r28: Predictors | Evaluation 2 skill table | Probes forecast how risk changes | Δ-MSE (noise-free) | Pool bootstrap 95% (pre-specified, pointwise); jackknife-t | Pre-specified pointwise; BH (48) and Holm (24 primary) as sensitivity | Pre-specified | Test | results/k10_paper/test/tables/eval2_*_skill.csv, tables/comp_multiplicity.csv
+  B189r29: More findings | N1 Choosing the order with the probe | Probe-chosen order lowers violations | Exact off-policy over observed orderings; LOO oracle | Pool bootstrap 95% | Reading rule fixed in spec | Exploratory, spec frozen before run (PRESPEC_new_claims_N1_N4) | Test + train | tables/n1_order_choice_*.csv
+  B189r30: More findings | N2 Clustering within responses | Failures near-independent | Variance ratio; all-followed vs independence | Pool bootstrap 95% | Reading rule fixed in spec | Exploratory, spec frozen before run | Test + train | tables/n2_clustering_*.csv
+  B189r31: More findings | N3 Arrangement of the other rules | Arrangement > slot; probe predicts it | Noise-corrected RMS; encompassing | Pool bootstrap 95% | Reading rule fixed in spec | Exploratory, spec frozen before run | Test + train | tables/n3_arrangement_*.csv
+  B189r32: More findings | N4 Noise-free variance explained | Probe explains most, every factor | R²true (raw) | Pool bootstrap 95% | None | Exploratory, spec frozen before run | Test + train | tables/n4_r2true_summary.csv
+  B189r33: Confirmation | Difficulty-dataset confirmation spec | 12 primary claims to be re-tested on sealed data | As specified | Jackknife-t (12 pools) | Holm across family | Frozen 2026-12-02 | Difficulty test (sealed) | results/k10_paper/prespec/CONFIRMATION_difficulty_2026-12-02.md
+
+[B190] robust H2
+  Robustness checks (2026-12-01, updated 2026-12-02)
+
+[B191] robust SAY
+  A full audit of every test on this page; details in results/k10_paper/ROBUSTNESS_AUDIT_2026-12-01.md .
+
+[B192] robust TABLE
+  B192r00: Check | Result
+  B192r01: Pre-specification and freeze | Hashes match. The Gemma-9B addendum was frozen before any of its test features or predictions existed, and every predictor was frozen on the 50 training groups.
+  B192r02: Interval method (22 pools) | A t(21) jackknife gives the same significance for all 24 Evaluation 1 comparisons. For Evaluation 2, only 2 borderline secondary cells change (task #5 Llama, companion #5 Gemma-2B), so treat those as borderline.
+  B192r03: Noise corrections | Companion and task compare one prompt with one prompt, so the binomial correction is exact. The task × rule interaction correction is exact under unequal variances. Position sizes were corrected to remove the variation between orderings within a slot as well (card A note). With slot labels shuffled, the corrected size is about 0 at every k ≥ 3.
+  B192r04: Last vs middle | The pool-level sign-flip test reproduces from saved tables and replicates on the training groups. The contrast was chosen after the test set was opened.
+  B192r05: Within-type AUROC | Gains from model internals are larger within rule types than pooled (Evaluation 1 robustness table).
+  B192r06: Truncated responses | Responses hitting the token limit: 0.45% / 0.34% / 0.01% overall. The rate rises with k (Llama 1.9% at k = 10), which can slightly affect the length rules.
+  B192r07: Few test pools for some types | Uppercase-word count and word count appear in 6 test pools, and four other types in 8. Per-type intervals for these rest on few clusters and are likely too narrow.
+  B192r08: Multiplicity | Bold or coloured cells in the per-k, per-type and Evaluation 2 tables are pointwise 95% intervals, not adjusted across the table. Adjusted tests are labelled where used (Holm, BH).
+  B192r09: Gemma-9B generation | 99.95% of responses were cut at the first <end_of_turn> , because that model's stop token did not end sampling. This is declared in the pre-specification addendum.
+  B192r10: “Why do probes win” boxes (2026-12-02) | Redone as an encompassing regression: the probe's predicted shift and the baseline's in one model, with fixed effects for rule type and cell crossed with tenths of the baseline's predicted risk, so the risk control no longer uses the observed outcomes. Effects are reported as noise-free variance explained and calibration slopes. The pre-registered reading rule keeps the “beyon
+  B192r11: TRAIN subsets (2026-12-02) | The companion strong pairs and the task high-sensitivity types were chosen on the training groups, so their TRAIN column was circular. They are now cross-fitted (chosen on 4 of 5 TRAIN folds, scored on the 5th). The gains stay concentrated where they were in every model: strong − weak +9.7 / +11.5 / +13.6% and high − low +14.6 / +9.7 / +10.5% error cut (Llama / Gemma-2B / Gemma-9B, all in
+  B192r12: Companion pair effects (2026-12-02) | Replaced the relative effect (named companion vs the other eligible companions in the slot, whose reference set changed by context) with an additive model measured against the median companion. 10 cells are significant in all three models with the same sign (7 also on train). Earlier “lowers” claims that only mirrored a strong companion (e.g. letter frequency for quotation) were 
+  B192r13: Append shape (2026-12-02) | The early / late / overall slopes on the strict curve (windows chosen after looking, 36 uncorrected tests, two train steps missing) are replaced by one frozen shape test (mean, linear trend, curvature with Holm) on the position-balanced subset measure. Trend directions are train-confirmed for Llama (grows) and Gemma-2B (shrinks); the curvature is test-only.
+  B192r14: Per-type, between-model and “no effect” claims (2026-12-02) | Per-type tables now use delete-one-pool jackknife-t intervals and Benjamini–Hochberg within each table (45 tests), with partially pooled estimates as a check; the “significant at 5 of 8 k” count is dropped. Claims that a type differs between models rest on paired between-model tests. “No effect”, “equal” and “flat” are used only where an equivalence test (
+  B192r15: Completion pass (2026-12-02) | Every “where the probe wins” row now reports the share of the baseline's noise-free error the probe removes (the raw share left binomial noise in the denominator, which understated the probe and biased subset comparisons); subset differences are tested on test as well as train. Consequences: on weak companion pairs the probe is slightly worse than the baseline; for task, the high − low 

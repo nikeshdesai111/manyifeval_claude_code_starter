@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = sorted(HERE.glob("fig0*.py")) + sorted(HERE.glob("fig1*.py")) + sorted(HERE.glob("figA*.py"))
+SCRIPTS = sorted(HERE.glob("fig_*.py"))
 for s in SCRIPTS:
     r = subprocess.run([sys.executable, s.name], cwd=HERE, capture_output=True, text=True)
     ok = [l for l in r.stdout.splitlines() if l.startswith(("OK", "FAIL"))]
