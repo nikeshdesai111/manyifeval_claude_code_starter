@@ -13,7 +13,7 @@ S["sig"] = S.q_bh < 0.05
 T = "filled: lower end of the jackknife-t interval above 0 after BH across 45; open: not"
 def one(factor, name, xlabel):
     fig, ax = plt.subplots(figsize=(8, 6.6), constrained_layout=True)
-    V.sens_plot(ax, S[S.factor == factor], "sig", f"{factor.title()} sensitivity by rule type ({T})", xlabel)
+    V.sens_plot(ax, S[S.factor == factor], "sig", f"{factor.title()} sensitivity by rule type (filled: detectable after BH)", xlabel)
     ax.legend(loc="lower right", fontsize=8)
     V.save(fig, name)
 one("position", "A_position_sensitivity_sig", "RMS change over all slot pairs, sampling and ordering noise removed (pts)")
@@ -22,7 +22,7 @@ one("companion", "C_companion_sensitivity_sig", "noise-adjusted RMS change when 
 rms = S[S.factor == "task"]
 tf = V.rd("eval2_task_family"); fams = sorted(tf.family.unique())
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6.4), gridspec_kw=dict(width_ratios=[1.35, 1]), constrained_layout=True)
-V.sens_plot(a1, rms, "sig", f"A. Task sensitivity by rule type ({T})", "noise-adjusted RMS change, same exact rules, another task (pts)")
+V.sens_plot(a1, rms, "sig", "A. Task sensitivity by rule type (filled: detectable after BH)", "noise-adjusted RMS change, same exact rules, another task (pts)")
 y = np.arange(len(fams))
 for i, g in enumerate(V.G):
     s = tf[tf.generator == g].set_index("family").reindex(fams)
@@ -34,7 +34,7 @@ for j, fam in enumerate(fams):
     a2.text(1.01, j, f"{int(tf[tf.family == fam].n_pools.iloc[0])} pools", transform=a2.get_yaxis_transform(), fontsize=8, color=V.MUTED, va="center")
 a2.axvline(0, color=V.BASE, lw=1); a2.set_yticks(y, [f.title() for f in fams]); a2.invert_yaxis(); a2.grid(axis="x", color=V.GRID, lw=0.6)
 a2.set_xlabel("family task − mean of the other two matched tasks (pts)")
-a2.set_title("B. Task family (filled: pointwise 95% interval excludes 0)", loc="left", fontsize=10)
+a2.set_title("B. Task family (filled: interval excludes 0)", loc="left", fontsize=10)
 for sp in ("top", "right"):
     a2.spines[sp].set_visible(False)
 a1.legend(loc="lower right", fontsize=8)
