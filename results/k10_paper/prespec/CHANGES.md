@@ -68,3 +68,78 @@
   Spec `pilots/results_page_v2/PRESPEC_task_decomposition.md` (sha256 df71663b9710...), written before it was run, after the
   TEST task tables were seen; code `pilots/results_page_v2/task_decomposition.py`. No frozen predictor, setting,
   metric or weighting changed.
+
+- 2026-12-01 UTC. Estimator correction after TEST was read, prompted by an internal inconsistency found in a robustness
+  audit (`results/k10_paper/ROBUSTNESS_AUDIT_2026-12-01.md`): some types showed a large position RMS while the
+  permutation test gave p near 1. The frozen prespec's position RMS subtracts only the binomial floor. But a slot's
+  risk averages a few orderings that also differ in where the other rules sit (2 orderings per slot in the 2k Williams
+  expansion contexts, k - 1 in COA contexts), so arrangement variance was counted as position effect. New code
+  `src/mife/k10paper/ev/position_rms_ordercorr.py` subtracts the within-slot sample variance across orderings
+  (unbiased; validated with shuffled slot labels at k >= 3). It writes the new tables
+  `test/tables/position_rms_ordercorr*.csv` and `tables/position_rms_ordercorr*.csv` (train). The frozen
+  `eval2_position_rms_by_type.csv` is unchanged and kept as the pre-specified, binomial-only version. Companion and task
+  RMS are unaffected (one prompt per side). No predictor, Evaluation 1 or Δ-MSE result changes.
+
+- 2026-12-01 UTC. Results page edits following the robustness audit. Presentation and exploratory additions only; no
+  frozen predictor, setting, metric or weighting changed. Each Main-finding box is now labelled pre-specified,
+  exploratory (chosen after TEST was opened, with its TRAIN replication) or descriptive. Probe-on-position claims are
+  reworded from "position" to "changes between orderings", with the position / noise / arrangement split. Overstated
+  claims were softened or removed: the Gemma-2B first slot, Gemma-9B "constant", the companion before/after and the
+  task-effect scale. New exploratory tables in `pilots/results_page_v2/tables/` from
+  `pilots/results_page_v2/robustness_extra.py`: paired k = 1 vs 10 per type, companion earlier vs later and k = 8 vs 2,
+  and within-type AUROC.
+
+- 2026-12-02 04:20 UTC. Exploratory addition: matched-pair position test (only the target moves; the other rules keep
+  their order). Spec `pilots/results_page_v2/PRESPEC_matched_position.md` (sha256 33b9b1b5…) was frozen before the
+  test was run on TRAIN or TEST. Code `pilots/results_page_v2/matched_position.py`. Nothing frozen changed.
+
+- 2026-12-02 UTC. Exploratory addition: encompassing regression for the four "why do probes win" boxes (y on
+  comparator and candidate predicted shifts, with cell fixed effects; risk control from deciles of the B2-predicted
+  risk, so it does not use the outcomes). Spec `pilots/results_page_v2/PRESPEC_encompassing.md` (sha256 dead1914…)
+  was frozen at 05:09:30Z before the regression was run on TRAIN or TEST. Code `pilots/results_page_v2/encompassing.py`;
+  tables `pilots/results_page_v2/tables/encompassing_{train,test}.csv`. Reading rule outcome: beta_H2 (#2, type_risk)
+  is above 0 on TEST and positive on TRAIN for all 5 factors x 3 generators. Caveat: under the `strict` control the
+  companion intervals are unreliable (the point estimate falls outside its own interval for 11 quantities), so strict
+  is shown as supporting only. Nothing frozen changed; the old demean-then-compare tables are kept.
+
+- 2026-12-02 15:30 UTC. Exploratory fix (review C3 / D3 / W3): cross-fitted TRAIN selection of the companion strong /
+  weak pairs and the task high / low sensitivity types (chosen on 4 TRAIN folds, scored on the 5th, pooled). Spec
+  `pilots/results_page_v2/PRESPEC_crossfit_splits.md` (sha256 33324cb1…) frozen before the run. Code
+  `pilots/results_page_v2/crossfit_splits.py`; tables `pilots/results_page_v2/tables/crossfit_*_train.csv`. TRAIN only;
+  TEST unchanged. Nothing frozen changed.
+
+- 2026-12-02 UTC. Exploratory fix (review C1 / C2): additive companion model θ_Y − θ_X fitted to the strict swaps per
+  model and target type, reported relative to the median companion, BH over cells with at least 6 pools, plus a
+  noise-corrected additivity check. Spec `pilots/results_page_v2/PRESPEC_companion_additive.md` (sha256 c56ca1c1…)
+  frozen before the run; code `pilots/results_page_v2/companion_additive.py` (with synthetic selftests); tables
+  `pilots/results_page_v2/tables/companion_additive_*_{train,test}.csv`. TRAIN first, then TEST. Nothing frozen changed.
+
+- 2026-12-02 UTC. Exploratory fix (review B1 / B2): one frozen shape test for the append curve (mean, linear trend,
+  curvature by orthogonal polynomials over steps 3 → 4 … 9 → 10, Holm across the 6 trend / curvature tests per split)
+  on the subset-append middle-slot measure, now the primary append measure. Spec
+  `pilots/results_page_v2/PRESPEC_append_trend.md` (sha256 b7f89f54…) frozen before the run; code
+  `pilots/results_page_v2/append_trend.py`; tables `tables/append_trend_{steps,shape}_{train,test}.csv`. The early /
+  late window slopes were removed from the page. Nothing frozen changed.
+
+- 2026-12-02 UTC. Exploratory fix (review X1 / X2 / X4 / X6, A2, E3): inference hygiene. Per-type tables (last − middle,
+  last − first, k10 − k1) with delete-one-pool jackknife-t intervals, BH within each table (45 tests) and
+  DerSimonian–Laird partial pooling as a check; paired between-model differences with BH; equivalence tests (TOST)
+  for every "no effect / equal / flat" claim. Spec `pilots/results_page_v2/PRESPEC_inference_hygiene.md`
+  (sha256 005a781a…) frozen before the run; code `pilots/results_page_v2/inference_hygiene.py`; tables
+  `tables/hyg_{pertype,between,firstmid}_{train,test}.csv`, `tables/hyg_tost.csv`. Page claims rewritten to match.
+  Nothing frozen changed.
+
+- 2026-12-02 UTC. Exploratory additions (review Part 3, N1–N4): N1 choosing the rule order with each predictor
+  (exact off-policy over observed orderings, leave-one-response-out oracle); N2 within-response clustering of
+  failures (variance ratio, all-followed vs independence); N3 arrangement of the other rules (size, adjacency,
+  encompassing probe test); N4 noise-free variance explained summary from the step-1 tables. Spec
+  `pilots/results_page_v2/PRESPEC_new_claims_N1_N4.md` (sha256 dae76728…) frozen before any run; code
+  `pilots/results_page_v2/new_claims.py` (selftests); tables `tables/n{1,2,3}_*_{train,test}.csv`,
+  `tables/n4_r2true_summary.csv`. Per-response outcomes read through the same split guards as `kdata`. Nothing frozen
+  changed.
+
+- 2026-12-02 UTC. Confirmation spec for the difficulty step-task dataset (review X3): 12 primary claims with pass
+  rules, jackknife-t on 12 TEST pools, Holm across the family, 5 secondary checks. Frozen as
+  `results/k10_paper/prespec/CONFIRMATION_difficulty_2026-12-02.md` (+ `.sha256`) before any difficulty data was read
+  (generation still running). It does not unlock the difficulty TEST loaders; it is meant to be included unchanged in
+  `results/difficulty/prespec/DIFFICULTY_TEST_PRESPEC.md` on the difficulty branch when the owner decides.

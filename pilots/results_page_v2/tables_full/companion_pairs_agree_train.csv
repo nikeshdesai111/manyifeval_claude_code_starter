@@ -1,0 +1,13 @@
+target_type,companion_type,llama_pp,gemma2b_pp,gemma9b_pp
+change_case:english_capital,detectable_format:title,3.9323630671669885,32.26155165861048,5.329977258898826
+change_case:english_capital,punctuation:no_comma,-6.113434219471372,-6.563402581913936,-4.552513356305927
+detectable_content:number_placeholders,startend:quotation,-7.216303352325025,-3.397677386787294,-4.5108023313209085
+detectable_format:number_bullet_lists,detectable_format:title,-5.562320345958117,-15.465690798453958,-2.6900298081644824
+punctuation:no_comma,change_case:english_capital,-13.119283645921934,-17.341075689630898,-8.592935010956168
+punctuation:no_comma,change_case:english_lowercase,-10.927662569690435,-28.250029053821624,-6.834301019285541
+punctuation:no_comma,detectable_content:number_placeholders,10.800728534613985,10.767621204091794,5.007571939375345
+startend:quotation,detectable_content:number_placeholders,-5.834934319346084,-11.625629364940512,-7.653983864247023
+startend:quotation,detectable_format:title,50.23882963388381,55.59430807531427,28.688999971685732
+startend:quotation,keywords:forbidden_words,-8.827616549141318,-8.23382746171446,-2.9212775440794014
+startend:quotation,keywords:letter_frequency,-10.864878229622812,-10.873251693151074,-3.852234139571601
+startend:quotation,punctuation:no_comma,-8.104570478866144,-7.092114913252684,-2.8730758404055616

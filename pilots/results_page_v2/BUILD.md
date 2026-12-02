@@ -1,0 +1,26 @@
+# How the results page is built (state after the 2026-12-02 statistical review)
+
+The published page (https://claude.ai/artifact/3ivGJVSs7uo7u9SKV6v5rH) is `page/index.html`. It is produced in two
+stages; re-running only the first stage reverts the review changes.
+
+1. `build_v2.py` writes the base page and figures from `results/k10_paper/test/tables` and `tables/`.
+2. Review edits, applied in this order (each script refuses to run twice; each has a frozen spec, see
+   `results/k10_paper/prespec/CHANGES.md`):
+   1. `insert_encompassing.py` — "why" boxes lead with the encompassing regression (`PRESPEC_encompassing.md`)
+   2. `insert_crossfit.py` — cross-fitted TRAIN subset rows (`PRESPEC_crossfit_splits.md`)
+   3. `insert_companion_additive.py` — additive companion model, pairs box and heatmaps (`PRESPEC_companion_additive.md`)
+   4. `insert_append_trend.py` — one frozen append shape test (`PRESPEC_append_trend.md`)
+   5. `insert_hygiene.py` — jackknife-t + BH per-type claims, paired between-model tests, TOST (`PRESPEC_inference_hygiene.md`)
+   6. `insert_new_claims.py` — "What else the data show" section, N1–N4 (`PRESPEC_new_claims_N1_N4.md`)
+   7. `cleanup_page.py` — removes superseded content (demean-then-correlate rows, the original card B curve
+      appendix, raw correlation rows) and labels pointwise tables.
+   Earlier position RMS correction: `fig_position_ordercorr.py` and `src/mife/k10paper/ev/position_rms_ordercorr.py`.
+
+Superseded analyses kept for the audit trail (not shown on the page): `position_risk_control.py` and the
+correlation parts of `position_decomposition.py`, `append_decomposition.py`, `companion_decomposition.py`,
+`task_decomposition.py` (their "where" error cuts are still shown); the relative companion pair effects in
+`companion_decomposition.py` (replaced by `companion_additive.py`); the strict-curve early / late slopes
+(replaced by `append_trend.py`). They stay in place because `build_v2.py` reads their tables.
+
+`archive/page_versions/` holds every pre-edit page; `archive/figures_old/` the heatmaps from the relative pair effects.
+Reviews: `results/k10_paper/ROBUSTNESS_AUDIT_2026-12-01.md`, `results/k10_paper/STATISTICAL_REVIEW_2026-12-01.md`.
