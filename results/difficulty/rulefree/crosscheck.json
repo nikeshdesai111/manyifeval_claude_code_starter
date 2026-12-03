@@ -1,0 +1,20 @@
+{
+ "gemma2b": {
+  "responses": 3000,
+  "rule_checks": 21937,
+  "disagreements": 0,
+  "examples": []
+ },
+ "llama": {
+  "responses": 3000,
+  "rule_checks": 21980,
+  "disagreements": 0,
+  "examples": []
+ },
+ "gemma9b": {
+  "responses": 3000,
+  "rule_checks": 22555,
+  "disagreements": 0,
+  "examples": []
+ }
+}

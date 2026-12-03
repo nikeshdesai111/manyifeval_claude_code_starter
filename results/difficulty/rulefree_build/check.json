@@ -1,0 +1,8 @@
+{
+ "tasks": true,
+ "tasks_sha256": true,
+ "gemma2b": true,
+ "llama": true,
+ "gemma9b": true,
+ "all_pass": true
+}

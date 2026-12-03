@@ -1,0 +1,90 @@
+{
+ "version": "difficulty-rulefree-2026-12-02",
+ "run_name": "difficulty_rulefree_20261202",
+ "max_model_len": 4096,
+ "n_chunks": 1,
+ "n_samples": 20,
+ "n_tasks": 96,
+ "split_tasks": {
+  "train": 60,
+  "test": 36
+ },
+ "tasks_sha256": "50470a603840eca54b0d64ff9480fabd862adb7db69e3345ce68e291efadcb0d",
+ "source_inputs": "data/difficulty/main/inputs_steps",
+ "source_pools_sha256": "addc8e77962ea87e5394afd9c182eabdb3ee487c319c3e08ec2e8cc37c46db6d",
+ "source_build_version": "difficulty-main-steps-2026-12-01",
+ "prompt": "task text only, no rule header, no rules",
+ "models": {
+  "gemma2b": {
+   "hf_id": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "chat_template_kwargs": {},
+   "n_samples": 20,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 96,
+   "n_responses": 1920,
+   "max_input_tokens": 718,
+   "worklist_sha256": "bd3b39045a9be74415bba1cf585b0a0832bdcd80fba15a81c87afd92346ea0b8",
+   "tokenized_sha256": "464fa378f122762aa5b2b3ca07b3c8b062158c6250827adda02a2d1bd3753441"
+  },
+  "llama": {
+   "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "chat_template_kwargs": {},
+   "n_samples": 20,
+   "extra_stop_token_ids": [],
+   "extra_stop_tokens": [],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "n_prompts": 96,
+   "n_responses": 1920,
+   "max_input_tokens": 671,
+   "worklist_sha256": "6b065b3b3eb3fdada2838f0ef90f2b1fee19016304d7dc42b74e22245d8cfc40",
+   "tokenized_sha256": "babd4d03592642dca958a6a12f02af6f0bdfe8f532772359aac0911db487caf8"
+  },
+  "gemma9b": {
+   "hf_id": "google/gemma-2-9b-it",
+   "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+   "chat_template_kwargs": {},
+   "n_samples": 20,
+   "extra_stop_token_ids": [
+    107
+   ],
+   "extra_stop_tokens": [
+    "<end_of_turn>"
+   ],
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "n_prompts": 96,
+   "n_responses": 1920,
+   "max_input_tokens": 718,
+   "worklist_sha256": "de9a687841ec233fdb50e3a1e405f6199460e93d8a18fb9e96904d10b3d3f67f",
+   "tokenized_sha256": "464fa378f122762aa5b2b3ca07b3c8b062158c6250827adda02a2d1bd3753441"
+  }
+ }
+}
