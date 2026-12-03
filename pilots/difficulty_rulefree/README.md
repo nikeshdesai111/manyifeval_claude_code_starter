@@ -39,3 +39,5 @@ Mac:
 11. `$PY pilots/difficulty_rulefree/code/gate.py` → `results/difficulty/rulefree/reliability_gate.json`
 
 Tests: `$PY -m pytest tests/difficulty/test_rulefree.py`.
+
+Floor rules and gate minimum (owner sign-off 2026-12-03, `results/k10_paper/prespec/DRAFT_AWKWARDNESS_DISTANCE_GATE_SIGNOFF_2026-12-03.md` in the main checkout): `score.py` records per-response floor flags and floor shares; `gate.py` leaves floor instances out of the correlation, requires >= 60 non-floor TRAIN instances, and writes `floor_by_type.csv`. Use `gate.awkwardness_residual` for r_A in every later awkwardness analysis.

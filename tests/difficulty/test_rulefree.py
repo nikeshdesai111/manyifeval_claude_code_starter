@@ -118,3 +118,62 @@ def test_build_tables():
     assert len(W) == 1920 and set(W.chunk) == {0}
     assert W.equals(B.worklist(T.prompt_id.tolist(), "gemma2b"))
     assert not W.seed.equals(B.worklist(T.prompt_id.tolist(), "llama").seed)
+
+
+# --- floor rules and the instance minimum (owner sign-off 2026-12-03) -------------------------------------------------
+
+def _plant_floor(df, types, rng):
+    """Make every instance of `types` constant across its pool's tasks (all halves equal), as when no rule-free
+    response shows the feature."""
+    df = df.copy()
+    m = df.type_id.isin(types)
+    const = df[m].groupby(["seed_id", "rule_id"]).dist.transform(lambda s: rng.normal())
+    for c in ("dist", "dist_a", "dist_b"):
+        df.loc[m, c] = const
+    return df
+
+
+def test_at_floor_helper():
+    M, *_ = mods()
+    assert M.at_floor("distinct_emoji", 0) == 1.0 and M.at_floor("distinct_emoji", 3) == 0.0
+    assert M.at_floor("divider_lines", 1.0) == 1.0 and M.at_floor("divider_lines", 0.5) == 0.0
+    assert np.isnan(M.at_floor("longest_word", 7)) and np.isnan(M.at_floor("no_consecutive_initial", 0.1))
+    q = M.quantity("postscript", "Body.\n\nNo postscript here.", {"n": 10})
+    assert M.at_floor("postscript", q) == 1.0
+
+
+def test_floor_flags_table_and_residual():
+    *_, G, _ = mods()
+    rng = np.random.default_rng(1)
+    c = _plant_floor(_cells(0.05, rng), ["T0"], rng)
+    f = G.floor_flags(c)
+    assert f[c.type_id == "T0"].all() and not f[c.type_id != "T0"].any()
+    t = G.floor_table(c).set_index("type_id")
+    assert t.loc["T0", "floor_share"] == 1.0 and not t.loc["T0", "measurable"]
+    assert (t.drop("T0").floor_share == 0).all() and t.drop("T0").measurable.all()
+    r = G.awkwardness_residual(c, "dist")
+    assert (r[c.type_id == "T0"] == 0).all() and r[c.type_id != "T0"].abs().sum() > 0
+
+
+def test_gate_floor_type_left_out_of_correlation():
+    """Floor cells are left out of the split-half correlation (F2); kept in, their mirrored rows would change it."""
+    *_, G, _ = mods()
+    rng = np.random.default_rng(2)
+    c = _plant_floor(_cells(1.0, rng), ["T0"], rng)               # T0 = rules 0, 4, 8 of each of 8 pools
+    res, tab = G.reliability(c)
+    assert res["train_instances"] == 80 and res["nonfloor_train_instances"] == 56
+    assert tab[tab.type_id == "T0"].empty
+    nf = ~G.floor_flags(c)
+    ra, rb = (G.awkwardness_residual(c, f"dist_{h}") for h in "ab")
+    assert np.isclose(res["split_half_r"], np.corrcoef(ra[nf], rb[nf])[0, 1])
+    za, zb = (G.double_center(c.assign(_z=G.zscore(c, f"dist_{h}", "dist")), "_z") for h in "ab")
+    assert not np.isclose(res["split_half_r"], np.corrcoef(za, zb)[0, 1])   # the uncorrected version differs
+
+
+def test_gate_minimum_nonfloor_instances():
+    *_, G, _ = mods()
+    rng = np.random.default_rng(3)
+    c = _plant_floor(_cells(0.05, rng), ["T0", "T1", "T2"], rng)   # only T3 left: 8 pools x 2-3 rules < 60
+    res, _ = G.reliability(c)
+    assert res["nonfloor_train_instances"] < G.MIN_NONFLOOR
+    assert res["spearman_brown"] > 0.9 and not res["passes"] and "not measurable" in res["reason"]

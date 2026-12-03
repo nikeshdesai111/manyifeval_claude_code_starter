@@ -95,6 +95,16 @@ def divider_missing_share(text: str, scope: str) -> float:
     return sum(not g for g in need) / len(need)
 
 
+def at_floor(type_id: str, q: float) -> float:
+    """1.0 if the response shows none of the feature (count rules: q = 0; dividers: no required gap has one), 0.0 if
+    it shows some, NaN for types with no floor (longest_word, no_consecutive_initial). Descriptive (sign-off F3)."""
+    if type_id in AT_LEAST:
+        return float(q == 0)
+    if type_id == "divider_lines":
+        return float(q == 1.0)
+    return float("nan")
+
+
 def distance(type_id: str, text: str, kw: dict) -> float:
     q = quantity(type_id, text, kw)
     if type_id in AT_LEAST:
