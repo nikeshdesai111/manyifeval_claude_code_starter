@@ -1,0 +1,35 @@
+{
+ "gemma2b": {
+  "split_half_r": 0.7601834873375145,
+  "spearman_brown": 0.8637548219332314,
+  "gate": 0.7,
+  "min_nonfloor_instances": 60,
+  "nonfloor_train_instances": 107,
+  "train_instances": 200,
+  "passes": true,
+  "reason": "ok",
+  "n_train_cells": 600
+ },
+ "llama": {
+  "split_half_r": 0.7801952954719822,
+  "spearman_brown": 0.8765277578886416,
+  "gate": 0.7,
+  "min_nonfloor_instances": 60,
+  "nonfloor_train_instances": 84,
+  "train_instances": 200,
+  "passes": true,
+  "reason": "ok",
+  "n_train_cells": 600
+ },
+ "gemma9b": {
+  "split_half_r": 0.8324763027066853,
+  "spearman_brown": 0.9085807019463927,
+  "gate": 0.7,
+  "min_nonfloor_instances": 60,
+  "nonfloor_train_instances": 91,
+  "train_instances": 200,
+  "passes": true,
+  "reason": "ok",
+  "n_train_cells": 600
+ }
+}

@@ -169,3 +169,21 @@ def test_shared_stacking_is_default_and_one_model():
     p_type, info_t = DT.stack_oof(df, "B2", True, per_type=True)
     assert info["fits"] == 5 and info_t["fits"] == 15
     assert not np.allclose(p_shared, p_type)
+
+
+def test_robust_d5_kmin3_matches_main_construction():
+    from mife.difficulty.probe.ev import difficulty_robust as RB
+    rng = np.random.default_rng(7)
+    rows = []
+    for g in range(4):
+        for c in range(50):
+            k = int(rng.integers(2, 8))
+            for r in range(k):
+                pa, pb = rng.uniform(.1, .9, 2)
+                rows.append((f"g{g}", f"c{c}", f"r{r}", k, pb - pa, pb - pa + rng.normal(0, .05), pb - pa, 0.01))
+    t = pd.DataFrame(rows, columns=["group_id", "config_id", "rule_id", "k", "dobs", "d_B2", "d_H2", "V"])
+    A, Bp = DT.d5_parts(t), RB.orig_k(t, 3)
+    for part in ("shared", "rule_specific"):
+        cols = ["y", "x_B2", "x_H2", "V", "w"]
+        assert np.allclose(A[part][cols].to_numpy(), Bp[part][cols].to_numpy())
+    assert len(RB.orig_k(t, 2)["shared"]) > len(Bp["shared"])

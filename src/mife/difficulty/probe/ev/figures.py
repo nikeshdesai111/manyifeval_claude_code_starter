@@ -122,7 +122,8 @@ def e1_heatmap():
 
 def e1_calibration():
     c = r("eval1_calibration")
-    keys = ["B1", "B2", "H1", "H2", "RCAP"]
+    from .common import PREDS as _P
+    keys = [k for k in ["B1", "B2", "H1", "H2", "RCAP"] if k in _P]
     fig, axes = plt.subplots(1, NG, figsize=(5.5 * NG, 4.8), constrained_layout=True, sharey=True)
     axes = np.atleast_1d(axes)
     for ax, gen in zip(axes, GENS):

@@ -496,7 +496,8 @@ def finish_verdict(rows: list[dict], G: int, n_test_pools: int = 12) -> pd.DataF
     g1 = V[V.test == "D1"].set_index("generator").passes
     g2 = V[V.test == "D2"].set_index("generator").passes
     need1, need2 = {"D3", "D4", "D6", "D7"}, {"D3", "D5a", "D5b"}
-    V["interpreted"] = [(t not in need1 or g1[g]) and (t not in need2 or g2[g]) for g, t in zip(V.generator, V.test)]
+    V["interpreted"] = [(t not in need1 or g1[g]) and (t not in need2 or g2[g]) and fam != "not_tested"
+                        for g, t, fam in zip(V.generator, V.test, V.family)]
     # power (section 16 item 5): projected TEST t = estimate / (SE * sqrt(G / n_test_pools))
     V["projected_test_t"] = V.est / (V.se * np.sqrt(G / n_test_pools))
     return V
@@ -536,6 +537,13 @@ def run(gens=None, T=None) -> pd.DataFrame:
         assert min(diag[gen][f"min_types_varying_{x}"] for x in ("D1", "D3", "D7")) >= MIN_TYPES_VARYING, \
             f"{gen}: fewer than {MIN_TYPES_VARYING} types vary in level in some replicate"
         print(gen, "D1-D7 done", flush=True)
+    # W1 (Part IV) joins family E when ev/awkwardness.py has been run (it needs the rule-free responses and the gate)
+    w1 = T / f"awk_W1_{SPLIT}.csv"
+    if w1.exists():
+        W = pd.read_csv(w1)
+        W = W[W.generator.isin(gens)]
+        rows += W.to_dict("records")
+        DIRECTIONAL["W1"], FAMILY["W1"] = True, "E"
     V = finish_verdict(rows, G=R.G)
     V.insert(0, "split", SPLIT)
     V.to_csv(T / f"dtest_verdict_{SPLIT}.csv", index=False)
@@ -550,7 +558,7 @@ def run(gens=None, T=None) -> pd.DataFrame:
     pd.DataFrame(det).to_csv(T / f"dtest_detail_{SPLIT}.csv", index=False)
     meta = {"split": SPLIT, "spec": "DRAFT_DIFFICULTY_TEST_PRESPEC_2026-12-02.md (draft, not frozen)",
             "bootstrap": {"B": B, "seed": SEED}, "diagnostics": diag, "holm_first_rejection_t_on_11df": holm_thresholds(11),
-            "W1": "not computed: needs the rule-free responses and the reliability gate (section 9)",
+            "W1": "from ev/awkwardness.py (awk_W1_train.csv) when present; tested only where the reliability gate passed",
             "extras": {gen: {"D4_nll_point": r["D4"]["_nll_point"],
                              "D5_noise_share": {p: r["D5"][p]["_noise_share_of_B2_mse"] for p in ("raw", "shared", "rule_specific")},
                              "D6_numerator": r["D6"]["_numerator_B2+D_minus_H2+D"]} for gen, r in full.items()}}

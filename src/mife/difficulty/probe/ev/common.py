@@ -20,6 +20,11 @@ COMPS = [
     ("#8", "B2+H1", "B2+H1+A1", "#8 B2 + H → B2 + H + A", False),
 ]
 PREDS = ["B1", "B2", "H1", "H2", "RCAP", "B1+H1", "B2+H1", "B2+A1", "B2+H1+A1"]
+# Attention removed (owner decisions 2026-12-02 / 2026-12-03; CV run with --no-attention): its predictors and the
+# comparisons that use them (#3, #4, #7, #8) are dropped here so every carried-over analysis runs without them.
+ATTENTION = {"RCAP", "B2+A1", "B2+H1+A1"}
+PREDS = [p for p in PREDS if p not in ATTENTION]
+COMPS = [c for c in COMPS if c[1] not in ATTENTION and c[2] not in ATTENTION]
 PRED_LABEL = {"B1": "B1 (S+P)", "B2": "B2 (S+P+R)", "H1": "H1 + structure", "H2": "H2 + structure",
               "RCAP": "A2: rule-cond. attention (S+R+A)", "B1+H1": "B1 + H", "B2+H1": "B2 + H", "B2+A1": "B2 + A", "B2+H1+A1": "B2 + H + A",
               "REF_structure": "Structure only (ref.)", "REF_design": "Structure + designed levels (ref.)"}

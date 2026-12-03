@@ -1,0 +1,54 @@
+{
+ "model": "llama",
+ "cells": 960,
+ "responses": 1920,
+ "eot_in_text": 0,
+ "hit_max_tokens": 29,
+ "mean_output_tokens": 552.8171875,
+ "distance_checker_agreement": "all rows",
+ "natural_pass_rate_by_type": {
+  "conjunctions": 0.193,
+  "distinct_emoji": 0.024,
+  "divider_lines": 0.024,
+  "exclamations": 0.024,
+  "longest_word": 0.399,
+  "markdown_table": 0.028,
+  "no_consecutive_initial": 0.573,
+  "parentheticals": 0.24,
+  "postscript": 0.024,
+  "questions": 0.025,
+  "semicolons": 0.025,
+  "unique_words": 0.025
+ },
+ "natural_pass_rate_by_level": {
+  "easy": 0.239,
+  "hard": 0.071,
+  "medium": 0.112
+ },
+ "floor_share_responses_by_type": {
+  "conjunctions": 0.025,
+  "distinct_emoji": 1.0,
+  "divider_lines": 1.0,
+  "exclamations": 0.999,
+  "markdown_table": 0.995,
+  "parentheticals": 0.707,
+  "postscript": 1.0,
+  "questions": 0.998,
+  "semicolons": 0.999,
+  "unique_words": 0.0
+ },
+ "floor_share_train_instances_by_type": {
+  "conjunctions": 0.0,
+  "distinct_emoji": 1.0,
+  "divider_lines": 1.0,
+  "exclamations": 0.929,
+  "longest_word": 0.389,
+  "markdown_table": 1.0,
+  "no_consecutive_initial": 0.0,
+  "parentheticals": 0.0,
+  "postscript": 1.0,
+  "questions": 1.0,
+  "semicolons": 0.923,
+  "unique_words": 0.0
+ }
+}

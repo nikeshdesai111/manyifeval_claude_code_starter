@@ -98,7 +98,7 @@
   "E reduced D4/D5b/W1 (9)": 3.4368413385337977,
   "single family (24)": 4.000802517572916
  },
- "W1": "not computed: needs the rule-free responses and the reliability gate (section 9)",
+ "W1": "from ev/awkwardness.py (awk_W1_train.csv) when present; tested only where the reliability gate passed",
  "extras": {
   "llama": {
    "D4_nll_point": {
