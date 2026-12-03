@@ -42,3 +42,12 @@ both 8 and 9 refuse to run if the spec no longer matches its hash.
   `<end_of_turn>` exactly as K10 verification does, so the scored text is the same either way.
 - Tests: `tests/test_awkwardness.py` (synthetic data only; checks measure directions, aggregation, the TRAIN-only
   z-scoring, and that the share is ~1 when the probe's edge is awkwardness and ~0 when it is not).
+
+## Overlap addendum (2026-12-02)
+
+`PRESPEC_awkwardness_overlap.md` (sha256 in `PRESPEC_awkwardness_overlap.sha256`, recorded before the run) replaces the
+original share as the size of the result: the **overlap share** adds awkwardness to both B2 and H2, so it counts only
+the part of the probe's edge that awkwardness shares (the original share also counts awkwardness's own predictive
+value and can exceed 1). Run `code/overlap.py` with `MIFE_K10_SPLIT=train`, then `test` (same environment as step 8).
+Outputs `tables/awk_overlap_{split}.csv`, `awk_overlap_by_type_{split}.csv`, `awk_capword_check_{split}.csv`; results
+and the wording for the paper in `RESULTS_overlap.md`.
