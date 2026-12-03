@@ -10,12 +10,21 @@ How to use it:
 - **Part 5:** caveats you should know before presenting.
 - **Part 6:** questions you are likely to get, with answers.
 - **Part 7:** where everything lives in the repo.
+- **Part 8:** methods added after 29 November (statistical review, awkwardness, task extras, truncation).
 
-> **Fix needed before the slides: predictor labels.** The page (and HANDOFF.md) say **H1 = S+P+H** and **H2 = S+P+R+H**. The code says otherwise (`src/mife/k10paper/cv.py`, `make_specs`). There, the hidden state **takes the place of** the prompt embedding:
-> - **H1 = S + H**
-> - **H2 = S + R + H**
-> - The predictors that *add* H on top of the prompt embedding are **B1+H = S+P+H** (#5) and **B2+H = S+P+R+H** (#6).
-> - So #2 (B2 → H2) asks "replace the text embedding of the prompt with the model's hidden state", and #6 asks "add the hidden state to the text embedding". Use the code's definitions on the slides. I can correct the page label if you want.
+> **Status (updated 2026-12-02, page v43).** Parts 0–7 were written on 2026-11-29 for the slides and describe the page as it was then. Since then, a statistical review changed the page (build steps 1–14 in `BUILD.md`). This guide is updated as follows:
+> - **Attention is removed everywhere** (owner decision, 2026-12-02). Comparisons in scope: #1 B1 → H1 and #2 B2 → H2 (primary), #5 B1 → B1+H and #6 B2 → B2+H (secondary).
+> - **Part 8 (new)** explains every method added after 29 Nov, in the order of `CHANGES.md`.
+> - **Superseded in Parts 3–4, kept as history:**
+>   - The "correlation gain" and demean-then-correlate rows (3.11, and the "why" boxes in 4.5.6, 4.6.4, 4.7.3, 4.8.6) were replaced by the **encompassing regression** (8.1) and the **noise-corrected error cut** (8.6).
+>   - Within-context permutation counts per type (3.7) no longer rank types; per-type claims use **jackknife-t + BH** (8.4).
+>   - The strict-prefix load curve and its early / late slopes (4.6.1, 4.6.5) were replaced as the primary append measure by the **subset-append middle-slot shape test** (8.3).
+>   - Relative companion pair effects (4.7.2) were replaced by the **additive companion model** (8.2).
+>   - Position RMS uses the **ordering-corrected** estimator (8.0).
+>   - Figure names and "red box" references point to the pre-v36 figures; the paper figures are in `paper_figures_v2/` (`figure_registry.py`).
+> - **When this guide and another source disagree**, saved tables, frozen specs, `results/k10_paper/PAPER_LEDGER.md` and `placement_audit/PLACEMENT_AUDIT.md` win (the order in the research-writing skill).
+>
+> **Predictor labels:** the page uses the code's definitions: H1 = S + H and H2 = S + R + H (the hidden state *replaces* the prompt embedding); B1+H = S + P + H and B2+H = S + P + R + H *add* it.
 
 ---
 
@@ -28,7 +37,7 @@ Three models (Llama-3.1-8B-Instruct, Gemma-2-2B-it, Gemma-2-9B-it) each answered
 - **C. Companion:** swap one neighbouring rule.
 - **D. Task:** same rules, different task.
 
-All four effects are real in all three models. For each one we asked whether probes on the model's own pre-generation state (hidden state H, attention A) predict the *change in risk* better than strong text-embedding baselines, and if so where and why. In short, the hidden-state probe (H2) beats the baseline (B2) on all four in every model:
+All four effects are real in all three models. For each one we asked whether probes on the model's own pre-generation state (the hidden state H) predict the *change in risk* better than strong text-embedding baselines, and if so where and why. In short, the hidden-state probe (H2) beats the baseline (B2) on all four in every model:
 
 - **Position:** the advantage is prompt-specific and survives controls for rule type and risk level.
 - **Increasing k:** the advantage is modest and mostly about which type of rule is added.
@@ -68,7 +77,7 @@ What we kept: ManyIFEval's 15 rule types, their wording (our serializer reproduc
 - **Exact rules do not repeat.** Each pool draws its own exact rules, so most TEST exact rules never appear in TRAIN: of 103 TEST exact rules, only 25 also occur in TRAIN, and those are the parameter-free ones. A head per exact rule could not score a new rule, and it would have only one pool's data to learn from.
 - **One shared head for all types is too coarse.** "No commas", "at least 300 words" and "wrap in quotation marks" fail for different reasons. A single linear mapping from hidden state to risk would have to serve all of them at once.
 - **Per-type heads are the middle ground.** Every parameter variant of a type shares one head, giving thousands of training rows per type and **generalisation to new parameters**: "at least 4 'q's" is scored by the letter-frequency head even if TRAIN only saw other letters. The rule embedding R tells the head which variant it is facing.
-- **Fair comparisons.** Since the 2026-11-20 amendment, **every** predictor (B1, B2, H1, H2, A2, …) uses the same 15 per-type heads and the same structure block S. A probe-vs-baseline difference is therefore due to the features, not the model architecture.
+- **Fair comparisons.** Since the 2026-11-20 amendment, **every** predictor (B1, B2, H1, H2, …) uses the same 15 per-type heads and the same structure block S. A probe-vs-baseline difference is therefore due to the features, not the model architecture.
 
 ---
 
@@ -208,7 +217,7 @@ The 3 tasks of a pool share the same 10 exact rules, and everything inside a poo
 | **P** | Prompt embedding: frozen BGE-M3 text encoder applied to the whole prompt. |
 | **R** | Rule embedding: frozen BGE-M3 embedding of the exact target rule's text. |
 | **H** | Hidden state: the generator's own hidden state at the **final prompt token**, before it writes anything, at one layer chosen by cross-validation. Candidate layers: Llama 8/12/16/24/33, Gemma-2B 7/10/13/20/27, Gemma-9B 11/16/21/32/43. |
-| **A** | Attention: for every layer and head, the **maximum** attention weight from the final prompt token to any token of the target rule's text. "Rule-conditioned": it looks at this specific rule's tokens. |
+| ~~A~~ | *Removed 2026-12-02 (owner decision): attention to the rule's tokens. Still computed on disk, never reported.* |
 
 ### 2.2 Predictors (correct definitions, from the code)
 
@@ -219,11 +228,8 @@ The 3 tasks of a pool share the same 10 exact rules, and everything inside a poo
 | **B2** | S + P + R | text baseline, prompt + rule (**the main baseline**) |
 | **H1** | S + H | hidden state instead of the prompt embedding |
 | **H2** | S + R + H | hidden state + rule embedding (**the main probe**) |
-| **A2** (code name RCAP) | S + R + A | attention probe |
 | B1+H | S + P + H | text + hidden state |
 | B2+H | S + P + R + H | text + rule + hidden state |
-| B2+A | S + P + R + A | text + rule + attention |
-| B2+H+A | everything | |
 
 **Model form.** For each predictor and model there are 15 ridge-penalised logistic regressions, one per rule type. Each outputs a predicted probability q that the rule is violated in that prompt.
 
@@ -232,20 +238,16 @@ The 3 tasks of a pool share the same 10 exact rules, and everything inside a poo
 - The chosen settings are refitted once on all of TRAIN, saved and hashed, then applied **unchanged** to TEST.
 - On TRAIN, the analyses use **out-of-fold** predictions: each pool's predictions come from a model that never saw that pool.
 
-### 2.3 The eight comparisons
+### 2.3 The comparisons
 
 | # | Comparator → candidate | Question |
 |---|---|---|
 | 1 | B1 → H1 | does the hidden state beat the prompt text embedding? |
 | **2** | **B2 → H2** | **same, with the rule embedding on both sides (primary)** |
-| 3 | B2 → A2 | does attention beat the text baseline? |
-| 4 | H2 → A2 | attention vs hidden state |
 | 5 | B1 → B1+H | does adding H to text help? |
 | 6 | B2 → B2+H | same with the rule embedding |
-| 7 | B2 → B2+A | does adding A to text help? |
-| 8 | B2+H → B2+H+A | does A add anything beyond H? |
 
-#1–#4 are primary, #5–#8 secondary. **Positive always favours the candidate** (the right-hand predictor). On the page, green means the candidate is significantly better and red means significantly worse.
+#1 and #2 are primary, #5 and #6 secondary (#3, #4, #7 and #8 used attention and were removed on 2026-12-02; the numbering is kept so labels match the code and earlier files). **Positive always favours the candidate** (the right-hand predictor). On the page, green means the candidate is significantly better and red means significantly worse.
 
 ---
 
@@ -623,8 +625,6 @@ Counts of "riskier last" types: 9 / 8 / 8 of 15.
 
 **Result:**
 - **#2 B2 → H2** wins in all three models on TEST and TRAIN; so does #6.
-- **#3 B2 → A2** wins only for Gemma-9B.
-- **#4 H2 → A2** is negative (H2 better) for Llama and Gemma-2B.
 - No comparison flips sign between TRAIN and TEST.
 
 #### 4.5.6 "Why do probes beat baselines on position?" (red box, two tables)
@@ -804,8 +804,6 @@ Under the "+ swap types" control the **baseline** falls to 0.13 / 0.04 / 0.04: t
 
 **Under the strictest control:** the probe ranks better but its squared error is slightly worse (−2.5 / −2.0 / −2.3%).
 
-**Attention:** for Gemma-9B, A2 also beats B2 on strong pairs (+11.2%).
-
 #### 4.7.4 Appendix: heatmaps and RMS by k and side
 
 **Heatmaps** (`C_heat_*`):
@@ -906,16 +904,13 @@ The tasks and rules were not chosen to vary in difficulty. So we can say *that* 
 - Correlation gain +0.18 / +0.16 / +0.19 and error cut 14.7 / 10.0 / 14.1%, all above 0 and the same on TRAIN.
 - **The probe predicts which tasks hurt which rules better than the text baseline, in every model.** This is the primary decision rule of the spec, and it is met.
 
-**Attention.** On task, unlike A–C, A2 is about as good as H2 for Llama and Gemma-9B (A2 vs H2 interaction correlation ≈ 0.00). It is worse for Gemma-2B (−0.07).
-
 ### 4.9 Evaluation 1: who will break which rule (frozen prespec)
 
-**Table:** NLL reduction (primary) with interval, AUROC gain, and "x/15 types", for #1–#8 (3.12).
+**Table:** NLL reduction (primary) with interval, AUROC gain, and "x/15 types", for #1, #2, #5 and #6 (3.12).
 
 **Results:**
-- Every comparison that adds model internals (#1–3, #5–8) improves NLL in every model.
-- Attention on top of the hidden state (#4) helps only a little: Llama +0.008, Gemma-2B n.s., Gemma-9B +0.015.
-- **Best AUROC:** 0.886 / 0.879 / 0.890, vs B1 0.814 / 0.794 / 0.814.
+- Every comparison (#1, #2, #5, #6) improves NLL in every model; 6 of 6 primary cells survive Holm and 12 of 12 survive BH (`tables/comp_multiplicity_noattn.csv`).
+- AUROC levels: read them from the page's predictor table (Table 2 in the figure registry); the best-AUROC figures in the 29 Nov version of this guide may have come from an attention predictor, so they are not repeated here.
 
 **Predictor table:** each predictor's TEST NLL and AUROC.
 
@@ -925,10 +920,7 @@ The tasks and rules were not chosen to vary in difficulty. So we can say *that* 
 
 **Results:**
 - **#2 B2 → H2** is positive on Position, Append, Companion and Task in all three models.
-- **#4 H2 → A2** is negative on Position, Append and Companion in all three: the attention probe tracks *changes* worse than the hidden-state probe.
-- **#3 B2 → A2** is mixed: better on task for Llama and Gemma-9B, worse on append and on some companion cells.
-
-**Key message:** attention helps rank *who* breaks *which* rule (Evaluation 1), but the hidden state is what forecasts *how risk moves* when one thing about the prompt changes (Evaluation 2).
+- 23 of 23 significant primary cells survive Holm across 24, and 43 of 43 significant cells survive BH across 48 (`tables/comp_multiplicity_noattn.csv`).
 
 ---
 
@@ -977,9 +969,6 @@ The binomial noise in the observed change adds the same expected amount to both 
 **"What is a permutation test here, in one sentence?"**
 If the factor did not matter, the responses (or slot labels) would be interchangeable within a context. We reshuffle them 1,000 times and ask how often chance produces as much variation as we observed.
 
-**"Why is attention good in Evaluation 1 but not in Evaluation 2?"**
-Attention to a rule's tokens helps rank which rule-prompt combinations are risky. But it changes little between two matched prompts, so it tracks *changes* poorly. The hidden state captures the prompt-level context that shifts.
-
 **"Why does the probe not help on weak companion pairs?"**
 There is little real effect to predict there. The probe's advantage is concentrated where companions genuinely interact (strong pairs, picked on TRAIN).
 
@@ -996,7 +985,7 @@ No. It says the task changes a rule's risk, by different amounts for different r
 | Frozen TEST tables (Eval 1, Eval 2, RMS, slot curves, failure) | `results/k10_paper/test/tables/` |
 | Exploratory tables used on the page | `pilots/results_page_v2/tables/` (each with a `*_SOURCE.txt` noting which Mac run it came from) |
 | Exploratory specs (hashed) | `pilots/results_page_v2/PRESPEC_*.md` + `.sha256` |
-| Exploratory scripts | `sig_last_mid.py`, `last_slot_shift.py`, `position_decomposition.py`, `position_risk_control.py`, `append_decomposition.py`, `subset_append.py`, `companion_decomposition.py`, `task_decomposition.py` |
+| Exploratory scripts | see Part 8 for the scripts added after 29 Nov; earlier: `sig_last_mid.py`, `last_slot_shift.py`, `position_decomposition.py`, `position_risk_control.py`, `append_decomposition.py`, `subset_append.py`, `companion_decomposition.py`, `task_decomposition.py` |
 | Shared statistics code | `src/mife/k10paper/ev/` (stats.py = bootstrap and weights; sigtests.py = sign-flip, Holm, slopes; position2.py = position contrasts and permutation; eval1.py; eval2.py; matches.py) |
 | Frozen TEST prespec and change log | `results/k10_paper/prespec/` (`K10_TEST_PRESPEC.md`, Gemma-9B addendum, `CHANGES.md`) |
 | Dataset design | `pilots/high_k/DATASET_DESIGN.md` |
@@ -1009,3 +998,73 @@ Seeds:
 | 20261203 | bootstrap, B = 10,000 |
 | 20261129 | sign-flip (100,000 flips) and the companion and task permutations |
 | 20261128 | the position slot-shuffle permutation |
+
+---
+
+## Part 8. Methods added after 29 November (statistical review and later)
+
+Each item: what it answers, how it is computed, how it is tested, and where its spec, code and tables are. All are **exploratory** (chosen after the K10 TEST set was opened). Each spec was hashed before its run (`results/k10_paper/prespec/CHANGES.md`), and each is reported with its TRAIN (out-of-fold) replication. Paths are relative to `pilots/results_page_v2/` unless they start with `results/` or `pilots/`.
+
+### 8.0 Ordering-corrected position size
+A slot's risk averages a few orderings, and those orderings also move the other rules. The frozen position RMS counted that arrangement variation as position. The corrected estimator subtracts the within-slot variance across orderings, and it is validated by shuffled slot labels giving ≈ 0 at k ≥ 3. Code `src/mife/k10paper/ev/position_rms_ordercorr.py`; tables `results/k10_paper/test/tables/position_rms_ordercorr*.csv`. The frozen binomial-only table is kept as the pre-specified version.
+
+### 8.1 Encompassing regression ("why do probes win")
+Question: does the probe's predicted shift carry information beyond the baseline's, once rule type and risk level are held fixed? Method: weighted least squares of the observed shift on B2's and H2's predicted shifts together, with cell fixed effects crossed with tenths of B2-predicted risk (control `type_risk`; `strict` is shown as supporting only). The weight on H2 (β_H2) > 0 means the probe adds information. R²_true and calibration slopes are reported beside it. Applied to position, ordering-averaged position, append, companion and task. Spec `PRESPEC_encompassing.md`; code `encompassing.py`; tables `tables/encompassing_{train,test}.csv`. Reading rule fixed in the spec; met for all 5 factors × 3 models on TEST.
+
+### 8.2 Additive companion model
+Each companion type gets an additive effect θ on each target type, fitted to strict one-companion swaps (shift = θ_incoming − θ_outgoing). Effects are reported relative to the median companion, with BH within model over cells with ≥ 6 pools. A noise-corrected additivity check gives the share of swap variation that the additive model explains. Spec `PRESPEC_companion_additive.md`; code `companion_additive.py` (synthetic self-tests); tables `tables/companion_additive_*`.
+
+### 8.3 Append: subset measure and one shape test
+A strict append also pushes the former-last rule out of the last slot, which confounds it with position. The primary measure is the **subset append**: set-level risk of the rules in middle slots over balanced orders, at every step 3 → 4 … 9 → 10. One shape test fits mean, linear trend and curvature by orthogonal polynomials, with Holm across the 6 trend / curvature tests per split. Specs `PRESPEC_subset_append.md`, `PRESPEC_append_trend.md`; code `subset_append.py`, `append_trend.py`; tables `tables/append_trend_*`. The strict curve is kept as descriptive.
+
+### 8.4 Inference hygiene: per-type claims, between-model tests, equivalence
+- **Per-type tables** (last − middle, last − first, k10 − k1): delete-one-pool **jackknife-t** intervals (21 df on TEST), with **BH within each 45-test table**. DerSimonian–Laird partial pooling is a check.
+- **Between-model differences:** paired over pools, with BH.
+- **"No effect / equal / flat" claims:** two one-sided tests (**TOST**) with margins fixed in the spec (±1 pt for the pushed-out rule, ±2 pts for task families).
+
+Spec `PRESPEC_inference_hygiene.md`; code `inference_hygiene.py`; tables `tables/hyg_*`.
+
+### 8.5 Matched-pair position test and the last-slot shift
+- **Matched pairs:** only the target moves and the other rules keep their order, so arrangement cannot explain a shift. Observed shifts plus encompassing β, k = 3..7. Spec `PRESPEC_matched_position.md`; tables `tables/matched_position_*`.
+- **Last-slot shift:** risk at the last slot minus the mean over slots 2..k−1, with Δ-MSE per comparison. Spec `PRESPEC_last_slot_shift.md`.
+
+### 8.6 Completion pass
+- **Noise-corrected error cut:** the share of the baseline's noise-free MSE that the probe removes, (MSE_B − MSE_H) / (MSE_B − noise), with binomial noise removed exactly. This is the "where" rows of every card.
+- **Task × rule interaction and variance split:** k ≥ 3, with a response-cross-fitted 10–90% subset.
+- **Per-type sizes** with jackknife-t + BH (the size figures).
+- **Holm / BH sensitivity** for Evaluation 1 and 2 (recomputed for the narrowed families in `tables/comp_multiplicity_noattn.csv`).
+- **Evaluation 1 extras:** macro NLL over types, NLL after recalibration (Platt, fitted on TRAIN out of fold), and within-type AUROC.
+- **Leave-type-out** intervals, the **truncation sensitivity** (responses that hit 2,048 tokens removed), and the decoding caveat.
+
+Spec `PRESPEC_completion.md`; code `completion_a.py`, `completion_b.py`, `fig_sizes.py`; tables `tables/comp_*`.
+
+### 8.7 Cross-fitted TRAIN splits
+The strong / weak companion pairs and the high / low task-sensitivity types are chosen on 4 TRAIN folds and scored on the 5th, so the TRAIN subset rows are not selected and scored on the same data. Spec `PRESPEC_crossfit_splits.md`; tables `tables/crossfit_*_train.csv`.
+
+### 8.8 New claims N1–N4
+- **N1 Choosing the order:** for each context, pick the ordering a predictor rates safest, and score it by the exact observed violation of that ordering (off-policy over observed orderings). Gain over a random ordering, the H2 − B2 difference, and the share of the leave-one-response-out oracle's gain.
+- **N2 Clustering:** the variance ratio of failures per response against independence, and all-followed against the independence prediction.
+- **N3 Arrangement:** the noise-corrected size of moving the *other* rules with the target's slot fixed, against the slot effect, plus the encompassing β.
+- **N4 Noise-free variance explained:** R²_true per factor and predictor.
+
+Spec `PRESPEC_new_claims_N1_N4.md`; code `new_claims.py`; tables `tables/n{1,2,3}_*`, `tables/n4_r2true_summary.csv`.
+
+### 8.9 Awkwardness (task card box)
+Awkwardness A of a (model, task, exact rule) is how far the model's **rule-free** responses to the task (20 per task, no rules in the prompt) are from following the rule: verifier pass rate and, for 13 types, a continuous distance, z-scored within type on TRAIN cells. It uses no rule-bearing response or label. A, the observed rates and each predictor are double-centred within each pool and configuration, so task and rule averages play no part. Per-type stacking is fitted out of fold on TRAIN, and the TRAIN coefficients are applied to TEST.
+- **Overlap share:** 1 − [MSE(B2+A) − MSE(H2+A)] / [MSE(B2) − MSE(H2)], with A added to **both** predictors. TEST 16% / 25% / 16%; every upper bound is below 50%.
+- **Pre-registered share** (A added to the baseline only): 41% / 71% / 36%. It is reported only as "gap closed", because it also counts A's own predictive value.
+- **Other rows:** A's own value beyond H2; the correlation with the interaction; the 13-type and other-models variants.
+
+Specs `pilots/awkwardness/PRESPEC_awkwardness.md`, `PRESPEC_awkwardness_overlap.md` (written after the task results were seen); code `pilots/awkwardness/code/analysis.py`, `overlap.py`; tables `tables/awk_*` (copies; see `tables/awkwardness_SOURCE.txt`).
+
+### 8.10 Task extras (task card box)
+- **Shared vs rule-specific part** (part B): a task's effect on rule r in configuration c splits into the part shared by all of c's rules (the task mean over rules minus the configuration mean) and the rule-specific part (the interaction). The noise-free error that H2 removes relative to B2 is computed on each part, with exact binomial noise, k ≥ 3. TEST: 21% / 11% / 15% on the shared part, 22% / 14% / 19% on the rule-specific part. The shared part is measured from outcomes, not designed, so it is **not** a difficulty claim.
+- **Decoding awkwardness** (part A, "test c"): ridge per rule type, from the hidden state at H2's layer (random projection to 1,024) plus the rule embedding, against the text embeddings, to the double-centred A. The penalty is chosen by pooled out-of-fold R² on TRAIN, and the TRAIN fit is applied to TEST. The R² difference hidden − text is +0.08 / +0.04 / +0.06 on TEST. The grid was widened from 10⁵ to 10⁹ before the TEST run (logged deviation).
+
+Spec `pilots/k10_task_extras/PRESPEC_task_extras.md`; deviation `DEVIATION_partA_grid_2026-12-02.md`; code `pilots/k10_task_extras/code/extras.py`, `decode_awk.py`; tables `tables/partA_*`, `tables/partB_*`.
+
+### 8.11 Truncation numbers
+0.45% / 0.34% / 0.01% of TEST responses hit the 2,048-token limit; 0.54% / 0.37% / 0.01% of response × rule checks do, because prompts with more rules are truncated more often. The rate rises with k (Llama 0.09% at k = 1, 1.9% at k = 10). Code `trunc_rates.py`; tables `tables/trunc_rates_{train,test}.csv`.
+
+### 8.12 Difficulty-dataset confirmation (sealed)
+Twelve K10 claims (P1–P12) will be re-tested on the difficulty dataset's sealed TEST set, with pass rules, jackknife-t on 12 pools and Holm across the family, frozen in `results/k10_paper/prespec/CONFIRMATION_difficulty_2026-12-02.md` (+ amendment removing attention). The fuller difficulty pre-specification is a draft (`DRAFT_DIFFICULTY_TEST_PRESPEC_2026-12-02.md`, not frozen). No difficulty result exists yet; the K10 paper can only say that these claims will be re-tested.

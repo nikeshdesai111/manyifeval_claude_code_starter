@@ -162,7 +162,7 @@ Conventions:
 ### Limitations and conclusion
 
 - [MAIN text] These tasks and rules were not chosen to vary in difficulty, so the data cannot say why a task affects a rule (the task may be hard overall, hard for that rule, or the rule fragile); the difficulty-controlled dataset is designed to separate these. (B151)
-- [MAIN text] The exploratory claims will be re-tested on the sealed difficulty dataset under a specification frozen on 2026-12-02 (12 primary claims, Holm across the family). (B201r33)
+- [MAIN text] The exploratory claims will be re-tested on the sealed difficulty dataset under a specification frozen on 2026-12-02 (12 primary claims, Holm across the family). (B201r36)
 - [MAIN text] Some types appear in only 6–8 test pools (capital word frequency and number words in 6), so their per-type intervals rest on few clusters and may be too narrow. (B204r07)
 
 ## Appendix, by section
@@ -175,7 +175,7 @@ Conventions:
 - [APPENDIX] Appendix methods: 'noise-free error removed' = the probe's reduction of the baseline's squared error as a share of the part of that error that is not binomial noise; subset differences use this version; strong pairs and high types are cross-fitted on the training pools. Cut the history ('as shown before 2026-12-02'). (B060)
 - [APPENDIX] Appendix methods: the additive companion model (shift X → Y = θ_Y − θ_X, weighted least squares, effects relative to the median companion of the target), BH over cells with ≥ 6 pools, and the additivity check. Cut the comparison with the earlier relative effects. (B100)
 - [APPENDIX] Appendix methods: double-centring of the 3 tasks × k rules table and exact binomial noise removal for the interaction. (B130)
-- [APPENDIX] Appendix methods: how awkwardness is measured (rule-free responses, verifiers plus a continuous distance, z-scored within type on training cells), double-centring (so task and rule difficulty play no part), stacking, the overlap-share formula, per-type pattern (largest for sentence counts and placeholders, about 0 for quotation), specs and the unrun test c. (B143)
+- [APPENDIX] Appendix methods: how awkwardness is measured (rule-free responses, verifiers plus a continuous distance, z-scored within type on training cells), double-centring (so task and rule difficulty play no part), stacking, the overlap-share formula, per-type pattern (largest for sentence counts and placeholders, about 0 for quotation), specs, and a pointer to test c (decoding awkwardness, next box). (B143)
 - [APPENDIX] Appendix methods: the shared and rule-specific parts and their exact noise; the decoding set-up (ridge per type on a 20% sample of configurations, random projection of the hidden state, penalty by out-of-fold R², TRAIN fit applied to TEST); the logged deviation widening the penalty grid to 10⁹. (B150)
 - [APPENDIX] Appendix methods: order sets (pool, task and exact rule set with ≥ 2 observed orderings; 66,858 on test), the argmin choice rule and the oracle. One sentence of it in the main text. (B180)
 - [APPENDIX] Appendix methods: variance ratio and the independence prediction (product of 1 − each rule's rate in the other 4 responses). (B192)

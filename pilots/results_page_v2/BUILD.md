@@ -31,6 +31,9 @@ stages; re-running only the first stage reverts the review changes.
        `tables/task_extras_SOURCE.txt`).
    13. `fix_truncation_text.py` — the failure note's truncation figure was the share of response × rule checks,
        not of responses; both truncation sentences now come from `tables/trunc_rates_*.csv` (`trunc_rates.py`).
+   14. `update_ledger.py` — v43: adds the task-card boxes of steps 11-12 and the truncation table of step 13 to the
+       paper-readiness ledger (page section and `results/k10_paper/PAPER_LEDGER.md`), and corrects the awkwardness
+       footnote that still called test c unrun. No number changes.
    Then rebuild the placement audit: `cd placement_audit && python outline.py && python verify_numbers.py &&
    python annotate.py` (block ids follow the page; `remap_ids.py` renumbers placement.py after a page change).
    Earlier position RMS correction: `fig_position_ordercorr.py` and `src/mife/k10paper/ev/position_rms_ordercorr.py`.
