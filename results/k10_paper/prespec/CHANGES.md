@@ -163,3 +163,10 @@
   significant primary cells survive Holm across 24, 43 of 43 significant cells survive BH across 48. Difficulty
   confirmation amended (`CONFIRMATION_difficulty_AMENDMENT_2026-12-02.md`, S4 removed). Nothing frozen changed;
   computed attention tables stay on disk but are not shown.
+
+- 2026-12-02 ET. Exploratory addendum to the awkwardness analysis, written after its TRAIN and TEST results were seen
+  and before this addendum was run: `pilots/awkwardness/PRESPEC_awkwardness_overlap.md` (sha256 14b5c378…). Adds the
+  overlap share (awkwardness added to both B2 and H2), awkwardness's own predictive value beyond each predictor, the
+  measurable-type scope (continuous variant), per-type estimates and a capital-word-frequency sign check. Code
+  `pilots/awkwardness/code/overlap.py`; tables `pilots/awkwardness/tables/awk_overlap_*`, `awk_capword_check_*`.
+  Nothing in PRESPEC_awkwardness.md or any frozen specification changes.

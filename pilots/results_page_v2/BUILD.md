@@ -22,6 +22,11 @@ stages; re-running only the first stage reverts the review changes.
        `paper_figures_v2/` (run `paper_figures_v2/build_all.py` first; files copied to `page/figures/v36/`), adds the
        figures that had no page counterpart beside their tests, tags each "proposed: main text / appendix", adds the
        "Paper figures" overview, and corrects the N3 slot-vs-arrangement wording. Text numbers are unchanged.
+   11. `insert_awkwardness.py` — adds the awkwardness box to the task card (exploratory; overlap share from
+       `pilots/awkwardness/PRESPEC_awkwardness_overlap.md`), every number read from `tables/awk_*.csv` (copies of the
+       awkwardness branch tables; see `tables/awkwardness_SOURCE.txt`).
+   Then rebuild the placement audit: `cd placement_audit && python outline.py && python verify_numbers.py &&
+   python annotate.py` (block ids follow the page; `remap_ids.py` renumbers placement.py after a page change).
    Earlier position RMS correction: `fig_position_ordercorr.py` and `src/mife/k10paper/ev/position_rms_ordercorr.py`.
 
 Superseded analyses kept for the audit trail (not shown on the page): `position_risk_control.py` and the
