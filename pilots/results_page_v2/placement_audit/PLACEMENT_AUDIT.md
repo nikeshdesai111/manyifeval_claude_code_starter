@@ -17,9 +17,9 @@ Conventions:
 |---|---|---|
 | MAIN fig | 7 | 0 |
 | MAIN table | 2 | 1 |
-| MAIN text | 36 | 32 |
-| APPENDIX | 71 | 12 |
-| CUT | 22 | 10 |
+| MAIN text | 37 | 33 |
+| APPENDIX | 75 | 13 |
+| CUT | 22 | 11 |
 
 ## Main-text exhibits, in paper order
 
@@ -67,9 +67,9 @@ Conventions:
 - [MAIN text] Adding-a-rule contrast (also in the Figure 1 caption): fixed = task and the exact ordered prefix of k rules; varies = one rule appended; the new rule itself is not scored. Test counts go to the appendix data table. (B067)
 - [MAIN text] Companion contrast (also in the Figure 1 caption): fixed = task, k, target rule, its slot and every other slot; varies = exactly one companion rule, before or after the target. Test counts go to the appendix data table. (B090)
 - [MAIN text] Task contrast (also in the Figure 1 caption): fixed = the exact ordered rule configuration; varies = the task text (three tasks per pool, from three different families). Test counts go to the appendix data table. (B114)
-- [MAIN text] Multiplicity statement: intervals are paired pool-bootstrap 95% intervals (10,000 draws), read pointwise as pre-specified; as a sensitivity check all 6 primary NLL contrasts (#1, #2 × 3 models) survive Holm and all 12 contrasts shown survive BH. Can also sit in the Table 2 caption. (B151)
-- [MAIN text] Every predictor was selected and frozen on the 50 training pools before the test set was scored; the pre-specification hashes match. (B197r01)
-- [MAIN text] Bold or coloured cells in per-k, per-type and Evaluation 2 tables are pointwise 95% intervals; Holm and BH are applied only where stated. (B197r08)
+- [MAIN text] Multiplicity statement: intervals are paired pool-bootstrap 95% intervals (10,000 draws), read pointwise as pre-specified; as a sensitivity check all 6 primary NLL contrasts (#1, #2 × 3 models) survive Holm and all 12 contrasts shown survive BH. Can also sit in the Table 2 caption. (B158)
+- [MAIN text] Every predictor was selected and frozen on the 50 training pools before the test set was scored; the pre-specification hashes match. (B204r01)
+- [MAIN text] Bold or coloured cells in per-k, per-type and Evaluation 2 tables are pointwise 95% intervals; Holm and BH are applied only where stated. (B204r08)
 
 ### Results: violations grow with k
 
@@ -79,8 +79,8 @@ Conventions:
 - [MAIN fig] Figure 2 (failure). Panels A (violation by k) and B (all-followed vs the independence prediction) carry the claim; panel C (per-type change, k = 1 → 10) can move to the appendix if space is short. (B016)
 - [MAIN text] Name in the text: quotation is worse among 10 rules in all three models (+70 / +64 / +34 pts). (B019r05)
 - [MAIN text] Name in the text: number placeholders is worse among 10 in all three models (+23 / +44 / +45 pts). (B019r07)
-- [MAIN text] Failures within a response are close to independent: the variance of the number of rules broken across a prompt's 5 responses is 1.04 / 0.99 / 1.01 times what independence predicts, and the share of responses that follow every rule matches the independence prediction within 0.14 / 0.00 / 0.03 pts (Llama / Gemma-2B / Gemma-9B). So the collapse of 'all rules followed' is the per-rule risks multiplying (Figure 2B). (B183)
-- [MAIN text] Quoted: observed − predicted all-followed +0.14 / +0.00 / +0.03 pts. (B184r04)
+- [MAIN text] Failures within a response are close to independent: the variance of the number of rules broken across a prompt's 5 responses is 1.04 / 0.99 / 1.01 times what independence predicts, and the share of responses that follow every rule matches the independence prediction within 0.14 / 0.00 / 0.03 pts (Llama / Gemma-2B / Gemma-9B). So the collapse of 'all rules followed' is the per-rule risks multiplying (Figure 2B). (B190)
+- [MAIN text] Quoted: observed − predicted all-followed +0.14 / +0.00 / +0.03 pts. (B191r04)
 
 ### Results: what moves a rule's risk
 
@@ -101,7 +101,7 @@ Conventions:
 - [MAIN text] Quoted with the matched-pairs check: β 1.01 / 1.06 / 0.94. (B058r02)
 - [MAIN text] Design check, one sentence: on matched pairs where only the target moves and the other rules keep their order (k = 3–7), the observed last − first shift matches the ordering-averaged estimate (+1.3 vs +1.2, +3.1 vs +3.0, +0.3 vs +0.2 pts; Llama / Gemma-2B / Gemma-9B), so averaging over orderings does not bias the position estimates; H2 still beats B2 on these pairs (β 1.01 / 1.06 / 0.94). (B064)
 - [MAIN text] Quoted: matched vs ordering-averaged last − first +1.3 vs +1.2, +3.1 vs +3.0, +0.3 vs +0.2 pts. (B065r02)
-- [MAIN text] Order beyond the rule's own slot, one or two sentences: keeping the target in its slot and changing only the order of the other rules moves its risk by 13.3 / 16.5 / 16.5 pts, comparable to moving the rule itself (11.2 / 12.9 / 11.1 pts; comparable magnitudes, not a formal test, since the two are weighted differently); H2 explains 17% / 27% / 34% of this variation, B2 3% / 3% / 8% (Llama / Gemma-2B / Gemma-9B; Figure A3). (B177)
+- [MAIN text] Order beyond the rule's own slot, one or two sentences: keeping the target in its slot and changing only the order of the other rules moves its risk by 13.3 / 16.5 / 16.5 pts, comparable to moving the rule itself (11.2 / 12.9 / 11.1 pts; comparable magnitudes, not a formal test, since the two are weighted differently); H2 explains 17% / 27% / 34% of this variation, B2 3% / 3% / 8% (Llama / Gemma-2B / Gemma-9B; Figure A3). (B184)
 
 ### Results: adding a rule
 
@@ -139,29 +139,31 @@ Conventions:
 - [MAIN text] Awkwardness, one or two sentences after the task sentence: a rule is awkward for a task when following it is far from what the model writes for that task anyway (measured from 20 rule-free responses per task). Adding awkwardness to both predictors removes 16% / 25% / 16% of the probe's advantage on the task × rule interaction (Llama / Gemma-2B / Gemma-9B), 17% / 25% / 31% when awkwardness is measured from the other two models (the only version whose interval excludes 0 in all three models). So awkwardness accounts for a modest part of the probe's task edge; most of it is something else, and quotation is not covered by the measure. Exploratory. Do not quote the pre-registered 41% / 71% / 36% as the share explained (it also counts awkwardness's own predictive value). (B141)
 - [MAIN text] Quoted: overlap share, all types, 16% / 25% / 16%. (B142r01)
 - [MAIN text] Quoted: overlap share with awkwardness from the other two models, 17% / 25% / 31% (interval above 0 in all three models). (B142r03)
-- [MAIN fig] Figure 6 (predictors): A Evaluation 1 NLL gains (#2 B2 → H2 primary), B noise-free error removed per factor, C encompassing β, D noise-free variance explained B2 → H2. (B146)
-- [MAIN text] Pre-specified headline (Evaluation 1): every comparison that adds model internals (#1, #2, #5, #6) improves NLL in every model; H2 reaches AUROC 0.879 / 0.866 / 0.878 against 0.852 / 0.844 / 0.845 for B2 (Llama / Gemma-2B / Gemma-9B). (B149)
-- [MAIN text] #1 B1 → H1 (primary): NLL reduction +0.051 / +0.044 / +0.055 nats per outcome. (B150r01)
-- [MAIN text] #2 B2 → H2 (primary): NLL reduction +0.033 / +0.032 / +0.035 nats per outcome. (B150r02)
-- [MAIN table] Table 2: absolute test NLL and AUROC for structure only, B1, B2, H1 and H2 in each model (5 × 3). Figure 6 shows only differences; readers need the levels (e.g. AUROC 0.791–0.799 for structure only, 0.844–0.852 for B2, 0.866–0.879 for H2). (B152)
-- [MAIN text] Robustness, one or two sentences: computing AUROC within each rule type and averaging over types removes the credit for knowing the type, and the gains from model internals get larger (#2 +0.054 / +0.037 / +0.050 within type vs +0.027 / +0.022 / +0.032 pooled; Llama / Gemma-2B / Gemma-9B). Honest clause: the NLL gain is uneven (27% of Llama's #2 gain comes from letter frequency, 36% / 34% of the Gemmas' from quotation), and dropping that one type leaves +0.027 / +0.023 / +0.026. (B154)
-- [MAIN text] Quoted: within-type AUROC gain #2 +0.054 / +0.037 / +0.050. (B155r02)
-- [MAIN text] One sentence: weighting rule types equally and recalibrating every predictor on training-pool predictions leave the primary gains essentially unchanged, so they come from ranking which rules will break, not from calibration. (B158)
-- [MAIN text] Pre-specified Evaluation 2, in words: H2 beats B2 (#2) on position, adding a rule, companion and task in all three models (all 12 intervals above 0), and adding the hidden state to B2 (#6) helps on all four. Honest caveat in the same paragraph: the hidden state in place of the prompt embedding without the rule embedding (H1 vs B1, #1) is worse for Gemma-2B on adding a rule and on companions (significant negative Δ-MSE). (B163)
-- [MAIN text] Mention: #1 is significantly negative for Gemma-2B on adding a rule (−1.7) and companions (−2.4 ×10⁻³). (B164r01)
-- [MAIN text] Quoted: #2 positive in all 12 factor × model cells. (B164r02)
+- [MAIN text] Task, one sentence after the interaction sentence: a task changes a rule's risk in two ways, being harder for every rule (the part shared by all rules) and hurting some rules more than others (the rule-specific part); the probe removes about as much of the baseline's noise-free error on the shared part (21% / 11% / 15%) as on the rule-specific part (22% / 14% / 19%; Llama / Gemma-2B / Gemma-9B), every interval above 0. So it also knows, before generating, how much harder a task is overall. Exploratory; the shared part is measured from outcomes here, so no claim about difficulty (the difficulty dataset tests designed difficulty). (B146)
+- [MAIN text] Quoted: shared part 21% / 11% / 15% of B2's noise-free error removed. (B147r01)
+- [MAIN fig] Figure 6 (predictors): A Evaluation 1 NLL gains (#2 B2 → H2 primary), B noise-free error removed per factor, C encompassing β, D noise-free variance explained B2 → H2. (B153)
+- [MAIN text] Pre-specified headline (Evaluation 1): every comparison that adds model internals (#1, #2, #5, #6) improves NLL in every model; H2 reaches AUROC 0.879 / 0.866 / 0.878 against 0.852 / 0.844 / 0.845 for B2 (Llama / Gemma-2B / Gemma-9B). (B156)
+- [MAIN text] #1 B1 → H1 (primary): NLL reduction +0.051 / +0.044 / +0.055 nats per outcome. (B157r01)
+- [MAIN text] #2 B2 → H2 (primary): NLL reduction +0.033 / +0.032 / +0.035 nats per outcome. (B157r02)
+- [MAIN table] Table 2: absolute test NLL and AUROC for structure only, B1, B2, H1 and H2 in each model (5 × 3). Figure 6 shows only differences; readers need the levels (e.g. AUROC 0.791–0.799 for structure only, 0.844–0.852 for B2, 0.866–0.879 for H2). (B159)
+- [MAIN text] Robustness, one or two sentences: computing AUROC within each rule type and averaging over types removes the credit for knowing the type, and the gains from model internals get larger (#2 +0.054 / +0.037 / +0.050 within type vs +0.027 / +0.022 / +0.032 pooled; Llama / Gemma-2B / Gemma-9B). Honest clause: the NLL gain is uneven (27% of Llama's #2 gain comes from letter frequency, 36% / 34% of the Gemmas' from quotation), and dropping that one type leaves +0.027 / +0.023 / +0.026. (B161)
+- [MAIN text] Quoted: within-type AUROC gain #2 +0.054 / +0.037 / +0.050. (B162r02)
+- [MAIN text] One sentence: weighting rule types equally and recalibrating every predictor on training-pool predictions leave the primary gains essentially unchanged, so they come from ranking which rules will break, not from calibration. (B165)
+- [MAIN text] Pre-specified Evaluation 2, in words: H2 beats B2 (#2) on position, adding a rule, companion and task in all three models (all 12 intervals above 0), and adding the hidden state to B2 (#6) helps on all four. Honest caveat in the same paragraph: the hidden state in place of the prompt embedding without the rule embedding (H1 vs B1, #1) is worse for Gemma-2B on adding a rule and on companions (significant negative Δ-MSE). (B170)
+- [MAIN text] Mention: #1 is significantly negative for Gemma-2B on adding a rule (−1.7) and companions (−2.4 ×10⁻³). (B171r01)
+- [MAIN text] Quoted: #2 positive in all 12 factor × model cells. (B171r02)
 
 ### Results: using the predictions
 
-- [MAIN text] Choosing the ordering with the lowest predicted risk, scored exactly on the observed orderings (no simulation): H2's choice cuts the per-rule violation rate by 2.8 / 4.1 / 2.6 pts against a random ordering, B2's by 1.8 / 3.1 / 2.2 (difference +1.0 / +1.0 / +0.4, above 0 on test and train); H2's choice raises the share of responses that follow every rule by 3.0 / 2.7 / 5.0 pts; it captures 63% / 70% / 60% of a leave-one-response-out oracle's gain, B2 44% / 54% / 49% (Llama / Gemma-2B / Gemma-9B). Shown in Figure 7. (B171)
-- [MAIN text] Quoted: all-followed gain with H2's ordering +3.0 / +2.7 / +5.0 pts. (B172r04)
-- [MAIN fig] Figure 7 (order choice). It turns the predictive result into a use. (B174)
+- [MAIN text] Choosing the ordering with the lowest predicted risk, scored exactly on the observed orderings (no simulation): H2's choice cuts the per-rule violation rate by 2.8 / 4.1 / 2.6 pts against a random ordering, B2's by 1.8 / 3.1 / 2.2 (difference +1.0 / +1.0 / +0.4, above 0 on test and train); H2's choice raises the share of responses that follow every rule by 3.0 / 2.7 / 5.0 pts; it captures 63% / 70% / 60% of a leave-one-response-out oracle's gain, B2 44% / 54% / 49% (Llama / Gemma-2B / Gemma-9B). Shown in Figure 7. (B178)
+- [MAIN text] Quoted: all-followed gain with H2's ordering +3.0 / +2.7 / +5.0 pts. (B179r04)
+- [MAIN fig] Figure 7 (order choice). It turns the predictive result into a use. (B181)
 
 ### Limitations and conclusion
 
-- [MAIN text] These tasks and rules were not chosen to vary in difficulty, so the data cannot say why a task affects a rule (the task may be hard overall, hard for that rule, or the rule fragile); the difficulty-controlled dataset is designed to separate these. (B144)
-- [MAIN text] The exploratory claims will be re-tested on the sealed difficulty dataset under a specification frozen on 2026-12-02 (12 primary claims, Holm across the family). (B194r33)
-- [MAIN text] Some types appear in only 6–8 test pools (capital word frequency and number words in 6), so their per-type intervals rest on few clusters and may be too narrow. (B197r07)
+- [MAIN text] These tasks and rules were not chosen to vary in difficulty, so the data cannot say why a task affects a rule (the task may be hard overall, hard for that rule, or the rule fragile); the difficulty-controlled dataset is designed to separate these. (B151)
+- [MAIN text] The exploratory claims will be re-tested on the sealed difficulty dataset under a specification frozen on 2026-12-02 (12 primary claims, Holm across the family). (B201r33)
+- [MAIN text] Some types appear in only 6–8 test pools (capital word frequency and number words in 6), so their per-type intervals rest on few clusters and may be too narrow. (B204r07)
 
 ## Appendix, by section
 
@@ -174,10 +176,11 @@ Conventions:
 - [APPENDIX] Appendix methods: the additive companion model (shift X → Y = θ_Y − θ_X, weighted least squares, effects relative to the median companion of the target), BH over cells with ≥ 6 pools, and the additivity check. Cut the comparison with the earlier relative effects. (B100)
 - [APPENDIX] Appendix methods: double-centring of the 3 tasks × k rules table and exact binomial noise removal for the interaction. (B130)
 - [APPENDIX] Appendix methods: how awkwardness is measured (rule-free responses, verifiers plus a continuous distance, z-scored within type on training cells), double-centring (so task and rule difficulty play no part), stacking, the overlap-share formula, per-type pattern (largest for sentence counts and placeholders, about 0 for quotation), specs and the unrun test c. (B143)
-- [APPENDIX] Appendix methods: order sets (pool, task and exact rule set with ≥ 2 observed orderings; 66,858 on test), the argmin choice rule and the oracle. One sentence of it in the main text. (B173)
-- [APPENDIX] Appendix methods: variance ratio and the independence prediction (product of 1 − each rule's rate in the other 4 responses). (B185)
-- [APPENDIX] Noise corrections: exact for companion and task (one prompt vs one prompt) and for the task × rule interaction; position also removes between-ordering variation. (B197r03)
-- [APPENDIX] Must disclose: Gemma-9B's stop token did not end sampling, so 99.95% of its responses were cut at the first end-of-turn marker; declared in the pre-specification addendum. Consider a footnote in Setup. (B197r09)
+- [APPENDIX] Appendix methods: the shared and rule-specific parts and their exact noise; the decoding set-up (ridge per type on a 20% sample of configurations, random projection of the hidden state, penalty by out-of-fold R², TRAIN fit applied to TEST); the logged deviation widening the penalty grid to 10⁹. (B150)
+- [APPENDIX] Appendix methods: order sets (pool, task and exact rule set with ≥ 2 observed orderings; 66,858 on test), the argmin choice rule and the oracle. One sentence of it in the main text. (B180)
+- [APPENDIX] Appendix methods: variance ratio and the independence prediction (product of 1 − each rule's rate in the other 4 responses). (B192)
+- [APPENDIX] Noise corrections: exact for companion and task (one prompt vs one prompt) and for the task × rule interaction; position also removes between-ordering variation. (B204r03)
+- [APPENDIX] Must disclose: Gemma-9B's stop token did not end sampling, so 99.95% of its responses were cut at the first end-of-turn marker; declared in the pre-specification addendum. Consider a footnote in Setup. (B204r09)
 
 ### Appendix: violations grow with k
 
@@ -200,7 +203,7 @@ Conventions:
 - [APPENDIX] Appendix only. (B044r02)
 - [APPENDIX] Appendix table of per-type position sizes. Replace the permutation p and q columns with the jackknife-t intervals and BH flags used for the type counts (comp_sizes tables); best as one appendix table with position, companion and task sizes side by side. (B050)
 - [APPENDIX] Appendix table: matched pairs (noise-free error removed, test and train; matched vs ordering-averaged shift). (B065)
-- [APPENDIX] Figure A3 (order matters beyond the rule's own slot). (B180)
+- [APPENDIX] Figure A3 (order matters beyond the rule's own slot). (B187)
 
 ### Appendix: adding a rule
 
@@ -245,35 +248,39 @@ Conventions:
 - [APPENDIX] Caption: definitions of task swaps, high / low task-sensitivity types (split at the training-run median, cross-fitted on train) and the interaction residuals. (B138)
 - [APPENDIX] Appendix table: overlap share (all types, measurable types, cross-model), awkwardness's value beyond the probe, its correlation with the interaction, and the pre-registered share labelled as gap closed (test and train). (B142)
 - [APPENDIX] Appendix only, labelled as gap closed by adding awkwardness to the baseline only; never quoted as the share explained. (B142r06)
-- [APPENDIX] Appendix table: Evaluation 1 NLL and AUROC gains with intervals. Figure 6A shows them in the main text; the 'x/15 types' counts can be cut. Rows #1 and #2 are quoted in the main text. (B150)
-- [APPENDIX] Appendix table: within-type AUROC gains (#1, #2) with per-type counts. (B155)
-- [APPENDIX] Appendix table: within-type AUROC levels; merge with the previous table. (B156)
-- [APPENDIX] Appendix table: macro NLL gains (test and train) and NLL gains after recalibration. (B159)
-- [APPENDIX] Caption (recalibration = intercept and slope on the logit, fitted on training out-of-fold predictions). (B160)
-- [APPENDIX] Appendix table: pre-specified Δ-MSE (×10⁻³) for #1, #2, #5, #6 × 4 factors × 3 models. Figure 6B shows #2 in a more readable unit; the main text must mention the Gemma-2B negatives in rows #1 and #5. (B164)
-- [APPENDIX] #5 (secondary) has the same Gemma-2B negatives on adding a rule and companions; appendix, covered by the main-text caveat. (B164r03)
-- [APPENDIX] Caption: Δ-MSE definition and weights; multiplicity sensitivity (43 of 48 cells pointwise significant, all survive BH; all 23 significant primary cells survive Holm). (B165)
-- [APPENDIX] Figure A9 (where H2 beats B2). (B166)
-- [APPENDIX] Appendix text: uncontrolled R²true per factor (H2 explains the most for every factor and model). The controlled version is Figure 6D, so this adds little. (B189)
-- [APPENDIX] Optional appendix table (uncontrolled R²true); cut if space is short. (B190)
-- [APPENDIX] Caption. (B191)
+- [APPENDIX] Appendix table: noise-free error removed by H2 vs B2 on the shared part, the rule-specific part and both together (test and train). (B147)
+- [APPENDIX] Appendix only. (B147r03)
+- [APPENDIX] Appendix text (optionally one clause in the main awkwardness sentence): the hidden state decodes more of the rule-specific part of awkwardness than the text embeddings do (R² difference +0.08 / +0.04 / +0.06 on test; above 0 for Llama and, just, Gemma-2B; all three on train), though both decode little (R² 0.03–0.11). (B148)
+- [APPENDIX] Appendix table: R² of decoding awkwardness from the text embeddings and from the hidden state, and their difference (test and train). (B149)
+- [APPENDIX] Appendix table: Evaluation 1 NLL and AUROC gains with intervals. Figure 6A shows them in the main text; the 'x/15 types' counts can be cut. Rows #1 and #2 are quoted in the main text. (B157)
+- [APPENDIX] Appendix table: within-type AUROC gains (#1, #2) with per-type counts. (B162)
+- [APPENDIX] Appendix table: within-type AUROC levels; merge with the previous table. (B163)
+- [APPENDIX] Appendix table: macro NLL gains (test and train) and NLL gains after recalibration. (B166)
+- [APPENDIX] Caption (recalibration = intercept and slope on the logit, fitted on training out-of-fold predictions). (B167)
+- [APPENDIX] Appendix table: pre-specified Δ-MSE (×10⁻³) for #1, #2, #5, #6 × 4 factors × 3 models. Figure 6B shows #2 in a more readable unit; the main text must mention the Gemma-2B negatives in rows #1 and #5. (B171)
+- [APPENDIX] #5 (secondary) has the same Gemma-2B negatives on adding a rule and companions; appendix, covered by the main-text caveat. (B171r03)
+- [APPENDIX] Caption: Δ-MSE definition and weights; multiplicity sensitivity (43 of 48 cells pointwise significant, all survive BH; all 23 significant primary cells survive Holm). (B172)
+- [APPENDIX] Figure A9 (where H2 beats B2). (B173)
+- [APPENDIX] Appendix text: uncontrolled R²true per factor (H2 explains the most for every factor and model). The controlled version is Figure 6D, so this adds little. (B196)
+- [APPENDIX] Optional appendix table (uncontrolled R²true); cut if space is short. (B197)
+- [APPENDIX] Caption. (B198)
 
 ### Appendix: more findings
 
-- [APPENDIX] Appendix table: order-choice gains, oracle and shares, test and train. (B172)
-- [APPENDIX] Appendix table: arrangement sizes, the neighbour comparison and the encompassing results. (B178)
-- [APPENDIX] Neighbour comparison is indicative (mixes k): appendix only. (B178r02)
-- [APPENDIX] Appendix only. (B178r03)
-- [APPENDIX] Caption and method (pair definition, noise-corrected RMS; the neighbour comparison mixes k, so it is indicative). (B179)
-- [APPENDIX] Appendix table: variance ratio and observed vs predicted all-followed, test and train. (B184)
+- [APPENDIX] Appendix table: order-choice gains, oracle and shares, test and train. (B179)
+- [APPENDIX] Appendix table: arrangement sizes, the neighbour comparison and the encompassing results. (B185)
+- [APPENDIX] Neighbour comparison is indicative (mixes k): appendix only. (B185r02)
+- [APPENDIX] Appendix only. (B185r03)
+- [APPENDIX] Caption and method (pair definition, noise-corrected RMS; the neighbour comparison mixes k, so it is indicative). (B186)
+- [APPENDIX] Appendix table: variance ratio and observed vs predicted all-followed, test and train. (B191)
 
 ### Appendix: analysis registry and robustness
 
-- [APPENDIX] Appendix: introduce a condensed analysis registry, valuable for a paper that mixes pre-specified and exploratory results. Known limits stated here (22 test pools; exploratory claims await the frozen confirmation on the difficulty dataset; one decoding setting per model) also go to Limitations. (B193)
-- [APPENDIX] Appendix table, condensed: keep Exhibit, Claim, Test, Multiplicity and Status; cut the Intervals (the same everywhere), Splits and Source columns. Update the exhibit names to the paper labels. (B194)
-- [APPENDIX] Mostly a change log (cut); the rows called out below go to the appendix, methods or limitations. (B197)
-- [APPENDIX] Interval method: a t(21) jackknife gives the same significance for all 24 Evaluation 1 comparisons; for Evaluation 2 only 2 borderline secondary cells change (task #5 Llama, companion #5 Gemma-2B). (B197r02)
-- [APPENDIX] Truncation rises with k (Llama 1.9% at k = 10), which can slightly affect the length rules. Use 0.54% / 0.37% / 0.01% (test, comp_trunc_test.csv), not this row's '0.45% / 0.34% / 0.01% overall', which has no saved source. (B197r06)
+- [APPENDIX] Appendix: introduce a condensed analysis registry, valuable for a paper that mixes pre-specified and exploratory results. Known limits stated here (22 test pools; exploratory claims await the frozen confirmation on the difficulty dataset; one decoding setting per model) also go to Limitations. (B200)
+- [APPENDIX] Appendix table, condensed: keep Exhibit, Claim, Test, Multiplicity and Status; cut the Intervals (the same everywhere), Splits and Source columns. Update the exhibit names to the paper labels. (B201)
+- [APPENDIX] Mostly a change log (cut); the rows called out below go to the appendix, methods or limitations. (B204)
+- [APPENDIX] Interval method: a t(21) jackknife gives the same significance for all 24 Evaluation 1 comparisons; for Evaluation 2 only 2 borderline secondary cells change (task #5 Llama, companion #5 Gemma-2B). (B204r02)
+- [APPENDIX] Truncation rises with k (Llama 1.9% at k = 10), which can slightly affect the length rules. Use 0.54% / 0.37% / 0.01% (test, comp_trunc_test.csv), not this row's '0.45% / 0.34% / 0.01% overall', which has no saved source. (B204r06)
 
 ## Not in the paper
 
@@ -298,17 +305,18 @@ Conventions:
 - [CUT] Scale reference on the logit scale; not needed. (B129r07)
 - [CUT] Repeats the encompassing definition. (B135)
 - [CUT] Repeats the error-cut definition. (B136)
-- [CUT] Section framing for the page. (B168)
-- [CUT] Page pointer to Figure 2. (B186)
-- [CUT] Pointer to the internal robustness audit file. (B196)
-- [CUT] Covered by the position results. (B197r04)
-- [CUT] Covered by the predictor results. (B197r05)
-- [CUT] Change log (the method is in block B059). (B197r10)
-- [CUT] Change log (cross-fitting is described in block B060). (B197r11)
-- [CUT] Change log. (B197r12)
-- [CUT] Change log. (B197r13)
-- [CUT] Change log (the conventions themselves go in Setup and methods). (B197r14)
-- [CUT] Change log. (B197r15)
+- [CUT] Repeats the task card's interaction row, quoted from there. (B147r02)
+- [CUT] Section framing for the page. (B175)
+- [CUT] Page pointer to Figure 2. (B193)
+- [CUT] Pointer to the internal robustness audit file. (B203)
+- [CUT] Covered by the position results. (B204r04)
+- [CUT] Covered by the predictor results. (B204r05)
+- [CUT] Change log (the method is in block B059). (B204r10)
+- [CUT] Change log (cross-fitting is described in block B060). (B204r11)
+- [CUT] Change log. (B204r12)
+- [CUT] Change log. (B204r13)
+- [CUT] Change log (the conventions themselves go in Setup and methods). (B204r14)
+- [CUT] Change log. (B204r15)
 
 ## Found and fixed during the audit
 
@@ -318,5 +326,6 @@ Conventions:
 - **Fixed on the page.** Rounding: the position card said the probe removes '17% / 19% / 19%' of the baseline's error on pairs without the last slot; the table values are 17.5 / 19.5 / 18.9 (truncated, not rounded). The text now gives the exact values. A scan of every number triplet in the page text against its section's tables found no other rounding mismatch.
 - **Fixed in the audit tooling.** The outline extractor listed a cell's plain text before its tagged text, so test and train values could appear swapped in outline.txt; it now keeps document order. The notes were written from the HTML order and were not affected.
 - **Added after the audit.** The awkwardness result (task card): awkwardness accounts for a modest part of the probe's task edge (overlap share 16% / 25% / 16%; 17% / 25% / 31% cross-model). The originally pre-registered share (36–71%) overstated it because it also counted awkwardness's own predictive value; a dated addendum (PRESPEC_awkwardness_overlap.md) fixed the estimand before the run.
+- **Added after the audit.** Two K10 task results (task card, exploratory): the probe's task edge is as large on the part of the task effect shared by all rules (21% / 11% / 15%) as on the rule-specific part (22% / 14% / 19%); and the hidden state decodes more awkwardness than the text (R² difference +0.08 / +0.04 / +0.06). Spec pilots/k10_task_extras/PRESPEC_task_extras.md, one logged deviation (penalty grid).
 - **Check before the paper.** Truncation: the robustness table says 0.45% / 0.34% / 0.01% 'overall'; the saved table (comp_trunc_test.csv) and the failure note give 0.54% / 0.37% / 0.01% on test. 0.45 / 0.34 has no saved source; use the table values.
 - **Page cosmetics.** The three per-k position tables in card A ('By k, per model') have no model name in their headers; they are Llama, Gemma-2B, Gemma-9B in that order.

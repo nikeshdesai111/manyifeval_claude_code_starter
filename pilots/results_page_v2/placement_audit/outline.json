@@ -4007,72 +4007,227 @@
 },
 {
 "id": "B144",
-"kind": "say",
+"kind": "label",
 "section": "task",
-"start": 172776,
-"open_end": 172793,
-"end": 173319,
-"text": "What this dataset cannot tell us yet. Task clearly changes whether a rule is followed, and by different amounts for different rules (the interaction above). But these tasks and rules were not chosen to vary in difficulty, so we cannot say why a task makes a rule fail: the task may be hard overall, it may be hard for that particular rule, or the rule may simply be fragile. Separating these needs tasks and rules of known difficulty, which is what the next (difficulty-controlled) dataset is designed for."
+"start": 172820,
+"open_end": 172842,
+"end": 172859,
+"text": "Exploratory"
 },
 {
 "id": "B145",
-"kind": "h2",
-"section": "pred",
-"start": 173550,
-"open_end": 173554,
-"end": 173599,
-"text": "Can a probe tell which rules will break?"
+"kind": "h3",
+"section": "task",
+"start": 172859,
+"open_end": 172863,
+"end": 172943,
+"text": "Is the probe's task edge about how hard a task is, or which rules it hurts?"
 },
 {
 "id": "B146",
+"kind": "say",
+"section": "task",
+"start": 172943,
+"open_end": 172960,
+"end": 173672,
+"text": "The probe predicts both parts of the task effect. A task changes a rule's risk in two ways: it can be harder for every rule (the part shared by all rules) and it can hurt some rules more than others (the rule-specific part, the interaction above). The probe removes about as much of the baseline's noise-free error on the shared part (21% / 11% / 15%) as on the rule-specific part (22% / 14% / 19%; Llama / Gemma-2B / Gemma-9B), with every interval above 0. So the probe also knows, before generating, how much harder a task is overall. Here that shared part is measured from outcomes, not designed, so it is not a claim about difficulty; the difficulty-controlled dataset tests designed difficulty."
+},
+{
+"id": "B147",
+"kind": "table",
+"section": "task",
+"start": 173692,
+"open_end": 173714,
+"end": 175922,
+"text": "Noise-free error removed, H2 vs B2, k ≥ 3 (test; train below) Llama Gemma-2B Gemma-9B Part shared by all rules: how much harder one task is than the configuration's other tasks, for every rule +21.2% [+14.6, +27.1] train +17.7% [+10.4, +24.7] +10.8% [+0.2, +20.9] train +12.5% [+6.5, +18.4] +15.4% [+3.0, +27.0] train +15.0% [+6.1, +22.5] Rule-specific part: the task × rule interaction (the same value as the interaction row earlier in this card) +21.6% [+15.8, +26.9] train +16.7% [+11.8, +21.3] +13.8% [+7.1, +19.6] train +14.0% [+10.3, +17.7] +18.9% [+9.3, +27.1] train +16.4% [+10.9, +21.5] Both parts together: the raw task effect +21.5% [+16.5, +26.2] train +16.9% [+12.0, +21.5] +13.2% [+6.3, +19.1] train +13.7% [+10.1, +17.4] +18.3% [+8.6, +26.7] train +16.2% [+10.7, +21.3]",
+"rows": [
+{
+"id": "B147r00",
+"header": true,
+"first_open_end": 173729,
+"cells": [
+"Noise-free error removed, H2 vs B2, k ≥ 3 (test; train below)",
+"Llama",
+"Gemma-2B",
+"Gemma-9B"
+]
+},
+{
+"id": "B147r01",
+"header": false,
+"first_open_end": 173895,
+"cells": [
+"Part shared by all rules: how much harder one task is than the configuration's other tasks, for every rule",
+"+21.2% [+14.6, +27.1] train +17.7% [+10.4, +24.7]",
+"+10.8% [+0.2, +20.9] train +12.5% [+6.5, +18.4]",
+"+15.4% [+3.0, +27.0] train +15.0% [+6.1, +22.5]"
+]
+},
+{
+"id": "B147r02",
+"header": false,
+"first_open_end": 174588,
+"cells": [
+"Rule-specific part: the task × rule interaction (the same value as the interaction row earlier in this card)",
+"+21.6% [+15.8, +26.9] train +16.7% [+11.8, +21.3]",
+"+13.8% [+7.1, +19.6] train +14.0% [+10.3, +17.7]",
+"+18.9% [+9.3, +27.1] train +16.4% [+10.9, +21.5]"
+]
+},
+{
+"id": "B147r03",
+"header": false,
+"first_open_end": 175285,
+"cells": [
+"Both parts together: the raw task effect",
+"+21.5% [+16.5, +26.2] train +16.9% [+12.0, +21.5]",
+"+13.2% [+6.3, +19.1] train +13.7% [+10.1, +17.4]",
+"+18.3% [+8.6, +26.7] train +16.2% [+10.7, +21.3]"
+]
+}
+]
+},
+{
+"id": "B148",
+"kind": "say",
+"section": "task",
+"start": 175928,
+"open_end": 175945,
+"end": 176463,
+"text": "The hidden state carries more awkwardness than the text. Decoding the rule-specific part of awkwardness (see the box above) from the hidden state explains more of it than decoding it from the text embeddings in every model (R² difference +0.08 / +0.04 / +0.06 on test). The difference is above 0 for Llama and, just, Gemma-2B, and for all three on train; both decode only a little in absolute terms (R² 0.03–0.11). This fits the box above: the probe shares a modest part of its task edge with awkwardness."
+},
+{
+"id": "B149",
+"kind": "table",
+"section": "task",
+"start": 176483,
+"open_end": 176505,
+"end": 178561,
+"text": "Decoding the rule-specific part of awkwardness (test; train below) Llama Gemma-2B Gemma-9B R² from the text embeddings (prompt + rule) +0.03 [−0.04, +0.11] train +0.06 [+0.03, +0.09] +0.07 [−0.001, +0.14] train +0.06 [+0.02, +0.10] +0.03 [−0.02, +0.09] train +0.06 [+0.04, +0.09] R² from the hidden state (H2's layer) + rule embedding +0.11 [+0.04, +0.19] train +0.10 [+0.07, +0.15] +0.11 [+0.04, +0.18] train +0.09 [+0.06, +0.14] +0.09 [+0.01, +0.18] train +0.11 [+0.06, +0.17] Hidden − text +0.08 [+0.02, +0.14] train +0.04 [+0.02, +0.07] +0.04 [+0.000, +0.08] train +0.04 [+0.01, +0.06] +0.06 [−0.01, +0.13] train +0.05 [+0.01, +0.09]",
+"rows": [
+{
+"id": "B149r00",
+"header": true,
+"first_open_end": 176520,
+"cells": [
+"Decoding the rule-specific part of awkwardness (test; train below)",
+"Llama",
+"Gemma-2B",
+"Gemma-9B"
+]
+},
+{
+"id": "B149r01",
+"header": false,
+"first_open_end": 176691,
+"cells": [
+"R² from the text embeddings (prompt + rule)",
+"+0.03 [−0.04, +0.11] train +0.06 [+0.03, +0.09]",
+"+0.07 [−0.001, +0.14] train +0.06 [+0.02, +0.10]",
+"+0.03 [−0.02, +0.09] train +0.06 [+0.04, +0.09]"
+]
+},
+{
+"id": "B149r02",
+"header": false,
+"first_open_end": 177311,
+"cells": [
+"R² from the hidden state (H2's layer) + rule embedding",
+"+0.11 [+0.04, +0.19] train +0.10 [+0.07, +0.15]",
+"+0.11 [+0.04, +0.18] train +0.09 [+0.06, +0.14]",
+"+0.09 [+0.01, +0.18] train +0.11 [+0.06, +0.17]"
+]
+},
+{
+"id": "B149r03",
+"header": false,
+"first_open_end": 177950,
+"cells": [
+"Hidden − text",
+"+0.08 [+0.02, +0.14] train +0.04 [+0.02, +0.07]",
+"+0.04 [+0.000, +0.08] train +0.04 [+0.01, +0.06]",
+"+0.06 [−0.01, +0.13] train +0.05 [+0.01, +0.09]"
+]
+}
+]
+},
+{
+"id": "B150",
+"kind": "note",
+"section": "task",
+"start": 178567,
+"open_end": 178583,
+"end": 179487,
+"text": "Cells: (pool, configuration, task, rule), configurations under all 3 tasks, k ≥ 3, as the interaction row above. Shared part = the task's mean over the configuration's rules minus the configuration mean; raw task effect = value minus the rule's mean over the 3 tasks; binomial noise removed exactly for each part (the rule-specific row uses this card's formula and reproduces it). Decoding: ridge regression per rule type on a seeded 20% of configurations; hidden state reduced to 1,024 dimensions by a fixed random projection; penalty by pooled out-of-fold R² on TRAIN; the TRAIN fit applied unchanged to TEST. The pre-specified penalty grid (up to 10⁵) was too narrow and was widened to 10⁹ before the TEST run (logged deviation). Paired pool bootstrap, pointwise. Exploratory: spec pilots/k10_task_extras/PRESPEC_task_extras.md ; results pilots/k10_task_extras/RESULTS.md ."
+},
+{
+"id": "B151",
+"kind": "say",
+"section": "task",
+"start": 179493,
+"open_end": 179510,
+"end": 180036,
+"text": "What this dataset cannot tell us yet. Task clearly changes whether a rule is followed, and by different amounts for different rules (the interaction above). But these tasks and rules were not chosen to vary in difficulty, so we cannot say why a task makes a rule fail: the task may be hard overall, it may be hard for that particular rule, or the rule may simply be fragile. Separating these needs tasks and rules of known difficulty, which is what the next (difficulty-controlled) dataset is designed for."
+},
+{
+"id": "B152",
+"kind": "h2",
+"section": "pred",
+"start": 180267,
+"open_end": 180271,
+"end": 180316,
+"text": "Can a probe tell which rules will break?"
+},
+{
+"id": "B153",
 "kind": "figure",
 "section": "pred",
-"start": 173599,
-"open_end": 173635,
-"end": 174691,
+"start": 180316,
+"open_end": 180352,
+"end": 181408,
 "text": "Proposed: main text · Figure 6 Figure 6. The hidden state beats strong text baselines. (A) NLL reduction per response–rule outcome when the hidden state replaces (#1, #2) or is added to (#5, #6) the text embeddings; #2 B2 → H2 is primary (0.033 / 0.032 / 0.035 nats); pre-specified, read pointwise. (B) Share of B2's noise-free error on the matched shifts removed by H2. (C) Encompassing β: weight on H2's predicted shift with B2's in the same regression, same type and B2-predicted risk (0 = adds nothing, 1 = full-size). (D) Noise-free variance explained, B2 (open) → H2 (filled). B–D exploratory. Predictive evidence, not causal. File: paper_figures_v2/outputs/predictors.pdf",
 "src": "figures/v36/predictors.png"
 },
 {
-"id": "B147",
+"id": "B154",
 "kind": "h3",
 "section": "pred",
-"start": 174691,
-"open_end": 174695,
-"end": 174739,
+"start": 181408,
+"open_end": 181412,
+"end": 181456,
 "text": "Evaluation 1: who will break which rule"
 },
 {
-"id": "B148",
+"id": "B155",
 "kind": "label",
 "section": "pred",
-"start": 174765,
-"open_end": 174787,
-"end": 174806,
+"start": 181482,
+"open_end": 181504,
+"end": 181523,
 "text": "Pre-specified"
 },
 {
-"id": "B149",
+"id": "B156",
 "kind": "say",
 "section": "pred",
-"start": 174806,
-"open_end": 174823,
-"end": 175284,
+"start": 181523,
+"open_end": 181540,
+"end": 182001,
 "text": "Yes: the model's own pre-generation state predicts which rules it will break, better than strong text embeddings, in every model. The hidden-state probe beats the embedding baselines on every comparison that adds model internals (#1, #2, #5, #6: 4 of 4 in every model, all intervals above 0). The hidden-state probe H2 reaches AUROC 0.879 / 0.866 / 0.878 against 0.852 / 0.844 / 0.845 for its matched text baseline B2 (Llama / Gemma-2B / Gemma-9B)."
 },
 {
-"id": "B150",
+"id": "B157",
 "kind": "table",
 "section": "pred",
-"start": 175304,
-"open_end": 175322,
-"end": 177570,
+"start": 182021,
+"open_end": 182039,
+"end": 184287,
 "text": "Comparison Llama: NLL reduction [95% CI] Gemma-2B: NLL reduction [95% CI] Gemma-9B: NLL reduction [95% CI] #1 B1 → H1 +0.051 [+0.036, +0.065] AUROC +0.048 [+0.035, +0.061]; 14/15 types +0.044 [+0.026, +0.062] AUROC +0.045 [+0.034, +0.056]; 12/15 types +0.055 [+0.040, +0.072] AUROC +0.053 [+0.040, +0.067]; 12/15 types #2 B2 → H2 +0.033 [+0.026, +0.041] AUROC +0.027 [+0.021, +0.033]; 14/15 types +0.032 [+0.026, +0.039] AUROC +0.022 [+0.016, +0.027]; 14/15 types +0.035 [+0.025, +0.046] AUROC +0.032 [+0.025, +0.040]; 11/15 types #5 B1 → B1+H +0.048 [+0.032, +0.064] AUROC +0.048 [+0.036, +0.060]; 11/15 types +0.045 [+0.026, +0.063] AUROC +0.046 [+0.034, +0.056]; 12/15 types +0.046 [+0.026, +0.065] AUROC +0.054 [+0.041, +0.068]; 11/15 types #6 B2 → B2+H +0.025 [+0.020, +0.031] AUROC +0.022 [+0.016, +0.027]; 14/15 types +0.031 [+0.025, +0.038] AUROC +0.021 [+0.016, +0.027]; 13/15 types +0.032 [+0.024, +0.040] AUROC +0.030 [+0.023, +0.037]; 11/15 types",
 "rows": [
 {
-"id": "B150r00",
+"id": "B157r00",
 "header": true,
-"first_open_end": 175337,
+"first_open_end": 182054,
 "cells": [
 "Comparison",
 "Llama: NLL reduction [95% CI]",
@@ -4081,9 +4236,9 @@
 ]
 },
 {
-"id": "B150r01",
+"id": "B157r01",
 "header": false,
-"first_open_end": 175524,
+"first_open_end": 182241,
 "cells": [
 "#1 B1 → H1",
 "+0.051 [+0.036, +0.065] AUROC +0.048 [+0.035, +0.061]; 14/15 types",
@@ -4092,9 +4247,9 @@
 ]
 },
 {
-"id": "B150r02",
+"id": "B157r02",
 "header": false,
-"first_open_end": 176036,
+"first_open_end": 182753,
 "cells": [
 "#2 B2 → H2",
 "+0.033 [+0.026, +0.041] AUROC +0.027 [+0.021, +0.033]; 14/15 types",
@@ -4103,9 +4258,9 @@
 ]
 },
 {
-"id": "B150r03",
+"id": "B157r03",
 "header": false,
-"first_open_end": 176548,
+"first_open_end": 183265,
 "cells": [
 "#5 B1 → B1+H",
 "+0.048 [+0.032, +0.064] AUROC +0.048 [+0.036, +0.060]; 11/15 types",
@@ -4114,9 +4269,9 @@
 ]
 },
 {
-"id": "B150r04",
+"id": "B157r04",
 "header": false,
-"first_open_end": 177055,
+"first_open_end": 183772,
 "cells": [
 "#6 B2 → B2+H",
 "+0.025 [+0.020, +0.031] AUROC +0.022 [+0.016, +0.027]; 14/15 types",
@@ -4127,27 +4282,27 @@
 ]
 },
 {
-"id": "B151",
+"id": "B158",
 "kind": "note",
 "section": "pred",
-"start": 177576,
-"open_end": 177592,
-"end": 178392,
+"start": 184293,
+"open_end": 184309,
+"end": 185109,
 "text": "NLL reduction per response-rule outcome (positive = the candidate is better), with paired 95% intervals from resampling the 22 test pools (10,000 draws, seed 20261203), as in the frozen test pre-specification. Below each: AUROC gain and the number of the 15 rule types on which the candidate's NLL point estimate is lower (a descriptive count, not a test). Bold rows are the primary comparisons. Green = candidate significantly better; red = significantly worse. Predictors were selected on the 50 training groups and frozen before the test set was scored. Multiplicity: pointwise as pre-specified; as a sensitivity check (jackknife-t p-values), all 6 primary NLL contrasts (#1, #2 x 3 models) survive Holm, and all 12 of the 12 contrasts shown (#1, #2, #5, #6) survive Benjamini–Hochberg."
 },
 {
-"id": "B152",
+"id": "B159",
 "kind": "table",
 "section": "pred",
-"start": 178506,
-"open_end": 178522,
-"end": 179400,
+"start": 185223,
+"open_end": 185239,
+"end": 186117,
 "text": "Predictor (test) Llama: NLL / AUROC Gemma-2B: NLL / AUROC Gemma-9B: NLL / AUROC Structure only 0.424 / 0.799 0.545 / 0.785 0.423 / 0.791 B1 = S+P (prompt embedding) 0.413 / 0.814 0.534 / 0.794 0.408 / 0.814 B2 = S+P+R (+ rule embedding) 0.373 / 0.852 0.474 / 0.844 0.375 / 0.845 H1 = S+H (hidden state in place of the prompt embedding) 0.363 / 0.861 0.490 / 0.839 0.353 / 0.866 H2 = S+R+H (+ rule embedding) 0.340 / 0.879 0.441 / 0.866 0.339 / 0.878",
 "rows": [
 {
-"id": "B152r00",
+"id": "B159r00",
 "header": true,
-"first_open_end": 178537,
+"first_open_end": 185254,
 "cells": [
 "Predictor (test)",
 "Llama: NLL / AUROC",
@@ -4156,9 +4311,9 @@
 ]
 },
 {
-"id": "B152r01",
+"id": "B159r01",
 "header": false,
-"first_open_end": 178697,
+"first_open_end": 185414,
 "cells": [
 "Structure only",
 "0.424 / 0.799",
@@ -4167,9 +4322,9 @@
 ]
 },
 {
-"id": "B152r02",
+"id": "B159r02",
 "header": false,
-"first_open_end": 178819,
+"first_open_end": 185536,
 "cells": [
 "B1 = S+P (prompt embedding)",
 "0.413 / 0.814",
@@ -4178,9 +4333,9 @@
 ]
 },
 {
-"id": "B152r03",
+"id": "B159r03",
 "header": false,
-"first_open_end": 178954,
+"first_open_end": 185671,
 "cells": [
 "B2 = S+P+R (+ rule embedding)",
 "0.373 / 0.852",
@@ -4189,9 +4344,9 @@
 ]
 },
 {
-"id": "B152r04",
+"id": "B159r04",
 "header": false,
-"first_open_end": 179091,
+"first_open_end": 185808,
 "cells": [
 "H1 = S+H (hidden state in place of the prompt embedding)",
 "0.363 / 0.861",
@@ -4200,9 +4355,9 @@
 ]
 },
 {
-"id": "B152r05",
+"id": "B159r05",
 "header": false,
-"first_open_end": 179255,
+"first_open_end": 185972,
 "cells": [
 "H2 = S+R+H (+ rule embedding)",
 "0.340 / 0.879",
@@ -4213,36 +4368,36 @@
 ]
 },
 {
-"id": "B153",
+"id": "B160",
 "kind": "h3",
 "section": "pred",
-"start": 179406,
-"open_end": 179410,
-"end": 179461,
+"start": 186123,
+"open_end": 186127,
+"end": 186178,
 "text": "Robustness: is the gain just a few rule types?"
 },
 {
-"id": "B154",
+"id": "B161",
 "kind": "say",
 "section": "pred",
-"start": 179461,
-"open_end": 179478,
-"end": 180417,
+"start": 186178,
+"open_end": 186195,
+"end": 187134,
 "text": "No, though it is uneven. The pooled AUROC above mixes rule types with very different base rates, so a predictor gets credit just for knowing the type (structure alone reaches 0.79). Computing AUROC within each rule type and averaging over the 15 types removes that: every predictor scores lower (best about 0.75–0.77), but the gains from adding model internals are larger, not smaller (#2: +0.054 / +0.037 / +0.050 vs +0.027 / +0.022 / +0.032 pooled). The NLL gain is concentrated: 27% of Llama's H2-over-B2 gain comes from letter frequency (whose outcome is largely set by its letter and count parameters) and 36% / 34% of the Gemmas' from quotation. Dropping that one type leaves +0.027 / +0.023 / +0.026 (from +0.033 / +0.032 / +0.035). Per-type gains are significant for 8 / 6 / 6 of 15 types (pointwise 95% intervals, not adjusted). Exploratory (computed 2026-12-01); same frozen predictions and 22-pool bootstrap."
 },
 {
-"id": "B155",
+"id": "B162",
 "kind": "table",
 "section": "pred",
-"start": 180437,
-"open_end": 180455,
-"end": 181663,
+"start": 187154,
+"open_end": 187172,
+"end": 188380,
 "text": "Within-type AUROC gain (macro over 15 types) Llama Gemma-2B Gemma-9B #1 B1 → H1 +0.075 [+0.056, +0.088] 10 of 15 types significantly higher (pointwise) +0.102 [+0.068, +0.122] 9 of 15 types significantly higher (pointwise) +0.084 [+0.058, +0.104] 7 of 15 types significantly higher (pointwise) #2 B2 → H2 +0.054 [+0.038, +0.067] 10 of 15 types significantly higher (pointwise) +0.037 [+0.023, +0.052] 8 of 15 types significantly higher (pointwise) +0.050 [+0.033, +0.068] 6 of 15 types significantly higher (pointwise)",
 "rows": [
 {
-"id": "B155r00",
+"id": "B162r00",
 "header": true,
-"first_open_end": 180470,
+"first_open_end": 187187,
 "cells": [
 "Within-type AUROC gain (macro over 15 types)",
 "Llama",
@@ -4251,9 +4406,9 @@
 ]
 },
 {
-"id": "B155r01",
+"id": "B162r01",
 "header": false,
-"first_open_end": 180619,
+"first_open_end": 187336,
 "cells": [
 "#1 B1 → H1",
 "+0.075 [+0.056, +0.088] 10 of 15 types significantly higher (pointwise)",
@@ -4262,9 +4417,9 @@
 ]
 },
 {
-"id": "B155r02",
+"id": "B162r02",
 "header": false,
-"first_open_end": 181137,
+"first_open_end": 187854,
 "cells": [
 "#2 B2 → H2",
 "+0.054 [+0.038, +0.067] 10 of 15 types significantly higher (pointwise)",
@@ -4275,18 +4430,18 @@
 ]
 },
 {
-"id": "B156",
+"id": "B163",
 "kind": "table",
 "section": "pred",
-"start": 181689,
-"open_end": 181707,
-"end": 182216,
+"start": 188406,
+"open_end": 188424,
+"end": 188933,
 "text": "Within-type AUROC (macro) Llama Gemma-2B Gemma-9B Structure only 0.624 0.595 0.599 B1 0.659 0.610 0.637 B2 0.692 0.700 0.683 H2 0.746 0.737 0.732",
 "rows": [
 {
-"id": "B156r00",
+"id": "B163r00",
 "header": true,
-"first_open_end": 181722,
+"first_open_end": 188439,
 "cells": [
 "Within-type AUROC (macro)",
 "Llama",
@@ -4295,9 +4450,9 @@
 ]
 },
 {
-"id": "B156r01",
+"id": "B163r01",
 "header": false,
-"first_open_end": 181852,
+"first_open_end": 188569,
 "cells": [
 "Structure only",
 "0.624",
@@ -4306,9 +4461,9 @@
 ]
 },
 {
-"id": "B156r02",
+"id": "B163r02",
 "header": false,
-"first_open_end": 181950,
+"first_open_end": 188667,
 "cells": [
 "B1",
 "0.659",
@@ -4317,9 +4472,9 @@
 ]
 },
 {
-"id": "B156r03",
+"id": "B163r03",
 "header": false,
-"first_open_end": 182036,
+"first_open_end": 188753,
 "cells": [
 "B2",
 "0.692",
@@ -4328,9 +4483,9 @@
 ]
 },
 {
-"id": "B156r04",
+"id": "B163r04",
 "header": false,
-"first_open_end": 182122,
+"first_open_end": 188839,
 "cells": [
 "H2",
 "0.746",
@@ -4341,36 +4496,36 @@
 ]
 },
 {
-"id": "B157",
+"id": "B164",
 "kind": "h3",
 "section": "pred",
-"start": 182222,
-"open_end": 182226,
-"end": 182291,
+"start": 188939,
+"open_end": 188943,
+"end": 189008,
 "text": "Robustness: is the gain calibration or a few frequent types?"
 },
 {
-"id": "B158",
+"id": "B165",
 "kind": "say",
 "section": "pred",
-"start": 182291,
-"open_end": 182308,
-"end": 182784,
+"start": 189008,
+"open_end": 189025,
+"end": 189501,
 "text": "Neither. Averaging the NLL reduction with equal weight per rule type keeps every primary gain of the hidden-state probe over the baselines (#1, #2) above 0 in every model, on test and train. Recalibrating every predictor on the training groups (a logistic map of its predicted probability, fitted on out-of-fold predictions and applied to test) leaves the gains essentially unchanged, so they come from ranking which rules will break, not from better calibration."
 },
 {
-"id": "B159",
+"id": "B166",
 "kind": "table",
 "section": "pred",
-"start": 182804,
-"open_end": 182826,
-"end": 185018,
+"start": 189521,
+"open_end": 189543,
+"end": 191735,
 "text": "Evaluation 1 additions (test; train below) Llama Gemma-2B Gemma-9B Macro NLL reduction (equal weight per type), #1 B1 → H1 +0.045 [+0.032, +0.057] train +0.030 [+0.020, +0.040] +0.038 [+0.021, +0.057] train +0.044 [+0.030, +0.058] +0.056 [+0.039, +0.073] train +0.045 [+0.030, +0.061] Macro NLL reduction (equal weight per type), #2 B2 → H2 +0.030 [+0.022, +0.038] train +0.018 [+0.010, +0.026] +0.024 [+0.018, +0.031] train +0.025 [+0.020, +0.029] +0.035 [+0.022, +0.049] train +0.033 [+0.021, +0.045] NLL reduction after recalibrating every predictor (test), #1 B1 → H1 +0.046 [+0.035, +0.057] +0.052 [+0.039, +0.065] +0.050 [+0.041, +0.061] NLL reduction after recalibrating every predictor (test), #2 B2 → H2 +0.032 [+0.026, +0.038] +0.032 [+0.027, +0.037] +0.036 [+0.028, +0.043]",
 "rows": [
 {
-"id": "B159r00",
+"id": "B166r00",
 "header": true,
-"first_open_end": 182841,
+"first_open_end": 189558,
 "cells": [
 "Evaluation 1 additions (test; train below)",
 "Llama",
@@ -4379,9 +4534,9 @@
 ]
 },
 {
-"id": "B159r01",
+"id": "B166r01",
 "header": false,
-"first_open_end": 182988,
+"first_open_end": 189705,
 "cells": [
 "Macro NLL reduction (equal weight per type), #1 B1 → H1",
 "+0.045 [+0.032, +0.057] train +0.030 [+0.020, +0.040]",
@@ -4390,9 +4545,9 @@
 ]
 },
 {
-"id": "B159r02",
+"id": "B166r02",
 "header": false,
-"first_open_end": 183646,
+"first_open_end": 190363,
 "cells": [
 "Macro NLL reduction (equal weight per type), #2 B2 → H2",
 "+0.030 [+0.022, +0.038] train +0.018 [+0.010, +0.026]",
@@ -4401,9 +4556,9 @@
 ]
 },
 {
-"id": "B159r03",
+"id": "B166r03",
 "header": false,
-"first_open_end": 184304,
+"first_open_end": 191021,
 "cells": [
 "NLL reduction after recalibrating every predictor (test), #1 B1 → H1",
 "+0.046 [+0.035, +0.057]",
@@ -4412,9 +4567,9 @@
 ]
 },
 {
-"id": "B159r04",
+"id": "B166r04",
 "header": false,
-"first_open_end": 184657,
+"first_open_end": 191374,
 "cells": [
 "NLL reduction after recalibrating every predictor (test), #2 B2 → H2",
 "+0.032 [+0.026, +0.038]",
@@ -4425,54 +4580,54 @@
 ]
 },
 {
-"id": "B160",
+"id": "B167",
 "kind": "note",
 "section": "pred",
-"start": 185024,
-"open_end": 185040,
-"end": 185326,
+"start": 191741,
+"open_end": 191757,
+"end": 192043,
 "text": "NLL per response-rule outcome; positive = candidate better. Paired 22 test / 50 train pool bootstrap, pointwise 95% intervals. Recalibration: intercept + slope on the logit, fitted per predictor and model on train out-of-fold predictions. Spec PRESPEC_completion.md F5."
 },
 {
-"id": "B161",
+"id": "B168",
 "kind": "h3",
 "section": "pred",
-"start": 185326,
-"open_end": 185330,
-"end": 185404,
+"start": 192043,
+"open_end": 192047,
+"end": 192121,
 "text": "Evaluation 2: does the predictor forecast how risk changes under A–D?"
 },
 {
-"id": "B162",
+"id": "B169",
 "kind": "label",
 "section": "pred",
-"start": 185430,
-"open_end": 185452,
-"end": 185471,
+"start": 192147,
+"open_end": 192169,
+"end": 192188,
 "text": "Pre-specified"
 },
 {
-"id": "B163",
+"id": "B170",
 "kind": "say",
 "section": "pred",
-"start": 185471,
-"open_end": 185488,
-"end": 185790,
+"start": 192188,
+"open_end": 192205,
+"end": 192507,
 "text": "For forecasting how risk shifts between matched prompts, the hidden-state probe is the one that helps. H2 beats B2 (#2) on Position, Append, Companion, Task in all three models (every interval above 0). Adding the hidden state to B2 (#6) also helps on all four factors in all three models."
 },
 {
-"id": "B164",
+"id": "B171",
 "kind": "table",
 "section": "pred",
-"start": 185810,
-"open_end": 185828,
-"end": 191289,
+"start": 192527,
+"open_end": 192545,
+"end": 198006,
 "text": "Comparison Position (Δ-MSE ×10⁻³) Append (Δ-MSE ×10⁻³) Companion (Δ-MSE ×10⁻³) Task (Δ-MSE ×10⁻³) #1 B1 → H1 Llama +1.0 [+0.4, +1.7] Gemma-2B +4.1 [+3.4, +4.8] Gemma-9B +2.1 [+1.5, +2.7] Llama +1.3 [+0.9, +1.8] Gemma-2B -1.7 [-2.6, -0.8] Gemma-9B +1.7 [+1.3, +2.0] Llama +1.5 [+1.0, +2.1] Gemma-2B -2.4 [-4.0, -0.7] Gemma-9B +2.1 [+1.3, +3.0] Llama +14.0 [+9.4, +18.9] Gemma-2B -7.2 [-17.2, +2.5] Gemma-9B +13.9 [+3.5, +23.8] #2 B2 → H2 Llama +2.0 [+1.5, +2.5] Gemma-2B +4.6 [+4.1, +5.0] Gemma-9B +2.4 [+1.9, +3.0] Llama +1.6 [+1.2, +1.9] Gemma-2B +1.7 [+1.2, +2.2] Gemma-9B +2.0 [+1.7, +2.3] Llama +2.0 [+1.5, +2.4] Gemma-2B +3.2 [+2.5, +4.1] Gemma-9B +2.3 [+1.7, +3.1] Llama +13.6 [+9.6, +17.8] Gemma-2B +10.4 [+4.0, +16.3] Gemma-9B +13.3 [+4.6, +21.9] #5 B1 → B1+H Llama +1.3 [+0.4, +2.3] Gemma-2B +4.3 [+3.6, +4.9] Gemma-9B +2.6 [+1.9, +3.4] Llama +1.3 [+0.7, +1.9] Gemma-2B -1.3 [-2.2, -0.5] Gemma-9B +1.7 [+1.2, +2.3] Llama +1.0 [+0.2, +1.9] Gemma-2B -1.8 [-3.4, -0.1] Gemma-9B +1.8 [+0.6, +3.2] Llama +6.0 [+0.3, +12.0] Gemma-2B -6.4 [-16.3, +3.2] Gemma-9B +6.4 [-3.7, +15.9] #6 B2 → B2+H Llama +2.1 [+1.6, +2.6] Gemma-2B +4.6 [+4.2, +5.1] Gemma-9B +2.6 [+2.1, +3.2] Llama +1.7 [+1.4, +2.1] Gemma-2B +1.9 [+1.4, +2.4] Gemma-9B +2.4 [+2.1, +2.7] Llama +2.3 [+1.9, +2.7] Gemma-2B +3.6 [+2.9, +4.4] Gemma-9B +2.9 [+2.3, +3.7] Llama +9.4 [+7.2, +11.8] Gemma-2B +10.2 [+4.0, +15.8] Gemma-9B +10.8 [+4.1, +18.0]",
 "rows": [
 {
-"id": "B164r00",
+"id": "B171r00",
 "header": true,
-"first_open_end": 185843,
+"first_open_end": 192560,
 "cells": [
 "Comparison",
 "Position (Δ-MSE ×10⁻³)",
@@ -4482,9 +4637,9 @@
 ]
 },
 {
-"id": "B164r01",
+"id": "B171r01",
 "header": false,
-"first_open_end": 186037,
+"first_open_end": 192754,
 "cells": [
 "#1 B1 → H1",
 "Llama +1.0 [+0.4, +1.7] Gemma-2B +4.1 [+3.4, +4.8] Gemma-9B +2.1 [+1.5, +2.7]",
@@ -4494,9 +4649,9 @@
 ]
 },
 {
-"id": "B164r02",
+"id": "B171r02",
 "header": false,
-"first_open_end": 187350,
+"first_open_end": 194067,
 "cells": [
 "#2 B2 → H2",
 "Llama +2.0 [+1.5, +2.5] Gemma-2B +4.6 [+4.1, +5.0] Gemma-9B +2.4 [+1.9, +3.0]",
@@ -4506,9 +4661,9 @@
 ]
 },
 {
-"id": "B164r03",
+"id": "B171r03",
 "header": false,
-"first_open_end": 188667,
+"first_open_end": 195384,
 "cells": [
 "#5 B1 → B1+H",
 "Llama +1.3 [+0.4, +2.3] Gemma-2B +4.3 [+3.6, +4.9] Gemma-9B +2.6 [+1.9, +3.4]",
@@ -4518,9 +4673,9 @@
 ]
 },
 {
-"id": "B164r04",
+"id": "B171r04",
 "header": false,
-"first_open_end": 189970,
+"first_open_end": 196687,
 "cells": [
 "#6 B2 → B2+H",
 "Llama +2.1 [+1.6, +2.6] Gemma-2B +4.6 [+4.2, +5.1] Gemma-9B +2.6 [+2.1, +3.2]",
@@ -4532,82 +4687,82 @@
 ]
 },
 {
-"id": "B165",
+"id": "B172",
 "kind": "note",
 "section": "pred",
-"start": 191295,
-"open_end": 191311,
-"end": 192119,
+"start": 198012,
+"open_end": 198028,
+"end": 198836,
 "text": "Δ-MSE skill on matched contrasts (cards A–D): the candidate's reduction in squared error between predicted and observed changes in violation risk, relative to the comparator, ×10⁻³; positive = the candidate tracks the observed changes better. Macro average with the paper's weights (equal per k or transition, then pool, task, context); paired 22-pool bootstrap intervals. Green = candidate significantly better; red = significantly worse; grey = interval includes 0. Multiplicity: the frozen pre-specification reads these intervals pointwise. As a sensitivity check (jackknife-t p-values): all 43 pointwise-significant cells of the 48 shown (#1, #2, #5, #6 x 4 factors x 3 models) survive Benjamini–Hochberg, and all 23 significant primary cells (#1, #2) survive Holm across the 24 primary cells."
 },
 {
-"id": "B166",
+"id": "B173",
 "kind": "figure",
 "section": "pred",
-"start": 192125,
-"open_end": 192167,
-"end": 192944,
+"start": 198842,
+"open_end": 198884,
+"end": 199661,
 "text": "Proposed: appendix · Figure A9 Figure A9. Where H2 beats B2. Share of B2's noise-free error removed by H2 within subsets of each contrast, and the paired difference between subsets. Strong companion pairs and high-interaction task types were chosen on the training pools. The early (2→3…5→6) and late (5→6…8→9) steps share 5→6, as specified. Pool bootstrap, pointwise. File: paper_figures_v2/outputs/where_probe_wins.pdf",
 "src": "figures/v36/where_probe_wins.png"
 },
 {
-"id": "B167",
+"id": "B174",
 "kind": "h2",
 "section": "more",
-"start": 192998,
-"open_end": 193002,
-"end": 193043,
+"start": 199715,
+"open_end": 199719,
+"end": 199760,
 "text": "What else the data show (2026-12-02)"
 },
 {
-"id": "B168",
+"id": "B175",
 "kind": "note",
 "section": "more",
-"start": 193043,
-"open_end": 193059,
-"end": 193224,
+"start": 199760,
+"open_end": 199776,
+"end": 199941,
 "text": "Four exploratory analyses written down and hashed before they were run ( PRESPEC_new_claims_N1_N4.md ), on test and replicated on the training groups."
 },
 {
-"id": "B169",
+"id": "B176",
 "kind": "label",
 "section": "more",
-"start": 193244,
-"open_end": 193266,
-"end": 193301,
+"start": 199961,
+"open_end": 199983,
+"end": 200018,
 "text": "Exploratory · train-confirmed"
 },
 {
-"id": "B170",
+"id": "B177",
 "kind": "h3",
 "section": "more",
-"start": 193301,
-"open_end": 193305,
-"end": 193370,
+"start": 200018,
+"open_end": 200022,
+"end": 200087,
 "text": "N1. Choosing the rule order with the probe lowers violations"
 },
 {
-"id": "B171",
+"id": "B178",
 "kind": "say",
 "section": "more",
-"start": 193370,
-"open_end": 193387,
-"end": 194269,
+"start": 200087,
+"open_end": 200104,
+"end": 200986,
 "text": "The probe is useful, not only predictive. Every rule set was answered under several orderings, so choosing an ordering can be evaluated exactly on the observed outcomes, with no simulation. For each rule set (pool, task, exact rules; k = 2–10), pick the ordering with the lowest predicted mean risk and compare its observed violation rate with a random ordering. The hidden-state probe's choice cuts the violation rate by +2.8 / +4.1 / +2.6 pts per rule (Llama / Gemma-2B / Gemma-9B), against +1.8 / +3.1 / +2.2 for the text baseline's choice: +1.0 / +1.0 / +0.4 pts better, all above 0 on test and train. It raises the share of responses that follow every rule by +3.0 / +2.7 / +5.0 pts. An oracle that knew the outcomes (fitted on 4 responses, scored on the 5th) would gain +4.3 / +5.9 / +4.3; the probe captures 63% / 70% / 60% of that, the baseline 44% / 54% / 49%."
 },
 {
-"id": "B172",
+"id": "B179",
 "kind": "table",
 "section": "more",
-"start": 194289,
-"open_end": 194311,
-"end": 198715,
+"start": 201006,
+"open_end": 201028,
+"end": 205432,
 "text": "Choosing the ordering, gain over a random ordering (test; train below) Llama Gemma-2B Gemma-9B Violation rate cut, probe H2 (pts per rule) +2.8 [+2.5, +3.2] train +3.1 [+2.7, +3.5] +4.1 [+3.8, +4.4] train +4.1 [+3.8, +4.4] +2.6 [+2.3, +2.8] train +2.5 [+2.2, +2.8] Violation rate cut, baseline B2 +1.8 [+1.5, +2.2] train +2.0 [+1.7, +2.4] +3.1 [+2.8, +3.4] train +3.0 [+2.7, +3.3] +2.2 [+1.9, +2.4] train +2.1 [+1.9, +2.4] Probe minus baseline +1.0 [+0.7, +1.3] train +1.1 [+0.8, +1.3] +1.0 [+0.6, +1.3] train +1.1 [+0.8, +1.4] +0.4 [+0.2, +0.7] train +0.4 [+0.1, +0.6] All rules followed, gain with H2 (pts of responses) +3.0 [+2.1, +4.0] train +4.0 [+3.3, +4.8] +2.7 [+2.1, +3.3] train +3.3 [+2.7, +3.9] +5.0 [+3.7, +6.3] train +4.9 [+4.1, +5.7] Oracle gain (leave-one-response-out) +4.3 [+3.9, +4.6] train +4.5 [+4.1, +4.9] +5.9 [+5.5, +6.3] train +5.9 [+5.6, +6.2] +4.3 [+4.0, +4.6] train +4.2 [+3.9, +4.6] Share of the oracle gain, H2 0.63 [0.58, 0.70] train 0.66 [0.59, 0.73] 0.70 [0.64, 0.75] train 0.70 [0.65, 0.75] 0.60 [0.55, 0.66] train 0.61 [0.55, 0.67] Share of the oracle gain, B2 0.44 [0.36, 0.51] train 0.45 [0.37, 0.51] 0.54 [0.49, 0.59] train 0.51 [0.46, 0.56] 0.49 [0.44, 0.55] train 0.52 [0.45, 0.60]",
 "rows": [
 {
-"id": "B172r00",
+"id": "B179r00",
 "header": true,
-"first_open_end": 194326,
+"first_open_end": 201043,
 "cells": [
 "Choosing the ordering, gain over a random ordering (test; train below)",
 "Llama",
@@ -4616,9 +4771,9 @@
 ]
 },
 {
-"id": "B172r01",
+"id": "B179r01",
 "header": false,
-"first_open_end": 194501,
+"first_open_end": 201218,
 "cells": [
 "Violation rate cut, probe H2 (pts per rule)",
 "+2.8 [+2.5, +3.2] train +3.1 [+2.7, +3.5]",
@@ -4627,9 +4782,9 @@
 ]
 },
 {
-"id": "B172r02",
+"id": "B179r02",
 "header": false,
-"first_open_end": 195111,
+"first_open_end": 201828,
 "cells": [
 "Violation rate cut, baseline B2",
 "+1.8 [+1.5, +2.2] train +2.0 [+1.7, +2.4]",
@@ -4638,9 +4793,9 @@
 ]
 },
 {
-"id": "B172r03",
+"id": "B179r03",
 "header": false,
-"first_open_end": 195709,
+"first_open_end": 202426,
 "cells": [
 "Probe minus baseline",
 "+1.0 [+0.7, +1.3] train +1.1 [+0.8, +1.3]",
@@ -4649,9 +4804,9 @@
 ]
 },
 {
-"id": "B172r04",
+"id": "B179r04",
 "header": false,
-"first_open_end": 196296,
+"first_open_end": 203013,
 "cells": [
 "All rules followed, gain with H2 (pts of responses)",
 "+3.0 [+2.1, +4.0] train +4.0 [+3.3, +4.8]",
@@ -4660,9 +4815,9 @@
 ]
 },
 {
-"id": "B172r05",
+"id": "B179r05",
 "header": false,
-"first_open_end": 196914,
+"first_open_end": 203631,
 "cells": [
 "Oracle gain (leave-one-response-out)",
 "+4.3 [+3.9, +4.6] train +4.5 [+4.1, +4.9]",
@@ -4671,9 +4826,9 @@
 ]
 },
 {
-"id": "B172r06",
+"id": "B179r06",
 "header": false,
-"first_open_end": 197517,
+"first_open_end": 204234,
 "cells": [
 "Share of the oracle gain, H2",
 "0.63 [0.58, 0.70] train 0.66 [0.59, 0.73]",
@@ -4682,9 +4837,9 @@
 ]
 },
 {
-"id": "B172r07",
+"id": "B179r07",
 "header": false,
-"first_open_end": 198112,
+"first_open_end": 204829,
 "cells": [
 "Share of the oracle gain, B2",
 "0.44 [0.36, 0.51] train 0.45 [0.37, 0.51]",
@@ -4695,64 +4850,64 @@
 ]
 },
 {
-"id": "B173",
+"id": "B180",
 "kind": "note",
 "section": "more",
-"start": 198721,
-"open_end": 198737,
-"end": 199254,
+"start": 205438,
+"open_end": 205454,
+"end": 205971,
 "text": "Order set = pool, task and exact rule set with at least 2 observed orderings (66,858 on test). Chosen ordering = argmin of the mean predicted per-rule risk (ties averaged); gain = mean observed violation rate over the set's orderings minus the rate at the chosen one. Equal weight per k, then pool, task, set; paired pool bootstrap (22 test / 50 train pools, 10,000 draws). Test uses the frozen refits, train out-of-fold predictions. Spec PRESPEC_new_claims_N1_N4.md , code new_claims.py ."
 },
 {
-"id": "B174",
+"id": "B181",
 "kind": "figure",
 "section": "more",
-"start": 199254,
-"open_end": 199292,
-"end": 200126,
+"start": 205971,
+"open_end": 206009,
+"end": 206843,
 "text": "Proposed: main text · Figure 7 Figure 7. Choosing the rule order with the probe. (A) Fall in the per-rule violation rate versus a random ordering when the ordering with the lowest predicted risk is chosen by B2 (open) or H2 (filled); grey bar: leave-one-response-out oracle. Share of the oracle gain 44 → 63% / 54 → 70% / 49 → 60%. (B) Paired H2 − B2 gain by k; dashed: training pools. Pool bootstrap, pointwise. File: paper_figures_v2/outputs/order_choice.pdf",
 "src": "figures/v36/order_choice.png"
 },
 {
-"id": "B175",
+"id": "B182",
 "kind": "label",
 "section": "more",
-"start": 200152,
-"open_end": 200174,
-"end": 200209,
+"start": 206869,
+"open_end": 206891,
+"end": 206926,
 "text": "Exploratory · train-confirmed"
 },
 {
-"id": "B176",
+"id": "B183",
 "kind": "h3",
 "section": "more",
-"start": 200209,
-"open_end": 200213,
-"end": 200298,
+"start": 206926,
+"open_end": 206930,
+"end": 207015,
 "text": "N3. The order of the other rules matters at least as much as the rule's own slot"
 },
 {
-"id": "B177",
+"id": "B184",
 "kind": "say",
 "section": "more",
-"start": 200298,
-"open_end": 200315,
-"end": 201522,
+"start": 207015,
+"open_end": 207032,
+"end": 208239,
 "text": "Arrangement is a factor of its own. Keep the rule set, the task, the target rule and its slot fixed, and change only the order of the other rules: the target's risk moves by a noise-adjusted RMS of 13.3 / 16.5 / 16.5 pts. That is somewhat larger than moving the rule itself between slots, also a noise-adjusted RMS (all types pooled, k ≥ 3, sampling and ordering noise removed): 11.2 / 12.9 / 11.1 pts. The two are comparable magnitudes rather than the same estimand (the slot size weights rule types equally, the arrangement size weights contexts equally); their 95% intervals do not overlap in any model (a formal paired test of the difference was not run). Part of it is who sits next to the target: in the rare pairs that keep both neighbours (0.2% of pairs) the RMS is 11.3 / 11.2 / 13.2 pts against 13.3 / 16.5 / 16.5 when a neighbour changes (difference significant in every model, both splits), but most of it remains. The probe predicts it and the baseline almost does not: in the encompassing regression (same rule type, k, slot and predicted risk) the probe's weight is 0.90 / 1.02 / 1.03 and it explains 17% / 27% / 34% of the noise-free variation, the baseline 3% / 3% / 8%."
 },
 {
-"id": "B178",
+"id": "B185",
 "kind": "table",
 "section": "more",
-"start": 201542,
-"open_end": 201564,
-"end": 205387,
+"start": 208259,
+"open_end": 208281,
+"end": 212104,
 "text": "Arrangement of the other rules (target fixed in its slot, k ≥ 3) (test; train below) Llama Gemma-2B Gemma-9B Noise-adjusted RMS change (pts) 13.3 [12.8, 13.8] train 13.6 [13.1, 14.1] 16.5 [15.9, 17.1] train 16.0 [15.5, 16.5] 16.5 [15.9, 17.1] train 16.4 [15.8, 17.1] RMS, both neighbours kept 11.3 [9.9, 12.7] train 10.7 [9.9, 11.4] 11.2 [10.2, 12.2] train 11.0 [10.4, 11.7] 13.2 [12.1, 14.3] train 12.5 [11.6, 13.4] RMS, a neighbour changed 13.3 [12.8, 13.8] train 13.6 [13.1, 14.1] 16.5 [15.9, 17.1] train 16.0 [15.5, 16.5] 16.5 [15.9, 17.1] train 16.5 [15.8, 17.1] Probe weight beyond the baseline (β, H2 over B2) 0.90 [0.82, 0.98] train 0.99 [0.93, 1.04] 1.02 [0.96, 1.07] train 1.00 [0.94, 1.05] 1.03 [0.95, 1.10] train 1.08 [1.03, 1.12] Noise-free variation explained, baseline B2 0.03 [0.02, 0.04] train 0.03 [0.02, 0.03] 0.03 [0.01, 0.04] train 0.03 [0.02, 0.04] 0.08 [0.07, 0.09] train 0.08 [0.07, 0.09] Noise-free variation explained, probe H2 0.17 [0.13, 0.20] train 0.19 [0.16, 0.21] 0.27 [0.24, 0.30] train 0.27 [0.23, 0.30] 0.34 [0.29, 0.38] train 0.35 [0.32, 0.38]",
 "rows": [
 {
-"id": "B178r00",
+"id": "B185r00",
 "header": true,
-"first_open_end": 201579,
+"first_open_end": 208296,
 "cells": [
 "Arrangement of the other rules (target fixed in its slot, k ≥ 3) (test; train below)",
 "Llama",
@@ -4761,9 +4916,9 @@
 ]
 },
 {
-"id": "B178r01",
+"id": "B185r01",
 "header": false,
-"first_open_end": 201768,
+"first_open_end": 208485,
 "cells": [
 "Noise-adjusted RMS change (pts)",
 "13.3 [12.8, 13.8] train 13.6 [13.1, 14.1]",
@@ -4772,9 +4927,9 @@
 ]
 },
 {
-"id": "B178r02",
+"id": "B185r02",
 "header": false,
-"first_open_end": 202366,
+"first_open_end": 209083,
 "cells": [
 "RMS, both neighbours kept",
 "11.3 [9.9, 12.7] train 10.7 [9.9, 11.4]",
@@ -4783,9 +4938,9 @@
 ]
 },
 {
-"id": "B178r03",
+"id": "B185r03",
 "header": false,
-"first_open_end": 202956,
+"first_open_end": 209673,
 "cells": [
 "RMS, a neighbour changed",
 "13.3 [12.8, 13.8] train 13.6 [13.1, 14.1]",
@@ -4794,9 +4949,9 @@
 ]
 },
 {
-"id": "B178r04",
+"id": "B185r04",
 "header": false,
-"first_open_end": 203547,
+"first_open_end": 210264,
 "cells": [
 "Probe weight beyond the baseline (β, H2 over B2)",
 "0.90 [0.82, 0.98] train 0.99 [0.93, 1.04]",
@@ -4805,9 +4960,9 @@
 ]
 },
 {
-"id": "B178r05",
+"id": "B185r05",
 "header": false,
-"first_open_end": 204162,
+"first_open_end": 210879,
 "cells": [
 "Noise-free variation explained, baseline B2",
 "0.03 [0.02, 0.04] train 0.03 [0.02, 0.03]",
@@ -4816,9 +4971,9 @@
 ]
 },
 {
-"id": "B178r06",
+"id": "B185r06",
 "header": false,
-"first_open_end": 204772,
+"first_open_end": 211489,
 "cells": [
 "Noise-free variation explained, probe H2",
 "0.17 [0.13, 0.20] train 0.19 [0.16, 0.21]",
@@ -4829,64 +4984,64 @@
 ]
 },
 {
-"id": "B179",
+"id": "B186",
 "kind": "note",
 "section": "more",
-"start": 205393,
-"open_end": 205409,
-"end": 205848,
+"start": 212110,
+"open_end": 212126,
+"end": 212565,
 "text": "Pairs = two orderings of the same position context with the target in the same slot (5.1 million on test). Shift = target's rate under ordering b minus under a; RMS = √(mean(shift² − binomial noise)). Neighbour comparison: same-neighbour pairs exist mostly at large k, so the comparison mixes k; read it as indicative. Encompassing regression as in the “why” boxes (cells = rule type, k, slot, tenths of B2-predicted risk)."
 },
 {
-"id": "B180",
+"id": "B187",
 "kind": "figure",
 "section": "more",
-"start": 205848,
-"open_end": 205894,
-"end": 206930,
+"start": 212565,
+"open_end": 212611,
+"end": 213647,
 "text": "Proposed: appendix · Figure A3 Figure A3. Order matters beyond the rule's own slot. (A) Noise-adjusted RMS change when only the rule's slot changes (square: 11.2 / 12.9 / 11.1 pts) and when only the other rules' order changes with the target's slot fixed (circle: 13.3 / 16.5 / 16.5 pts), k ≥ 3. The slot size weights rule types equally and the arrangement size weights contexts equally: comparable magnitudes, not a formal test. (B) Noise-free variance explained by B2 (open) and H2 (filled) within cells of the same type, k, slot and B2-predicted risk; slot shifts from matched pairs (k = 3–7). File: paper_figures_v2/outputs/ordering_beyond_slot.pdf",
 "src": "figures/v36/ordering_beyond_slot.png"
 },
 {
-"id": "B181",
+"id": "B188",
 "kind": "label",
 "section": "more",
-"start": 206956,
-"open_end": 206978,
-"end": 207013,
+"start": 213673,
+"open_end": 213695,
+"end": 213730,
 "text": "Exploratory · train-confirmed"
 },
 {
-"id": "B182",
+"id": "B189",
 "kind": "h3",
 "section": "more",
-"start": 207013,
-"open_end": 207017,
-"end": 207064,
+"start": 213730,
+"open_end": 213734,
+"end": 213781,
 "text": "N2. Do failures cluster within a response?"
 },
 {
-"id": "B183",
+"id": "B190",
 "kind": "say",
 "section": "more",
-"start": 207064,
-"open_end": 207081,
-"end": 207840,
+"start": 213781,
+"open_end": 213798,
+"end": 214557,
 "text": "Hardly: given the prompt, a response's rule failures are close to independent. If some responses were simply “bad”, the number of rules a response breaks would vary across a prompt's 5 responses more than the rules' own variances add up to. The ratio is 1.04 / 0.99 / 1.01 (1 = independent): a small excess for Llama (both splits), none for the Gemmas (both slightly below 1 on train, i.e. failures very slightly spread out rather than clustered). The share of responses that follow every rule matches the independence prediction from the per-rule rates almost exactly (difference +0.14 / +0.00 / +0.03 pts). So the collapse of “all rules followed” as k grows is the per-rule risks multiplying, not a few broken responses."
 },
 {
-"id": "B184",
+"id": "B191",
 "kind": "table",
 "section": "more",
-"start": 207860,
-"open_end": 207882,
-"end": 210496,
+"start": 214577,
+"open_end": 214599,
+"end": 217213,
 "text": "Within-response clustering (test; train below) Llama Gemma-2B Gemma-9B Variance ratio (1 = independent) 1.040 [1.029, 1.052] train 1.040 [1.031, 1.049] 0.989 [0.977, 1.002] train 0.986 [0.974, 0.997] 1.009 [0.992, 1.027] train 0.986 [0.971, 0.999] All rules followed, observed (% of responses) 28.6 [24.4, 32.9] train 33.1 [29.6, 36.6] 14.5 [12.2, 16.9] train 17.6 [15.6, 19.7] 30.9 [25.9, 35.9] train 34.3 [30.9, 37.7] All rules followed, independence prediction 28.5 [24.3, 32.7] train 32.8 [29.4, 36.3] 14.5 [12.2, 16.9] train 17.6 [15.6, 19.7] 30.9 [25.9, 35.9] train 34.3 [31.0, 37.8] Observed minus prediction (pts) +0.14 [+0.08, +0.19] train +0.22 [+0.15, +0.28] +0.00 [-0.03, +0.03] train -0.00 [-0.04, +0.03] +0.03 [-0.06, +0.14] train -0.07 [-0.15, -0.00]",
 "rows": [
 {
-"id": "B184r00",
+"id": "B191r00",
 "header": true,
-"first_open_end": 207897,
+"first_open_end": 214614,
 "cells": [
 "Within-response clustering (test; train below)",
 "Llama",
@@ -4895,9 +5050,9 @@
 ]
 },
 {
-"id": "B184r01",
+"id": "B191r01",
 "header": false,
-"first_open_end": 208048,
+"first_open_end": 214765,
 "cells": [
 "Variance ratio (1 = independent)",
 "1.040 [1.029, 1.052] train 1.040 [1.031, 1.049]",
@@ -4906,9 +5061,9 @@
 ]
 },
 {
-"id": "B184r02",
+"id": "B191r02",
 "header": false,
-"first_open_end": 208659,
+"first_open_end": 215376,
 "cells": [
 "All rules followed, observed (% of responses)",
 "28.6 [24.4, 32.9] train 33.1 [29.6, 36.6]",
@@ -4917,9 +5072,9 @@
 ]
 },
 {
-"id": "B184r03",
+"id": "B191r03",
 "header": false,
-"first_open_end": 209271,
+"first_open_end": 215988,
 "cells": [
 "All rules followed, independence prediction",
 "28.5 [24.3, 32.7] train 32.8 [29.4, 36.3]",
@@ -4928,9 +5083,9 @@
 ]
 },
 {
-"id": "B184r04",
+"id": "B191r04",
 "header": false,
-"first_open_end": 209881,
+"first_open_end": 216598,
 "cells": [
 "Observed minus prediction (pts)",
 "+0.14 [+0.08, +0.19] train +0.22 [+0.15, +0.28]",
@@ -4941,63 +5096,63 @@
 ]
 },
 {
-"id": "B185",
+"id": "B192",
 "kind": "note",
 "section": "more",
-"start": 210502,
-"open_end": 210518,
-"end": 210948,
+"start": 217219,
+"open_end": 217235,
+"end": 217665,
 "text": "Prompts with k ≥ 2. Variance ratio = sample variance of the number of rules violated across the 5 responses over the sum of the rules' own sample variances (both unbiased; equal under independence). Independence prediction for response j = product of (1 − each rule's rate in the other 4 responses). Equal weight per k, then pool, task, prompt; pool bootstrap. Green / red = interval above / below 1 (ratio) or 0 (difference)."
 },
 {
-"id": "B186",
+"id": "B193",
 "kind": "note",
 "section": "more",
-"start": 210948,
-"open_end": 210975,
-"end": 211103,
+"start": 217665,
+"open_end": 217692,
+"end": 217820,
 "text": "The independence prediction is drawn against the observed all-followed shares in panel B of Figure 2 ."
 },
 {
-"id": "B187",
+"id": "B194",
 "kind": "label",
 "section": "more",
-"start": 211135,
-"open_end": 211157,
-"end": 211174,
+"start": 217852,
+"open_end": 217874,
+"end": 217891,
 "text": "Exploratory"
 },
 {
-"id": "B188",
+"id": "B195",
 "kind": "h3",
 "section": "more",
-"start": 211174,
-"open_end": 211178,
-"end": 211256,
+"start": 217891,
+"open_end": 217895,
+"end": 217973,
 "text": "N4. How much of the real variation in risk shifts each predictor explains"
 },
 {
-"id": "B189",
+"id": "B196",
 "kind": "say",
 "section": "more",
-"start": 211256,
-"open_end": 211273,
-"end": 211575,
+"start": 217973,
+"open_end": 217990,
+"end": 218292,
 "text": "One number per factor. R² true is the share of the variation in observed shifts that is not binomial sampling noise and that a predictor's predicted shifts explain, with no controls. The probe explains the most for every factor and model; the gap is widest for task and position."
 },
 {
-"id": "B190",
+"id": "B197",
 "kind": "table",
 "section": "more",
-"start": 211595,
-"open_end": 211611,
-"end": 214164,
+"start": 218312,
+"open_end": 218328,
+"end": 220881,
 "text": "Noise-free variation explained (test [95%]; train) Llama Gemma-2B Gemma-9B Position (ordering-averaged): baseline B2 26% [22, 31]; train 30% 21% [18, 23]; train 23% 29% [25, 33]; train 34% Position (ordering-averaged): probe H2 37% [32, 43]; train 43% 37% [34, 40]; train 39% 41% [35, 46]; train 45% Position (matched pairs): baseline B2 28% [23, 33]; train 29% 29% [26, 31]; train 28% 26% [21, 30]; train 28% Position (matched pairs): probe H2 37% [30, 44]; train 41% 43% [39, 46]; train 43% 36% [29, 42]; train 42% Increasing k (append): baseline B2 29% [25, 33]; train 27% 30% [27, 33]; train 27% 24% [20, 28]; train 19% Increasing k (append): probe H2 38% [34, 42]; train 37% 34% [31, 37]; train 31% 35% [30, 40]; train 31% Companion: baseline B2 29% [26, 32]; train 29% 20% [17, 23]; train 20% 12% [9, 14]; train 8% Companion: probe H2 35% [32, 39]; train 36% 27% [25, 30]; train 26% 20% [17, 23]; train 18% Task: baseline B2 10% [3, 17]; train 3% 5% [1, 8]; train 4% 4% [-5, 10]; train 4% Task: probe H2 28% [21, 35]; train 18% 15% [6, 22]; train 16% 20% [8, 29]; train 19%",
 "rows": [
 {
-"id": "B190r00",
+"id": "B197r00",
 "header": true,
-"first_open_end": 211626,
+"first_open_end": 218343,
 "cells": [
 "Noise-free variation explained (test [95%]; train)",
 "Llama",
@@ -5006,9 +5161,9 @@
 ]
 },
 {
-"id": "B190r01",
+"id": "B197r01",
 "header": false,
-"first_open_end": 211781,
+"first_open_end": 218498,
 "cells": [
 "Position (ordering-averaged): baseline B2",
 "26% [22, 31]; train 30%",
@@ -5017,9 +5172,9 @@
 ]
 },
 {
-"id": "B190r02",
+"id": "B197r02",
 "header": false,
-"first_open_end": 212032,
+"first_open_end": 218749,
 "cells": [
 "Position (ordering-averaged): probe H2",
 "37% [32, 43]; train 43%",
@@ -5028,9 +5183,9 @@
 ]
 },
 {
-"id": "B190r03",
+"id": "B197r03",
 "header": false,
-"first_open_end": 212280,
+"first_open_end": 218997,
 "cells": [
 "Position (matched pairs): baseline B2",
 "28% [23, 33]; train 29%",
@@ -5039,9 +5194,9 @@
 ]
 },
 {
-"id": "B190r04",
+"id": "B197r04",
 "header": false,
-"first_open_end": 212527,
+"first_open_end": 219244,
 "cells": [
 "Position (matched pairs): probe H2",
 "37% [30, 44]; train 41%",
@@ -5050,9 +5205,9 @@
 ]
 },
 {
-"id": "B190r05",
+"id": "B197r05",
 "header": false,
-"first_open_end": 212771,
+"first_open_end": 219488,
 "cells": [
 "Increasing k (append): baseline B2",
 "29% [25, 33]; train 27%",
@@ -5061,9 +5216,9 @@
 ]
 },
 {
-"id": "B190r06",
+"id": "B197r06",
 "header": false,
-"first_open_end": 213015,
+"first_open_end": 219732,
 "cells": [
 "Increasing k (append): probe H2",
 "38% [34, 42]; train 37%",
@@ -5072,9 +5227,9 @@
 ]
 },
 {
-"id": "B190r07",
+"id": "B197r07",
 "header": false,
-"first_open_end": 213256,
+"first_open_end": 219973,
 "cells": [
 "Companion: baseline B2",
 "29% [26, 32]; train 29%",
@@ -5083,9 +5238,9 @@
 ]
 },
 {
-"id": "B190r08",
+"id": "B197r08",
 "header": false,
-"first_open_end": 213486,
+"first_open_end": 220203,
 "cells": [
 "Companion: probe H2",
 "35% [32, 39]; train 36%",
@@ -5094,9 +5249,9 @@
 ]
 },
 {
-"id": "B190r09",
+"id": "B197r09",
 "header": false,
-"first_open_end": 213715,
+"first_open_end": 220432,
 "cells": [
 "Task: baseline B2",
 "10% [3, 17]; train 3%",
@@ -5105,9 +5260,9 @@
 ]
 },
 {
-"id": "B190r10",
+"id": "B197r10",
 "header": false,
-"first_open_end": 213934,
+"first_open_end": 220651,
 "cells": [
 "Task: probe H2",
 "28% [21, 35]; train 18%",
@@ -5118,45 +5273,45 @@
 ]
 },
 {
-"id": "B191",
+"id": "B198",
 "kind": "note",
 "section": "more",
-"start": 214170,
-"open_end": 214186,
-"end": 214339,
+"start": 220887,
+"open_end": 220903,
+"end": 221056,
 "text": "R² true = 1 − (MSE − noise)/(variance − noise), from the encompassing tables (no fixed effects). Negative = worse than predicting no shift."
 },
 {
-"id": "B192",
+"id": "B199",
 "kind": "h2",
 "section": "ledger",
-"start": 214401,
-"open_end": 214405,
-"end": 214432,
+"start": 221118,
+"open_end": 221122,
+"end": 221149,
 "text": "Paper-readiness ledger"
 },
 {
-"id": "B193",
+"id": "B200",
 "kind": "say",
 "section": "ledger",
-"start": 214432,
-"open_end": 214449,
-"end": 215352,
+"start": 221149,
+"open_end": 221166,
+"end": 222069,
 "text": "Every exhibit on this page, what it claims, how it is tested, how its intervals and multiplicity are handled, which frozen specification it follows, which splits it uses, and the table every number comes from (paths relative to pilots/results_page_v2/ unless they start with results/ ). Status: Pre-specified = fixed in the 2026-11-27 test pre-specification; Exploratory = chosen after the test set was opened, specification hashed before the run, reported with its training-group replication; Descriptive = no test. Scope: comparisons #1 B1 → H1, #2 B2 → H2 (primary) and #5 B1 → B1+H, #6 B2 → B2+H (secondary); attention analyses removed 2026-12-02. Known limits for the paper: 22 test pools (per-type estimates for 6–8-pool types are wide); exploratory claims await the frozen confirmation on the difficulty dataset; one decoding setting per model."
 },
 {
-"id": "B194",
+"id": "B201",
 "kind": "table",
 "section": "ledger",
-"start": 215372,
-"open_end": 215394,
-"end": 227177,
+"start": 222089,
+"open_end": 222111,
+"end": 233894,
 "text": "Section Exhibit Claim Test Intervals Multiplicity Status / spec Splits Source Failure Per-rule violation and all-followed by k (table, figure) Violation rises with k Pool means Pool bootstrap 95% None (descriptive) Descriptive Test results/k10_paper/test/tables/failure_by_k.csv Failure Truncation sensitivity Results unchanged without truncated responses Rates with hit_max_tokens responses removed Pool bootstrap 95% None Exploratory, spec frozen before run (PRESPEC_completion F7) Test + train tables/comp_trunc_{test,train}.csv Failure Rule by rule: alone vs among 10 Which types get worse among 10 Paired k10 − k1 per type Jackknife-t BH within table (45) Exploratory, spec frozen before run (PRESPEC_inference_hygiene) Test + train tables/hyg_pertype_*.csv (H2_k10_k1) A Position Last − middle, pooled k = 3–10 Last rule riskiest, every model Pool sign-flip permutation Pool bootstrap 95%; jackknife-t check Holm across 3 models Exploratory, spec frozen before run Test + train tables/sig_position_last_mid_*.csv A Position Last − middle by k (24 cells) Holds at every k Per-k intervals Pool bootstrap 95% Holm across 24 Exploratory, spec frozen before run Test tables/A_last_mid_by_k_holm.csv A Position Per-type last − middle / last − first Which types are riskier last Per-type pooled over k Jackknife-t BH within table (45); paired between-model tests (BH) Exploratory, spec frozen before run (PRESPEC_inference_hygiene) Test + train tables/hyg_pertype_*.csv, hyg_between_*.csv A Position Leave-type-out Not driven by one or two types Equal-weight type mean, top 1 / 2 removed Pool bootstrap 95% None Exploratory, spec frozen before run (PRESPEC_completion F6) Test + train tables/comp_loto_*.csv A Position Position size per type (figure, table) Position moves most types Noise- and ordering-corrected RMS Jackknife-t (per type) BH across 45 (one-sided) Pre-specified size; Exploratory, spec frozen before run correction Test + train tables/comp_sizes_*.csv; results/k10_paper/test/tables/position_rms_ordercorr.csv A Position Probes on the last-slot shift (Δ-MSE) Probes track the last-slot shift Δ-MSE (noise-free) Pool bootstrap 95% Pointwise Exploratory, spec frozen before run (PRESPEC_last_slot_shift) Test + train tables/last_slot_shift_*.csv A Position Why probes win on position Probe adds beyond baseline, type and risk Encompassing regression (β, R²true, calibration) Pool bootstrap 95% Reading rule fixed in spec Exploratory, spec frozen before run (PRESPEC_encompassing) Test + train tables/encompassing_*.csv A Position Where probes win on position (error cut) Not just the last slot Noise-corrected error cut Pool bootstrap 95% Pointwise Exploratory, spec frozen before run (PRESPEC_completion F1) Test + train tables/comp_errorcut_*.csv A Position Matched pairs (only the target moves) Probe advantage without arrangement confound Observed shifts + encompassing β Pool bootstrap 95% Pointwise Exploratory, spec frozen before run (PRESPEC_matched_position) Test + train tables/matched_position_*.csv B Increasing k Strict prefix curve Descriptive per-step change (appending at the end) Per-step means Pool bootstrap 95% None (descriptive) Exploratory, spec frozen before run Test + train tables/append_curve_*.csv B Increasing k Primary measure: subset append, shape test Every added rule raises risk; Llama grows, Gemma-2B shrinks Orthogonal polynomial a / b / c Pool bootstrap 95% Holm across 6 per split Exploratory, spec frozen before run (PRESPEC_append_trend) Test + train tables/append_trend_*.csv B Increasing k The rule that was last Pushed-out rule does not get riskier Per-step means; TOST ±1 pt Pool bootstrap 95% Equivalence (TOST) Exploratory, spec frozen before run (PRESPEC_inference_hygiene) Test tables/hyg_tost.csv B Increasing k Why / where probes win on append Probe adds beyond type, step, slot, risk Encompassing; noise-corrected error cut Pool bootstrap 95% Reading rule fixed in spec Exploratory, spec frozen before run Test + train tables/encompassing_*.csv, comp_errorcut_*.csv C Companion Companion size per type (figure) One companion swap moves risk for most types Noise-corrected RMS Jackknife-t (per type) BH across 45 (one-sided) Pre-specified size Test + train tables/comp_sizes_*.csv C Companion Earlier vs later companion; k8 − k2 Side matters for the Gemmas Paired RMS difference; TOST Pool bootstrap 95% Equivalence (TOST) for 'equal' Exploratory, spec frozen before run Test tables/companion_side.csv, hyg_tost.csv C Companion Which companions matter in every model 10 cells riskier / safer than a typical companion Additive model vs median companion Pool bootstrap 95% BH within model (≥ 6 pools) Exploratory, spec frozen before run (PRESPEC_companion_additive) Test + train tables/companion_additive_*.csv C Companion Heatmaps (appendix) Full target × companion effects Additive model Pool bootstrap 95% BH within model Exploratory, spec frozen before run Test tables/companion_additive_theta_test.csv C Companion Why / where probes win on companions Gain concentrated in interacting pairs Encompassing; noise-corrected error cut; strong − weak Pool bootstrap 95% Pointwise; cross-fitted train subsets Exploratory, spec frozen before run Test + train tables/encompassing_*.csv, comp_errorcut_*.csv D Task Task size per type (figure) Task is the largest factor Noise-corrected RMS Jackknife-t (per type) BH across 45 (one-sided) Pre-specified size Test + train tables/comp_sizes_*.csv D Task Task families Family explains little; named exceptions Family means; TOST ±2 pts Pool bootstrap 95% Pointwise; equivalence fails (stated) Pre-specified (descriptive family) Test results/k10_paper/test/tables/eval2_task_family.csv, tables/hyg_tost.csv D Task Task × rule interaction and variance split Task effect is rule-specific Noise-corrected interaction and main-task variance, k ≥ 3; 10–90% cross-fitted on responses Pool bootstrap 95%; jackknife-t Pointwise Exploratory, spec frozen before run (PRESPEC_completion F2) Test + train tables/comp_varsplit_*.csv D Task Why / where probes win on task Probe adds beyond type and risk; predicts the interaction Encompassing; noise-corrected error cut; high − low Pool bootstrap 95% Pointwise; cross-fitted train subsets Exploratory, spec frozen before run Test + train tables/encompassing_*.csv, comp_errorcut_*.csv Predictors Evaluation 1 (NLL, Brier, AUROC, ECE) Probes beat baselines on who breaks which rule Paired contrasts Pool bootstrap 95% (pre-specified, pointwise); jackknife-t Pre-specified pointwise; Holm (6 primary) and BH (12) as sensitivity Pre-specified Test (train OOF for selection) results/k10_paper/test/tables/eval1_*.csv, tables/comp_multiplicity.csv Predictors Evaluation 1: within-type AUROC, macro NLL, recalibrated NLL Gain is not base rates or calibration Macro over types; Platt recalibration fitted on train OOF Pool bootstrap 95% Pointwise Exploratory, spec frozen before run (PRESPEC_completion F5) Test + train tables/auroc_within_type*.csv, comp_eval1_extra_*.csv Predictors Evaluation 2 skill table Probes forecast how risk changes Δ-MSE (noise-free) Pool bootstrap 95% (pre-specified, pointwise); jackknife-t Pre-specified pointwise; BH (48) and Holm (24 primary) as sensitivity Pre-specified Test results/k10_paper/test/tables/eval2_*_skill.csv, tables/comp_multiplicity.csv More findings N1 Choosing the order with the probe Probe-chosen order lowers violations Exact off-policy over observed orderings; LOO oracle Pool bootstrap 95% Reading rule fixed in spec Exploratory, spec frozen before run (PRESPEC_new_claims_N1_N4) Test + train tables/n1_order_choice_*.csv More findings N2 Clustering within responses Failures near-independent Variance ratio; all-followed vs independence Pool bootstrap 95% Reading rule fixed in spec Exploratory, spec frozen before run Test + train tables/n2_clustering_*.csv More findings N3 Arrangement of the other rules Arrangement > slot; probe predicts it Noise-corrected RMS; encompassing Pool bootstrap 95% Reading rule fixed in spec Exploratory, spec frozen before run Test + train tables/n3_arrangement_*.csv More findings N4 Noise-free variance explained Probe explains most, every factor R²true (raw) Pool bootstrap 95% None Exploratory, spec frozen before run Test + train tables/n4_r2true_summary.csv Confirmation Difficulty-dataset confirmation spec 12 primary claims to be re-tested on sealed data As specified Jackknife-t (12 pools) Holm across family Frozen 2026-12-02 Difficulty test (sealed) results/k10_paper/prespec/CONFIRMATION_difficulty_2026-12-02.md",
 "rows": [
 {
-"id": "B194r00",
+"id": "B201r00",
 "header": true,
-"first_open_end": 215409,
+"first_open_end": 222126,
 "cells": [
 "Section",
 "Exhibit",
@@ -5170,9 +5325,9 @@
 ]
 },
 {
-"id": "B194r01",
+"id": "B201r01",
 "header": false,
-"first_open_end": 215583,
+"first_open_end": 222300,
 "cells": [
 "Failure",
 "Per-rule violation and all-followed by k (table, figure)",
@@ -5186,9 +5341,9 @@
 ]
 },
 {
-"id": "B194r02",
+"id": "B201r02",
 "header": false,
-"first_open_end": 215878,
+"first_open_end": 222595,
 "cells": [
 "Failure",
 "Truncation sensitivity",
@@ -5202,9 +5357,9 @@
 ]
 },
 {
-"id": "B194r03",
+"id": "B201r03",
 "header": false,
-"first_open_end": 216225,
+"first_open_end": 222942,
 "cells": [
 "Failure",
 "Rule by rule: alone vs among 10",
@@ -5218,9 +5373,9 @@
 ]
 },
 {
-"id": "B194r04",
+"id": "B201r04",
 "header": false,
-"first_open_end": 216562,
+"first_open_end": 223279,
 "cells": [
 "A Position",
 "Last − middle, pooled k = 3–10",
@@ -5234,9 +5389,9 @@
 ]
 },
 {
-"id": "B194r05",
+"id": "B201r05",
 "header": false,
-"first_open_end": 216900,
+"first_open_end": 223617,
 "cells": [
 "A Position",
 "Last − middle by k (24 cells)",
@@ -5250,9 +5405,9 @@
 ]
 },
 {
-"id": "B194r06",
+"id": "B201r06",
 "header": false,
-"first_open_end": 217175,
+"first_open_end": 223892,
 "cells": [
 "A Position",
 "Per-type last − middle / last − first",
@@ -5266,9 +5421,9 @@
 ]
 },
 {
-"id": "B194r07",
+"id": "B201r07",
 "header": false,
-"first_open_end": 217557,
+"first_open_end": 224274,
 "cells": [
 "A Position",
 "Leave-type-out",
@@ -5282,9 +5437,9 @@
 ]
 },
 {
-"id": "B194r08",
+"id": "B201r08",
 "header": false,
-"first_open_end": 217870,
+"first_open_end": 224587,
 "cells": [
 "A Position",
 "Position size per type (figure, table)",
@@ -5298,9 +5453,9 @@
 ]
 },
 {
-"id": "B194r09",
+"id": "B201r09",
 "header": false,
-"first_open_end": 218284,
+"first_open_end": 225001,
 "cells": [
 "A Position",
 "Probes on the last-slot shift (Δ-MSE)",
@@ -5314,9 +5469,9 @@
 ]
 },
 {
-"id": "B194r10",
+"id": "B201r10",
 "header": false,
-"first_open_end": 218612,
+"first_open_end": 225329,
 "cells": [
 "A Position",
 "Why probes win on position",
@@ -5330,9 +5485,9 @@
 ]
 },
 {
-"id": "B194r11",
+"id": "B201r11",
 "header": false,
-"first_open_end": 218979,
+"first_open_end": 225696,
 "cells": [
 "A Position",
 "Where probes win on position (error cut)",
@@ -5346,9 +5501,9 @@
 ]
 },
 {
-"id": "B194r12",
+"id": "B201r12",
 "header": false,
-"first_open_end": 219303,
+"first_open_end": 226020,
 "cells": [
 "A Position",
 "Matched pairs (only the target moves)",
@@ -5362,9 +5517,9 @@
 ]
 },
 {
-"id": "B194r13",
+"id": "B201r13",
 "header": false,
-"first_open_end": 219659,
+"first_open_end": 226376,
 "cells": [
 "B Increasing k",
 "Strict prefix curve",
@@ -5378,9 +5533,9 @@
 ]
 },
 {
-"id": "B194r14",
+"id": "B201r14",
 "header": false,
-"first_open_end": 219967,
+"first_open_end": 226684,
 "cells": [
 "B Increasing k",
 "Primary measure: subset append, shape test",
@@ -5394,9 +5549,9 @@
 ]
 },
 {
-"id": "B194r15",
+"id": "B201r15",
 "header": false,
-"first_open_end": 220352,
+"first_open_end": 227069,
 "cells": [
 "B Increasing k",
 "The rule that was last",
@@ -5410,9 +5565,9 @@
 ]
 },
 {
-"id": "B194r16",
+"id": "B201r16",
 "header": false,
-"first_open_end": 220675,
+"first_open_end": 227392,
 "cells": [
 "B Increasing k",
 "Why / where probes win on append",
@@ -5426,9 +5581,9 @@
 ]
 },
 {
-"id": "B194r17",
+"id": "B201r17",
 "header": false,
-"first_open_end": 221040,
+"first_open_end": 227757,
 "cells": [
 "C Companion",
 "Companion size per type (figure)",
@@ -5442,9 +5597,9 @@
 ]
 },
 {
-"id": "B194r18",
+"id": "B201r18",
 "header": false,
-"first_open_end": 221348,
+"first_open_end": 228065,
 "cells": [
 "C Companion",
 "Earlier vs later companion; k8 − k2",
@@ -5458,9 +5613,9 @@
 ]
 },
 {
-"id": "B194r19",
+"id": "B201r19",
 "header": false,
-"first_open_end": 221687,
+"first_open_end": 228404,
 "cells": [
 "C Companion",
 "Which companions matter in every model",
@@ -5474,9 +5629,9 @@
 ]
 },
 {
-"id": "B194r20",
+"id": "B201r20",
 "header": false,
-"first_open_end": 222074,
+"first_open_end": 228791,
 "cells": [
 "C Companion",
 "Heatmaps (appendix)",
@@ -5490,9 +5645,9 @@
 ]
 },
 {
-"id": "B194r21",
+"id": "B201r21",
 "header": false,
-"first_open_end": 222364,
+"first_open_end": 229081,
 "cells": [
 "C Companion",
 "Why / where probes win on companions",
@@ -5506,9 +5661,9 @@
 ]
 },
 {
-"id": "B194r22",
+"id": "B201r22",
 "header": false,
-"first_open_end": 222754,
+"first_open_end": 229471,
 "cells": [
 "D Task",
 "Task size per type (figure)",
@@ -5522,9 +5677,9 @@
 ]
 },
 {
-"id": "B194r23",
+"id": "B201r23",
 "header": false,
-"first_open_end": 223034,
+"first_open_end": 229751,
 "cells": [
 "D Task",
 "Task families",
@@ -5538,9 +5693,9 @@
 ]
 },
 {
-"id": "B194r24",
+"id": "B201r24",
 "header": false,
-"first_open_end": 223386,
+"first_open_end": 230103,
 "cells": [
 "D Task",
 "Task × rule interaction and variance split",
@@ -5554,9 +5709,9 @@
 ]
 },
 {
-"id": "B194r25",
+"id": "B201r25",
 "header": false,
-"first_open_end": 223793,
+"first_open_end": 230510,
 "cells": [
 "D Task",
 "Why / where probes win on task",
@@ -5570,9 +5725,9 @@
 ]
 },
 {
-"id": "B194r26",
+"id": "B201r26",
 "header": false,
-"first_open_end": 224188,
+"first_open_end": 230905,
 "cells": [
 "Predictors",
 "Evaluation 1 (NLL, Brier, AUROC, ECE)",
@@ -5586,9 +5741,9 @@
 ]
 },
 {
-"id": "B194r27",
+"id": "B201r27",
 "header": false,
-"first_open_end": 224640,
+"first_open_end": 231357,
 "cells": [
 "Predictors",
 "Evaluation 1: within-type AUROC, macro NLL, recalibrated NLL",
@@ -5602,9 +5757,9 @@
 ]
 },
 {
-"id": "B194r28",
+"id": "B201r28",
 "header": false,
-"first_open_end": 225058,
+"first_open_end": 231775,
 "cells": [
 "Predictors",
 "Evaluation 2 skill table",
@@ -5618,9 +5773,9 @@
 ]
 },
 {
-"id": "B194r29",
+"id": "B201r29",
 "header": false,
-"first_open_end": 225466,
+"first_open_end": 232183,
 "cells": [
 "More findings",
 "N1 Choosing the order with the probe",
@@ -5634,9 +5789,9 @@
 ]
 },
 {
-"id": "B194r30",
+"id": "B201r30",
 "header": false,
-"first_open_end": 225852,
+"first_open_end": 232569,
 "cells": [
 "More findings",
 "N2 Clustering within responses",
@@ -5650,9 +5805,9 @@
 ]
 },
 {
-"id": "B194r31",
+"id": "B201r31",
 "header": false,
-"first_open_end": 226184,
+"first_open_end": 232901,
 "cells": [
 "More findings",
 "N3 Arrangement of the other rules",
@@ -5666,9 +5821,9 @@
 ]
 },
 {
-"id": "B194r32",
+"id": "B201r32",
 "header": false,
-"first_open_end": 226524,
+"first_open_end": 233241,
 "cells": [
 "More findings",
 "N4 Noise-free variance explained",
@@ -5682,9 +5837,9 @@
 ]
 },
 {
-"id": "B194r33",
+"id": "B201r33",
 "header": false,
-"first_open_end": 226814,
+"first_open_end": 233531,
 "cells": [
 "Confirmation",
 "Difficulty-dataset confirmation spec",
@@ -5700,171 +5855,171 @@
 ]
 },
 {
-"id": "B195",
+"id": "B202",
 "kind": "h2",
 "section": "robust",
-"start": 227399,
-"open_end": 227403,
-"end": 227458,
+"start": 234116,
+"open_end": 234120,
+"end": 234175,
 "text": "Robustness checks (2026-12-01, updated 2026-12-02)"
 },
 {
-"id": "B196",
+"id": "B203",
 "kind": "say",
 "section": "robust",
-"start": 227459,
-"open_end": 227476,
-"end": 227596,
+"start": 234176,
+"open_end": 234193,
+"end": 234313,
 "text": "A full audit of every test on this page; details in results/k10_paper/ROBUSTNESS_AUDIT_2026-12-01.md ."
 },
 {
-"id": "B197",
+"id": "B204",
 "kind": "table",
 "section": "robust",
-"start": 227617,
-"open_end": 227640,
-"end": 233527,
+"start": 234334,
+"open_end": 234357,
+"end": 240244,
 "text": "Check Result Pre-specification and freeze Hashes match. The Gemma-9B addendum was frozen before any of its test features or predictions existed, and every predictor was frozen on the 50 training groups. Interval method (22 pools) A t(21) jackknife gives the same significance for all 24 Evaluation 1 comparisons. For Evaluation 2, only 2 borderline secondary cells change (task #5 Llama, companion #5 Gemma-2B), so treat those as borderline. Noise corrections Companion and task compare one prompt with one prompt, so the binomial correction is exact. The task × rule interaction correction is exact under unequal variances. Position sizes were corrected to remove the variation between orderings within a slot as well (card A note). With slot labels shuffled, the corrected size is about 0 at every k ≥ 3. Last vs middle The pool-level sign-flip test reproduces from saved tables and replicates on the training groups. The contrast was chosen after the test set was opened. Within-type AUROC Gains from model internals are larger within rule types than pooled (Evaluation 1 robustness table). Truncated responses Responses hitting the token limit: 0.45% / 0.34% / 0.01% overall. The rate rises with k (Llama 1.9% at k = 10), which can slightly affect the length rules. Few test pools for some types Uppercase-word count and word count appear in 6 test pools, and four other types in 8. Per-type intervals for these rest on few clusters and are likely too narrow. Multiplicity Bold or coloured cells in the per-k, per-type and Evaluation 2 tables are pointwise 95% intervals, not adjusted across the table. Adjusted tests are labelled where used (Holm, BH). Gemma-9B generation 99.95% of responses were cut at the first <end_of_turn> , because that model's stop token did not end sampling. This is declared in the pre-specification addendum. “Why do probes win” boxes (2026-12-02) Redone as an encompassing regression: the probe's predicted shift and the baseline's in one model, with fixed effects for rule type and cell crossed with tenths of the baseline's predicted risk, so the risk control no longer uses the observed outcomes. Effects are reported as noise-free variance explained and calibration slopes. The pre-registered reading rule keeps the “beyond type and risk” claim for all four effects in all three models. Earlier tables are kept below each new one. TRAIN subsets (2026-12-02) The companion strong pairs and the task high-sensitivity types were chosen on the training groups, so their TRAIN column was circular. They are now cross-fitted (chosen on 4 of 5 TRAIN folds, scored on the 5th). The gains stay concentrated where they were in every model: strong − weak +9.7 / +11.5 / +13.6% and high − low +14.6 / +9.7 / +10.5% error cut (Llama / Gemma-2B / Gemma-9B, all intervals above 0). Companion pair effects (2026-12-02) Replaced the relative effect (named companion vs the other eligible companions in the slot, whose reference set changed by context) with an additive model measured against the median companion. 10 cells are significant in all three models with the same sign (7 also on train). Earlier “lowers” claims that only mirrored a strong companion (e.g. letter frequency for quotation) were dropped. Append shape (2026-12-02) The early / late / overall slopes on the strict curve (windows chosen after looking, 36 uncorrected tests, two train steps missing) are replaced by one frozen shape test (mean, linear trend, curvature with Holm) on the position-balanced subset measure. Trend directions are train-confirmed for Llama (grows) and Gemma-2B (shrinks); the curvature is test-only. Per-type, between-model and “no effect” claims (2026-12-02) Per-type tables now use delete-one-pool jackknife-t intervals and Benjamini–Hochberg within each table (45 tests), with partially pooled estimates as a check; the “significant at 5 of 8 k” count is dropped. Claims that a type differs between models rest on paired between-model tests. “No effect”, “equal” and “flat” are used only where an equivalence test (±1 pt for risk, ±2% for skill, ±0.1 pt per step for trends) passes; otherwise the page says “not detected, at most X”. Fewer types are called significant than before (for example 3 / 5 / 5 instead of 7 / 9 / 9 worse among 10 rules). Other tables stay pointwise. Completion pass (2026-12-02) Every “where the probe wins” row now reports the share of the baseline's noise-free error the probe removes (the raw share left binomial noise in the denominator, which understated the probe and biased subset comparisons); subset differences are tested on test as well as train. Consequences: on weak companion pairs the probe is slightly worse than the baseline; for task, the high − low concentration holds on test only for Gemma-9B. Per-type sizes use jackknife-t intervals with BH (fewer types are called detectable than by the conditional permutation test). Evaluation 1 and 2 report Holm and BH sensitivity next to the pre-specified pointwise reading. The task × rule interaction uses k ≥ 3, its 10–90% subset is chosen on separate responses, and the main task effect is estimated directly. Evaluation 1 gains survive per-type averaging and recalibration. Truncated responses change nothing. Spec PRESPEC_completion.md .",
 "rows": [
 {
-"id": "B197r00",
+"id": "B204r00",
 "header": true,
-"first_open_end": 227655,
+"first_open_end": 234372,
 "cells": [
 "Check",
 "Result"
 ]
 },
 {
-"id": "B197r01",
+"id": "B204r01",
 "header": false,
-"first_open_end": 227709,
+"first_open_end": 234426,
 "cells": [
 "Pre-specification and freeze",
 "Hashes match. The Gemma-9B addendum was frozen before any of its test features or predictions existed, and every predictor was frozen on the 50 training groups."
 ]
 },
 {
-"id": "B197r02",
+"id": "B204r02",
 "header": false,
-"first_open_end": 227925,
+"first_open_end": 234642,
 "cells": [
 "Interval method (22 pools)",
 "A t(21) jackknife gives the same significance for all 24 Evaluation 1 comparisons. For Evaluation 2, only 2 borderline secondary cells change (task #5 Llama, companion #5 Gemma-2B), so treat those as borderline."
 ]
 },
 {
-"id": "B197r03",
+"id": "B204r03",
 "header": false,
-"first_open_end": 228190,
+"first_open_end": 234907,
 "cells": [
 "Noise corrections",
 "Companion and task compare one prompt with one prompt, so the binomial correction is exact. The task × rule interaction correction is exact under unequal variances. Position sizes were corrected to remove the variation between orderings within a slot as well (card A note). With slot labels shuffled, the corrected size is about 0 at every k ≥ 3."
 ]
 },
 {
-"id": "B197r04",
+"id": "B204r04",
 "header": false,
-"first_open_end": 228590,
+"first_open_end": 235307,
 "cells": [
 "Last vs middle",
 "The pool-level sign-flip test reproduces from saved tables and replicates on the training groups. The contrast was chosen after the test set was opened."
 ]
 },
 {
-"id": "B197r05",
+"id": "B204r05",
 "header": false,
-"first_open_end": 228784,
+"first_open_end": 235501,
 "cells": [
 "Within-type AUROC",
 "Gains from model internals are larger within rule types than pooled (Evaluation 1 robustness table)."
 ]
 },
 {
-"id": "B197r06",
+"id": "B204r06",
 "header": false,
-"first_open_end": 228929,
+"first_open_end": 235646,
 "cells": [
 "Truncated responses",
 "Responses hitting the token limit: 0.45% / 0.34% / 0.01% overall. The rate rises with k (Llama 1.9% at k = 10), which can slightly affect the length rules."
 ]
 },
 {
-"id": "B197r07",
+"id": "B204r07",
 "header": false,
-"first_open_end": 229131,
+"first_open_end": 235848,
 "cells": [
 "Few test pools for some types",
 "Uppercase-word count and word count appear in 6 test pools, and four other types in 8. Per-type intervals for these rest on few clusters and are likely too narrow."
 ]
 },
 {
-"id": "B197r08",
+"id": "B204r08",
 "header": false,
-"first_open_end": 229351,
+"first_open_end": 236068,
 "cells": [
 "Multiplicity",
 "Bold or coloured cells in the per-k, per-type and Evaluation 2 tables are pointwise 95% intervals, not adjusted across the table. Adjusted tests are labelled where used (Holm, BH)."
 ]
 },
 {
-"id": "B197r09",
+"id": "B204r09",
 "header": false,
-"first_open_end": 229571,
+"first_open_end": 236288,
 "cells": [
 "Gemma-9B generation",
 "99.95% of responses were cut at the first <end_of_turn> , because that model's stop token did not end sampling. This is declared in the pre-specification addendum."
 ]
 },
 {
-"id": "B197r10",
+"id": "B204r10",
 "header": false,
-"first_open_end": 229798,
+"first_open_end": 236515,
 "cells": [
 "“Why do probes win” boxes (2026-12-02)",
 "Redone as an encompassing regression: the probe's predicted shift and the baseline's in one model, with fixed effects for rule type and cell crossed with tenths of the baseline's predicted risk, so the risk control no longer uses the observed outcomes. Effects are reported as noise-free variance explained and calibration slopes. The pre-registered reading rule keeps the “beyond type and risk” claim for all four effects in all three models. Earlier tables are kept below each new one."
 ]
 },
 {
-"id": "B197r11",
+"id": "B204r11",
 "header": false,
-"first_open_end": 230381,
+"first_open_end": 237098,
 "cells": [
 "TRAIN subsets (2026-12-02)",
 "The companion strong pairs and the task high-sensitivity types were chosen on the training groups, so their TRAIN column was circular. They are now cross-fitted (chosen on 4 of 5 TRAIN folds, scored on the 5th). The gains stay concentrated where they were in every model: strong − weak +9.7 / +11.5 / +13.6% and high − low +14.6 / +9.7 / +10.5% error cut (Llama / Gemma-2B / Gemma-9B, all intervals above 0)."
 ]
 },
 {
-"id": "B197r12",
+"id": "B204r12",
 "header": false,
-"first_open_end": 230854,
+"first_open_end": 237571,
 "cells": [
 "Companion pair effects (2026-12-02)",
 "Replaced the relative effect (named companion vs the other eligible companions in the slot, whose reference set changed by context) with an additive model measured against the median companion. 10 cells are significant in all three models with the same sign (7 also on train). Earlier “lowers” claims that only mirrored a strong companion (e.g. letter frequency for quotation) were dropped."
 ]
 },
 {
-"id": "B197r13",
+"id": "B204r13",
 "header": false,
-"first_open_end": 231318,
+"first_open_end": 238035,
 "cells": [
 "Append shape (2026-12-02)",
 "The early / late / overall slopes on the strict curve (windows chosen after looking, 36 uncorrected tests, two train steps missing) are replaced by one frozen shape test (mean, linear trend, curvature with Holm) on the position-balanced subset measure. Trend directions are train-confirmed for Llama (grows) and Gemma-2B (shrinks); the curvature is test-only."
 ]
 },
 {
-"id": "B197r14",
+"id": "B204r14",
 "header": false,
-"first_open_end": 231729,
+"first_open_end": 238446,
 "cells": [
 "Per-type, between-model and “no effect” claims (2026-12-02)",
 "Per-type tables now use delete-one-pool jackknife-t intervals and Benjamini–Hochberg within each table (45 tests), with partially pooled estimates as a check; the “significant at 5 of 8 k” count is dropped. Claims that a type differs between models rest on paired between-model tests. “No effect”, “equal” and “flat” are used only where an equivalence test (±1 pt for risk, ±2% for skill, ±0.1 pt per step for trends) passes; otherwise the page says “not detected, at most X”. Fewer types are called significant than before (for example 3 / 5 / 5 instead of 7 / 9 / 9 worse among 10 rules). Other tables stay pointwise."
 ]
 },
 {
-"id": "B197r15",
+"id": "B204r15",
 "header": false,
-"first_open_end": 232506,
+"first_open_end": 239223,
 "cells": [
 "Completion pass (2026-12-02)",
 "Every “where the probe wins” row now reports the share of the baseline's noise-free error the probe removes (the raw share left binomial noise in the denominator, which understated the probe and biased subset comparisons); subset differences are tested on test as well as train. Consequences: on weak companion pairs the probe is slightly worse than the baseline; for task, the high − low concentration holds on test only for Gemma-9B. Per-type sizes use jackknife-t intervals with BH (fewer types are called detectable than by the conditional permutation test). Evaluation 1 and 2 report Holm and BH sensitivity next to the pre-specified pointwise reading. The task × rule interaction uses k ≥ 3, its 10–90% subset is chosen on separate responses, and the main task effect is estimated directly. Evaluation 1 gains survive per-type averaging and recalibration. Truncated responses change nothing. Spec PRESPEC_completion.md ."

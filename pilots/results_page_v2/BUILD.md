@@ -25,6 +25,10 @@ stages; re-running only the first stage reverts the review changes.
    11. `insert_awkwardness.py` — adds the awkwardness box to the task card (exploratory; overlap share from
        `pilots/awkwardness/PRESPEC_awkwardness_overlap.md`), every number read from `tables/awk_*.csv` (copies of the
        awkwardness branch tables; see `tables/awkwardness_SOURCE.txt`).
+   12. `insert_task_extras.py` — task-card box: the probe's task edge on the part shared by all rules vs the
+       rule-specific part, and decoding awkwardness from the hidden state vs the text (exploratory;
+       `pilots/k10_task_extras/PRESPEC_task_extras.md`); numbers from `tables/partA_*`, `tables/partB_*` (see
+       `tables/task_extras_SOURCE.txt`).
    Then rebuild the placement audit: `cd placement_audit && python outline.py && python verify_numbers.py &&
    python annotate.py` (block ids follow the page; `remap_ids.py` renumbers placement.py after a page change).
    Earlier position RMS correction: `fig_position_ordercorr.py` and `src/mife/k10paper/ev/position_rms_ordercorr.py`.

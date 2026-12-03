@@ -170,3 +170,14 @@
   measurable-type scope (continuous variant), per-type estimates and a capital-word-frequency sign check. Code
   `pilots/awkwardness/code/overlap.py`; tables `pilots/awkwardness/tables/awk_overlap_*`, `awk_capword_check_*`.
   Nothing in PRESPEC_awkwardness.md or any frozen specification changes.
+
+- 2026-12-02 ET. Three K10 task analyses, written before any run: `pilots/k10_task_extras/PRESPEC_task_extras.md`
+  (sha256 f29b7e97…). A: can awkwardness be read off the hidden state (test c; exploratory, TRAIN then TEST). B: is the
+  probe's task edge in the part shared by all rules or the rule-specific part (exploratory, TRAIN then TEST; the
+  rule-specific row must reproduce the task card). C: empirical-difficulty pilot for the draft difficulty
+  pre-specification (TRAIN only, no K10 claim). Nothing frozen changes.
+
+- 2026-12-02 ET. Deviation, task extras part A (before its TEST run): the pre-specified ridge grid {1 … 10^5} was
+  too narrow (86 of 90 TRAIN fits chose 10^5; text R² negative), so the grid is widened to {1 … 10^9}
+  (`pilots/k10_task_extras/DEVIATION_partA_grid_2026-12-02.md`, sha256 3ef549bb…). The first TRAIN attempt is kept in
+  `tables/partA_*_attempt1_grid1e5.csv`. Parts B and C unchanged.
