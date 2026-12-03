@@ -29,6 +29,8 @@ stages; re-running only the first stage reverts the review changes.
        rule-specific part, and decoding awkwardness from the hidden state vs the text (exploratory;
        `pilots/k10_task_extras/PRESPEC_task_extras.md`); numbers from `tables/partA_*`, `tables/partB_*` (see
        `tables/task_extras_SOURCE.txt`).
+   13. `fix_truncation_text.py` — the failure note's truncation figure was the share of response × rule checks,
+       not of responses; both truncation sentences now come from `tables/trunc_rates_*.csv` (`trunc_rates.py`).
    Then rebuild the placement audit: `cd placement_audit && python outline.py && python verify_numbers.py &&
    python annotate.py` (block ids follow the page; `remap_ids.py` renumbers placement.py after a page change).
    Earlier position RMS correction: `fig_position_ordercorr.py` and `src/mife/k10paper/ev/position_rms_ordercorr.py`.
