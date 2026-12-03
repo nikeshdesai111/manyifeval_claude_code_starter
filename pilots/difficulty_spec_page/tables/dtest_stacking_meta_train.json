@@ -1,0 +1,124 @@
+{
+ "rule": "TRAIN-only comparison of stacking variants for D4 / D6 (draft difficulty prespec, sections 4 and 7).\n\nWhy: as specified (per type, unpenalised logistic on logit(pred) + 8 design terms, out of fold), the recalibrated\npredictors are WORSE out of fold than the raw predictions (B2c > B2, B2+D > B2c in NLL, all three models), because\ncalibration differs from pool to pool and 16 training pools do not pin down 10 coefficients per type.\n\nSelection rule, fixed before looking at D4 / D6 under any variant: a variant is judged ONLY by the out-of-fold NLL of\nits own stacked predictors, and must satisfy, in every model,\n   (a) recalibration does not hurt: NLL(B2c) <= NLL(B2) and NLL(H2c) <= NLL(H2) (within 0.001 nats);\n   (b) adding the design does not hurt: NLL(B2+D) <= NLL(B2c) and NLL(H2+D) <= NLL(H2c) (within 0.001 nats).\nAmong variants passing, prefer the one with the lowest mean NLL over the four stacked predictors and models. D4 and\nD6 under each variant are reported for transparency, never used to choose.\n\n",
+ "extra": {
+  "llama:V3": {
+   "B2c": {
+    "lambda_counts": {
+     "1.0": 1,
+     "100.0": 2,
+     "1000.0": 1,
+     "10000.0": 1,
+     "100000.0": 8,
+     "1000000.0": 47
+    }
+   },
+   "H2c": {
+    "lambda_counts": {
+     "1.0": 1,
+     "10.0": 1,
+     "1000.0": 2,
+     "10000.0": 3,
+     "100000.0": 8,
+     "1000000.0": 45
+    }
+   },
+   "B2+D": {
+    "lambda_counts": {
+     "1.0": 2,
+     "1000.0": 2,
+     "10000.0": 2,
+     "100000.0": 2,
+     "1000000.0": 52
+    }
+   },
+   "H2+D": {
+    "lambda_counts": {
+     "1.0": 1,
+     "1000.0": 2,
+     "10000.0": 2,
+     "100000.0": 5,
+     "1000000.0": 50
+    }
+   }
+  },
+  "gemma2b:V3": {
+   "B2c": {
+    "lambda_counts": {
+     "1.0": 4,
+     "10.0": 1,
+     "1000.0": 1,
+     "100000.0": 3,
+     "1000000.0": 51
+    }
+   },
+   "H2c": {
+    "lambda_counts": {
+     "1.0": 1,
+     "100.0": 1,
+     "10000.0": 6,
+     "100000.0": 12,
+     "1000000.0": 40
+    }
+   },
+   "B2+D": {
+    "lambda_counts": {
+     "1.0": 4,
+     "10.0": 2,
+     "1000.0": 1,
+     "100000.0": 2,
+     "1000000.0": 51
+    }
+   },
+   "H2+D": {
+    "lambda_counts": {
+     "1.0": 4,
+     "100.0": 2,
+     "1000.0": 1,
+     "10000.0": 1,
+     "100000.0": 9,
+     "1000000.0": 43
+    }
+   }
+  },
+  "gemma9b:V3": {
+   "B2c": {
+    "lambda_counts": {
+     "1.0": 3,
+     "1000.0": 1,
+     "10000.0": 2,
+     "100000.0": 6,
+     "1000000.0": 48
+    }
+   },
+   "H2c": {
+    "lambda_counts": {
+     "1.0": 3,
+     "1000.0": 1,
+     "10000.0": 16,
+     "100000.0": 8,
+     "1000000.0": 32
+    }
+   },
+   "B2+D": {
+    "lambda_counts": {
+     "1.0": 3,
+     "10.0": 1,
+     "100.0": 1,
+     "100000.0": 4,
+     "1000000.0": 51
+    }
+   },
+   "H2+D": {
+    "lambda_counts": {
+     "1.0": 1,
+     "10.0": 1,
+     "100.0": 3,
+     "1000.0": 1,
+     "10000.0": 5,
+     "100000.0": 17,
+     "1000000.0": 32
+    }
+   }
+  }
+ }
+}

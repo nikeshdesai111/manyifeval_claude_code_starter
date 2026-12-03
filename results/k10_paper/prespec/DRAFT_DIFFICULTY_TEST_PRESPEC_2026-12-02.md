@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft for review.** Not frozen, not hashed, unlocks nothing. Written 2026-12-02, before any difficulty TRAIN or TEST label, feature or prediction was read. Revised the same day after a review: precise estimands, two Holm families, results plan, decision tree, TRAIN-first checklist (sections 5, 7, 12–16). Revised 2026-12-03 after the TRAIN run (owner decision): D4 / D6 stacking is one model over all rule types, and D6 is secondary (`DRAFT_STACKING_CHANGE_2026-12-03.md`). |
+| Status | **Draft for review.** Not frozen, not hashed, unlocks nothing. Written 2026-12-02, before any difficulty TRAIN or TEST label, feature or prediction was read. Revised the same day after a review: precise estimands, two Holm families, results plan, decision tree, TRAIN-first checklist (sections 5, 7, 12–16). Revised 2026-12-03 after the TRAIN run (owner decision): D4 / D6 stacking is one model over all rule types, and D6 is secondary (`DRAFT_STACKING_CHANGE_2026-12-03.md`). Full TRAIN run 2026-12-03 (P1–P12, D1–D7, W1–W7, 9.7, robustness, secondary): `results/difficulty/probe/RESULTS_TRAIN.md` (difficulty branch). |
 | Becomes | `results/difficulty/prespec/DIFFICULTY_TEST_PRESPEC.md` in the difficulty worktree (branch `difficulty-dataset`), with its `.sha256`, only on the owner's decision. The TEST loaders refuse until that file exists with a matching hash **and** the owner has said "go". |
 | Includes unchanged | `results/k10_paper/prespec/CONFIRMATION_difficulty_2026-12-02.md` (sha256 d3e12631…) and its amendment `CONFIRMATION_difficulty_AMENDMENT_2026-12-02.md`. Nothing in them changes. |
 | Decisions | Settled and still-open decisions are listed in section 12. |
@@ -342,7 +342,7 @@ No order-dependent "unique" shares are reported. The headline sentence has the f
 1. **Interval method:** jackknife-t vs bootstrap; any disagreement on a primary test is reported.
 2. **Leave one rule type out** for D1, D3, D7 (and D6, secondary) (largest change reported); with 12 types, a single type should not carry a difficulty result.
 3. **Truncation:** results with responses that hit 2,048 tokens removed (K10 F7 method). Hard rules and long tasks lengthen outputs.
-4. **Length control:** D1 and D3 with the output length of each response as a covariate (descriptive), to separate "harder" from "longer".
+4. **Length control:** D1 with the output length of each response as a covariate (descriptive), to separate "harder" from "longer". (Corrected 2026-12-03 after the TRAIN run: for D3 the length shift belongs to the response, so it is identical for every rule of a rule list and the (pool, rule list) fixed effects absorb it; D3 is length-controlled as estimated and no separate refit is made.)
 5. **Gemma `<end_of_turn>` cut:** results with the flagged responses removed.
 6. **Rule-free responses:** awkwardness results with rule-free responses that hit 2,048 tokens removed.
 7. **Solver cap:** the share of ridge fits that stopped at 200 Newton steps (K10: about 0.3%) is reported per model.
@@ -377,6 +377,7 @@ No order-dependent "unique" shares are reported. The headline sentence has the f
 1. **Families.** Proposed: family M (D1–D3, 9 tests) and family E (D4, D5a, D5b, D7 + W1, up to 15 tests), Holm within each (section 5). Alternatives: one family of 24 tests (stricter: first threshold t > 4.0 on 11 df); or family E reduced to D4, D5b, W1 with D5a and D7 secondary (more power where K10 says the signal is). Decide from TRAIN effect sizes and the power estimate (section 16, item 5), not from any TEST value.
 2. **Step level s12:** primary contrasts use s02 vs s20; confirm s12 stays secondary.
 3. **Expected directions:** D1, D2, D3, D4, D5a, D5b and W1 directional (D6, secondary, also) (estimate > 0); D7 non-directional. Confirm.
+4. **W1 stacking check (found on TRAIN, 2026-12-03).** The residual stacking for W1 (per type, least squares) is slightly worse than no stacking for Llama (MSE +0.04 ×10⁻³ for B2c and H2c, intervals include 0) and better for H2 in both Gemmas. By the check added on 2026-12-03 this needs a decision: keep the per-type residual stacking (K10's construction), or use the unstacked residuals for the c predictors. On TRAIN W1 shows no evidence either way, because the probe's edge on the step × rule interaction (W1's denominator) is itself not distinguishable from 0.
 
 ---
 
