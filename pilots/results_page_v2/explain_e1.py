@@ -22,6 +22,18 @@ import encompassing as ENC  # noqa: E402
 OUT = Path(__file__).resolve().parent / "tables"
 ALL_GENS = ("llama", "gemma2b", "gemma9b")
 NEW = ["T", "B2+T", "H2+T"]
+import os
+PDIR = "predictions" if os.environ.get("MIFE_K10_SPLIT", "train") == "train" else "predictions_test"  # held-out: all-TRAIN fits (explain_fit_test.py)
+
+
+def guard(split):
+    import hashlib
+    if split != "test":
+        return
+    here = Path(__file__).resolve().parent
+    spec, sha = here / "PRESPEC_table_baseline_ADDENDUM.md", here / "PRESPEC_table_baseline_ADDENDUM.sha256"
+    if not (spec.exists() and sha.exists()) or hashlib.sha256(spec.read_bytes()).hexdigest() != sha.read_text().split()[0]:
+        raise SystemExit("TEST refused: PRESPEC_table_baseline_ADDENDUM.md is not hashed or has changed")
 
 
 def patch_data(avail: dict):
@@ -32,7 +44,7 @@ def patch_data(avail: dict):
     def data(gen):
         d = orig(gen)
         for name in avail[gen]:
-            x = pd.read_parquet(KOUT / "explain" / "predictions" / gen / f"{name}.parquet",
+            x = pd.read_parquet(KOUT / "explain" / PDIR / gen / f"{name}.parquet",
                                 columns=["prompt_id", "position", "rule_id", "selected"]).rename(columns={"selected": name})
             d = d.merge(x, on=["prompt_id", "position", "rule_id"], how="left", validate="one_to_one")
             assert d[name].notna().all(), (gen, name)
@@ -68,8 +80,8 @@ def nll_table(gen, d, preds, split):
     N = M @ n
     rows = []
     for p in preds:
-        for ref in (None, "B2", "H2"):
-            if ref == p:
+        for ref in (None, "B2", "H2", "B2+T"):
+            if ref == p or (ref and ref not in S):
                 continue
             pt = S[p].sum() / n.sum() - (S[ref].sum() / n.sum() if ref else 0)
             bt = (M @ S[p]) / N - ((M @ S[ref]) / N if ref else 0)
@@ -82,10 +94,11 @@ def main():
     from mife.k10paper.ev.common import GENS
     from mife.k10paper.ev.paths import SPLIT
     from mife.k10paper.paths import OUT as KOUT
+    guard(SPLIT)
     avail = {}
     for g in GENS:
         cand = NEW + [f"XH2_{s}" for s in ALL_GENS if s != g]
-        avail[g] = [c for c in cand if (KOUT / "explain" / "predictions" / g / f"{c}.parquet").exists()]
+        avail[g] = [c for c in cand if (KOUT / "explain" / PDIR / g / f"{c}.parquet").exists()]
         print(g, "rungs on disk:", avail[g], flush=True)
     patch_data(avail)
     ENC.Engine = Engine

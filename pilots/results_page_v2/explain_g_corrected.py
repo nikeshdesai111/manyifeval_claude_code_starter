@@ -118,6 +118,7 @@ def main():
     from mife.k10paper.ev.common import GENS
     from mife.k10paper.ev.paths import SPLIT
     import explain_guard; explain_guard.require_freeze(SPLIT); addendum_guard(SPLIT)
+    import explain_base as XB; XB.install()
     RELS = pd.read_csv(OUT / "g2_feature_reliability.csv")  # TRAIN reliabilities of the single-instruction features
     APPLY = apply_mode(SPLIT)
     COEF.mkdir(parents=True, exist_ok=True)
@@ -188,7 +189,7 @@ def main():
         ti_r = D.type_id.map({t: i for i, t in enumerate(types)}).values
         fold = np.array([fog.get(g, 0) for g in pools])
         P, Tn = len(pools), len(types)
-        saved = json.loads((COEF / f"g_coefs_{gen}_corrected.json").read_text()) if APPLY else {"slopes": {}, "stacks": {}}
+        saved = json.loads((COEF / f"g_coefs_{gen}_corrected{XB.SUF}.json").read_text()) if APPLY else {"slopes": {}, "stacks": {}}
         tot_rows = {}
         for p in ("B2", "H2"):
             x, y = D[f"r_{p}"].values, D.r_obs.values
@@ -253,7 +254,7 @@ def main():
             for comp, v in (("given_count", gcv), ("persistent", per), ("load", gcv - per)):
                 SUM[(sn, comp)] = np.bincount(cpi * Tn + cti, v, minlength=P * Tn).reshape(P, Tn)
         if not APPLY:
-            (COEF / f"g_coefs_{gen}_corrected.json").write_text(json.dumps(saved))
+            (COEF / f"g_coefs_{gen}_corrected{XB.SUF}.json").write_text(json.dumps(saved))
         CNT = np.bincount(cpi * Tn + cti, minlength=P * Tn).reshape(P, Tn).astype(float)
         rng = np.random.default_rng(SEED)
         idx = rng.integers(0, P, size=(B, P))
@@ -302,11 +303,11 @@ def main():
         emit(np.ones(Tn, bool), "all_types", rows, {})
         for i, t in enumerate(types):
             emit(np.arange(Tn) == i, "one_type", trows, {"type_id": t, "N_defined": t not in T3.NO_N and t not in failed})
-        pd.DataFrame(rows).to_csv(OUT / f"explain_g_{tag(SPLIT)}_corrected.csv", index=False)
-        pd.DataFrame(trows).to_csv(OUT / f"explain_g_by_type_{tag(SPLIT)}_corrected.csv", index=False)
+        pd.DataFrame(rows).to_csv(OUT / f"explain_g_{tag(SPLIT)}_corrected{XB.SUF}.csv", index=False)
+        pd.DataFrame(trows).to_csv(OUT / f"explain_g_by_type_{tag(SPLIT)}_corrected{XB.SUF}.csv", index=False)
         print(gen, "done", flush=True)
         if SPLIT == "train" and not APPLY:
-            pd.DataFrame(gated).to_csv(OUT / "explain_g_corrected_gate.csv", index=False)
+            pd.DataFrame(gated).to_csv(OUT / f"explain_g_corrected_gate{XB.SUF}.csv", index=False)
     R_ = pd.DataFrame(rows)
     with pd.option_context("display.width", 250, "display.max_rows", 500):
         print(R_.pivot_table(index=["component", "block", "quantity"], columns="generator", values="est", sort=False)[list(GENS)].round(3).to_string())

@@ -64,6 +64,7 @@ def main():
     from mife.k10paper.ev.common import GENS
     from mife.k10paper.ev.paths import SPLIT
     import explain_guard; explain_guard.require_freeze(SPLIT)
+    import explain_base as XB; XB.install()
     rows = []
     for gen in GENS:
         F = E.build(gen)
@@ -88,7 +89,7 @@ def main():
             f3 = lambda k: "%.3f [%.3f, %.3f]" % tuple(q.loc[k, ["est", "lo", "hi"]])
             print(gen, factor, "sig_within", f3("sig_within_x1e3"), "share", f3("share_within"), "R2 B2", f3("r2true_within_B2"),
                   "H2", f3("r2true_within_H2"), "gain", f3("r2true_within_gain_#2"), "edge", f3("edge_within_x1e3"), flush=True)
-            pd.concat(rows, ignore_index=True).to_csv(E.OUT / f"explain_b1_{SPLIT}.csv", index=False)
+            pd.concat(rows, ignore_index=True).to_csv(E.OUT / f"explain_b1_{SPLIT}{XB.SUF}.csv", index=False)
         del F
 
 if __name__ == "__main__":

@@ -193,3 +193,15 @@
   (sha256 0f2ce138…). Corrected scaling of explanatory features only (reliability gate for single-instruction
   features; clipping of standardised values to the TRAIN range). The frozen specification, its tables and its
   outcome (P3: two of three) are unchanged; B2 / H2 predictors, the split and the interactions are not rerun.
+
+- 2026-12-04 (2026-12-04T05:29:07Z). POST-HOC addendum: table-augmented baseline on the held-out pools,
+  `pilots/results_page_v2/PRESPEC_table_baseline_ADDENDUM.md` (sha256 ab6af027…). B2+T and H2+T fitted on all 50
+  TRAIN pools and applied to TEST; reported beside the pre-specified B2 -> H2 comparison, which is unchanged.
+
+- 2026-12-04 (2026-12-04T16:27:56Z). POST-HOC addendum: the table-augmented pair (B2+T against H2+T) becomes the baseline reported
+  as primary throughout, at the owner's decision; `pilots/results_page_v2/PRESPEC_table_throughout_ADDENDUM.md`
+  (sha256 6c1b0f95…), hashed before any of its analyses was run on TEST. Scoring only, no predictor refitted; outputs
+  suffixed `_tbl` or under `results/k10_paper/explain/registered_tbl/`. Every frozen result and the registered
+  B2 -> H2 comparison are unchanged and reported beside it. `explain_b2.py`, `explain_g_corrected.py` and
+  `explain_b1.py` gained a baseline switch (`explain_base.py`); with the switch unset their TRAIN tables and
+  coefficient files were regenerated and are byte-identical to the originals (checked before hashing).

@@ -48,6 +48,7 @@ def main():
     from mife.k10paper.ev.common import GENS
     from mife.k10paper.ev.paths import SPLIT
     import explain_guard; explain_guard.require_freeze(SPLIT)
+    import explain_base as XB; XB.install()
     APPLY = apply_mode(SPLIT)
     COEF.mkdir(parents=True, exist_ok=True)
     cells_tp = AN.cells_from_pairs(matches.load("task_pairs"))
@@ -73,7 +74,7 @@ def main():
         ti = D.type_id.map({t: i for i, t in enumerate(types)}).values
         ki = D.k.values - 2
         fold = np.array([fog.get(g, 0) for g in pools])
-        slopes = json.loads((COEF / f"b2_slopes_{gen}.json").read_text()) if APPLY else {}
+        slopes = json.loads((COEF / f"b2_slopes_{gen}{XB.SUF}.json").read_text()) if APPLY else {}
         save = {}
         pred = {}
         for p in ("B2", "H2"):
@@ -89,7 +90,7 @@ def main():
                 save[p] = dict(zip(types, (sxy.sum(0) / sxx.sum(0)).tolist()))
             pred[p] = beta[pi, ti] * x
         if not APPLY:
-            (COEF / f"b2_slopes_{gen}.json").write_text(json.dumps(save))
+            (COEF / f"b2_slopes_{gen}{XB.SUF}.json").write_text(json.dumps(save))
         V = {"a": D.r_a.values, "b": D.r_b.values, **pred}
         gid = lambda cols: D.groupby(cols, sort=False).ngroup().values
         G = {"L1": gid(["task_key", "rule_id", "k"]), "L2a": gid(["task_key", "rule_id", "k", "slot"]),
@@ -156,8 +157,8 @@ def main():
         emit(np.ones(Tn, bool), "all_types", rows, {})
         for i, t in enumerate(types):
             emit(np.arange(Tn) == i, "one_type", trows, {"type_id": t})
-        pd.DataFrame(rows).to_csv(OUT / f"explain_b2_{tag(SPLIT)}.csv", index=False)
-        pd.DataFrame(trows).to_csv(OUT / f"explain_b2_by_type_{tag(SPLIT)}.csv", index=False)
+        pd.DataFrame(rows).to_csv(OUT / f"explain_b2_{tag(SPLIT)}{XB.SUF}.csv", index=False)
+        pd.DataFrame(trows).to_csv(OUT / f"explain_b2_by_type_{tag(SPLIT)}{XB.SUF}.csv", index=False)
         print(gen, "done", cov, flush=True)
     R_ = pd.DataFrame(rows)
     R_["s"] = R_.est.round(3).astype(str) + " [" + R_.lo.round(3).astype(str) + "," + R_.hi.round(3).astype(str) + "]"

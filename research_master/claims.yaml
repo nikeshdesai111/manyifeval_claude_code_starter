@@ -27,6 +27,45 @@ claims:
   limits: Llama's ratio is slightly above 1; 'close to', not 'exactly'.
   values:
   - {label: variance ratio (1 = independent), file: P/n2_clustering_test.csv, where: {part: N2, quantity: variance_ratio, k: all}, dp: 2}
+- id: C0.1
+  rq: 1
+  experiment: table_throughout
+  claim: Every headline result holds when the text baseline and the probe are both given an explicit table of structural facts (the stronger baseline adopted as primary on 2026-12-04).
+  wording: Against the table-augmented text baseline the probe still predicts individual violations better in all three models, still forecasts the shift better for position, appending, companions and task in all three, and the four statements about the task effect (P1 to P4) all hold in all three. The advantage on position, appending and companions is smaller than against the registered baseline; the task results are essentially unchanged.
+  evidence: supported
+  placement: main
+  limits: 'POST HOC. The stronger baseline was adopted after held-out results under both baselines had been seen; addendum pilots/results_page_v2/PRESPEC_table_throughout_ADDENDUM.md (sha256 6c1b0f95..., hashed 2026-12-04T16:27:56Z before these held-out runs). Scoring only, no predictor refitted. The registered text-against-probe results are unchanged and shown in the adjacent rows. P3 uses the corrected scaling, itself post hoc. Holm across P1 to P4 within each model on the one-sided p-values listed. Figures elsewhere on this page still show the registered pair.'
+  values:
+  - {label: 'HELD-OUT: Q1 NLL reduction (probe over text), registered pair', file: RT/eval1_contrasts.csv, where: {comparison: '#2'}, cols: [nll_reduction, nll_reduction_lo, nll_reduction_hi], dp: 3}
+  - {label: 'HELD-OUT: Q1 NLL reduction (probe over text), TABLE-AUGMENTED pair', file: RB/eval1_contrasts.csv, where: {comparison: '#2'}, cols: [nll_reduction, nll_reduction_lo, nll_reduction_hi], dp: 3}
+  - {label: 'HELD-OUT: Q1 AUROC gain, registered pair', file: RT/eval1_contrasts.csv, where: {comparison: '#2'}, cols: [auroc_gain, auroc_gain_lo, auroc_gain_hi], dp: 3}
+  - {label: 'HELD-OUT: Q1 AUROC gain, TABLE-AUGMENTED pair', file: RB/eval1_contrasts.csv, where: {comparison: '#2'}, cols: [auroc_gain, auroc_gain_lo, auroc_gain_hi], dp: 3}
+  - {label: 'HELD-OUT: Q2 position, error reduction x1e3, registered pair', file: RT/eval2_position_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q2 position, error reduction x1e3, TABLE-AUGMENTED pair', file: RB/eval2_position_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q2 appending, error reduction x1e3, registered pair', file: RT/eval2_append_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q2 appending, error reduction x1e3, TABLE-AUGMENTED pair', file: RB/eval2_append_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q2 companions, error reduction x1e3, registered pair', file: RT/eval2_companion_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q2 companions, error reduction x1e3, TABLE-AUGMENTED pair', file: RB/eval2_companion_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q2 task, error reduction x1e3, registered pair', file: RT/eval2_task_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q2 task, error reduction x1e3, TABLE-AUGMENTED pair', file: RB/eval2_task_skill.csv, where: {stratum: 'macro', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: Q3 share of the real task effect captured by text, registered pair', file: P/explain_b2_test.csv, where: {component: 'total', quantity: 'captured_B2_of_total'}, dp: 3}
+  - {label: 'HELD-OUT: Q3 share of the real task effect captured by text, TABLE-AUGMENTED pair', file: P/explain_b2_test_tbl.csv, where: {component: 'total', quantity: 'captured_B2_of_total'}, dp: 3}
+  - {label: 'HELD-OUT: Q3 share of the real task effect captured by the probe, registered pair', file: P/explain_b2_test.csv, where: {component: 'total', quantity: 'captured_H2_of_total'}, dp: 3}
+  - {label: 'HELD-OUT: Q3 share of the real task effect captured by the probe, TABLE-AUGMENTED pair', file: P/explain_b2_test_tbl.csv, where: {component: 'total', quantity: 'captured_H2_of_total'}, dp: 3}
+  - {label: 'HELD-OUT: P1 persistent share of the edge (rule at least 0.50), registered pair', file: P/explain_b2_test.csv, where: {support: 'all_types', component: 'persistent', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'HELD-OUT: P1 persistent share of the edge (rule at least 0.50), TABLE-AUGMENTED pair', file: P/explain_b2_test_tbl.csv, where: {support: 'all_types', component: 'persistent', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'HELD-OUT: P1 persistent edge x1e3, registered pair', file: P/explain_b2_test.csv, where: {support: 'all_types', component: 'persistent', quantity: 'edge_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: P1 persistent edge x1e3, TABLE-AUGMENTED pair', file: P/explain_b2_test_tbl.csv, where: {support: 'all_types', component: 'persistent', quantity: 'edge_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: P2 list-specific edge x1e3, registered pair', file: P/explain_g_test_corrected.csv, where: {component: 'list_specific', block: 'none', quantity: 'edge_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: P2 list-specific edge x1e3, TABLE-AUGMENTED pair', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'list_specific', block: 'none', quantity: 'edge_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: P3 four properties jointly, share of persistent edge (corrected scaling), registered pair', file: P/explain_g_test_corrected.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'HELD-OUT: P3 four properties jointly, share of persistent edge (corrected scaling), TABLE-AUGMENTED pair', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'HELD-OUT: P4 probe minus text on the task-dependent part of position shifts, registered pair', file: P/explain_b1_test.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'HELD-OUT: P4 probe minus text on the task-dependent part of position shifts, TABLE-AUGMENTED pair', file: P/explain_b1_test_tbl.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P1 share', file: P/explain_b2_test_tbl.csv, where: {support: all_types, component: persistent, quantity: share_of_edge}, cols: [p_le0], dp: 4}
+  - {label: 'HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P2', file: P/explain_g_test_corrected_tbl.csv, where: {component: list_specific, block: none, quantity: edge_x1e3}, cols: [p_le0], dp: 4}
+  - {label: 'HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P3', file: P/explain_g_test_corrected_tbl.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, cols: [p_le0], dp: 4}
+  - {label: 'HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P4', file: P/explain_b1_test_tbl.csv, where: {factor: position, quantity: 'r2true_within_gain_#2'}, cols: [p_le0], dp: 4}
 - id: C1.1
   rq: 1
   experiment: eval1
@@ -120,6 +159,55 @@ claims:
   placement: appendix
   values:
   - {label: 'arrangement effect, RMS (points)', file: P/n3_arrangement_test.csv, where: {part: size, quantity: arrangement_rms_pp, k: all}, dp: 1}
+- id: C2.8
+  rq: 2
+  experiment: ladder
+  claim: Against a stronger text baseline that is handed an explicit table of structural facts, the probe stays ahead on every factor in every model, on training and held-out pools. The table accounts for part of the original gap on position, appending and companions and for none of it on task.
+  wording: When both predictors are given an explicit table of structural facts (the target's slot, whether it is first or last, the types of its neighbours, which companions come before or after), the text baseline improves a great deal and the probe hardly at all. On held-out pools the gap between them shrinks by about a fifth to a third on Llama for position, appending and companions (and not measurably when only the target moves) and by about half to four-fifths on the two Gemma models. The interval of the remaining gap excludes zero for every factor and model. For task the table closes nothing. The pooled likelihood advantage of the probe is also smaller with the table and remains clearly positive.
+  evidence: supported
+  placement: appendix
+  limits: 'POST HOC, stronger baseline. The table-augmented predictors were designed in a draft specification and first run on training pools; the held-out run follows addendum pilots/results_page_v2/PRESPEC_table_baseline_ADDENDUM.md (sha256 ab6af027..., hashed 2026-12-04T05:29:07Z before any table-augmented predictor was scored on held-out pools), written after the held-out pools had been opened for other work. The registered comparison (text against probe, K10_TEST_PRESPEC) is unchanged and remains the headline; this is shown beside it. Intervals are pointwise, no multiplicity correction. Path check passed (structure-only refit reproduces the saved held-out predictions to below 1e-6). One or two of 15 per-type heads did not converge in some all-training fits (number-placeholders; keyword-frequency for text + table on Gemma-9B); they are kept as fitted and not excluded.'
+  values:
+  - {label: 'HELD-OUT: position, original gap (probe minus text)', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'HELD-OUT: position, gap with the table (probe + table minus text + table)', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'HELD-OUT: position, share of the gap closed by the table', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'HELD-OUT: position, only the target moves, original gap (probe minus text)', file: P/explain_e1_test.csv, where: {control: type, factor: position_matched, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'HELD-OUT: position, only the target moves, gap with the table (probe + table minus text + table)', file: P/explain_e1_test.csv, where: {control: type, factor: position_matched, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'HELD-OUT: position, only the target moves, share of the gap closed by the table', file: P/explain_e1_test.csv, where: {control: type, factor: position_matched, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'HELD-OUT: appending, original gap (probe minus text)', file: P/explain_e1_test.csv, where: {control: type, factor: append, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'HELD-OUT: appending, gap with the table (probe + table minus text + table)', file: P/explain_e1_test.csv, where: {control: type, factor: append, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'HELD-OUT: appending, share of the gap closed by the table', file: P/explain_e1_test.csv, where: {control: type, factor: append, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'HELD-OUT: companions, original gap (probe minus text)', file: P/explain_e1_test.csv, where: {control: type, factor: companion, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'HELD-OUT: companions, gap with the table (probe + table minus text + table)', file: P/explain_e1_test.csv, where: {control: type, factor: companion, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'HELD-OUT: companions, share of the gap closed by the table', file: P/explain_e1_test.csv, where: {control: type, factor: companion, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'HELD-OUT: task, original gap (probe minus text)', file: P/explain_e1_test.csv, where: {control: type, factor: task, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'HELD-OUT: task, gap with the table (probe + table minus text + table)', file: P/explain_e1_test.csv, where: {control: type, factor: task, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'HELD-OUT: task, share of the gap closed by the table', file: P/explain_e1_test.csv, where: {control: type, factor: task, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'training: position, original gap', file: P/explain_e1_train.csv, where: {control: type, factor: position, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'training: position, gap with the table', file: P/explain_e1_train.csv, where: {control: type, factor: position, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'training: position, share closed', file: P/explain_e1_train.csv, where: {control: type, factor: position, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'training: position, only the target moves, original gap', file: P/explain_e1_train.csv, where: {control: type, factor: position_matched, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'training: position, only the target moves, gap with the table', file: P/explain_e1_train.csv, where: {control: type, factor: position_matched, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'training: position, only the target moves, share closed', file: P/explain_e1_train.csv, where: {control: type, factor: position_matched, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'training: appending, original gap', file: P/explain_e1_train.csv, where: {control: type, factor: append, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'training: appending, gap with the table', file: P/explain_e1_train.csv, where: {control: type, factor: append, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'training: appending, share closed', file: P/explain_e1_train.csv, where: {control: type, factor: append, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'training: companions, original gap', file: P/explain_e1_train.csv, where: {control: type, factor: companion, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'training: companions, gap with the table', file: P/explain_e1_train.csv, where: {control: type, factor: companion, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'training: companions, share closed', file: P/explain_e1_train.csv, where: {control: type, factor: companion, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'training: task, original gap', file: P/explain_e1_train.csv, where: {control: type, factor: task, quantity: 'r2true_within_gain_#2'}, dp: 3}
+  - {label: 'training: task, gap with the table', file: P/explain_e1_train.csv, where: {control: type, factor: task, quantity: 'r2true_within_gain_#T'}, dp: 3}
+  - {label: 'training: task, share closed', file: P/explain_e1_train.csv, where: {control: type, factor: task, quantity: 'closing_share_within'}, dp: 2}
+  - {label: 'HELD-OUT: position, share of real shift explained by text', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_B2'}, dp: 3}
+  - {label: 'HELD-OUT: position, share of real shift explained by text + table', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_B2+T'}, dp: 3}
+  - {label: 'HELD-OUT: position, share of real shift explained by probe', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_H2'}, dp: 3}
+  - {label: 'HELD-OUT: position, share of real shift explained by probe + table', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_H2+T'}, dp: 3}
+  - {label: 'HELD-OUT: pooled NLL, probe minus text (negative = probe better)', file: P/explain_e1_nll_test.csv, where: {predictor: H2, minus: B2}, cols: [nll, lo, hi], dp: 3}
+  - {label: 'HELD-OUT: pooled NLL, probe + table minus text + table', file: P/explain_e1_nll_test.csv, where: {predictor: H2+T, minus: B2+T}, cols: [nll, lo, hi], dp: 3}
+  - {label: 'HELD-OUT: pooled NLL, text + table minus text', file: P/explain_e1_nll_test.csv, where: {predictor: B2+T, minus: B2}, cols: [nll, lo, hi], dp: 3}
+  - {label: 'heads not converged in the all-training fit (of 15 types), text + table', file: P/explain_fit_test_convergence.csv, where: {predictor: B2+T}, cols: [n_not_converged], dp: 0}
+  - {label: 'heads not converged in the all-training fit (of 15 types), probe + table', file: P/explain_fit_test_convergence.csv, where: {predictor: H2+T}, cols: [n_not_converged], dp: 0}
+  - {label: 'heads not converged in the all-training fit (of 15 types), table only', file: P/explain_fit_test_convergence.csv, where: {predictor: T}, cols: [n_not_converged], dp: 0}
 - id: C2.7
   rq: 2
   experiment: cross_model_agreement

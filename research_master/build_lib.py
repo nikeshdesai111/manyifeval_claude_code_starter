@@ -3,7 +3,8 @@ from pathlib import Path
 import pandas as pd, yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-ALIAS = {"P": ROOT / "pilots/results_page_v2/tables", "T": ROOT / "pilots/results_page_v2/tables", "RT": ROOT / "results/k10_paper/test/tables"}
+ALIAS = {"P": ROOT / "pilots/results_page_v2/tables", "T": ROOT / "pilots/results_page_v2/tables", "RT": ROOT / "results/k10_paper/test/tables",
+         "RB": ROOT / "results/k10_paper/explain/registered_tbl/test/tables"}
 GENS = ["llama", "gemma2b", "gemma9b"]
 NAMES = {"llama": "Llama-3.1-8B", "gemma2b": "Gemma-2-2B", "gemma9b": "Gemma-2-9B"}
 _cache = {}

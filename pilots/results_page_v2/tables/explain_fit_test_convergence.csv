@@ -1,0 +1,16 @@
+split,generator,predictor,n_not_converged,heads,wall_s,value
+test_fit_all_train,llama,REF_check_maxabsdiff,,,,4.554697596859114e-08
+test_fit_all_train,llama,REF_check,0,,5.7,
+test_fit_all_train,llama,T,0,,10.1,
+test_fit_all_train,llama,B2+T,0,,154.3,
+test_fit_all_train,llama,H2+T,1,detectable_content:number_placeholders,3023.2,
+test_fit_all_train,gemma2b,REF_check_maxabsdiff,,,,8.216855951204138e-08
+test_fit_all_train,gemma2b,REF_check,0,,6.0,
+test_fit_all_train,gemma2b,T,0,,10.3,
+test_fit_all_train,gemma2b,B2+T,0,,204.8,
+test_fit_all_train,gemma2b,H2+T,0,,3225.7,
+test_fit_all_train,gemma9b,REF_check_maxabsdiff,,,,3.7476783065759633e-08
+test_fit_all_train,gemma9b,REF_check,0,,8.8,
+test_fit_all_train,gemma9b,T,0,,16.0,
+test_fit_all_train,gemma9b,B2+T,2,detectable_content:number_placeholders;keywords:frequency,370.0,
+test_fit_all_train,gemma9b,H2+T,1,detectable_content:number_placeholders,2259.1,

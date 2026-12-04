@@ -33,6 +33,46 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 
 ## RQ1 Prediction
 
+### C0.1  Every headline result holds when the text baseline and the probe are both given an explicit table of structural facts (the stronger baseline adopted as primary on 2026-12-04).
+
+- **Strongest defensible wording:** Against the table-augmented text baseline the probe still predicts individual violations better in all three models, still forecasts the shift better for position, appending, companions and task in all three, and the four statements about the task effect (P1 to P4) all hold in all three. The advantage on position, appending and companions is smaller than against the registered baseline; the task results are essentially unchanged.
+- **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
+- **Experiment:** Table-augmented pair as the primary baseline throughout (`table_throughout`) · code `P/explain_base.py, P/explain_registered_tbl.py, P/explain_b2.py, P/explain_g_corrected.py, P/explain_b1.py` · spec: P/PRESPEC_table_throughout_ADDENDUM.md (POST HOC, sha256 6c1b0f95..., hashed 2026-12-04T16:27:56Z)
+- **Limits and assumptions:** POST HOC. The stronger baseline was adopted after held-out results under both baselines had been seen; addendum pilots/results_page_v2/PRESPEC_table_throughout_ADDENDUM.md (sha256 6c1b0f95..., hashed 2026-12-04T16:27:56Z before these held-out runs). Scoring only, no predictor refitted. The registered text-against-probe results are unchanged and shown in the adjacent rows. P3 uses the corrected scaling, itself post hoc. Holm across P1 to P4 within each model on the one-sided p-values listed. Figures elsewhere on this page still show the registered pair.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| HELD-OUT: Q1 NLL reduction (probe over text), registered pair | 0.033 [0.026, 0.041] | 0.032 [0.026, 0.039] | 0.035 [0.025, 0.046] | `RT/eval1_contrasts.csv` |
+| HELD-OUT: Q1 NLL reduction (probe over text), TABLE-AUGMENTED pair | 0.031 [0.024, 0.038] | 0.025 [0.019, 0.032] | 0.029 [0.018, 0.040] | `RB/eval1_contrasts.csv` |
+| HELD-OUT: Q1 AUROC gain, registered pair | 0.027 [0.021, 0.033] | 0.022 [0.016, 0.027] | 0.032 [0.025, 0.040] | `RT/eval1_contrasts.csv` |
+| HELD-OUT: Q1 AUROC gain, TABLE-AUGMENTED pair | 0.025 [0.019, 0.030] | 0.017 [0.012, 0.023] | 0.026 [0.019, 0.033] | `RB/eval1_contrasts.csv` |
+| HELD-OUT: Q2 position, error reduction x1e3, registered pair | 2.00 [1.50, 2.53] | 4.56 [4.10, 5.03] | 2.44 [1.89, 2.99] | `RT/eval2_position_skill.csv` |
+| HELD-OUT: Q2 position, error reduction x1e3, TABLE-AUGMENTED pair | 1.49 [1.14, 1.86] | 1.25 [0.92, 1.56] | 0.86 [0.50, 1.25] | `RB/eval2_position_skill.csv` |
+| HELD-OUT: Q2 appending, error reduction x1e3, registered pair | 1.58 [1.22, 1.95] | 1.67 [1.20, 2.16] | 1.98 [1.66, 2.29] | `RT/eval2_append_skill.csv` |
+| HELD-OUT: Q2 appending, error reduction x1e3, TABLE-AUGMENTED pair | 0.93 [0.66, 1.20] | 0.53 [0.10, 0.97] | 0.51 [0.23, 0.84] | `RB/eval2_append_skill.csv` |
+| HELD-OUT: Q2 companions, error reduction x1e3, registered pair | 1.96 [1.54, 2.39] | 3.24 [2.46, 4.05] | 2.34 [1.68, 3.12] | `RT/eval2_companion_skill.csv` |
+| HELD-OUT: Q2 companions, error reduction x1e3, TABLE-AUGMENTED pair | 1.60 [1.19, 2.05] | 1.43 [0.73, 2.16] | 1.13 [0.45, 1.96] | `RB/eval2_companion_skill.csv` |
+| HELD-OUT: Q2 task, error reduction x1e3, registered pair | 13.63 [9.59, 17.77] | 10.37 [3.98, 16.28] | 13.30 [4.64, 21.86] | `RT/eval2_task_skill.csv` |
+| HELD-OUT: Q2 task, error reduction x1e3, TABLE-AUGMENTED pair | 13.06 [9.00, 17.25] | 10.56 [4.21, 16.44] | 13.40 [4.76, 21.84] | `RB/eval2_task_skill.csv` |
+| HELD-OUT: Q3 share of the real task effect captured by text, registered pair | 0.139 [0.073, 0.201] | 0.103 [0.040, 0.153] | 0.114 [0.035, 0.181] | `P/explain_b2_test.csv` |
+| HELD-OUT: Q3 share of the real task effect captured by text, TABLE-AUGMENTED pair | 0.140 [0.072, 0.205] | 0.106 [0.043, 0.156] | 0.119 [0.038, 0.186] | `P/explain_b2_test_tbl.csv` |
+| HELD-OUT: Q3 share of the real task effect captured by the probe, registered pair | 0.281 [0.200, 0.357] | 0.197 [0.117, 0.263] | 0.275 [0.178, 0.351] | `P/explain_b2_test.csv` |
+| HELD-OUT: Q3 share of the real task effect captured by the probe, TABLE-AUGMENTED pair | 0.280 [0.199, 0.356] | 0.201 [0.119, 0.266] | 0.280 [0.184, 0.355] | `P/explain_b2_test_tbl.csv` |
+| HELD-OUT: P1 persistent share of the edge (rule at least 0.50), registered pair | 0.59 [0.47, 0.69] | 0.79 [0.68, 0.89] | 0.81 [0.75, 0.87] | `P/explain_b2_test.csv` |
+| HELD-OUT: P1 persistent share of the edge (rule at least 0.50), TABLE-AUGMENTED pair | 0.60 [0.48, 0.69] | 0.80 [0.69, 0.91] | 0.79 [0.73, 0.85] | `P/explain_b2_test_tbl.csv` |
+| HELD-OUT: P1 persistent edge x1e3, registered pair | 1.58 [0.95, 2.35] | 1.92 [1.03, 2.92] | 3.01 [1.45, 4.78] | `P/explain_b2_test.csv` |
+| HELD-OUT: P1 persistent edge x1e3, TABLE-AUGMENTED pair | 1.58 [0.94, 2.37] | 1.95 [1.03, 3.00] | 2.96 [1.38, 4.71] | `P/explain_b2_test_tbl.csv` |
+| HELD-OUT: P2 list-specific edge x1e3, registered pair | 0.88 [0.54, 1.20] | 0.48 [0.13, 0.81] | 0.53 [0.11, 0.94] | `P/explain_g_test_corrected.csv` |
+| HELD-OUT: P2 list-specific edge x1e3, TABLE-AUGMENTED pair | 0.85 [0.52, 1.17] | 0.49 [0.12, 0.82] | 0.56 [0.18, 0.93] | `P/explain_g_test_corrected_tbl.csv` |
+| HELD-OUT: P3 four properties jointly, share of persistent edge (corrected scaling), registered pair | 0.56 [0.43, 0.71] | 0.69 [0.45, 0.93] | 0.74 [0.54, 0.98] | `P/explain_g_test_corrected.csv` |
+| HELD-OUT: P3 four properties jointly, share of persistent edge (corrected scaling), TABLE-AUGMENTED pair | 0.56 [0.43, 0.72] | 0.68 [0.45, 0.92] | 0.74 [0.53, 0.98] | `P/explain_g_test_corrected_tbl.csv` |
+| HELD-OUT: P4 probe minus text on the task-dependent part of position shifts, registered pair | 0.119 [0.078, 0.156] | 0.060 [0.044, 0.075] | 0.070 [0.028, 0.113] | `P/explain_b1_test.csv` |
+| HELD-OUT: P4 probe minus text on the task-dependent part of position shifts, TABLE-AUGMENTED pair | 0.120 [0.082, 0.156] | 0.058 [0.042, 0.073] | 0.064 [0.027, 0.101] | `P/explain_b1_test_tbl.csv` |
+| HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P1 share | 0.0000 | 0.0000 | 0.0000 | `P/explain_b2_test_tbl.csv` |
+| HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P2 | 0.0000 | 0.0045 | 0.0010 | `P/explain_g_test_corrected_tbl.csv` |
+| HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P3 | 0.0000 | 0.0000 | 0.0000 | `P/explain_g_test_corrected_tbl.csv` |
+| HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P4 | 0.0000 | 0.0000 | 0.0002 | `P/explain_b1_test_tbl.csv` |
+
 ### C1.1  A per-type logistic probe on the final-prompt-token hidden state (H2) predicts individual violations better than the matched text-embedding baseline (B2), in every model.
 
 - **Strongest defensible wording:** H2 has lower negative log-likelihood and higher AUROC than B2 on held-out pools in all three models (pre-specified).
@@ -137,6 +177,56 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
 | arrangement effect, RMS (points) | 13.3 [12.8, 13.8] | 16.5 [15.9, 17.1] | 16.5 [15.9, 17.1] | `P/n3_arrangement_test.csv` |
+
+### C2.8  Against a stronger text baseline that is handed an explicit table of structural facts, the probe stays ahead on every factor in every model, on training and held-out pools. The table accounts for part of the original gap on position, appending and companions and for none of it on task.
+
+- **Strongest defensible wording:** When both predictors are given an explicit table of structural facts (the target's slot, whether it is first or last, the types of its neighbours, which companions come before or after), the text baseline improves a great deal and the probe hardly at all. On held-out pools the gap between them shrinks by about a fifth to a third on Llama for position, appending and companions (and not measurably when only the target moves) and by about half to four-fifths on the two Gemma models. The interval of the remaining gap excludes zero for every factor and model. For task the table closes nothing. The pooled likelihood advantage of the probe is also smaller with the table and remains clearly positive.
+- **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: appendix
+- **Experiment:** Table-augmented baseline: does a structural table close the text-to-probe gap? (`ladder`) · code `P/explain_fit.py, P/explain_fit_test.py, P/explain_e1.py` · spec: P/PRESPEC_table_baseline_ADDENDUM.md (POST HOC, sha256 ab6af027..., hashed 2026-12-04T05:29:07Z); predictors defined in P/PRESPEC_explain_gain_DRAFT.md
+- **Limits and assumptions:** POST HOC, stronger baseline. The table-augmented predictors were designed in a draft specification and first run on training pools; the held-out run follows addendum pilots/results_page_v2/PRESPEC_table_baseline_ADDENDUM.md (sha256 ab6af027..., hashed 2026-12-04T05:29:07Z before any table-augmented predictor was scored on held-out pools), written after the held-out pools had been opened for other work. The registered comparison (text against probe, K10_TEST_PRESPEC) is unchanged and remains the headline; this is shown beside it. Intervals are pointwise, no multiplicity correction. Path check passed (structure-only refit reproduces the saved held-out predictions to below 1e-6). One or two of 15 per-type heads did not converge in some all-training fits (number-placeholders; keyword-frequency for text + table on Gemma-9B); they are kept as fitted and not excluded.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| HELD-OUT: position, original gap (probe minus text) | 0.126 [0.101, 0.152] | 0.170 [0.152, 0.192] | 0.135 [0.100, 0.165] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, gap with the table (probe + table minus text + table) | 0.100 [0.078, 0.123] | 0.063 [0.052, 0.074] | 0.053 [0.029, 0.076] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, share of the gap closed by the table | 0.21 [0.09, 0.32] | 0.63 [0.57, 0.68] | 0.61 [0.50, 0.74] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, only the target moves, original gap (probe minus text) | 0.110 [0.072, 0.147] | 0.169 [0.143, 0.200] | 0.123 [0.082, 0.165] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, only the target moves, gap with the table (probe + table minus text + table) | 0.105 [0.073, 0.137] | 0.054 [0.043, 0.067] | 0.053 [0.026, 0.081] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, only the target moves, share of the gap closed by the table | 0.04 [-0.12, 0.16] | 0.68 [0.59, 0.75] | 0.57 [0.45, 0.73] | `P/explain_e1_test.csv` |
+| HELD-OUT: appending, original gap (probe minus text) | 0.094 [0.074, 0.115] | 0.047 [0.035, 0.060] | 0.110 [0.087, 0.133] | `P/explain_e1_test.csv` |
+| HELD-OUT: appending, gap with the table (probe + table minus text + table) | 0.064 [0.047, 0.081] | 0.020 [0.006, 0.034] | 0.022 [0.007, 0.037] | `P/explain_e1_test.csv` |
+| HELD-OUT: appending, share of the gap closed by the table | 0.32 [0.17, 0.46] | 0.58 [0.39, 0.84] | 0.80 [0.66, 0.93] | `P/explain_e1_test.csv` |
+| HELD-OUT: companions, original gap (probe minus text) | 0.064 [0.051, 0.077] | 0.070 [0.054, 0.086] | 0.084 [0.064, 0.102] | `P/explain_e1_test.csv` |
+| HELD-OUT: companions, gap with the table (probe + table minus text + table) | 0.052 [0.038, 0.067] | 0.031 [0.016, 0.046] | 0.041 [0.017, 0.064] | `P/explain_e1_test.csv` |
+| HELD-OUT: companions, share of the gap closed by the table | 0.18 [0.09, 0.29] | 0.56 [0.45, 0.71] | 0.52 [0.35, 0.74] | `P/explain_e1_test.csv` |
+| HELD-OUT: task, original gap (probe minus text) | 0.185 [0.128, 0.234] | 0.104 [0.043, 0.150] | 0.173 [0.067, 0.258] | `P/explain_e1_test.csv` |
+| HELD-OUT: task, gap with the table (probe + table minus text + table) | 0.178 [0.121, 0.227] | 0.106 [0.045, 0.152] | 0.174 [0.068, 0.259] | `P/explain_e1_test.csv` |
+| HELD-OUT: task, share of the gap closed by the table | 0.04 [0.02, 0.07] | -0.02 [-0.09, 0.02] | -0.01 [-0.06, 0.04] | `P/explain_e1_test.csv` |
+| training: position, original gap | 0.146 [0.121, 0.169] | 0.161 [0.142, 0.180] | 0.131 [0.106, 0.155] | `P/explain_e1_train.csv` |
+| training: position, gap with the table | 0.095 [0.078, 0.113] | 0.056 [0.046, 0.066] | 0.063 [0.033, 0.090] | `P/explain_e1_train.csv` |
+| training: position, share closed | 0.35 [0.22, 0.45] | 0.65 [0.60, 0.71] | 0.52 [0.38, 0.71] | `P/explain_e1_train.csv` |
+| training: position, only the target moves, original gap | 0.129 [0.110, 0.148] | 0.164 [0.143, 0.186] | 0.166 [0.139, 0.192] | `P/explain_e1_train.csv` |
+| training: position, only the target moves, gap with the table | 0.096 [0.081, 0.111] | 0.046 [0.036, 0.056] | 0.086 [0.062, 0.109] | `P/explain_e1_train.csv` |
+| training: position, only the target moves, share closed | 0.26 [0.15, 0.35] | 0.72 [0.67, 0.77] | 0.48 [0.39, 0.58] | `P/explain_e1_train.csv` |
+| training: appending, original gap | 0.097 [0.081, 0.112] | 0.047 [0.035, 0.058] | 0.121 [0.103, 0.138] | `P/explain_e1_train.csv` |
+| training: appending, gap with the table | 0.061 [0.049, 0.074] | 0.020 [0.009, 0.030] | 0.037 [0.014, 0.059] | `P/explain_e1_train.csv` |
+| training: appending, share closed | 0.37 [0.26, 0.48] | 0.58 [0.42, 0.76] | 0.70 [0.52, 0.88] | `P/explain_e1_train.csv` |
+| training: companions, original gap | 0.073 [0.059, 0.089] | 0.062 [0.048, 0.074] | 0.099 [0.069, 0.127] | `P/explain_e1_train.csv` |
+| training: companions, gap with the table | 0.059 [0.044, 0.075] | 0.030 [0.018, 0.040] | 0.043 [0.014, 0.070] | `P/explain_e1_train.csv` |
+| training: companions, share closed | 0.20 [0.08, 0.31] | 0.52 [0.42, 0.64] | 0.57 [0.43, 0.80] | `P/explain_e1_train.csv` |
+| training: task, original gap | 0.146 [0.096, 0.196] | 0.118 [0.086, 0.151] | 0.143 [0.088, 0.195] | `P/explain_e1_train.csv` |
+| training: task, gap with the table | 0.144 [0.094, 0.193] | 0.123 [0.092, 0.154] | 0.146 [0.093, 0.197] | `P/explain_e1_train.csv` |
+| training: task, share closed | 0.02 [-0.01, 0.05] | -0.04 [-0.08, -0.01] | -0.02 [-0.08, 0.01] | `P/explain_e1_train.csv` |
+| HELD-OUT: position, share of real shift explained by text | 0.111 [0.087, 0.138] | 0.051 [0.044, 0.058] | 0.103 [0.085, 0.125] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, share of real shift explained by text + table | 0.144 [0.105, 0.188] | 0.197 [0.176, 0.219] | 0.212 [0.174, 0.255] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, share of real shift explained by probe | 0.237 [0.200, 0.280] | 0.221 [0.202, 0.243] | 0.238 [0.190, 0.282] | `P/explain_e1_test.csv` |
+| HELD-OUT: position, share of real shift explained by probe + table | 0.244 [0.204, 0.289] | 0.259 [0.237, 0.285] | 0.265 [0.215, 0.313] | `P/explain_e1_test.csv` |
+| HELD-OUT: pooled NLL, probe minus text (negative = probe better) | -0.033 [-0.041, -0.026] | -0.032 [-0.039, -0.026] | -0.035 [-0.046, -0.025] | `P/explain_e1_nll_test.csv` |
+| HELD-OUT: pooled NLL, probe + table minus text + table | -0.031 [-0.038, -0.024] | -0.025 [-0.032, -0.019] | -0.029 [-0.040, -0.018] | `P/explain_e1_nll_test.csv` |
+| HELD-OUT: pooled NLL, text + table minus text | -0.003 [-0.003, -0.002] | -0.010 [-0.011, -0.008] | -0.009 [-0.010, -0.007] | `P/explain_e1_nll_test.csv` |
+| heads not converged in the all-training fit (of 15 types), text + table | 0 | 0 | 2 | `P/explain_fit_test_convergence.csv` |
+| heads not converged in the all-training fit (of 15 types), probe + table | 1 | 0 | 1 | `P/explain_fit_test_convergence.csv` |
+| heads not converged in the all-training fit (of 15 types), table only | 0 | 0 | 0 | `P/explain_fit_test_convergence.csv` |
 
 ### C2.7  Whether the probe's gain sits on the part of a shift shared by all models or on the model-specific part.
 

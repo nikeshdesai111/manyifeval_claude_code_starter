@@ -1,0 +1,1 @@
+{"model": "gemma2b", "spec": "REF_check", "blocks": [["S", "S"]], "setting": {}, "n_fitting_groups": 50, "not_converged": [], "fallback_types": [], "wall_s": 6.0, "prespec": "PRESPEC_table_baseline_ADDENDUM.md"}

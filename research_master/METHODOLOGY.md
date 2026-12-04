@@ -185,6 +185,45 @@ was their dependence on the task; that is 3.8. `cross_model_agreement` (level C)
 part of a shift shared by all models; Llama's shared shares are negative for a reason not yet understood, so it
 supports no statement.
 
+Correction (2026-12-04): one further analysis was needed and has been run, 2.5.
+
+### 2.5 Table-augmented baseline (`ladder`, POST HOC) - `P/explain_fit.py`, `P/explain_fit_test.py`, `P/explain_e1.py`
+
+- **Question.** B2 receives the target's position as one linear number and has no explicit information on which
+  instruction is last or which types surround the target. Is H2's edge on position, appending and companions just
+  that structural information?
+- **Predictors.** T block (type-level only): slot indicators by k; first-slot and last-slot indicators; type of the
+  instruction in the last slot; types immediately before and after the target; for each companion type, whether it
+  sits before or after the target. B2+T, H2+T and T (structure + T block). The T block takes the fixed structure
+  penalty; B2 and H2 keep their selected penalties and H2 its selected layer. No tuning.
+- **Fits.** TRAIN: out of fold on the S3 folds (`explain_fit.py`). Held-out: one fit on all 50 TRAIN pools applied
+  to the 22 TEST pools (`explain_fit_test.py`); weights and predictions under `results/k10_paper/explain/`, the
+  frozen `results/k10_paper/v2` tree is not written.
+- **Path check.** The structure-only predictor refitted through the same path must reproduce the saved held-out
+  REF_structure predictions to below 1e-6 before anything is scored. It did, for all three models
+  (`tables/explain_fit_test_convergence.csv`).
+- **Scoring.** The encompassing engine of 2.3 unchanged, with the predictor list REF_structure, T, B2, B2+T, H2,
+  H2+T. Closing share = 1 - (R2_true(H2+T) - R2_true(B2+T)) / (R2_true(H2) - R2_true(B2)), control `type`. Pooled
+  NLL of every predictor and paired differences.
+- **Reading rule (fixed in the addendum).** "The probe's advantage survives the table" for a factor and model if the
+  interval of the gap with the table excludes zero. Pointwise; no multiplicity correction.
+- **Status.** POST HOC. Addendum `P/PRESPEC_table_baseline_ADDENDUM.md` (sha256 ab6af027..., hashed
+  2026-12-04T05:29:07Z, before any table-augmented predictor was scored on TEST; logged in
+  `results/k10_paper/prespec/CHANGES.md`). The registered B2-to-H2 comparison is unchanged and stays the headline;
+  both are reported side by side. Claim C2.8.
+- **Adopted as the primary baseline (2026-12-04, owner's decision).** `P/PRESPEC_table_throughout_ADDENDUM.md`
+  (POST HOC, sha256 6c1b0f95..., hashed 2026-12-04T16:27:56Z before the held-out runs). `MIFE_EXPLAIN_BASE=table`
+  (`P/explain_base.py`) substitutes B2+T and H2+T for B2 and H2 in `explain_b2.py`, `explain_g_corrected.py` and
+  `explain_b1.py` (outputs suffixed `_tbl`; coefficients refitted on TRAIN, `coefs/*_tbl.json`) and in the registered
+  Evaluation 1 and 2 code, called unchanged by `P/explain_registered_tbl.py` for comparison #2 (outputs under
+  `results/k10_paper/explain/registered_tbl/`). Scoring only. Checks: with the switch unset the three scripts
+  regenerate their TRAIN tables and coefficient files byte for byte; the frozen `results/k10_paper/tables` and
+  `test/tables` trees were not modified by the runs. P1-P4 read with the frozen thresholds and Holm. The registered
+  pair is reported beside the table-augmented pair everywhere. Claim C0.1.
+- **Limitations.** Designed after TEST had been opened for other work. A few per-type heads did not converge
+  (listed in the convergence table); kept as fitted. The closing share is a ratio of two gaps and is unstable where
+  the original gap is small.
+
 ---
 
 ## 3. Question 3: why the probe is better on task (developed on TRAIN out of fold; 3.2, 3.3 and 3.8 replicated on TEST, see 3.10)
@@ -441,9 +480,11 @@ changes sign between q = 10 and q = 20; adding the task-only state to H2 does no
 Ridge per type on a 1,024-dimensional random projection, penalty by pooled out-of-fold R2 on TRAIN, applied to
 TEST; one documented deviation (grid widened before the TEST run).
 
-### 4.4 Another model's state (`swapped_state`, level C, running)
+### 4.4 Another model's state (`swapped_state`, level C, stopped)
 
-Refit of H2 with a different model's hidden state for the same prompt. No result.
+Refit of H2 with a different model's hidden state for the same prompt, TRAIN out of fold. Refits complete for
+Llama and Gemma-2B and partial for Gemma-9B; stopped on 2026-12-04 to free the machine for 2.5. Not on held-out
+pools; supports no paper statement.
 
 ---
 

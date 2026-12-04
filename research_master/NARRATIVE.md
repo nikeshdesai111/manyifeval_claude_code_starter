@@ -122,3 +122,9 @@ confirmation plan is still the owner's open decision.
    three. Proposal: report the corrected values in the main text, state in the same sentence that the correction was
    made after the first held-out run and why, and give the frozen values in the appendix table beside them. Do not
    present the corrected result as a pre-specified replication.
+4. Baseline for the paper [C0.1, C2.8]. DECIDED by the owner on 2026-12-04: the table-augmented pair is the baseline
+   throughout. Every headline result holds against it on held-out pools. Consequences for the text, proposed: the
+   methods section defines the table as part of both predictors; the results report the table-augmented numbers; one
+   sentence in the methods or limitations states that this baseline was adopted after the held-out pools had been
+   seen and that the registered comparison (appendix table, side by side) gives larger gaps on position, appending
+   and companions. The paper must not describe the table-augmented comparison as pre-specified.

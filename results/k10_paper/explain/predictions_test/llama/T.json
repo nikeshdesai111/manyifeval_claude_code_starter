@@ -1,0 +1,1 @@
+{"model": "llama", "spec": "T", "blocks": [["S", "S"], ["T", "S"]], "setting": {}, "n_fitting_groups": 50, "not_converged": [], "fallback_types": [], "wall_s": 10.1, "prespec": "PRESPEC_table_baseline_ADDENDUM.md"}

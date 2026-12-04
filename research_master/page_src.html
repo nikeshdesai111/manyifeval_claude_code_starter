@@ -81,12 +81,14 @@ tr.ho td, tr.ho th{background:#f3f7f7}
 <nav class="toc" aria-label="Contents">
   <b>Start here</b>
   <a href="#top">Summary</a>
+  <a href="#baseline">Stronger baseline (primary)</a>
   <a href="#read">How to read this page</a>
   <a href="#setup">Data, predictors, metrics</a>
   <b>Findings</b>
   <a href="#rq1">1. Can the probe predict violations?</a>
   <a href="#rq2">2. Four controlled factors</a>
   <a class="sub" href="#rq2-why">Why the probe wins on each</a>
+  <a class="sub" href="#rq2-table">Structure table check</a>
   <a href="#rq3">3. Why the probe is better on task</a>
   <a class="sub" href="#rq3-rep">Held-out replication</a>
   <a class="sub" href="#rq3-split">Five-part split</a>
@@ -129,6 +131,20 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     </div>
   </div>
   <p class="src">Models, always in this order: Llama-3.1-8B-Instruct / Gemma-2-2B-it / Gemma-2-9B-it. Built from saved tables by <code>research_master/build_master.py</code>; no number on this page is typed by hand.</p>
+</section>
+
+<section id="baseline">
+  <h2>Stronger baseline, adopted throughout</h2>
+  <div class="card">
+    <h4>What changed and why</h4>
+    <p>The registered text baseline receives the target's position as a single number and no explicit facts about the list's structure. From 4 December the comparison treated as primary gives <b>both</b> predictors an explicit table of those facts (slot, first and last flags, the types of the target's neighbours, which companions come before or after). This removes a handicap of the text baseline, so the remaining gap cannot be attributed to it.</p>
+    <p><b>Post hoc.</b> The stronger baseline was chosen after held-out results under both baselines had been seen. It makes the comparison harder for the probe. The registered results are unchanged and are shown in the row above each table-augmented row.</p>
+    {{t:C0.1}}
+    <h4>What it establishes</h4>
+    <p>{{w:C0.1}}</p>
+    <h4>What it does not</h4>
+    <p>It is not a pre-specified result. The figures in the sections below still show the registered pair; for the task analyses the two pairs differ only in the third decimal. The factor-by-factor closing shares are in the <a href="#rq2-table">structure table check</a>.</p>
+  </div>
 </section>
 
 <section id="read">
@@ -272,6 +288,26 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <p>{{w:C2.5}}</p>
     <h4>What it does not</h4>
     <p>It does not say what the extra information is. For position, appending and companions we consider the standalone "why" answered to the depth the paper needs: the gain is not type identity or risk level, and it is not confined to the last slot or to a few pairs. Their remaining open question is how they interact with the task, which is taken up below. For task, the gap is the largest and the explanation the least obvious, which is why Question 3 exists.</p>
+  </div>
+
+  <h3 id="rq2-table">Is the probe's edge on these factors just structure the text baseline lacks?</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The text baseline receives the target's position as a single number and has no explicit knowledge of which instruction is last or which types sit next to the target. The probe might be ahead simply because the hidden state carries those structural facts. If so, "the hidden state knows more" would overstate it.</p>
+    <h4>Design in plain terms</h4>
+    <p>Give both predictors an explicit table: slot indicators, first and last flags, the type of the instruction in the last slot, the types of the target's neighbours, and whether each companion type comes before or after the target. Refit both. Then ask how much of the original text-to-probe gap is left.</p>
+    {{t:C2.8}}
+    <h4>What it establishes</h4>
+    <p><b>Post hoc, stronger baseline.</b> The table rows marked held-out were run on the 22 held-out pools under an addendum hashed before the run; the registered text-against-probe comparison above is unchanged and is shown beside it.</p>
+    <ul>
+      <li>The probe stays ahead of the table-augmented text baseline on every factor in every model, on training and on held-out pools: the interval of the remaining gap excludes zero in every row.</li>
+      <li>Part of the original gap on position, appending and companions is structural information. On held-out pools the table closes about a fifth to a third of it on Llama (and nothing measurable when only the target moves) and about half to four-fifths on the two Gemma models.</li>
+      <li>The probe gains almost nothing from the table: it already carries that information. The text baseline gains a lot.</li>
+      <li>For task the table closes nothing, as expected, since it contains no task information. The task analyses in Question 3 are therefore unaffected.</li>
+      <li>The probe's overall likelihood advantage is somewhat smaller against the stronger baseline and remains clearly positive.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>It is a post-hoc comparison: the table was designed after the held-out pools had been opened for other work, so it is a robustness result beside the registered one, with pointwise intervals and no multiplicity correction. It does not say what the probe's remaining advantage consists of. One or two of the fifteen per-type heads did not converge in some fits (listed in the table) and are kept as fitted.</p>
   </div>
 </section>
 
@@ -511,7 +547,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <li><b>Sentence-count instruction.</b> On the persistent part the probe is worse than text on Llama and Gemma-2B and better on Gemma-9B. Not understood.</li>
     <li><b>Gemma-2B.</b> The probe's edge is smallest and several intervals include zero (count, companions, single-instruction increments, appending and companion interactions).</li>
     <li><b>Weak companion pairs.</b> On held-out pools the probe is slightly worse than the baseline on companion pairs with little interaction.</li>
-    <li><b>Two of 75 refitted heads on Gemma-2B did not converge</b> in the block-ladder refits; not yet investigated.</li>
+    <li><b>A few per-type heads did not converge</b> in the table-augmented refits (number-placeholders, keyword-frequency); kept as fitted, not yet investigated by type.</li>
   </ul>
 </section>
 

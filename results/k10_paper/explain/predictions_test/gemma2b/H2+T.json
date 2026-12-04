@@ -1,0 +1,1 @@
+{"model": "gemma2b", "spec": "H2+T", "blocks": [["H27", "P"], ["ER", "R"], ["S", "S"], ["T", "S"]], "setting": {"P": 1000000.0, "R": 10000000.0}, "n_fitting_groups": 50, "not_converged": [], "fallback_types": [], "wall_s": 3225.7, "prespec": "PRESPEC_table_baseline_ADDENDUM.md"}

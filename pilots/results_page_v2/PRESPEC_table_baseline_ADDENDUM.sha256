@@ -1,0 +1,7 @@
+ab6af027ac0e8669475319d4d50adbf1897350f7976ca0d82d4aafaf897136d7  PRESPEC_table_baseline_ADDENDUM.md
+frozen 2026-12-04T05:29:07Z (post hoc; before any table-augmented predictor is scored on the held-out pools)
+code:
+85f7f7807040dad100936f6d58d86c11d899369d655cec64d0f42ec3de6743e5  explain_fit_test.py
+de0104bbb3854267c7faa39fe7f438154401ee0f0ffecad9562d1fc4be51b0d4  explain_fit.py
+5ce1d6c65db89f5181ec17f61e12bccf761d89b4856ebca91e4f5de0552072a1  explain_e1.py
+37d9e1965fcdcb377e7a8a3dee1dbd6ef94f3eed48cb1aac1aae919d7dafe229  encompassing.py

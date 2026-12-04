@@ -25,7 +25,7 @@ Both results are in the ledger; the corrected one is labelled post hoc.
 |---|---|---|---|
 | B1 | Risk-level sensitivity for the task-by-factor interactions (triplets binned by mean baseline-predicted risk, or logit-scale shifts) | A pure change in overall risk creates probability-scale interactions | 2-3 hours |
 | B2 | Sentence-count instruction: why the probe is worse than text on two models | An unexplained sign in the per-type table | 1-2 hours, one diagnostic table |
-| B3 | The two non-converged heads in the block-ladder refits; Llama's negative shared shares in the cross-model analysis | Unresolved anomalies; neither supports a claim today | 1-2 hours each; may end as "dropped" |
+| B3 | The few non-converged per-type heads in the table-augmented refits (number-placeholders, keyword-frequency; `tables/explain_fit_test_convergence.csv`); Llama's negative shared shares in the cross-model analysis | Unresolved anomalies; neither supports a claim today | 1-2 hours each; may end as "dropped" |
 | B4 | Seed and split sensitivity of the five-part split (a second random response split; leave-one-fold-out slopes) | The split rests on one 2-vs-3 response split | 1 hour |
 
 ## C. Useful supporting work

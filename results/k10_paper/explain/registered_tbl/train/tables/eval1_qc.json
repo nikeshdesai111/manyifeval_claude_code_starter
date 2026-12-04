@@ -1,0 +1,41 @@
+[
+  {
+    "generator": "llama",
+    "rows": 2746500,
+    "outcomes": 13732500,
+    "violations": 3174331,
+    "pools": 50,
+    "tasks": 150,
+    "prompts": 375000,
+    "clipped_rows": {
+      "B2": 0,
+      "H2": 1401
+    }
+  },
+  {
+    "generator": "gemma2b",
+    "rows": 2746500,
+    "outcomes": 13732500,
+    "violations": 5135480,
+    "pools": 50,
+    "tasks": 150,
+    "prompts": 375000,
+    "clipped_rows": {
+      "B2": 0,
+      "H2": 0
+    }
+  },
+  {
+    "generator": "gemma9b",
+    "rows": 2746500,
+    "outcomes": 13732500,
+    "violations": 2867918,
+    "pools": 50,
+    "tasks": 150,
+    "prompts": 375000,
+    "clipped_rows": {
+      "B2": 3793,
+      "H2": 3761
+    }
+  }
+]
