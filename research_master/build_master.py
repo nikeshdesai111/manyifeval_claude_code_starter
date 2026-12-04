@@ -383,6 +383,34 @@ def chart(name):
         rows = [(nm, {TP[0][0]: R(B1, factor=f, quantity="r2true_within_B2"), TP[1][0]: R(B1, factor=f, quantity="r2true_within_H2")})
                 for f, nm in (("position", "Position x task"), ("append", "Appending x task"), ("companion", "Companions x task"))]
         return forest(rows, TP, "share of the task-dependent part of the shift explained (TRAIN)", "Task-by-factor interactions", pct=True)
+    if name == "stepwise":
+        TR, HO = ("Training pools", COL["persistent"]), ("Held-out pools (post-hoc corrected scaling)", COL["ref"])
+        gt, gh = "P/explain_g_train_corrected_tbl.csv", "P/explain_g_test_corrected_tbl.csv"
+        r = lambda f, b, q: clip(R(f, component="persistent", block=b, quantity=q))
+        rows = [(nm, {TR[0]: r(gt, b, q), HO[0]: r(gh, b, q)}) for nm, b, q in
+                (("Three natural, jointly", "L+F+N", "share_of_edge"), ("Single-instruction increment", "S_beyond_other_three", "share_of_edge_increment"),
+                 ("All four jointly", "L+F+N+S", "share_of_edge"))]
+        return forest(rows, [TR, HO], "share of the context-averaged advantage removed when both predictors are given the properties", "Natural tendencies jointly, then single-instruction compliance beyond them", pct=True)
+    if name in ("gains", "gains_test"):
+        f = "P/explain_g_test_corrected_tbl.csv" if name.endswith("_test") else "P/explain_g_train_corrected_tbl.csv"
+        rows = [(nm, {TP[0][0]: R(f, component="persistent", block=b, quantity="gain_B2_x1e3"), TP[1][0]: R(f, component="persistent", block=b, quantity="gain_H2_x1e3")})
+                for nm, b in (("Three natural, jointly", "L+F+N"), ("Single-instruction alone", "S"), ("All four jointly", "L+F+N+S"))]
+        return forest(rows, TP, "each predictor's own improvement when given the properties (noise-corrected squared error x1e3; " + ("held-out pools)" if name.endswith("_test") else "training pools)"),
+                      "Each predictor's own gain from the properties")
+    if name == "adapt":
+        A, Bq, J = ("Natural tendency", COL["persistent"]), ("Instruction-conditioned (generation-assisted)", COL["ref"]), ("Joint", COL["ink"])
+        f = "P/explain_g_train_corrected_tbl_adapt05.csv"
+        r = lambda b, q="share_of_edge": clip(R(f, component="persistent", block=b, quantity=q))
+        rows = [("Natural response length", {A[0]: r("L")}), ("Natural response organisation", {A[0]: r("F")}), ("Natural propensity", {A[0]: r("N")}),
+                ("Single-instruction compliance", {Bq[0]: r("S")}), ("Three natural, jointly", {J[0]: r("L+F+N")}),
+                ("Single-instruction increment", {Bq[0]: r("S_beyond_other_three", "share_of_edge_increment")}), ("All four jointly", {J[0]: r("L+F+N+S")})]
+        return forest(rows, [A, Bq, J], "share of the advantage INSIDE the adaptation-required subset that is removed (training pools)", "Four properties on the adaptation-required subset", pct=True)
+    if name == "adaptlevel":
+        f = "P/explain_adapt_where_bins_train_tbl.csv"
+        S1 = ("Advantage per unit of task effect", COL["probe"])
+        rows = [(nm, {S1[0]: clip(R(f, by="level", bin=b, quantity="edge_per_signal"), -0.2, 0.8)}) for nm, b in
+                (("Adapts fully", "adapts fully"), ("Adapts mostly", "adapts mostly"), ("Partial", "partial"), ("Mostly fails", "mostly fails"))]
+        return forest(rows, [S1], "probe's advantage divided by the size of the task effect, by single-instruction adaptation level (training pools)", "Advantage per unit of task effect by adaptation level")
     if name == "rho":
         d = L.table("P/explain_g6_support_train.csv")
         d = d[(d.scope == "ALL") & (d.k.astype(str) != "1")]

@@ -1,0 +1,13 @@
+split,generator,subset,quantity,est
+train,llama,adapt05,cells,900.0
+train,llama,adapt05,share_of_cells,0.6
+train,llama,adapt05,share_of_effect,0.5481612587549369
+train,llama,adapt05,share_of_advantage,0.7857621678911858
+train,gemma2b,adapt05,cells,867.0
+train,gemma2b,adapt05,share_of_cells,0.578
+train,gemma2b,adapt05,share_of_effect,0.45744942667408894
+train,gemma2b,adapt05,share_of_advantage,0.5825576778991192
+train,gemma9b,adapt05,cells,903.0
+train,gemma9b,adapt05,share_of_cells,0.602
+train,gemma9b,adapt05,share_of_effect,0.465676557054488
+train,gemma9b,adapt05,share_of_advantage,0.2760461870785861

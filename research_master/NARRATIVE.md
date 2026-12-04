@@ -26,11 +26,23 @@ where the advantage sits replicates in all three models; what overlaps with it r
 4. **Is the task effect a fixed property of the task-instruction pair, or does it depend on the list?** About half
    and half [C3.1]. The probe's edge is mostly in the fixed half [C3.2]; the list-dependent half is nearly invisible
    to text and mostly unpredicted by anyone [C3.3, C3.10].
-5. **What in the fixed half corresponds to the edge?** Four properties, tested one at a time and jointly [C3.4,
-   C3.5]: natural response length (no overlap), natural organisation (little), natural propensity for the instruction
-   (a third to two-fifths on two models), and single-instruction compliance, a generation-assisted yardstick (about
-   two-fifths). Jointly somewhat over half; not additive. Single-instruction behaviour is about as informative about
-   the context-averaged effect as the probe [C3.6]. Some instruction types are not explained at all [C3.12].
+5. **What in the context-averaged half corresponds to the edge?** Four properties in two groups (framework fixed by
+   the owner on 2026-12-04). *Natural generation tendencies* (length, organisation, propensity) describe behaviour
+   without the instruction; *instruction-conditioned behaviour* (single-instruction compliance) describes behaviour
+   when the instruction is the only explicit constraint. Order of presentation: each alone [C3.4]; the three natural
+   tendencies jointly; single-instruction compliance beyond them; all four [C3.15], always with each predictor's own
+   gain. The natural tendencies jointly overlap with a quarter to a half of the advantage and single-instruction
+   compliance adds a further tenth to a third, above zero in all three models on held-out pools. The takeaway: the
+   hidden state appears to carry more than the text about what the model is inclined to write for the task, and
+   about how well it accommodates a specific instruction while doing the task.
+   Adaptability is a supporting investigation of what single-instruction compliance reflects, not a fifth property
+   and not a general explanation: it is not a restatement of the natural tendencies [C3.16]; it stays informative
+   where the natural answer almost never complies, with an increment beyond the natural properties that is clear on
+   Llama only [C3.17]; by type the evidence is bullet lists on Llama and all-capitals on Gemma-2B [C3.18]; and the
+   probe's advantage is not concentrated in successful, partial or failed adaptation once the size of the task
+   effect is accounted for [C3.19]. All four are TRAIN-only and exploratory.
+   Some instruction types are not explained at all [C3.12]; quotation and title cannot be tested with five
+   single-instruction responses.
 6. **Is this information in the representation?** The task-only state anticipates the natural answer better than the
    task text [C4.1]; but decodable is not the same as responsible [C4.2].
 7. **What remains.** Roughly 40% of the context-averaged edge and most of the context-dependent effect are unexplained.
@@ -43,7 +55,7 @@ Each step motivates the next by removing one dull explanation of the previous re
 |---|---|---|
 | Failure, Evaluation 1, Evaluation 2, factor sizes, task instruction-specificity [C0.1, C1.1, C1.2, C2.1, C2.4, C2.5] | Main | Pre-specified or frozen-spec with held-out replication; the spine |
 | Two-stage split (context-averaged effect, then context-dependent modulation): behaviour vs edge [C3.0, C3.1, C3.2, C3.3] | Main, one two-panel figure (coarse split, then drill-down); five-part figure in the appendix | The new organising result; replicated on held-out pools in all three models |
-| Context-averaged component: four properties individually and jointly [C3.4, C3.5, C3.6] | Main, one paragraph + one panel (four rows + joint, with intervals) | The "what might account for it" answer; single-instruction clearly labelled as a behavioural reference |
+| Context-averaged component: four properties alone, natural tendencies jointly, single-instruction increment, all four [C3.4, C3.15] | Main, one paragraph + one panel (seven rows with intervals) and one sentence on each predictor's own gain | The "what might account for it" answer; single-instruction clearly labelled as a behavioural reference |
 | Task-by-factor interactions [C3.10] | Main, one or two sentences; table in appendix | Connects the four factors to the task analysis |
 | Load-dependent part [C3.7, C3.8] | Appendix, one sentence in main | Small share; one model shows nothing |
 | Leave-one-out increments and other combinations [C3.5] | Appendix table | Shows the overlap between properties |
@@ -53,6 +65,12 @@ Each step motivates the next by removing one dull explanation of the previous re
 | Position, appending, companion details [C2.2, C2.3, C2.6] | Appendix (as already decided) | Lean treatment stays |
 | Awkwardness [C3.11], decoding awkwardness [C4.3] | Archive; at most an appendix footnote | Earlier formulation of propensity (owner decision 2026-12-03) |
 | Task-only vs full [C4.4], cross-model agreement [C2.7], order choice | Not in the paper | Fragile, unresolved, or cut by decision |
+
+Placement of the adaptability analyses (proposal). Main text: one sentence that single-instruction compliance is
+not predicted by the natural tendencies and remains informative where the natural answer does not comply [C3.16,
+C3.17], worded as training-pool evidence. Appendix: the restricted-subset figure and table [C3.17], the by-type table
+[C3.18], the adaptation-level result [C3.19], the leave-one-out and full tables [C3.5, C3.6], the registered-pair and
+as-frozen values. Not in the paper: a residualised adaptability feature (considered and dropped).
 
 ## 4. What not to emphasise
 

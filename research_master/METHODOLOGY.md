@@ -397,6 +397,46 @@ From the 20 rule-free responses per task and model; halves = even / odd sample i
 - **Interpretation limit.** Single-instruction compliance is itself instruction following. Overlap with the edge
   says the probe's advantage is partly already visible with one instruction; it does not say why.
 
+### 3.6a What single-instruction compliance represents: adaptability analyses (level C, TRAIN only, exploratory)
+
+Framework (owner's decision, 2026-12-04). The four properties are kept and grouped: *natural generation tendencies*
+(length, organisation, propensity: behaviour without the instruction) and *instruction-conditioned behaviour*
+(single-instruction compliance: behaviour when the instruction is the only explicit constraint). Adaptability is not
+a fifth property; the analyses below investigate what single-instruction compliance reflects. A residualised
+"adaptability" feature was considered and dropped (see i).
+
+i. **Feasibility** (`adapt_feasibility`, `P/explain_adapt_feasibility.py`; features only). Per model and type, on the
+   within-pool contrast: pool-cross-fitted ridge of the single-instruction violation rate on natural length,
+   organisation, propensity, natural violation rate of the exact instruction (20 instruction-free responses) and
+   natural distance; Spearman-Brown reliability (2 vs 3 responses) of the raw rate, the residual and the change
+   score. The natural features predict about a tenth or less, so a residual would be nearly the raw rate, and by
+   Frisch-Waugh the existing "single-instruction beyond the other three" row already is the residual analysis for
+   length, organisation and propensity. The change score (natural minus single-instruction compliance) equals the raw
+   rate where natural compliance is constant and otherwise mostly re-measures natural compliance.
+   Instruction-difficulty controls are redundant: the endpoint compares the three tasks of a pool on the same exact
+   instruction.
+ii. **Adaptation-required subset** (`adapt_subset`; `P/explain_g_corrected.py` with `MIFE_ADAPT_THR`). A
+   pool-and-instruction group is kept if all three tasks satisfy the instruction in at most THR of their 20
+   instruction-free responses (primary 0.05; 0 and 0.10 as robustness; `MIFE_ADAPT_SIDE=rest` for the complement).
+   Whole groups are selected so that the three-task comparison is intact. Fits, slopes, reliability gates, clipping,
+   weighting and bootstrap are those of 3.3 unchanged (all training cells, out of fold); only the cells that are
+   scored change. Shares are therefore of the advantage inside the subset and are not comparable with full-dataset
+   shares. `P/explain_adapt_shares.py` gives the subset's share of the effect and of the advantage. In this mode the
+   script also writes absolute quantities (`edge_removed_x1e3`, `edge_removed_increment_x1e3`) and refuses held-out
+   pools. Default output verified byte-identical.
+iii. **By instruction type** (`adapt_by_type`): the same run's by-type table, summarised in
+   `T/explain_adapt_by_type_summary_train_tbl_adapt05.csv`. Pointwise; no multiplicity correction; gated-out types
+   (feature set to zero by the 0.70 rule) cannot show overlap by construction.
+iv. **Where the advantage sits** (`adapt_where`, `P/explain_adapt_where.py`; no fitting). Unit: a group in the
+   subset. Level = mean single-instruction violation rate over its three tasks (15 responses), bins fixed from the
+   feature alone (0; (0, 0.2]; (0.2, 0.8); [0.8, 1]). Task spread = noise-free variance of the task deviations
+   (products of the 2- and 3-response halves), observed range for binning. Outcomes per group from the cell export
+   (`MIFE_EXPLAIN_DUMP_CELLS=1`): context-averaged signal, each predictor's noise-corrected error, edge. Adjusted
+   model: weighted least squares of the group edge on level bins and spread with instruction-type fixed effects,
+   then adding signal and the violation rate in lists of two or more; pool bootstrap, 2,000 draws.
+- **Reading.** Predictive overlap from a generation-assisted reference; not evidence of an adaptation mechanism.
+  None of i-iv has a hashed specification or a held-out run.
+
 ### 3.7 Task effect by count (`load_support`) - `P/explain_g6_support.py`
 
 - **Different endpoint.** Cell rates at each k, double-centred within (pool, k): task mean over the pool's

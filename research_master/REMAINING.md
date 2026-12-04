@@ -36,6 +36,18 @@ Both results are in the ledger; the corrected one is labelled post hoc.
 | C2 | Distributional natural propensity (probability of natural compliance, spread of the checker count) | not started; cannot help title or quotation |
 | C3 | Type groups declared in advance for the per-type tables (about 33 instructions per type is thin) | not started |
 
+## C'. Context-averaged analysis: status on 2026-12-04
+
+Complete for the paper's main claim: each property alone, the three natural tendencies jointly, the
+single-instruction increment and all four are run on training and held-out pools for both pairs, with each
+predictor's own gain (C3.4, C3.5, C3.15).
+
+| # | Work | Status |
+|---|---|---|
+| C4 | Held-out run of the adaptation-required subset (C3.17) under a hashed post-hoc specification | Optional. Needed only if the subset result is stated beyond "on training pools". Scoring only; one run. |
+| C5 | More single-instruction responses for quotation, title, keyword existence | Would need new generation, which is out of scope. Without it adaptability cannot be tested for these types. |
+| C6 | Further adaptability modelling (residualised feature, change score) | Not recommended: natural tendencies predict about a tenth or less of single-instruction compliance (C3.16). |
+
 ## D. Optional; omit if time is short
 
 | # | Work | Why optional |

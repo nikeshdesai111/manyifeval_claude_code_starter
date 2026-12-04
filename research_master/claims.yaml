@@ -652,6 +652,136 @@ claims:
   - {label: 'quotation: text after the closing quote', file: P/explain_audit_modes_train.csv, where: {type: quotation, band: k5_10, mode: text_after_close}, cols: [share_of_failures], by: model, dp: 2}
   - {label: 'quotation: no quotation marks at all', file: P/explain_audit_modes_train.csv, where: {type: quotation, band: k5_10, mode: no_quotes}, cols: [share_of_failures], by: model, dp: 2}
   - {label: 'title: no title at all', file: P/explain_audit_modes_train.csv, where: {type: title, band: k5_10, mode: no_title}, cols: [share_of_failures], by: model, dp: 2}
+- id: C3.15
+  rq: 3
+  experiment: ledger_three
+  claim: The three natural generation tendencies jointly overlap with a part of the context-averaged advantage, and single-instruction compliance adds to it; together the two kinds of information overlap with over half.
+  wording: Given to both predictors, the three natural-response properties jointly (length, organisation, propensity) remove roughly a quarter to a half of the probe's context-averaged advantage. Adding single-instruction compliance removes a further tenth to a third; on held-out pools that increment is above zero in all three models. In every case the text baseline gains more from the properties than the probe does. On held-out pools both predictors gain from all four in every model. On training pools (fits from 40 pools) Gemma-9B's probe gains almost nothing from all four, so its training joint share partly reflects the probe not improving. The text baseline's gain from the three natural properties alone is not distinguishable from zero on Llama on either split.
+  evidence: supported
+  placement: main
+  limits: 'Exploratory. Table-augmented pair (post hoc), corrected scaling (post hoc); held-out rows use coefficients from the training pools. The registered-pair and as-frozen values are in C3.4 and C3.5. Shares are of the context-averaged EDGE and are not additive across separate fits; the increment is the difference between two joint fits, with a paired pool bootstrap. Single-instruction compliance is a generation-assisted behavioural reference. Predictive overlap, not causal attribution. Gains are reductions in noise-corrected squared error x1e3.'
+  values:
+  - {label: 'three natural properties jointly: share of the advantage removed', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'HELD-OUT: three natural properties jointly: share of the advantage removed', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'single-instruction compliance beyond the three natural properties: additional share removed', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'S_beyond_other_three', quantity: 'share_of_edge_increment'}, dp: 2}
+  - {label: 'HELD-OUT: single-instruction compliance beyond the three natural properties: additional share removed', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'S_beyond_other_three', quantity: 'share_of_edge_increment'}, dp: 2}
+  - {label: 'all four jointly: share removed', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'HELD-OUT: all four jointly: share removed', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'three natural jointly: text baseline''s own gain', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: three natural jointly: text baseline''s own gain', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'three natural jointly: probe''s own gain', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'gain_H2_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: three natural jointly: probe''s own gain', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'gain_H2_x1e3'}, dp: 2}
+  - {label: 'single-instruction alone: text baseline''s own gain', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'S', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: single-instruction alone: text baseline''s own gain', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'S', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'single-instruction alone: probe''s own gain', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'S', quantity: 'gain_H2_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: single-instruction alone: probe''s own gain', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'S', quantity: 'gain_H2_x1e3'}, dp: 2}
+  - {label: 'all four: text baseline''s own gain', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: all four: text baseline''s own gain', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'all four: probe''s own gain', file: P/explain_g_train_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'gain_H2_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: all four: probe''s own gain', file: P/explain_g_test_corrected_tbl.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'gain_H2_x1e3'}, dp: 2}
+- id: C3.16
+  rq: 3
+  experiment: adapt_feasibility
+  claim: Natural-response properties predict very little of single-instruction compliance, so it is not a redundant measure of natural tendencies.
+  wording: On the within-pool contrast, natural length, organisation, propensity, natural compliance with the exact instruction and natural distance to compliance together predict at most about a tenth of the variation in single-instruction compliance (cross-fitted by pool). They predict a substantial share only for a few instruction types (sentence count, capital-word frequency, letter frequency). For about half of the task-instruction pairs the instruction-free answer violates the instruction almost always, so there is no natural compatibility to confound.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN only, exploratory, features only (no multi-instruction outcome is used). Five single-instruction responses per pair - reliability of the rate is about 0.65 to 0.75, which bounds the share any feature could predict. Ridge with a fixed penalty, not tuned.
+  values:
+  - {label: 'share of single-instruction compliance predicted by natural-response features (cross-fitted R2, cell-weighted)', file: P/explain_adapt_feasibility_train.csv, where: {type_id: 'ALL (cell-weighted)'}, cols: [R2cv], dp: 2}
+  - {label: 'reliability of the single-instruction rate (Spearman-Brown, 5 responses)', file: P/explain_adapt_feasibility_train.csv, where: {type_id: 'ALL (cell-weighted)'}, cols: [rel_raw], dp: 2}
+  - {label: 'sentence count: share predicted', file: P/explain_adapt_feasibility_train.csv, where: {type_id: 'length_constraints:number_sentences'}, cols: [R2cv], dp: 2}
+  - {label: 'capital-word frequency: share predicted', file: P/explain_adapt_feasibility_train.csv, where: {type_id: 'change_case:capital_word_frequency'}, cols: [R2cv], dp: 2}
+  - {label: 'bullet lists: share predicted', file: P/explain_adapt_feasibility_train.csv, where: {type_id: 'detectable_format:number_bullet_lists'}, cols: [R2cv], dp: 2}
+  - {label: 'number of instruction types (of 15) whose natural answer violates at least 95% of the time', file: P/explain_adapt_feasibility_train.csv, where: {type_id: 'types with natural violation >= 0.95'}, cols: [viol1], dp: 0}
+- id: C3.17
+  rq: 3
+  experiment: adapt_subset
+  claim: Where the model would almost never follow the instruction naturally, single-instruction compliance still overlaps with a third to a half of the probe's context-averaged advantage; its increment beyond the natural properties is clear on Llama only.
+  wording: Restricting to pool-and-instruction groups in which all three tasks naturally satisfy the instruction in at most 5% of instruction-free responses, single-instruction compliance alone removes about a third to a half of the probe's advantage in all three models. Beyond the three natural properties it removes about a third on Llama; on Gemma-2B and Gemma-9B the increment is not distinguishable from zero. The Llama result holds at thresholds of 0%, 5% and 10%.
+  evidence: partial
+  placement: appendix
+  limits: 'TRAIN only, exploratory; no held-out run. Same fits as the full analysis (all training cells, out of fold); only the scored cells change, so all rows share one denominator, the advantage inside the subset. Table-augmented pair; the registered pair differs by at most 0.02. The subset holds very different shares of the advantage across models (most of Llama''s, about a quarter of Gemma-9B''s). On Llama the natural properties make the probe worse inside the subset, so its natural-properties share partly reflects probe deterioration. On Gemma-9B neither predictor''s own gain from single-instruction compliance is distinguishable from zero. Five responses per pair attenuate the measured overlap. Predictive overlap, not evidence of an adaptation mechanism.'
+  values:
+  - {label: 'task-instruction pairs in the subset (of 1,500)', file: P/explain_adapt_subset_share_train_tbl.csv, where: {subset: 'adapt05', quantity: 'cells'}, cols: [est], dp: 0}
+  - {label: 'share of the context-averaged effect in the subset', file: P/explain_adapt_subset_share_train_tbl.csv, where: {subset: 'adapt05', quantity: 'share_of_effect'}, cols: [est], dp: 2}
+  - {label: 'share of the probe''s context-averaged advantage in the subset', file: P/explain_adapt_subset_share_train_tbl.csv, where: {subset: 'adapt05', quantity: 'share_of_advantage'}, cols: [est], dp: 2}
+  - {label: 'length alone: share of the subset''s advantage removed', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'L', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'organisation alone', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'F', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'natural propensity alone', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'N', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'single-instruction compliance alone', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'S', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'three natural properties jointly', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'single-instruction compliance beyond the three natural properties', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'S_beyond_other_three', quantity: 'share_of_edge_increment'}, dp: 2}
+  - {label: 'all four jointly', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'L+F+N+S', quantity: 'share_of_edge'}, dp: 2}
+  - {label: 'single-instruction alone: text baseline''s own gain (x1e3)', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'S', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'single-instruction alone: probe''s own gain (x1e3)', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'S', quantity: 'gain_H2_x1e3'}, dp: 2}
+  - {label: 'three natural jointly: text baseline''s own gain (x1e3)', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'gain_B2_x1e3'}, dp: 2}
+  - {label: 'three natural jointly: probe''s own gain (x1e3)', file: P/explain_g_train_corrected_tbl_adapt05.csv, where: {component: 'persistent', block: 'L+F+N', quantity: 'gain_H2_x1e3'}, dp: 2}
+  - {label: 'threshold 0%: single-instruction beyond the three natural properties', file: P/explain_g_train_corrected_tbl_adapt00.csv, where: {component: 'persistent', block: 'S_beyond_other_three', quantity: 'share_of_edge_increment'}, dp: 2}
+  - {label: 'threshold 10%: single-instruction beyond the three natural properties', file: P/explain_g_train_corrected_tbl_adapt10.csv, where: {component: 'persistent', block: 'S_beyond_other_three', quantity: 'share_of_edge_increment'}, dp: 2}
+  - {label: 'registered pair: single-instruction compliance beyond the three natural properties', file: P/explain_g_train_corrected_adapt05.csv, where: {component: 'persistent', block: 'S_beyond_other_three', quantity: 'share_of_edge_increment'}, dp: 2}
+- id: C3.18
+  rq: 3
+  experiment: adapt_by_type
+  claim: By instruction type, single-instruction compliance accounts for most of the probe's advantage for bullet lists on Llama and all-capitals on Gemma-2B; no type shows this in more than one model.
+  wording: Inside the adaptation-required subset, single-instruction compliance removes most of the probe's advantage for bullet lists on Llama and for all-capitals on Gemma-2B, including beyond the natural properties, with the text baseline gaining several times more than the probe. No instruction type shows a supported effect in more than one model. For the no-comma instruction on Llama the probe has a clear advantage that single-instruction compliance does not touch. Quotation holds a positive advantage in all three models but cannot be tested, because its single-instruction feature fails the reliability gate.
+  evidence: partial
+  placement: appendix
+  limits: TRAIN only, exploratory; 15 types x 3 models read pointwise with no multiplicity correction, so isolated small effects are not interpreted. Absolute reductions are reported because several types have a small or uncertain advantage. Types gated out by the 0.70 reliability rule have the feature set to zero - quotation (all models), title and keyword existence (both Gemma models), all-capitals (Llama, Gemma-9B); no overlap there is by construction. Forbidden words has no retained group; word count, sentence count, capital-word frequency and keyword frequency keep 1 to 8 pools.
+  values:
+  - {label: 'bullet lists: pairs retained', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'detectable_format:number_bullet_lists'}, cols: [pairs], dp: 0}
+  - {label: 'bullet lists: probe''s advantage (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'detectable_format:number_bullet_lists'}, cols: [edge, edge_lo, edge_hi], dp: 2}
+  - {label: 'bullet lists: removed by single-instruction compliance (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'detectable_format:number_bullet_lists'}, cols: [S_removed, S_removed_lo, S_removed_hi], dp: 2}
+  - {label: 'bullet lists: removed beyond the three natural properties (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'detectable_format:number_bullet_lists'}, cols: [Sbeyond_removed, Sbeyond_removed_lo, Sbeyond_removed_hi], dp: 2}
+  - {label: 'bullet lists: text baseline''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'detectable_format:number_bullet_lists'}, cols: [gain_text_S, gain_text_S_lo, gain_text_S_hi], dp: 2}
+  - {label: 'bullet lists: probe''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'detectable_format:number_bullet_lists'}, cols: [gain_probe_S, gain_probe_S_lo, gain_probe_S_hi], dp: 2}
+  - {label: 'all-capitals: pairs retained', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'change_case:english_capital'}, cols: [pairs], dp: 0}
+  - {label: 'all-capitals: probe''s advantage (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'change_case:english_capital'}, cols: [edge, edge_lo, edge_hi], dp: 2}
+  - {label: 'all-capitals: removed by single-instruction compliance (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'change_case:english_capital'}, cols: [S_removed, S_removed_lo, S_removed_hi], dp: 2}
+  - {label: 'all-capitals: removed beyond the three natural properties (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'change_case:english_capital'}, cols: [Sbeyond_removed, Sbeyond_removed_lo, Sbeyond_removed_hi], dp: 2}
+  - {label: 'all-capitals: text baseline''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'change_case:english_capital'}, cols: [gain_text_S, gain_text_S_lo, gain_text_S_hi], dp: 2}
+  - {label: 'all-capitals: probe''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'change_case:english_capital'}, cols: [gain_probe_S, gain_probe_S_lo, gain_probe_S_hi], dp: 2}
+  - {label: 'no comma: pairs retained', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'punctuation:no_comma'}, cols: [pairs], dp: 0}
+  - {label: 'no comma: probe''s advantage (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'punctuation:no_comma'}, cols: [edge, edge_lo, edge_hi], dp: 2}
+  - {label: 'no comma: removed by single-instruction compliance (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'punctuation:no_comma'}, cols: [S_removed, S_removed_lo, S_removed_hi], dp: 2}
+  - {label: 'no comma: removed beyond the three natural properties (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'punctuation:no_comma'}, cols: [Sbeyond_removed, Sbeyond_removed_lo, Sbeyond_removed_hi], dp: 2}
+  - {label: 'no comma: text baseline''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'punctuation:no_comma'}, cols: [gain_text_S, gain_text_S_lo, gain_text_S_hi], dp: 2}
+  - {label: 'no comma: probe''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'punctuation:no_comma'}, cols: [gain_probe_S, gain_probe_S_lo, gain_probe_S_hi], dp: 2}
+  - {label: 'quotation (feature gated out): pairs retained', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'startend:quotation'}, cols: [pairs], dp: 0}
+  - {label: 'quotation (feature gated out): probe''s advantage (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'startend:quotation'}, cols: [edge, edge_lo, edge_hi], dp: 2}
+  - {label: 'quotation (feature gated out): removed by single-instruction compliance (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'startend:quotation'}, cols: [S_removed, S_removed_lo, S_removed_hi], dp: 2}
+  - {label: 'quotation (feature gated out): removed beyond the three natural properties (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'startend:quotation'}, cols: [Sbeyond_removed, Sbeyond_removed_lo, Sbeyond_removed_hi], dp: 2}
+  - {label: 'quotation (feature gated out): text baseline''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'startend:quotation'}, cols: [gain_text_S, gain_text_S_lo, gain_text_S_hi], dp: 2}
+  - {label: 'quotation (feature gated out): probe''s own gain (x1e3)', file: P/explain_adapt_by_type_summary_train_tbl_adapt05.csv, where: {type_id: 'startend:quotation'}, cols: [gain_probe_S, gain_probe_S_lo, gain_probe_S_hi], dp: 2}
+- id: C3.19
+  rq: 3
+  experiment: adapt_where
+  claim: The probe's advantage is not disproportionately large where adaptation succeeds, is partial or fails; it follows the size of the task effect.
+  wording: Among groups where the natural answer does not comply, the probe's advantage is largest where single-instruction adaptation is partial and where the three tasks differ in how well they adapt, because the task-instruction effect itself is largest there. Per unit of task effect the advantage is about the same across full, mostly successful, partial and failed adaptation in all three models, and no adaptation level differs from full adaptation once instruction type and the size of the task effect are accounted for.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN only, exploratory, no model fitting. A negative result about where the advantage sits, not about what the probe encodes. Adaptation level uses 15 single-instruction responses per group and bins fixed from that feature alone; per-task rates use five responses. The mostly-fails bin has 14 to 21 groups. Adjusted model - weighted least squares with instruction-type fixed effects, pool bootstrap.
+  values:
+  - {label: 'adapts fully: groups', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts fully', quantity: 'n_groups'}, cols: [est], dp: 0}
+  - {label: 'adapts fully: task effect (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts fully', quantity: 'signal'}, dp: 2}
+  - {label: 'adapts fully: probe''s advantage (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts fully', quantity: 'edge'}, dp: 2}
+  - {label: 'adapts fully: advantage per unit of task effect', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts fully', quantity: 'edge_per_signal'}, dp: 2}
+  - {label: 'adapts mostly: groups', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts mostly', quantity: 'n_groups'}, cols: [est], dp: 0}
+  - {label: 'adapts mostly: task effect (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts mostly', quantity: 'signal'}, dp: 2}
+  - {label: 'adapts mostly: probe''s advantage (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts mostly', quantity: 'edge'}, dp: 2}
+  - {label: 'adapts mostly: advantage per unit of task effect', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'adapts mostly', quantity: 'edge_per_signal'}, dp: 2}
+  - {label: 'partial: groups', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'partial', quantity: 'n_groups'}, cols: [est], dp: 0}
+  - {label: 'partial: task effect (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'partial', quantity: 'signal'}, dp: 2}
+  - {label: 'partial: probe''s advantage (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'partial', quantity: 'edge'}, dp: 2}
+  - {label: 'partial: advantage per unit of task effect', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'partial', quantity: 'edge_per_signal'}, dp: 2}
+  - {label: 'mostly fails: groups', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'mostly fails', quantity: 'n_groups'}, cols: [est], dp: 0}
+  - {label: 'mostly fails: task effect (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'mostly fails', quantity: 'signal'}, dp: 2}
+  - {label: 'mostly fails: probe''s advantage (x1e3)', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'mostly fails', quantity: 'edge'}, dp: 2}
+  - {label: 'mostly fails: advantage per unit of task effect', file: P/explain_adapt_where_bins_train_tbl.csv, where: {by: 'level', bin: 'mostly fails', quantity: 'edge_per_signal'}, dp: 2}
+  - {label: 'adjusted: size of the task effect', file: P/explain_adapt_where_adjusted_train_tbl.csv, where: {model: 'type FE + signal + violation rate', term: 'sig'}, dp: 2}
+  - {label: 'adjusted: partial vs full adaptation', file: P/explain_adapt_where_adjusted_train_tbl.csv, where: {model: 'type FE + signal + violation rate', term: 'L:partial'}, dp: 2}
+  - {label: 'adjusted: mostly fails vs full adaptation', file: P/explain_adapt_where_adjusted_train_tbl.csv, where: {model: 'type FE + signal + violation rate', term: 'L:mostly fails'}, dp: 2}
+  - {label: 'adjusted: task differences in adaptation (per SD, noise-free)', file: P/explain_adapt_where_adjusted_train_tbl.csv, where: {model: 'type FE + signal + violation rate', term: 'z_spread'}, dp: 2}
 - id: C4.1
   rq: 4
   experiment: decode_natural

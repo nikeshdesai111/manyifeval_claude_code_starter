@@ -57,6 +57,14 @@ import json, os
 COEF = Path(__file__).resolve().parents[2] / "results" / "k10_paper" / "explain" / "coefs"
 def apply_mode(split):
     return split == "test" or os.environ.get("MIFE_EXPLAIN_APPLY") == "1"
+# Adaptation-required subset (see main): MIFE_ADAPT_THR=<max natural compliance, e.g. 0.05>, MIFE_ADAPT_SIDE=req|rest
+ADAPT = os.environ.get("MIFE_ADAPT_THR") is not None
+ADAPT_THR = float(os.environ.get("MIFE_ADAPT_THR", "nan"))
+ADAPT_SIDE = os.environ.get("MIFE_ADAPT_SIDE", "req")
+assert ADAPT_SIDE in ("req", "rest")
+ADAPT_TAG = f"adapt{'' if ADAPT_SIDE == 'req' else 'rest'}{int(round(100 * ADAPT_THR)):02d}" if ADAPT else ""
+ADAPT_SFX = "_" + ADAPT_TAG if ADAPT else ""
+
 def tag(split):
     return "trainastest" if (split == "train" and os.environ.get("MIFE_EXPLAIN_APPLY") == "1") else split
 
@@ -119,6 +127,8 @@ def main():
     from mife.k10paper.ev.paths import SPLIT
     import explain_guard; explain_guard.require_freeze(SPLIT); addendum_guard(SPLIT)
     import explain_base as XB; XB.install()
+    if (ADAPT or os.environ.get("MIFE_EXPLAIN_DUMP_CELLS") == "1") and SPLIT == "test":
+        raise SystemExit("TEST refused: the adaptation-required subset analysis has no hashed specification yet.")
     RELS = pd.read_csv(OUT / "g2_feature_reliability.csv")  # TRAIN reliabilities of the single-instruction features
     APPLY = apply_mode(SPLIT)
     COEF.mkdir(parents=True, exist_ok=True)
@@ -126,7 +136,7 @@ def main():
     cells_tp = AN.cells_from_pairs(matches.load("task_pairs"))
     cells = AN.load_cells(GENS)
     fog = kdata.fold_of_group()
-    rows, trows, gated = [], [], []
+    rows, trows, gated, support = [], [], [], []
     for gen in GENS:
         failed = set(REL[(REL.model == gen) & (REL.block == "N") & (REL.verdict == "fail")].type_id)
         A = AN.awk_table(cells, gen)
@@ -184,6 +194,7 @@ def main():
             cols.append(cols[j] * kz); cblk.append("K"); cnames.append("K:" + cnames[j])
         Xc, cblk = np.stack(cols, 1), np.array(cblk)
         ya, yb, yf = agg(D.r_a.values), agg(D.r_b.values), agg(D.r_obs.values)
+        po_ck = agg(D.po.values)  # observed violation rate per cell x count (for the cell export only)
         # ---- row-level total (k >= 2): raw MSE with per-type slopes fitted out of fold; signal = mean r_a r_b
         pi_r = D.group_id.map({g: i for i, g in enumerate(pools)}).values
         ti_r = D.type_id.map({t: i for i, t in enumerate(types)}).values
@@ -218,6 +229,29 @@ def main():
         assert (np.bincount(cell) == 9).all()
         cpi = np.zeros(ncell, int); cpi[cell] = pi
         cti = np.zeros(ncell, int); cti[cell] = ti
+        # ---- optional evaluation subset (adaptation-required analysis, 2026-12-04): pool x exact-instruction groups in which
+        # all three tasks naturally satisfy the instruction in at most ADAPT_THR of the instruction-free responses (or the
+        # complement). Fits are unchanged (all cells, out of fold); only the cells that are SCORED change.
+        cmask = np.ones(ncell)
+        if ADAPT:
+            NC = pd.read_parquet(HERE.parents[1] / f"pilots/awkwardness/data/scores/{gen}_cells.parquet")[["group_id", "task_key", "rule_id", "n", "passes"]]
+            NC["task_key"] = NC.task_key.astype(int)
+            NC["nc"] = NC.passes / NC.n
+            gmax = NC.groupby(["group_id", "rule_id"]).nc.max()
+            cg = Mt.iloc[np.unique(cell, return_index=True)[1]][["group_id", "rule_id", "type_id"]].reset_index(drop=True)
+            mx = gmax.reindex(pd.MultiIndex.from_frame(cg[["group_id", "rule_id"]])).values
+            assert np.isfinite(mx).all()
+            req = mx <= ADAPT_THR + 1e-12
+            cmask = (req if ADAPT_SIDE == "req" else ~req).astype(float)
+            cg["selected"] = cmask.astype(bool)
+            for ty, d_ in cg.groupby("type_id"):
+                support.append({"split": SPLIT, "generator": gen, "subset": ADAPT_TAG, "type_id": ty, "cells_all": len(d_), "cells_selected": int(d_.selected.sum()),
+                                "groups_selected": int(d_[d_.selected].groupby(["group_id", "rule_id"]).ngroups), "pools_selected": int(d_[d_.selected].group_id.nunique())})
+            support.append({"split": SPLIT, "generator": gen, "subset": ADAPT_TAG, "type_id": "ALL", "cells_all": len(cg), "cells_selected": int(cg.selected.sum()),
+                            "groups_selected": int(cg[cg.selected].groupby(["group_id", "rule_id"]).ngroups), "pools_selected": int(cg[cg.selected].group_id.nunique())})
+            rmask = cmask[cell][ck]  # row-level (k >= 2 rows) selection
+            RC = np.bincount(flat, rmask, minlength=P * 9 * Tn).reshape(P, 9, Tn).astype(float)
+            RS = {n: np.bincount(flat, v[keep] * rmask, minlength=P * 9 * Tn).reshape(P, 9, Tn) for n, v in tot_rows.items()}
         Gm = np.einsum("ni,nj,np->pij", Xc, Xc, np.eye(P)[pi]) if False else np.stack([Xc[pi == p].T @ Xc[pi == p] for p in range(P)])
         cv = np.stack([Xc[pi == p].T @ yf[pi == p] for p in range(P)])
         stacks = {"0": []}
@@ -226,7 +260,7 @@ def main():
                 stacks[f"{base}c"] = [base]
             for bn, bl in BLOCKS.items():
                 stacks[f"{base}+{bn}" if base else bn] = ([base] if base else []) + bl
-        SUM = {}
+        SUM, PERCELL = {}, {}
         for sn, bl in stacks.items():
             p_ = np.zeros(len(Mt))
             sel = np.isin(cblk, bl)
@@ -251,11 +285,21 @@ def main():
             ea, eb = ya - p_, yb - p_
             gcv = np.bincount(cell, ea * eb, minlength=ncell) / 9
             per = (np.bincount(cell, ea, minlength=ncell) / 9) * (np.bincount(cell, eb, minlength=ncell) / 9)
+            if sn in ("0", "B2c", "H2c"):
+                PERCELL[sn] = per
             for comp, v in (("given_count", gcv), ("persistent", per), ("load", gcv - per)):
-                SUM[(sn, comp)] = np.bincount(cpi * Tn + cti, v, minlength=P * Tn).reshape(P, Tn)
-        if not APPLY:
+                SUM[(sn, comp)] = np.bincount(cpi * Tn + cti, v * cmask, minlength=P * Tn).reshape(P, Tn)
+        if not APPLY and not ADAPT:
             (COEF / f"g_coefs_{gen}_corrected{XB.SUF}.json").write_text(json.dumps(saved))
-        CNT = np.bincount(cpi * Tn + cti, minlength=P * Tn).reshape(P, Tn).astype(float)
+        if os.environ.get("MIFE_EXPLAIN_DUMP_CELLS") == "1" and not ADAPT:
+            # cell-level context-averaged quantities (noise-free products of the two response halves; unbiased per cell, noisy):
+            # signal, and each predictor's error with its out-of-fold per-type slope. For where-is-the-advantage analyses.
+            cx = Mt.iloc[np.unique(cell, return_index=True)[1]][["group_id", "task_key", "rule_id", "type_id"]].reset_index(drop=True)
+            cx["sig"], cx["err_B2"], cx["err_H2"] = PERCELL["0"], PERCELL["B2c"], PERCELL["H2c"]
+            cx["viol_k2plus"] = np.bincount(cell, po_ck, minlength=ncell) / 9
+            (COEF.parent / "cells").mkdir(exist_ok=True)
+            cx.to_parquet(COEF.parent / "cells" / f"g_cells_{gen}_{tag(SPLIT)}{XB.SUF}.parquet", index=False)
+        CNT = np.bincount(cpi * Tn + cti, cmask, minlength=P * Tn).reshape(P, Tn).astype(float)
         rng = np.random.default_rng(SEED)
         idx = rng.integers(0, P, size=(B, P))
         M = np.zeros((B, P))
@@ -288,10 +332,13 @@ def main():
                     put(comp, "none", "share_of_total_edge", g0 / e_tot)
                     for b_ in ("B2c", "H2c"):
                         put(comp, "none", f"captured_{b_}", 1 - m[(b_, comp)] / s0)
-                    sh = {}
+                    sh, rem = {}, {}
                     for bn in BLOCKS:
                         gz = m[(f"B2+{bn}", comp)] - m[(f"H2+{bn}", comp)]
                         sh[bn] = (g0 - gz) / g0
+                        rem[bn] = g0 - gz
+                        if ADAPT:  # absolute amount of the edge removed (paired bootstrap), for types whose edge is small or uncertain
+                            put(comp, bn, "edge_removed_x1e3", 1e3 * rem[bn])
                         put(comp, bn, "captured_alone", 1 - m[(bn, comp)] / s0)
                         put(comp, bn, "gain_B2_x1e3", 1e3 * (m[("B2c", comp)] - m[(f"B2+{bn}", comp)]))
                         put(comp, bn, "gain_H2_x1e3", 1e3 * (m[("H2c", comp)] - m[(f"H2+{bn}", comp)]))
@@ -299,14 +346,18 @@ def main():
                         put(comp, bn, "share_of_edge", sh[bn])
                     for nm, (a_, b_) in INCR.items():
                         put(comp, nm, "share_of_edge_increment", sh[a_] - sh[b_])
+                        if ADAPT:
+                            put(comp, nm, "edge_removed_increment_x1e3", 1e3 * (rem[a_] - rem[b_]))
 
         emit(np.ones(Tn, bool), "all_types", rows, {})
         for i, t in enumerate(types):
             emit(np.arange(Tn) == i, "one_type", trows, {"type_id": t, "N_defined": t not in T3.NO_N and t not in failed})
-        pd.DataFrame(rows).to_csv(OUT / f"explain_g_{tag(SPLIT)}_corrected{XB.SUF}.csv", index=False)
-        pd.DataFrame(trows).to_csv(OUT / f"explain_g_by_type_{tag(SPLIT)}_corrected{XB.SUF}.csv", index=False)
+        pd.DataFrame(rows).to_csv(OUT / f"explain_g_{tag(SPLIT)}_corrected{XB.SUF}{ADAPT_SFX}.csv", index=False)
+        pd.DataFrame(trows).to_csv(OUT / f"explain_g_by_type_{tag(SPLIT)}_corrected{XB.SUF}{ADAPT_SFX}.csv", index=False)
+        if ADAPT:
+            pd.DataFrame(support).to_csv(OUT / f"explain_g_adapt_support_{tag(SPLIT)}{XB.SUF}{ADAPT_SFX}.csv", index=False)
         print(gen, "done", flush=True)
-        if SPLIT == "train" and not APPLY:
+        if SPLIT == "train" and not APPLY and not ADAPT:
             pd.DataFrame(gated).to_csv(OUT / f"explain_g_corrected_gate{XB.SUF}.csv", index=False)
     R_ = pd.DataFrame(rows)
     with pd.option_context("display.width", 250, "display.max_rows", 500):
