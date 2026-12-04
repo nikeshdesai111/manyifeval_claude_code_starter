@@ -1,0 +1,7 @@
+generator,contrast,pp,lo,hi,p_signflip,pools_positive,pools,p_holm
+llama,last_mid,1.2341,0.8473,1.6271,0.0000,39,50,0.0000
+llama,first_mid,0.6489,0.1569,1.1415,0.0111,31,50,0.0222
+gemma2b,last_mid,1.9302,1.5942,2.2630,0.0000,46,50,0.0000
+gemma2b,first_mid,-0.3185,-0.8422,0.2153,0.2460,21,50,0.2460
+gemma9b,last_mid,0.6982,0.3410,1.0708,0.0005,37,50,0.0005
+gemma9b,first_mid,1.4265,1.0491,1.7940,0.0000,42,50,0.0000

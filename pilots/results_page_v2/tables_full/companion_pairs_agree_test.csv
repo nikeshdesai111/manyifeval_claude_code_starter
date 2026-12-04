@@ -1,0 +1,7 @@
+target_type,companion_type,llama_pp,gemma2b_pp,gemma9b_pp
+detectable_content:number_placeholders,keywords:letter_frequency,-5.146954370875152,-2.6793862051925688,-2.8485854368202337
+detectable_content:number_placeholders,startend:quotation,-6.543001650661914,-4.336970314376118,-3.719192144803809
+detectable_format:number_bullet_lists,detectable_format:title,-4.490167692041268,-11.987188693328523,-2.4193463148796215
+punctuation:no_comma,detectable_content:number_placeholders,9.98311857351451,9.684251186510231,3.480085031140751
+startend:quotation,detectable_format:title,52.176076427696515,52.89082953014961,29.267186729345333
+startend:quotation,keywords:letter_frequency,-9.077386138011294,-11.89307908911331,-5.989507211149936

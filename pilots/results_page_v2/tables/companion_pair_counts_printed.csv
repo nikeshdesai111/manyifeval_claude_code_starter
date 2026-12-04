@@ -1,0 +1,7 @@
+split,generator,n_sig_pairs,n_eligible
+train,gemma2b,56,188
+train,gemma9b,36,188
+train,llama,46,188
+test,gemma2b,36,158
+test,gemma9b,17,158
+test,llama,39,158

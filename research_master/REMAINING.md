@@ -1,0 +1,61 @@
+# Remaining work, prioritised (K10; deadline 7 December)
+
+Created 2026-12-03. Status of running jobs at the time of writing: failure-mode audit finished;
+other-model refits running (Gemma-2B done; Llama in progress).
+
+## A. Essential before any new claim enters the paper: DONE on 2026-12-03
+
+| # | Work | Outcome |
+|---|---|---|
+| A1 | Frozen, hashed specification for the split, the four-property ledger and the interactions | `pilots/results_page_v2/PRESPEC_task_explanation.md`, frozen 2026-12-04T03:27:24Z UTC |
+| A2 | Single TEST run with TRAIN beside it, all coefficients from TRAIN | Run; P1, P2, P4 replicate in all three models; P3 in two of three (not Llama) |
+| A3 | Ledger and page rebuilt with held-out values; claims downgraded where needed | C3.0 added; C3.5 and C3.6 now "partial" |
+
+**A4 (done 2026-12-03).** The Llama failure of P3 is confined to the all-capitals instruction: a near-constant TRAIN
+feature standardised with a tiny spread, two held-out cells about 86 standard deviations out (`METHODOLOGY.md` 3.10).
+The frozen result stands.
+
+**A5 (done 2026-12-03).** Post-hoc correction under a hashed addendum (reliability gate for single-instruction features;
+clipping to the TRAIN range). Corrected held-out joint overlap is positive in all three models (0.56 / 0.69 / 0.74).
+Both results are in the ledger; the corrected one is labelled post hoc.
+
+## B. Robustness required before the methodology is final
+
+| # | Work | Why | Cost |
+|---|---|---|---|
+| B1 | Risk-level sensitivity for the task-by-factor interactions (triplets binned by mean baseline-predicted risk, or logit-scale shifts) | A pure change in overall risk creates probability-scale interactions | 2-3 hours |
+| B2 | Sentence-count instruction: why the probe is worse than text on two models | An unexplained sign in the per-type table | 1-2 hours, one diagnostic table |
+| B3 | The two non-converged heads in the block-ladder refits; Llama's negative shared shares in the cross-model analysis | Unresolved anomalies; neither supports a claim today | 1-2 hours each; may end as "dropped" |
+| B4 | Seed and split sensitivity of the five-part split (a second random response split; leave-one-fold-out slopes) | The split rests on one 2-vs-3 response split | 1 hour |
+
+## C. Useful supporting work
+
+| # | Work | Status |
+|---|---|---|
+| C1 | Failure-mode audit for bullets, quotation, title; then test a matching natural-response property per mode | descriptive audit done (C3.14); second half not started |
+| C2 | Distributional natural propensity (probability of natural compliance, spread of the checker count) | not started; cannot help title or quotation |
+| C3 | Type groups declared in advance for the per-type tables (about 33 instructions per type is thin) | not started |
+
+## D. Optional; omit if time is short
+
+| # | Work | Why optional |
+|---|---|---|
+| D1 | Other-model hidden state (refits for Llama and Gemma-9B, then the ladder analysis) | Refits are slow; the question is secondary to the paper's argument |
+| D2 | Task-only vs full-prompt state beyond a supporting sentence | 150 tasks; sign depends on dimensionality |
+| D3 | Property-by-context models for the list-specific part | Most of that part is unpredicted by the probe itself; low expected yield |
+
+## Standalone position, appending and companion effects
+
+No further explanatory analysis is recommended. Their "why" question is answered at the depth the paper needs
+(`METHODOLOGY.md` 2.4), and their interaction with the task is covered by the task-by-factor analysis. Making these
+branches as deep as the task branch would add experiments without adding a claim.
+
+## Suggested order
+
+4 Dec: B1, B4. 5 Dec: B2, B3, narrative decisions with the owner. 6-7 Dec: paper text for Section 5.4 and the
+appendix from the ledger.
+
+## Not part of this list
+
+Anything on the difficulty dataset. Its held-out groups are sealed and its specification is handled in its own
+worktree.

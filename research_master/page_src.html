@@ -1,0 +1,536 @@
+<title>K10 Master Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: a research monograph. Fixed contents rail on the left, one reading column, wide exhibits allowed to break out.
+   Single light theme by the owner's choice; every colour is set explicitly. */
+:root{
+  --bg:#ffffff; --panel:#f7f8fa; --ink:#1b2430; --mute:#5c6675; --line:#dfe3e8;
+  --text-series:#7d8797; --probe:#0b6e6e; --ref:#a8551a; --accent:#1f3a5f;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif; --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 80px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 16px);align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:13px;border-right:1px solid var(--line);padding-right:16px}
+nav.toc b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 4px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--probe);text-decoration:underline}
+nav.toc a.sub{padding-left:12px;color:var(--mute)}
+main{min-width:0}
+main>section{margin-bottom:56px}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.2;margin:0 0 6px;padding-top:18px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:34px 0 6px;text-wrap:balance}
+h4{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px;font-weight:600}
+p,li{max-width:74ch}
+p{margin:8px 0}
+ul,ol{padding-left:20px;margin:6px 0}
+.lede{font-size:17px;color:var(--ink);max-width:70ch}
+.rq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--probe);font-weight:700;margin-top:6px}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:3px;word-break:break-word}
+.tw{overflow-x:auto;margin:12px 0 4px}
+table{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:520px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink);font-weight:600;white-space:nowrap}
+tbody th{font-weight:500}
+td.num{white-space:nowrap}
+.ci{color:var(--mute);font-size:.88em}
+.src{font-size:12px;color:var(--mute);max-width:none;margin:4px 0 14px}
+.chart{overflow-x:auto;margin:14px 0 2px}
+.chart svg{width:100%;min-width:560px;max-width:860px;height:auto;display:block}
+figure.pfig{margin:16px 0}
+figure.pfig img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--ink);max-width:80ch;margin-top:6px}
+.tier{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;border:1px solid;white-space:nowrap}
+.tierA{color:#0b5d3b;border-color:#0b5d3b;background:#e9f5ef}
+.tierB{color:#1f3a5f;border-color:#1f3a5f;background:#eaf0f7}
+.tierC{color:#7a4a00;border-color:#b98318;background:#fbf3df}
+.tierD{color:#8a3a12;border-color:#a8551a;background:#f9ebe1}
+.tierE{color:#5c6675;border-color:#8b94a1;background:#f1f2f4}
+.card{border:1px solid var(--line);border-left:4px solid var(--accent);padding:4px 18px 12px;margin:18px 0;background:#fff}
+.card.support{border-left-color:var(--text-series)}
+.card.neg{border-left-color:#b23b3b}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px}
+.grid2>div{min-width:0}
+.ex{background:var(--panel);padding:10px 16px;margin:12px 0;border-radius:4px}
+.ex p{margin:4px 0}
+.note{background:#fbf3df;border:1px solid #e3c98a;padding:8px 14px;border-radius:4px;font-size:14px}
+.q{color:var(--mute);font-size:12.5px;font-weight:400;margin-top:2px}
+table.inv{font-size:12.5px;min-width:900px}
+.st{font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+tr.ho td, tr.ho th{background:#f3f7f7}
+.cob{color:#8a3a12;border-color:#a8551a}
+.hob{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#0b6e6e;border:1px solid #0b6e6e;border-radius:8px;padding:0 5px;margin-right:4px}
+.st-running,.st-pending{background:#fbf3df;border-color:#e3c98a}
+.st-superseded,.st-removed,.st-redundant{color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:8px 0}
+.key span i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+  nav.toc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;columns:2}
+  h1{font-size:27px} h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <b>Start here</b>
+  <a href="#top">Summary</a>
+  <a href="#read">How to read this page</a>
+  <a href="#setup">Data, predictors, metrics</a>
+  <b>Findings</b>
+  <a href="#rq1">1. Can the probe predict violations?</a>
+  <a href="#rq2">2. Four controlled factors</a>
+  <a class="sub" href="#rq2-why">Why the probe wins on each</a>
+  <a href="#rq3">3. Why the probe is better on task</a>
+  <a class="sub" href="#rq3-rep">Held-out replication</a>
+  <a class="sub" href="#rq3-split">Five-part split</a>
+  <a class="sub" href="#rq3-recon">Reconciling the definitions</a>
+  <a class="sub" href="#rq3-persistent">Persistent part: four properties</a>
+  <a class="sub" href="#rq3-load">Load-dependent part</a>
+  <a class="sub" href="#rq3-list">List-specific part</a>
+  <a class="sub" href="#rq3-modes">How three instructions fail</a>
+  <a href="#rq4">4. What the representations hold</a>
+  <a href="#rq5">5. The difficulty dataset</a>
+  <b>Status</b>
+  <a href="#archive">Archive: awkwardness</a>
+  <a href="#open">Partial, negative and open results</a>
+  <a href="#inventory">Inventory of experiments</a>
+  <a href="#docs">Companion documents</a>
+</nav>
+
+<main>
+<section id="top">
+  <h1>Predicting instruction violations before generation: the K10 investigation</h1>
+  <p class="lede">A language model is given a writing task and up to ten simple instructions (a word limit, a required keyword, no commas). Before it writes anything, can we tell which instructions it will break, and does its own internal state tell us more than the prompt text does? This page collects every analysis of that question on the ten-instruction extension of ManyIFEval ("K10"), organised by scientific question.</p>
+  <div class="grid2">
+    <div>
+      <h4>What is established on held-out data</h4>
+      <ul>
+        <li>Following every instruction becomes rare as instructions accumulate ({{v:C0.1:0}}% with one, {{v:C0.1:1}}% with ten).</li>
+        <li>A linear probe on the final-prompt-token hidden state predicts individual violations better than a matched text-embedding baseline, in all three models.</li>
+        <li>It also forecasts better how risk shifts when the instruction's position, the number of instructions, a companion instruction or the task changes.</li>
+        <li>The task is the largest factor, and its effect is mostly specific to the instruction.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Where the probe's task advantage sits (exploratory; replicated on held-out pools under a frozen specification)</h4>
+      <ul>
+        <li>About half of the task-by-instruction effect is the same in every list. The majority of the probe's advantage sits in that half. Replicated in all three models.</li>
+        <li>The probe captures roughly a fifth to a quarter of the real effect and the text baseline about a tenth. Most is captured by neither.</li>
+        <li>On the context-dependent half the probe's advantage is smaller but positive in all three models on held-out pools.</li>
+        <li>Four properties were tested on the persistent advantage. Natural length overlaps with little or none of it; natural propensity with a part; single-instruction behaviour (a generation-assisted yardstick) with a large part on the two Gemma models. Jointly they overlap with over half on training pools; on held-out pools that replicated for the Gemma models and not for Llama as frozen, and holds in all three after a post-hoc correction of a scaling fault.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">Models, always in this order: Llama-3.1-8B-Instruct / Gemma-2-2B-it / Gemma-2-9B-it. Built from saved tables by <code>research_master/build_master.py</code>; no number on this page is typed by hand.</p>
+</section>
+
+<section id="read">
+  <h2>How to read this page</h2>
+  <h3>Five levels of evidence</h3>
+  <p>Every table carries one of these labels. They are not interchangeable, and a sentence in the paper must not be stronger than its label.</p>
+  <div class="tw"><table><thead><tr><th>Label</th><th>Meaning</th><th>How to word it</th></tr></thead><tbody>
+    <tr><td>{{tier:A}}</td><td>Specified before the 22 held-out pools were opened on 27 November.</td><td>States a result.</td></tr>
+    <tr><td>{{tier:B}}</td><td>Chosen after the held-out pools were opened; each specification was written and hashed before its run; shown with the training-pool replication.</td><td>"Exploratory", with the replication.</td></tr>
+    <tr><td>{{tier:C}}</td><td>Run on the 50 training pools only, each pool scored by a fit that did not see it. No frozen specification yet, no held-out run.</td><td>"On training pools", pending replication.</td></tr>
+    <tr><td>{{tier:D}}</td><td>Uses the outcomes of the model's single-instruction responses as a feature. A behavioural yardstick, not a forecast made before generation.</td><td>"A behavioural reference".</td></tr>
+    <tr><td>{{tier:E}}</td><td>The answer changes with an analysis choice (here, the number of components).</td><td>A supporting sentence at most.</td></tr>
+  </tbody></table></div>
+  <h3>Three different kinds of "share"</h3>
+  <p>Much of the page reports shares. There are three kinds with three different denominators, and they are never placed in the same column.</p>
+  <ol>
+    <li><b>Share of the real effect.</b> How the model's behaviour itself divides up, after sampling noise is removed. No predictor is involved.</li>
+    <li><b>Share of the probe's edge.</b> The edge is the text baseline's squared error minus the probe's. This says where the probe's advantage sits.</li>
+    <li><b>Share of the edge removed by a property.</b> Both predictors are given a property (say, the task's natural tendency); the edge shrinks; the shrinkage is the overlap. It is predictive overlap, not a cause.</li>
+  </ol>
+  <h3>Conventions</h3>
+  <ul>
+    <li>Brackets are 95% intervals from resampling pools (a pool is three tasks that share one set of instructions; it is the independent unit).</li>
+    <li>"Text" or B2 is the text-embedding baseline; "probe" or H2 is the hidden-state probe. In charts text is grey and the probe is teal.</li>
+    <li>Squared errors are on the probability scale and shown ×10⁻³.</li>
+    <li>Older figures say "rule" where the text says "instruction". They mean the same.</li>
+  </ul>
+</section>
+
+<section id="setup">
+  <h2>Data, predictors and metrics</h2>
+  <div class="grid2">
+    <div>
+      <h4>Data</h4>
+      <ul>
+        <li>72 pools. Each pool has three writing tasks and ten instructions of different types, drawn from ManyIFEval's 15 types with its released checkers.</li>
+        <li>Every instruction list is used with all three tasks of its pool. Lists contain 1 to 10 instructions; subsets and orders are balanced so that position, count, companions and task can each be changed with the rest fixed.</li>
+        <li>50 training pools (375,000 prompts) and 22 held-out pools (775,500 prompts); 5 sampled responses per prompt; every instruction in every response checked automatically.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Predictors</h4>
+      <ul>
+        <li><b>Text baseline (B2):</b> one logistic head per instruction type on prompt structure, a frozen text embedding of the prompt and one of the instruction.</li>
+        <li><b>Probe (H2):</b> the same heads with the prompt embedding replaced by the model's hidden state at the last prompt token, one layer per model chosen on training pools.</li>
+        <li>Both see the prompt only. Nothing from the response is used, except where a table is labelled as a behavioural reference.</li>
+      </ul>
+    </div>
+  </div>
+  {{fig:design|The controlled design: instruction pools shared across three tasks, with subsets and orders arranged so that each factor can be varied alone.}}
+  <h4>Why noise has to be removed</h4>
+  <p>An observed violation rate is five coin flips. If a prompt's true rate is 40%, we may see 20% or 60%. A change between two prompts therefore mixes a real shift with sampling noise, and noise cannot be predicted by anyone. Wherever the page says "noise-free" or "real effect", the binomial sampling variance has been subtracted, or the quantity is computed from two disjoint sets of responses whose noise is independent.</p>
+</section>
+
+<section id="rq1">
+  <div class="rq">Question 1</div>
+  <h2>Can the hidden state predict individual violations better than the text?</h2>
+  <div class="card">
+    <h3>The failure being predicted</h3>
+    <h4>Question and reason</h4>
+    <p>How fast does compliance fall as instructions are added? This sets the size of the problem.</p>
+    {{chart:allfollowed}}
+    {{t:C0.1}}
+    <h4>What it shows, and what it does not</h4>
+    <p>Per-instruction risk rises moderately with the count, but the chance of following all of them collapses. Within a response, failures on different instructions are close to independent (variance ratio {{v:C0.2:0}}, where 1 is independence), so the collapse is mostly individual risks multiplying. It does not show that instructions interfere with each other; that is Question 2.</p>
+  </div>
+  <div class="card">
+    <h3>Who breaks which instruction</h3>
+    <h4>Question and reason</h4>
+    <p>For every (response, instruction) pair in the held-out pools, each predictor gives a probability of violation from the prompt alone. Is the probe's probability better?</p>
+    <h4>Design in plain terms</h4>
+    <p>Same heads, same structure features, same instruction embedding. The only difference is whether the prompt is represented by a text embedding or by the model's own state. So a gain is information in the state that the embedding lacks.</p>
+    <h4>Metric</h4>
+    <p>Negative log-likelihood (lower is better; rewards well-calibrated probabilities) and AUROC (the chance that a violated case is ranked above a followed one). Positive numbers below favour the probe.</p>
+    {{t:C1.1}}
+    {{t:C1.2}}
+    {{fig:predictors|Predictor performance on the held-out pools.}}
+    <h4>Robustness</h4>
+    <p>Ranking also improves inside each instruction type, so the gain is not "the probe knows which type is hard". It survives recalibration and macro-averaging over types, and every primary cell survives a Holm correction.</p>
+    <h4>What it establishes</h4>
+    <p>{{w:C1.1}}</p>
+    <h4>What it does not</h4>
+    <p>It does not show that the model uses this information, nor what the information is. Questions 2 to 4 narrow that down.</p>
+  </div>
+</section>
+
+<section id="rq2">
+  <div class="rq">Question 2</div>
+  <h2>Which contextual factors move an instruction's risk, and where is the probe better?</h2>
+  <p>The design changes one thing at a time. For each change we ask two things: how much does the instruction's violation rate really move, and who forecasts that movement better?</p>
+  <div class="ex">
+    <p><b>An illustration.</b> Take "use no commas". In one prompt it is the second of five instructions; in a matched prompt it is the fifth, and nothing else differs. Suppose it is violated 20% of the time in the first and 26% in the second. The real shift is +6 points. Each predictor also gives a predicted shift. The comparison is between predicted and real shifts over thousands of such pairs.</p>
+  </div>
+  {{fig:factor_sizes|Left: how much each change moves an instruction's risk. Right: how much of each factor's noise-free shifts the text baseline and the probe explain.}}
+  <div class="card">
+    <h3>Forecasting the shift under each change</h3>
+    <h4>Comparison</h4>
+    <p>Matched pairs of prompts that differ in exactly one factor: the target's slot (position), one added instruction (append), one swapped companion, or the task. The metric is the reduction in squared error on the shift when the probe replaces the baseline, corrected for sampling noise.</p>
+    {{t:C2.1}}
+    <p>All twelve cells favour the probe. The gain is smallest for appending.</p>
+  </div>
+  <div class="grid2">
+    <div class="card support">
+      <h3>Position</h3>
+      <p>The last instruction is the riskiest. The effect holds at every list length and when only the target moves.</p>
+      {{t:C2.2}}
+    </div>
+    <div class="card support">
+      <h3>Appending an instruction</h3>
+      <p>Each added instruction raises the risk of those already there. The instruction that used to be last does not get riskier when pushed inward.</p>
+      {{t:C2.3}}
+    </div>
+  </div>
+  {{fig:position|Position: violation rate by slot.}}
+  {{fig:increasing_k|Appending: the cost of one more instruction for the instructions already present.}}
+  <div class="grid2">
+    <div class="card support">
+      <h3>Companions</h3>
+      <p>Swapping one companion instruction for another moves the target's risk for most instruction types. A handful of target-companion pairs are riskier or safer than typical in all three models. With the target's slot fixed, rearranging the others still matters:</p>
+      {{t:C2.6}}
+    </div>
+    <div class="card support">
+      <h3>Task</h3>
+      <p>The task is the largest factor. It is mostly not "this task is hard for everything" but "this task is hard for this instruction":</p>
+      {{t:C2.4}}
+    </div>
+  </div>
+  {{fig:companions|Companion pairs that matter in every model.}}
+  {{fig:task|The task changes which instructions break.}}
+
+  <h3 id="rq2-why">Why the probe wins on each factor</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>A probe could beat the baseline for a dull reason: it knows which instruction types are sensitive, or it knows the overall risk level better, and risk level alone predicts how far a rate can move. Is there more than that?</p>
+    <h4>Design in plain terms</h4>
+    <p>Compare only pairs with the same instruction type, the same kind of change and the same baseline-predicted risk (ten risk bands). Inside those cells the easy explanations are held constant. Then ask what share of the remaining real shift each predictor explains.</p>
+    {{chart:encompassing}}
+    {{t:C2.5}}
+    {{fig:where_probe_wins|Where the probe beats the baseline within each factor.}}
+    <h4>What it establishes</h4>
+    <p>{{w:C2.5}}</p>
+    <h4>What it does not</h4>
+    <p>It does not say what the extra information is. For position, appending and companions we consider the standalone "why" answered to the depth the paper needs: the gain is not type identity or risk level, and it is not confined to the last slot or to a few pairs. Their remaining open question is how they interact with the task, which is taken up below. For task, the gap is the largest and the explanation the least obvious, which is why Question 3 exists.</p>
+  </div>
+</section>
+
+<section id="rq3">
+  <div class="rq">Question 3</div>
+  <h2>Why is the probe better on task?</h2>
+  <p>The endpoint is the task-by-instruction effect: within one list, how much more (or less) often a given instruction is violated under one task than under the pool's other two tasks, beyond what that task does to all instructions and what that list does to that instruction. Lists of two or more instructions are used; with one instruction the quantity is not defined.</p>
+  <p>The split, the four-property analysis and the task-by-factor interactions were developed on training pools and then run once on the 22 held-out pools under a specification frozen beforehand, with every coefficient taken from the training pools ({{tier:B}}). They remain exploratory, because they were designed after the held-out pools had been opened for earlier work. Other analyses in this section are {{tier:C}}. Rows marked <span class="hob">held-out</span> are from the held-out pools; unmarked rows are training pools.</p>
+  <h3 id="rq3-rep">Held-out replication: the four primary statements</h3>
+  <div class="card">
+    <p>Four statements were fixed in advance, each with its rule. A statement replicates in a model if its one-sided bootstrap p-value, Holm-adjusted across the four, is below 0.05 (and, for the first, if the share is at least 0.50).</p>
+    <div class="tw"><table><thead><tr><th>Statement</th><th>Llama</th><th>Gemma-2B</th><th>Gemma-9B</th><th>Outcome</th></tr></thead><tbody>
+      <tr><th scope="row">P1. The persistent part carries a positive edge and the majority of the probe's advantage</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
+      <tr><th scope="row">P2. The probe's advantage on the list-specific parts is positive</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
+      <tr><th scope="row">P3. The four properties jointly overlap with part of the persistent edge</th><td>no</td><td>yes</td><td>yes</td><td>Replicates in two of three</td></tr>
+      <tr><th scope="row">P3 with a post-hoc correction of a feature-scaling fault (not part of the frozen specification)</th><td>yes</td><td>yes</td><td>yes</td><td>Holds in all three, post hoc</td></tr>
+      <tr><th scope="row">P4. The probe predicts the task-dependent part of position shifts better than the text</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
+    </tbody></table></div>
+    {{t:C3.0}}
+    <h4>Why P3 failed on Llama, and the post-hoc correction</h4>
+    <p>A diagnosis made after the run traced the failure to one instruction type and to arithmetic, not behaviour. For the all-capitals instruction, Llama almost always complies when it is the only instruction, so the single-instruction distance feature is almost constant on the training pools and was standardised with a tiny spread. Two held-out task-instruction pairs then received values about 86 standard deviations out, and their predictions exploded.</p>
+    <p>The correction, written and hashed after the frozen run and before the corrected one, has two rules and no tuned number:</p>
+    <ul>
+      <li>Single-instruction features must pass the same reliability gate already applied to natural propensity (0.70 on training pools); otherwise they are set to zero. This removes 4 or 5 of 15 instruction types per model and feature.</li>
+      <li>Every standardised value, in every block, is clipped to the range that feature takes on the training pools.</li>
+    </ul>
+    <p>No instruction type is removed, the probes and the text baseline are not refitted, and the other three statements are untouched. With the correction the held-out joint overlap is positive in all three models, and Gemma-9B's share above 1 disappears. On training pools the correction changes almost nothing.</p>
+    <p class="note">The corrected result is post hoc: it was designed after the held-out pools had been seen for this analysis. The frozen outcome of P3 stays "two of three". Both are shown everywhere the four-property analysis appears.</p>
+    <p>The held-out pools use a richer design than the training pools: every subset of the ten instructions at each count, not only consecutive runs. So the companion share of the effect is larger there and the count share smaller. The rules were written about sign and majority for that reason.</p>
+  </div>
+
+  <h3 id="rq3-split">The five-part split</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>"This task hurts this instruction" could be a fixed fact about the pair, or it could depend on what else is in the list. The two call for different explanations. A property of the task (its natural style, say) can only explain the fixed part.</p>
+    <div class="ex">
+      <p><b>An illustration.</b> Suppose "wrap the whole answer in quotation marks" fails 30 points more often for a recipe than for a poem.</p>
+      <p><b>Persistent:</b> the gap is 30 points whatever else is in the list.</p>
+      <p><b>Count:</b> the gap is 10 points in short lists and 40 in long ones, whichever instructions fill them.</p>
+      <p><b>Target slot:</b> the gap is larger when the quotation instruction comes last.</p>
+      <p><b>Which companions:</b> the gap appears only when a title instruction is also present.</p>
+      <p><b>Arrangement:</b> with the same instructions and the same slot, the gap depends on the order of the others.</p>
+    </div>
+    <h4>Design</h4>
+    <p>For each task-instruction pair there are about 1,800 lists. The effect is averaged at nested levels (over everything; per count; per count and slot; per instruction set; per set and slot; per list). Differences between levels give the five parts, which add up exactly to the total. Slot and companions overlap, so each receives the average of its contribution when entered first and when entered second; the two orders differ by about one point. The same averaging is applied to each predictor's predictions, which splits the probe's edge the same way.</p>
+    <h4>A. What the effect consists of, and how much of it each predictor captures</h4>
+    <p>All three bars for a model use the same denominator: the total real task-by-instruction effect. The top bar shows what the effect is made of. The next two show how much of each part the probe and the text baseline capture; the grey remainder is real variation that the predictor misses.</p>
+    {{chart:split}}
+    <p>The same on the held-out pools:</p>
+    {{chart:split_test}}
+    {{t:C3.1}}
+    <h4>B. Each part on its own: actual size against captured amount</h4>
+    {{chart:percomp}}
+    <p>"Captured" is measured by noise-corrected prediction error, not by how much the predictions vary. A predictor could vary exactly as much as the real effect while assigning it to the wrong task-instruction pairs; it would then capture nothing here.</p>
+    <p>The same comparison as a share of each part, with intervals:</p>
+    {{chart:captured}}
+    {{t:C3.3}}
+    <h4>C. Where the probe's additional captured effect sits (a different denominator)</h4>
+    <p>The probe's advantage is what it captures minus what the text captures. This bar divides that advantage among the five parts. Across the three models the probe captures {{v:C3.3:1}} of the effect and the text {{v:C3.3:0}} (as proportions); the bar shows which parts that difference comes from. This is a conclusion drawn from panels A and B, not a separate measurement.</p>
+    {{chart:edge}}
+    <p>Held-out pools:</p>
+    {{chart:edge_test}}
+    {{t:C3.2}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li>Behaviour is about half persistent and half context-dependent.</li>
+      <li>In absolute terms both predictors miss most of it: the probe captures roughly a fifth of the real effect and the text baseline well under a tenth.</li>
+      <li>The probe's edge is more concentrated than the behaviour: about three-fifths to four-fifths is persistent, on both splits.</li>
+      <li>Text sees almost none of the context-dependent task effect. The probe sees some. Most is predicted by neither.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>The shares describe each design's lists. "Persistent" means the average over the lists that were built, and a different way of defining it moves the numbers (next block). The context-dependent shares differ between the training and held-out designs for the reason given above. Gemma-2B's count and companion edges are not distinguishable from zero on either split.</p>
+  </div>
+
+  <h3 id="rq3-recon">Reconciling the earlier ceiling test with the split</h3>
+  <div class="card support">
+    <p>An earlier analysis (the "ceiling test") reported that 55 / 55 / 62% of the effect and 50 / 68 / 66% of the edge were list-independent. The split above gives different numbers. Both were recomputed on the same lists, moving from one definition to the other one step at a time.</p>
+    {{t:C3.9}}
+    <h4>Reading</h4>
+    <ul>
+      <li><b>For the effect, the difference is weighting.</b> The ceiling test let every list count once, so long lists (which are far more numerous) dominate the task-instruction average. The split gives each count equal weight. With equal weights, defining the average over a held-out half of the lists or over the design's own lists gives the same share. (The row "design lists, long lists dominate" combines a long-list-weighted average with equal-weight scoring; it is shown for completeness and is not a consistent definition.)</li>
+      <li><b>For the edge, the difference is a refitted slope.</b> The ceiling test fitted a new coefficient for each predictor's list-independent part; with each predictor used as it is, the list-independent share of the edge is 12 to 14 points higher. Weighting matters little for the edge.</li>
+      <li><b>Allowing the count to vary</b> adds about ten points to the list-independent share under either definition. That increment is the "count" part.</li>
+    </ul>
+    <p><b>Primary:</b> the five-part split, because it decomposes the predictors actually evaluated, adds up exactly, and gives each count equal weight as every other K10 analysis does. The ceiling-test numbers stay as a stated alternative.</p>
+  </div>
+
+  <h3 id="rq3-persistent">The persistent part: four properties that might account for the probe's edge</h3>
+  <div class="card">
+    <h4>The four properties</h4>
+    <div class="tw"><table><thead><tr><th>Property</th><th>What it measures</th><th>From</th><th>Kind</th></tr></thead><tbody>
+      <tr><th scope="row">1. Natural response length</th><td>How long the model's answer to the task is when no instruction is given.</td><td>20 instruction-free responses per task</td><td>Known before generation of the evaluated response</td></tr>
+      <tr><th scope="row">2. Natural response organisation</th><td>How that answer is laid out: whether it opens with a heading, how much of it is lists or headings, how long its sentences are.</td><td>same</td><td>same</td></tr>
+      <tr><th scope="row">3. Natural propensity for the target instruction</th><td>How much of the specific thing the instruction constrains appears naturally: commas per word for "no commas", the keyword's rate for a keyword instruction, the number of bullet lines for a bullet instruction.</td><td>same</td><td>same</td></tr>
+      <tr><th scope="row">4. Single-instruction compliance</th><td>How the model does when this instruction is the only one given with the task.</td><td>5 single-instruction responses per task and instruction</td><td>{{tier:D}}</td></tr>
+    </tbody></table></div>
+    <h4>How the first three differ</h4>
+    <ul>
+      <li>Length and organisation describe the answer as a whole and are the same for every instruction. Propensity is specific to one instruction.</li>
+      <li>For rate-type instructions, propensity is measured per word or per character, so a long answer does not automatically have a high propensity.</li>
+      <li>One instruction type is an exception by nature: for the word-count instruction the natural propensity <i>is</i> the natural length. It is counted under length and has no propensity entry. Likewise sentence length is the propensity for the sentence-count instruction and is counted there, not under organisation.</li>
+      <li>Propensity is not defined for title and quotation, because the required form never appears without the instruction.</li>
+      <li>The three can still be correlated across tasks (a list-heavy answer tends to have more bullet lines). The leave-one-out results below show how much each adds beyond the others.</li>
+    </ul>
+    <h4>Design in plain terms</h4>
+    <p>Give the property to both predictors and see how much of the persistent edge is left. If the probe was ahead because it already carried that information, the text baseline catches up and the edge shrinks. Every row uses the same lists, weighting, per-type recalibration of each predictor and pool bootstrap.</p>
+    <h4>Primary result: each property alone, then all four together</h4>
+    {{chart:blocks}}
+    <p>Held-out pools, as frozen (intervals are clipped to the plotted range; exact values are in the table):</p>
+    {{chart:blocks_test}}
+    <p>Held-out pools with the post-hoc scaling correction:</p>
+    {{chart:blocks_corrected}}
+    {{t:C3.4}}
+    <p class="note">The rows are not additive. Each is a separate fit. The individual shares sum to more than the joint share because the properties overlap, most of all propensity and single-instruction compliance on the Gemma models.</p>
+    <h4>Supporting: what each adds beyond the other three</h4>
+    {{chart:increments}}
+    {{t:C3.5}}
+    <h4>How informative is each property about the persistent effect itself?</h4>
+    <p>This is a different question from overlap with the edge: how much of the real persistent effect does the property predict on its own, next to the two predictors?</p>
+    {{t:C3.6}}
+    <h4>By instruction type</h4>
+    {{t:C3.12}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li>Natural length overlaps with little or none of the persistent edge on either split.</li>
+      <li>Natural propensity overlaps with a part of it in most model and split combinations.</li>
+      <li>Natural organisation is small and not consistent between splits.</li>
+      <li>Single-instruction compliance overlaps with two-fifths or more on the two Gemma models on both splits. On Llama it does so on training pools; on held-out pools it failed as frozen and holds (0.46) with the post-hoc scaling correction.</li>
+      <li>Jointly, the four overlap with over half of the persistent edge on training pools. On held-out pools this held for the Gemma models and failed for Llama as frozen; with the post-hoc correction it holds in all three.</li>
+      <li>The three natural-response properties together, without the generation-assisted one, overlap with a third to a half of the edge on held-out pools in all three models.</li>
+      <li>By type (training pools), most of the bullets edge on Llama and of the placeholders edge is covered; the quotation edge on Llama is essentially untouched.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <ul>
+      <li>Overlap is not causal attribution. It says the probe's advantage and the property predict the same thing, not that the probe reads the property.</li>
+      <li>Single-instruction compliance is itself an instruction-following outcome, measured from generated responses. It is a behavioural yardstick beside the pre-generation predictors, not one of them. Its overlap moves the question back one step: why does the task affect the instruction even when alone?</li>
+      <li>With five responses per cell the single-instruction feature is noisy, which weakens it by an unknown amount. The measured overlap is reported without correction.</li>
+      <li>On Gemma-9B the joint fit lowers both predictors' own gains compared with single-instruction compliance alone, a sign that the larger set of features overfits with 50 pools. Its joint share is less reliable than its individual shares.</li>
+    </ul>
+    <h4>Relation to the five-part split</h4>
+    <p>The persistent part here is the same quantity as in the split. The persistent edge differs from the split's in the second decimal because this analysis recalibrates each predictor's per-type slope at the level of task-instruction pairs, identically in every row, whereas the split uses the row-level slope throughout.</p>
+  </div>
+
+  <h3 id="rq3-load">The load-dependent part: task sensitivity that changes with the count</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>Title is rarely violated when it is the only instruction, yet under ten instructions it fails for some tasks much more than others. That task sensitivity cannot be read from single-instruction behaviour. How general is this?</p>
+    {{chart:rho}}
+    {{t:C3.8}}
+    <h4>Who predicts it</h4>
+    {{t:C3.7}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li>The task pattern is not smaller with one instruction, but it is a different pattern: by ten instructions it correlates only about 0.35 with the single-instruction pattern.</li>
+      <li>The probe predicts part of the count-dependent change on Llama and Gemma-9B; the text baseline barely does.</li>
+      <li>By type, the task effect grows with the count for word count (all models), quotation (Llama, Gemma-9B), title (Llama) and placeholders (Gemma-9B), and shrinks for paragraphs, bullets and the case instructions (<code>P/explain_g6_support_train.csv</code>).</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>On the probability scale a rising failure rate can reveal a task difference that a floor was hiding. "Becomes visible under load" is the defensible wording, not "emerges". This part is about a tenth of the behaviour and of the edge, and is not detectable on Gemma-2B.</p>
+  </div>
+
+  <h3 id="rq3-list">The list-specific part: task-by-factor interactions</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The split shows how much of the task effect depends on slot, companions and arrangement. This analysis asks the same thing with the original controlled contrasts: does moving, appending or swapping an instruction hurt more under one task than another?</p>
+    <h4>Design in plain terms</h4>
+    <p>Every matched contrast exists three times, once per task of the pool, with identical lists. Subtracting the three-task average from each leaves only the task-dependent part of the shift.</p>
+    {{chart:interactions}}
+    <p>Held-out pools:</p>
+    {{chart:interactions_test}}
+    {{t:C3.10}}
+    <h4>What it establishes</h4>
+    <p>{{w:C3.10}}</p>
+    <h4>What it does not</h4>
+    <p>These shares are of shift variance inside matched triplets and are not on the same scale as the edge shares of the split. No risk-level sensitivity check has been run for them yet.</p>
+  </div>
+
+  <h3 id="rq3-modes">How quotation, title and bullets actually fail</h3>
+  <div class="card support">
+    <p>These three types hold large edges that natural propensity cannot reach, because their required forms never occur naturally. A descriptive look at the failing responses:</p>
+    {{t:C3.13}}
+    <p>For quotation, the presence of a title instruction multiplies the failure rate several times over. That is a companion effect on a specific pair, and it helps explain why quotation's task pattern depends on the list. How the failure happens differs by model (tables below).</p>
+    {{audit}}
+    {{t:C3.14}}
+    <p>The modes differ by model, so a single task property is unlikely to explain these types across models. Whether a matching natural-response property predicts each mode by task has not been tested.</p>
+  </div>
+</section>
+
+<section id="rq4">
+  <div class="rq">Question 4</div>
+  <h2>What do the hidden states hold that could account for this?</h2>
+  <p>This section is about what is available in the representation. It is not evidence about what the model does with it.</p>
+  <div class="card">
+    <h3>Reading the natural answer off the task-only state</h3>
+    <h4>Design in plain terms</h4>
+    <p>Show the model only the task, no instructions. Take its hidden state at the last prompt token and, separately, a text embedding of the task. From each, predict with a linear readout what the model's natural answer will look like, on tasks the readout has not seen.</p>
+    {{chart:decoding}}
+    {{t:C4.1}}
+    <h4>What it establishes</h4>
+    <p>{{w:C4.1}}</p>
+    <h4>What it does not</h4>
+    <p>{{w:C4.2}} So "the state encodes X" does not license "the probe wins because of X". Propensity is decodable only for some instruction types (placeholders, keyword frequency, no-comma, paragraphs).</p>
+  </div>
+  <div class="card neg">
+    <h3>Task-only state versus the full-prompt probe (inconclusive)</h3>
+    <p>With 150 training tasks, results depend on how many components of the task-only state are kept.</p>
+    {{t:C4.4}}
+    <p>The stable part is the last row: adding the task-only state to the full-prompt probe never helps, so the full-prompt state already holds what the task-only state knows about the task.</p>
+  </div>
+  <p>A further analysis, replacing the generator's own state with another model's state, is still running and has no result yet.</p>
+</section>
+
+<section id="rq5">
+  <div class="rq">Question 5</div>
+  <h2>The difficulty dataset</h2>
+  <p>A second dataset is being built in which the reasoning difficulty of the task and the difficulty of the instruction are set by design, not observed. Its role here:</p>
+  <ul>
+    <li><b>Confirmation.</b> Twelve K10 exploratory claims are written into a frozen specification and will be re-tested on its sealed held-out groups.</li>
+    <li><b>The one thing K10 cannot test.</b> K10's tasks differ in many ways at once. Only the difficulty dataset can say whether reasoning complexity, varied alone within a scenario, changes instruction following and whether the probe sees it.</li>
+    <li><b>What should not be assumed to transfer.</b> Its three versions of a scenario share topic and answer by design, so natural propensity may barely vary inside a pool. Each K10 analysis has to pass a reliability check there before it is run.</li>
+  </ul>
+  <p class="note">No result from the difficulty dataset appears on this page. Its held-out groups are sealed.</p>
+</section>
+
+<section id="archive">
+  <h2>Archive: awkwardness, an earlier formulation</h2>
+  <p>Before the four properties above were separated, one composite was used: "awkwardness", how far the task's natural answer is from satisfying the instruction (a distance where one is defined, otherwise whether the natural answer complies). It is kept here for the record and is not part of the main presentation. On training pools it behaves like natural propensity.</p>
+  {{t:C3.11}}
+  {{t:C4.3}}
+</section>
+
+<section id="open">
+  <h2>Partial, negative and open results</h2>
+  <p>Listed so they are not lost. Each has an entry in the claims ledger.</p>
+  {{open}}
+  <ul>
+    <li><b>Sentence-count instruction.</b> On the persistent part the probe is worse than text on Llama and Gemma-2B and better on Gemma-9B. Not understood.</li>
+    <li><b>Gemma-2B.</b> The probe's edge is smallest and several intervals include zero (count, companions, single-instruction increments, appending and companion interactions).</li>
+    <li><b>Weak companion pairs.</b> On held-out pools the probe is slightly worse than the baseline on companion pairs with little interaction.</li>
+    <li><b>Two of 75 refitted heads on Gemma-2B did not converge</b> in the block-ladder refits; not yet investigated.</li>
+  </ul>
+</section>
+
+<section id="inventory">
+  <h2>Inventory of experiments</h2>
+  <p>Every experiment in the project, with its status. Superseded and removed analyses stay listed for the audit trail.</p>
+  {{inventory}}
+</section>
+
+<section id="docs">
+  <h2>Companion documents</h2>
+  <ul>
+    <li><code>research_master/INDEX.md</code>: which file is authoritative for what, and how to add a result.</li>
+    <li><code>research_master/METHODOLOGY.md</code>: definitions, weighting, noise correction and inference for every experiment.</li>
+    <li><code>research_master/CLAIMS.md</code>: every claim with its strongest defensible wording, evidence level and source row.</li>
+    <li><code>research_master/NARRATIVE.md</code>: proposed paper narrative and outline.</li>
+    <li><code>research_master/REMAINING.md</code>: prioritised remaining work.</li>
+    <li>The earlier results page and its build chain are unchanged: <code>pilots/results_page_v2/</code>.</li>
+  </ul>
+</section>
+</main>
+</div>

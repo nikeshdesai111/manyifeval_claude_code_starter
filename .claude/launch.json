@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "results-page",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "pilots/results_page_v2/page"],
+      "port": 8765
+    },
+    {
+      "name": "placement-audit",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "pilots/results_page_v2/placement_audit"],
+      "port": 8766
+    }
+  ]
+}

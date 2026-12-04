@@ -1,0 +1,1 @@
+# Parsed from Nicky's Mac run of task_decomposition.py (2026-11-29 ~23:40 ET), printed values. Permutation p = 0.001 is the minimum possible with 1,000 permutations. Full CSVs on the Mac in /tmp/tables.

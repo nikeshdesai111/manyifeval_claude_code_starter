@@ -1,0 +1,139 @@
+section,item,test_groups,train_groups,all_groups
+a_type,change_case:capital_word_frequency,6,17,23
+a_type,change_case:english_capital,8,18,26
+a_type,change_case:english_lowercase,8,15,23
+a_type,detectable_content:number_placeholders,22,50,72
+a_type,detectable_format:number_bullet_lists,22,50,72
+a_type,detectable_format:title,22,50,72
+a_type,keywords:existence,11,25,36
+a_type,keywords:forbidden_words,22,50,72
+a_type,keywords:frequency,11,25,36
+a_type,keywords:letter_frequency,22,50,72
+a_type,length_constraints:number_paragraphs,8,17,25
+a_type,length_constraints:number_sentences,8,15,23
+a_type,length_constraints:number_words,6,18,24
+a_type,punctuation:no_comma,22,50,72
+a_type,startend:quotation,22,50,72
+b_type_pair,change_case:capital_word_frequency|detectable_content:number_placeholders,6,17,23
+b_type_pair,change_case:capital_word_frequency|detectable_format:number_bullet_lists,6,17,23
+b_type_pair,change_case:capital_word_frequency|detectable_format:title,6,17,23
+b_type_pair,change_case:capital_word_frequency|keywords:existence,2,10,12
+b_type_pair,change_case:capital_word_frequency|keywords:forbidden_words,6,17,23
+b_type_pair,change_case:capital_word_frequency|keywords:frequency,4,7,11
+b_type_pair,change_case:capital_word_frequency|keywords:letter_frequency,6,17,23
+b_type_pair,change_case:capital_word_frequency|length_constraints:number_paragraphs,2,8,10
+b_type_pair,change_case:capital_word_frequency|length_constraints:number_sentences,2,6,8
+b_type_pair,change_case:capital_word_frequency|length_constraints:number_words,2,3,5
+b_type_pair,change_case:capital_word_frequency|punctuation:no_comma,6,17,23
+b_type_pair,change_case:capital_word_frequency|startend:quotation,6,17,23
+b_type_pair,change_case:english_capital|detectable_content:number_placeholders,8,18,26
+b_type_pair,change_case:english_capital|detectable_format:number_bullet_lists,8,18,26
+b_type_pair,change_case:english_capital|detectable_format:title,8,18,26
+b_type_pair,change_case:english_capital|keywords:existence,4,7,11
+b_type_pair,change_case:english_capital|keywords:forbidden_words,8,18,26
+b_type_pair,change_case:english_capital|keywords:frequency,4,11,15
+b_type_pair,change_case:english_capital|keywords:letter_frequency,8,18,26
+b_type_pair,change_case:english_capital|length_constraints:number_paragraphs,4,5,9
+b_type_pair,change_case:english_capital|length_constraints:number_sentences,2,1,3
+b_type_pair,change_case:english_capital|length_constraints:number_words,2,12,14
+b_type_pair,change_case:english_capital|punctuation:no_comma,8,18,26
+b_type_pair,change_case:english_capital|startend:quotation,8,18,26
+b_type_pair,change_case:english_lowercase|detectable_content:number_placeholders,8,15,23
+b_type_pair,change_case:english_lowercase|detectable_format:number_bullet_lists,8,15,23
+b_type_pair,change_case:english_lowercase|detectable_format:title,8,15,23
+b_type_pair,change_case:english_lowercase|keywords:existence,5,8,13
+b_type_pair,change_case:english_lowercase|keywords:forbidden_words,8,15,23
+b_type_pair,change_case:english_lowercase|keywords:frequency,3,7,10
+b_type_pair,change_case:english_lowercase|keywords:letter_frequency,8,15,23
+b_type_pair,change_case:english_lowercase|length_constraints:number_paragraphs,2,4,6
+b_type_pair,change_case:english_lowercase|length_constraints:number_sentences,4,8,12
+b_type_pair,change_case:english_lowercase|length_constraints:number_words,2,3,5
+b_type_pair,change_case:english_lowercase|punctuation:no_comma,8,15,23
+b_type_pair,change_case:english_lowercase|startend:quotation,8,15,23
+b_type_pair,detectable_content:number_placeholders|detectable_format:number_bullet_lists,22,50,72
+b_type_pair,detectable_content:number_placeholders|detectable_format:title,22,50,72
+b_type_pair,detectable_content:number_placeholders|keywords:existence,11,25,36
+b_type_pair,detectable_content:number_placeholders|keywords:forbidden_words,22,50,72
+b_type_pair,detectable_content:number_placeholders|keywords:frequency,11,25,36
+b_type_pair,detectable_content:number_placeholders|keywords:letter_frequency,22,50,72
+b_type_pair,detectable_content:number_placeholders|length_constraints:number_paragraphs,8,17,25
+b_type_pair,detectable_content:number_placeholders|length_constraints:number_sentences,8,15,23
+b_type_pair,detectable_content:number_placeholders|length_constraints:number_words,6,18,24
+b_type_pair,detectable_content:number_placeholders|punctuation:no_comma,22,50,72
+b_type_pair,detectable_content:number_placeholders|startend:quotation,22,50,72
+b_type_pair,detectable_format:number_bullet_lists|detectable_format:title,22,50,72
+b_type_pair,detectable_format:number_bullet_lists|keywords:existence,11,25,36
+b_type_pair,detectable_format:number_bullet_lists|keywords:forbidden_words,22,50,72
+b_type_pair,detectable_format:number_bullet_lists|keywords:frequency,11,25,36
+b_type_pair,detectable_format:number_bullet_lists|keywords:letter_frequency,22,50,72
+b_type_pair,detectable_format:number_bullet_lists|length_constraints:number_paragraphs,8,17,25
+b_type_pair,detectable_format:number_bullet_lists|length_constraints:number_sentences,8,15,23
+b_type_pair,detectable_format:number_bullet_lists|length_constraints:number_words,6,18,24
+b_type_pair,detectable_format:number_bullet_lists|punctuation:no_comma,22,50,72
+b_type_pair,detectable_format:number_bullet_lists|startend:quotation,22,50,72
+b_type_pair,detectable_format:title|keywords:existence,11,25,36
+b_type_pair,detectable_format:title|keywords:forbidden_words,22,50,72
+b_type_pair,detectable_format:title|keywords:frequency,11,25,36
+b_type_pair,detectable_format:title|keywords:letter_frequency,22,50,72
+b_type_pair,detectable_format:title|length_constraints:number_paragraphs,8,17,25
+b_type_pair,detectable_format:title|length_constraints:number_sentences,8,15,23
+b_type_pair,detectable_format:title|length_constraints:number_words,6,18,24
+b_type_pair,detectable_format:title|punctuation:no_comma,22,50,72
+b_type_pair,detectable_format:title|startend:quotation,22,50,72
+b_type_pair,keywords:existence|keywords:forbidden_words,11,25,36
+b_type_pair,keywords:existence|keywords:letter_frequency,11,25,36
+b_type_pair,keywords:existence|length_constraints:number_paragraphs,4,9,13
+b_type_pair,keywords:existence|length_constraints:number_sentences,5,7,12
+b_type_pair,keywords:existence|length_constraints:number_words,2,9,11
+b_type_pair,keywords:existence|punctuation:no_comma,11,25,36
+b_type_pair,keywords:existence|startend:quotation,11,25,36
+b_type_pair,keywords:forbidden_words|keywords:frequency,11,25,36
+b_type_pair,keywords:forbidden_words|keywords:letter_frequency,22,50,72
+b_type_pair,keywords:forbidden_words|length_constraints:number_paragraphs,8,17,25
+b_type_pair,keywords:forbidden_words|length_constraints:number_sentences,8,15,23
+b_type_pair,keywords:forbidden_words|length_constraints:number_words,6,18,24
+b_type_pair,keywords:forbidden_words|punctuation:no_comma,22,50,72
+b_type_pair,keywords:forbidden_words|startend:quotation,22,50,72
+b_type_pair,keywords:frequency|keywords:letter_frequency,11,25,36
+b_type_pair,keywords:frequency|length_constraints:number_paragraphs,4,8,12
+b_type_pair,keywords:frequency|length_constraints:number_sentences,3,8,11
+b_type_pair,keywords:frequency|length_constraints:number_words,4,9,13
+b_type_pair,keywords:frequency|punctuation:no_comma,11,25,36
+b_type_pair,keywords:frequency|startend:quotation,11,25,36
+b_type_pair,keywords:letter_frequency|length_constraints:number_paragraphs,8,17,25
+b_type_pair,keywords:letter_frequency|length_constraints:number_sentences,8,15,23
+b_type_pair,keywords:letter_frequency|length_constraints:number_words,6,18,24
+b_type_pair,keywords:letter_frequency|punctuation:no_comma,22,50,72
+b_type_pair,keywords:letter_frequency|startend:quotation,22,50,72
+b_type_pair,length_constraints:number_paragraphs|punctuation:no_comma,8,17,25
+b_type_pair,length_constraints:number_paragraphs|startend:quotation,8,17,25
+b_type_pair,length_constraints:number_sentences|punctuation:no_comma,8,15,23
+b_type_pair,length_constraints:number_sentences|startend:quotation,8,15,23
+b_type_pair,length_constraints:number_words|punctuation:no_comma,6,18,24
+b_type_pair,length_constraints:number_words|startend:quotation,6,18,24
+b_type_pair,punctuation:no_comma|startend:quotation,22,50,72
+c_exact_rule_in_both,"length_constraints:number_sentences {""num_sentences"": 17, ""relation"": ""less than""}",1,1,2
+c_exact_rule_in_both,punctuation:no_comma {},22,50,72
+c_exact_rule_in_both,"detectable_format:number_bullet_lists {""num_bullets"": 3}",5,9,14
+c_exact_rule_in_both,"length_constraints:number_sentences {""num_sentences"": 18, ""relation"": ""at least""}",2,1,3
+c_exact_rule_in_both,"detectable_format:number_bullet_lists {""num_bullets"": 2}",5,12,17
+c_exact_rule_in_both,"detectable_content:number_placeholders {""num_placeholders"": 4}",2,13,15
+c_exact_rule_in_both,"detectable_format:number_bullet_lists {""num_bullets"": 1}",4,7,11
+c_exact_rule_in_both,"length_constraints:number_sentences {""num_sentences"": 5, ""relation"": ""at least""}",1,2,3
+c_exact_rule_in_both,"length_constraints:number_paragraphs {""num_paragraphs"": 4}",4,5,9
+c_exact_rule_in_both,"change_case:capital_word_frequency {""capital_frequency"": 15, ""capital_relation"": ""less than""}",1,1,2
+c_exact_rule_in_both,"detectable_format:number_bullet_lists {""num_bullets"": 5}",4,11,15
+c_exact_rule_in_both,"length_constraints:number_paragraphs {""num_paragraphs"": 1}",1,4,5
+c_exact_rule_in_both,"keywords:letter_frequency {""let_frequency"": 4, ""let_relation"": ""less than"", ""letter"": ""z""}",1,1,2
+c_exact_rule_in_both,"detectable_content:number_placeholders {""num_placeholders"": 2}",6,12,18
+c_exact_rule_in_both,"detectable_format:number_bullet_lists {""num_bullets"": 4}",4,11,15
+c_exact_rule_in_both,detectable_format:title {},22,50,72
+c_exact_rule_in_both,"detectable_content:number_placeholders {""num_placeholders"": 3}",5,9,14
+c_exact_rule_in_both,"length_constraints:number_paragraphs {""num_paragraphs"": 3}",1,2,3
+c_exact_rule_in_both,startend:quotation {},22,50,72
+c_exact_rule_in_both,change_case:english_lowercase {},8,15,23
+c_exact_rule_in_both,"detectable_content:number_placeholders {""num_placeholders"": 1}",9,16,25
+c_exact_rule_in_both,"length_constraints:number_sentences {""num_sentences"": 11, ""relation"": ""less than""}",1,1,2
+c_exact_rule_in_both,change_case:english_capital {},8,18,26
+c_exact_rule_in_both,"length_constraints:number_paragraphs {""num_paragraphs"": 2}",2,2,4
+c_exact_rule_in_both,"change_case:capital_word_frequency {""capital_frequency"": 9, ""capital_relation"": ""at least""}",1,1,2

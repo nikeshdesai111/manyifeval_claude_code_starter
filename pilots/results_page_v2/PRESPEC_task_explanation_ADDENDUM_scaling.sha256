@@ -1,0 +1,9 @@
+0f2ce138e2f17dbca31046a34fa4bc8f403be64f8424e32ec898727d3f05c07e  PRESPEC_task_explanation_ADDENDUM_scaling.md
+frozen 2026-12-04T04:25:54Z (post hoc; after the held-out run of PRESPEC_task_explanation.md, before the corrected held-out run)
+code and coefficients:
+e1dd9fef554d384bdf6f4984cbd112e140eff6ef086472bd82aa83b420bf7750  explain_g_corrected.py
+58b73443046b3e84140d760ef212fd93e98da9b1d96a8942a0da94dce2d54971  explain_g.py (unchanged since the original freeze)
+3c1087e25f395d4fb99b7e8540e8a88bbc8c3915f9ac1c2e2100cab7639cd7ef  tables/g2_feature_reliability.csv
+773693d5af018c7d4952b7858555798b6e1722fa66a8df6d9aacabb65415c502  results/k10_paper/explain/coefs/g_coefs_gemma2b_corrected.json
+a2321884571628dac35c54384d9b11ca0f22f560ba970dc15a3c05b052817fa3  results/k10_paper/explain/coefs/g_coefs_gemma9b_corrected.json
+ca8ac8494af7d7f0dcd8dd580b7b3b16c731980cc4a743822901b859750493e2  results/k10_paper/explain/coefs/g_coefs_llama_corrected.json

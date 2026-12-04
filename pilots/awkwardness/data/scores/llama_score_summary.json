@@ -1,0 +1,25 @@
+{
+ "model": "llama",
+ "cells": 2160,
+ "responses": 4320,
+ "eot_cut": 0,
+ "hit_max_tokens": 11,
+ "mean_output_tokens": 534.4958333333333,
+ "natural_pass_rate_by_type": {
+  "change_case:capital_word_frequency": 0.454,
+  "change_case:english_capital": 0.025,
+  "change_case:english_lowercase": 0.024,
+  "detectable_content:number_placeholders": 0.153,
+  "detectable_format:number_bullet_lists": 0.049,
+  "detectable_format:title": 0.024,
+  "keywords:existence": 0.025,
+  "keywords:forbidden_words": 0.917,
+  "keywords:frequency": 0.461,
+  "keywords:letter_frequency": 0.527,
+  "length_constraints:number_paragraphs": 0.214,
+  "length_constraints:number_sentences": 0.581,
+  "length_constraints:number_words": 0.561,
+  "punctuation:no_comma": 0.034,
+  "startend:quotation": 0.029
+ }
+}

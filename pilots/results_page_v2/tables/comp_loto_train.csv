@@ -1,0 +1,10 @@
+split,generator,quantity,dropped,est_pp,lo,hi
+train,llama,equal_type_last_minus_middle_drop_top0,,1.1509862047699735,0.6737132381106583,1.632302354237494
+train,llama,equal_type_last_minus_middle_drop_top1,startend:quotation,0.6473900285422811,0.1351953773762605,1.163562671611508
+train,llama,equal_type_last_minus_middle_drop_top2,startend:quotation;detectable_content:number_placeholders,0.22925656919937965,-0.3070137508877936,0.7733532066633815
+train,gemma2b,equal_type_last_minus_middle_drop_top0,,2.223414287731554,1.8549794045614028,2.6000303552818926
+train,gemma2b,equal_type_last_minus_middle_drop_top1,punctuation:no_comma,1.3995368502339212,0.9793587546469213,1.827107508492952
+train,gemma2b,equal_type_last_minus_middle_drop_top2,punctuation:no_comma;keywords:existence,0.9497047235323384,0.5430343505144463,1.364568369827556
+train,gemma9b,equal_type_last_minus_middle_drop_top0,,1.2628697551036876,0.7444097325168343,1.8153282738150585
+train,gemma9b,equal_type_last_minus_middle_drop_top1,detectable_content:number_placeholders,0.8367751344364908,0.2755129828826383,1.4319308494267649
+train,gemma9b,equal_type_last_minus_middle_drop_top2,detectable_content:number_placeholders;length_constraints:number_paragraphs,0.35410098631095377,-0.09854039741994688,0.8733697960394221

@@ -1,0 +1,20 @@
+type_id,block,metric,exposure,units,direction,zero_handling,supported,note,dataset
+ALL,L,mean log(1 + words),none,log words,x dir for count instructions,empty response counts as 0 words,True,,K10
+ALL,F1,first non-empty line is a heading or title-like line,responses,share,+,empty response = 0,True,aimed at title and quotation,K10
+ALL,F2,"lines that are list items, headings or table rows",non-empty lines,share,+,no lines = 0,True,,K10
+ALL,F3,log((words + 1) / (sentences + 1)),sentences,log words per sentence,+,smoothed,True,dropped for number_sentences,K10
+length_constraints:number_sentences,N,"log(q + 0.5) - log(exposure + 1), q = the checker's count",words,log rate,x dir,smoothed,True,,K10
+keywords:frequency,N,"log(q + 0.5) - log(exposure + 1), q = the checker's count",words,log rate,x dir,smoothed,True,,K10
+keywords:letter_frequency,N,"log(q + 0.5) - log(exposure + 1), q = the checker's count",chars,log rate,x dir,smoothed,True,,K10
+change_case:capital_word_frequency,N,"log(q + 0.5) - log(exposure + 1), q = the checker's count",words,log rate,x dir,smoothed,True,,K10
+punctuation:no_comma,N,"log(q + 0.5) - log(exposure + 1), q = the checker's count",words,log rate,x dir,smoothed,True,,K10
+detectable_content:number_placeholders,N,"log(q + 0.5), q = the checker's count",none,log count,x dir (at least),smoothed,True,almost always zero; not length-adjusted,K10
+change_case:english_capital,N,the awkwardness spec's distance (measures.distance),none,as in the awkwardness spec,+,as there,True,exact-count or already a share; no length split,K10
+change_case:english_lowercase,N,the awkwardness spec's distance (measures.distance),none,as in the awkwardness spec,+,as there,True,exact-count or already a share; no length split,K10
+detectable_format:number_bullet_lists,N,the awkwardness spec's distance (measures.distance),none,as in the awkwardness spec,+,as there,True,exact-count or already a share; no length split,K10
+keywords:existence,N,the awkwardness spec's distance (measures.distance),none,as in the awkwardness spec,+,as there,True,exact-count or already a share; no length split,K10
+keywords:forbidden_words,N,the awkwardness spec's distance (measures.distance),none,as in the awkwardness spec,+,as there,True,exact-count or already a share; no length split,K10
+length_constraints:number_paragraphs,N,the awkwardness spec's distance (measures.distance),none,as in the awkwardness spec,+,as there,True,exact-count or already a share; no length split,K10
+detectable_format:title,N,,,,,,False,never occurs in rule-free responses,K10
+length_constraints:number_words,N,,,,,,False,its quantity is L,K10
+startend:quotation,N,,,,,,False,never occurs in rule-free responses,K10

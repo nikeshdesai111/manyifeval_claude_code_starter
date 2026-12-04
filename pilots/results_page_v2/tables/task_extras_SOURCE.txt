@@ -1,0 +1,4 @@
+partA_decode_awk_{train,test}.csv and partB_task_edge_{train,test}.csv are copies of pilots/k10_task_extras/tables/,
+made 2026-12-02 for insert_task_extras.py. Spec: pilots/k10_task_extras/PRESPEC_task_extras.md (sha256 f29b7e97...);
+deviation for part A: DEVIATION_partA_grid_2026-12-02.md. Results: pilots/k10_task_extras/RESULTS.md.
+Code: pilots/k10_task_extras/code/extras.py, decode_awk.py. Do not edit these copies; regenerate them from there.

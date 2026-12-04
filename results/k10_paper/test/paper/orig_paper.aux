@@ -1,0 +1,288 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\citation{robinette2026repeatedly,wang2026compaction}
+\citation{harada2025instructions}
+\citation{jaroslawicz2025many}
+\citation{heo2025know}
+\citation{ashok2025predict}
+\citation{lugoloobi2026encode}
+\citation{yuksekgonul2024attention}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{hasanaliyev2026expected}
+\citation{zhou2023ifeval}
+\citation{harada2025instructions}
+\citation{jiang2024followbench,qin2024infobench,wen2024complexbench,he2024multiif,jaroslawicz2025many}
+\citation{zeng2025order}
+\citation{purpura2026mosaic}
+\citation{vasileva2026cse}
+\citation{pyatkin2025ifbench}
+\citation{alain2016probes,belinkov2022probing}
+\citation{hewitt2019control}
+\citation{pal2023future}
+\citation{azaria2023internal,burns2023discovering,marks2023geometry}
+\citation{kadavath2022know}
+\citation{gottesman2024estimating}
+\citation{heo2025know}
+\citation{ashok2025predict}
+\citation{lugoloobi2026encode}
+\citation{stolfo2025steering}
+\citation{rocchetti2026follow}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Following many instructions at once.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Forecasting behaviour from internal states.}{2}{section*.2}\protected@file@percent }
+\citation{yuksekgonul2024attention}
+\citation{chuang2024lookback}
+\citation{zhang2024pasta}
+\citation{jain2019attention,wiegreffe2019attention}
+\citation{ding2024hybrid,ong2025routellm}
+\citation{hasanaliyev2026expected}
+\citation{hewitt2021conditional}
+\citation{binder2025looking}
+\citation{guo2017calibration}
+\citation{lin2022teaching,tian2023just,xiong2024express}
+\citation{kadavath2022know}
+\citation{kuhn2023semantic,farquhar2024detecting,kossen2024sep}
+\citation{heo2025uncertainty}
+\citation{harada2025instructions}
+\citation{zhou2023ifeval}
+\citation{landis1977kappa}
+\@writefile{toc}{\contentsline {paragraph}{Attention as a predictive signal.}{3}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Prompt-only prediction and comparing representations.}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Uncertainty and calibration.}{3}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Problem formulation}{3}{section.3}\protected@file@percent }
+\newlabel{sec:problem}{{3}{3}{Problem formulation}{section.3}{}}
+\newlabel{eq:targets}{{1}{3}{Problem formulation}{equation.3.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}A controlled multi-rule benchmark}{3}{section.4}\protected@file@percent }
+\newlabel{sec:data}{{4}{3}{A controlled multi-rule benchmark}{section.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Source.}{3}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Groups and rule pools.}{3}{section*.7}\protected@file@percent }
+\citation{yang2021coa}
+\citation{grattafiori2024llama3}
+\citation{yang2025qwen3}
+\citation{kwon2023vllm}
+\citation{heo2025know}
+\citation{yuksekgonul2024attention}
+\citation{chen2024bge}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Data per generator under the adopted split. The test set contains every rule subset of its 22 pools. Every response $\times $ rule outcome is scored.}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:counts}{{1}{4}{Data per generator under the adopted split. The test set contains every rule subset of its 22 pools. Every response $\times $ rule outcome is scored}{table.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Rule subsets and orders.}{4}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Responses and labels.}{4}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Train/test split.}{4}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pre-generation features.}{4}{section*.11}\protected@file@percent }
+\newlabel{eq:maxattn}{{2}{4}{Pre-generation features}{equation.4.2}{}}
+\citation{hewitt2021conditional}
+\citation{hewitt2019control}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces The four prespecified primary comparisons, written comparator $\rightarrow ${} candidate. Every difference is metric(comparator) $-$ metric(candidate) for losses and the reverse for AUROC and Spearman, so \emph  {positive favours the candidate}. Within a row both predictors share \textsf  {S}, the head, the labels, the penalty grid and the selection rule. Comparisons 5--8, which add a block to a fixed predictor, are defined in Appendix\nobreakspace  {}\ref  {app:incremental}.}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:predictors}{{2}{5}{The four prespecified primary comparisons, written comparator \cto {} candidate. Every difference is metric(comparator) $-$ metric(candidate) for losses and the reverse for AUROC and Spearman, so \emph {positive favours the candidate}. Within a row both predictors share \blk {S}, the head, the labels, the penalty grid and the selection rule. Comparisons 5--8, which add a block to a fixed predictor, are defined in Appendix~\ref {app:incremental}}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Matched predictors}{5}{section.5}\protected@file@percent }
+\newlabel{sec:methods}{{5}{5}{Matched predictors}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Feature blocks.}{5}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Comparisons.}{5}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Heads and losses.}{5}{section*.14}\protected@file@percent }
+\newlabel{eq:obj1}{{3}{5}{Heads and losses}{equation.5.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tuning with identical budgets.}{5}{section*.15}\protected@file@percent }
+\citation{cawley2010overfitting}
+\citation{guo2017calibration}
+\citation{efron1979bootstrap}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Held-out evaluation inventory: the 22 S3 test groups (all 456 ordered configurations per task). Responses: 20 verified per prompt, all present. Matched target contrasts per generator (metadata only, equal to the design counts): position 57,420, strict append 69,300, companion replacement 177,408, task 115,236.}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:inventory}{{3}{6}{Held-out evaluation inventory: the 22 S3 test groups (all 456 ordered configurations per task). Responses: 20 verified per prompt, all present. Matched target contrasts per generator (metadata only, equal to the design counts): position 57,420, strict append 69,300, companion replacement 177,408, task 115,236}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Experiments}{6}{section.6}\protected@file@percent }
+\newlabel{sec:experiments}{{6}{6}{Experiments}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Protocol}{6}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results in this version.}{6}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Test-set discipline.}{6}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation 1: absolute risk.}{6}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation 2: matched changes.}{6}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Uncertainty.}{6}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Evaluation 1: forecasting absolute risk}{6}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:results}{{6.2}{6}{Evaluation 1: forecasting absolute risk}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Objective 1.}{6}{section*.21}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Evaluation\nobreakspace  {}1, Objective\nobreakspace  {}1 on the 22 held-out S3 test groups: rule-level violation-risk prediction (115,236 prompt--rule rows and 2,304,720 response $\times $ rule outcomes per generator). NLL reduction $=$ NLL(comparator) $-$ NLL(candidate), in nats per outcome; AUROC gain $\times 100$; Types $=$ rule types with strictly lower NLL (descriptive). Positive favours the candidate. Paired, pointwise 95\% intervals from a 22-pool cluster bootstrap (10,000 draws). The four prespecified primary comparisons; comparisons 5--8 are in Appendix\nobreakspace  {}\ref  {app:incremental}.}}{7}{table.4}\protected@file@percent }
+\newlabel{tab:e1o1}{{4}{7}{Evaluation~1, Objective~1 on the 22 held-out S3 test groups: rule-level violation-risk prediction (115,236 prompt--rule rows and 2,304,720 response $\times $ rule outcomes per generator). NLL reduction $=$ NLL(comparator) $-$ NLL(candidate), in nats per outcome; AUROC gain $\times 100$; Types $=$ rule types with strictly lower NLL (descriptive). Positive favours the candidate. Paired, pointwise 95\% intervals from a 22-pool cluster bootstrap (10,000 draws). The four prespecified primary comparisons; comparisons 5--8 are in Appendix~\ref {app:incremental}}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces E2-Pos, 22 held-out groups (observed). (A) Noise-adjusted RMS change of a rule's violation probability over all position pairs ($k=2..5$, equal weight per $k$), by target type (fixed-wording types above the line), Llama and Qwen; 95\% pool-bootstrap intervals. (B) Signed last-minus-first change (points) by type and $k$ for each generator; positive = riskier when last. Intervals and support in Appendix Pos-C. Moving a rule also changes its distance to the prompt's end and the placement of the other rules.}}{7}{figure.1}\protected@file@percent }
+\newlabel{fig:e2pos}{{1}{7}{E2-Pos, 22 held-out groups (observed). (A) Noise-adjusted RMS change of a rule's violation probability over all position pairs ($k=2..5$, equal weight per $k$), by target type (fixed-wording types above the line), Llama and Qwen; 95\% pool-bootstrap intervals. (B) Signed last-minus-first change (points) by type and $k$ for each generator; positive = riskier when last. Intervals and support in Appendix Pos-C. Moving a rule also changes its distance to the prompt's end and the placement of the other rules}{figure.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Breadth and calibration.}{7}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Evaluation 2: observed effects of controlled changes}{7}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Position.}{7}{section*.23}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces E2-Append, held-out (observed). Mean change in the violation probability of the retained rules when one rule is appended to an ordered prefix (the new rule is excluded), by transition, Llama and Qwen; 95\% pool-bootstrap intervals. $3{\to }4$ and $4{\to }5$ cover only COA orders with an exact prefix.}}{8}{figure.2}\protected@file@percent }
+\newlabel{fig:e2app}{{2}{8}{E2-Append, held-out (observed). Mean change in the violation probability of the retained rules when one rule is appended to an ordered prefix (the new rule is excluded), by transition, Llama and Qwen; 95\% pool-bootstrap intervals. $3{\to }4$ and $4{\to }5$ cover only COA orders with an exact prefix}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces E2-Companion, held-out (observed). (A) Noise-adjusted RMS change of the target's violation probability when exactly one companion (earlier or later) is replaced, by target type ($k=2..5$), Llama and Qwen. (B) Signed target $\times $ companion effects for each generator: named companion minus the mean of the other eligible companions in the same fixed context (points); outlined cells have fewer than 3 pools; hatched cells have no strict match (not zero). Numbers in Appendix C-A.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:e2comp}{{3}{8}{E2-Companion, held-out (observed). (A) Noise-adjusted RMS change of the target's violation probability when exactly one companion (earlier or later) is replaced, by target type ($k=2..5$), Llama and Qwen. (B) Signed target $\times $ companion effects for each generator: named companion minus the mean of the other eligible companions in the same fixed context (points); outlined cells have fewer than 3 pools; hatched cells have no strict match (not zero). Numbers in Appendix C-A}{figure.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Strict append.}{8}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Companion identity.}{8}{section*.25}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces E2-Task, held-out (observed). (A) Noise-adjusted RMS change when the identical ordered rule configuration is attached to another task of the same pool, by target type ($k=1..5$), Llama and Qwen. (B) Signed difference between a family's task and the mean of the other two matched tasks (points), with supporting pools. Families are confounded with task text; associations, not causal effects.}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:e2task}{{4}{9}{E2-Task, held-out (observed). (A) Noise-adjusted RMS change when the identical ordered rule configuration is attached to another task of the same pool, by target type ($k=1..5$), Llama and Qwen. (B) Signed difference between a family's task and the mean of the other two matched tasks (points), with supporting pools. Families are confounded with task text; associations, not causal effects}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Evaluation\nobreakspace  {}2, Objective\nobreakspace  {}1 predictor skill on the 22 held-out test groups: paired $\Delta $-MSE reduction ($\times 10^{4}$, i.e.\ squared points) [95\% interval] of the predicted versus observed change in a rule's violation probability, MSE(comparator) $-$ MSE(candidate); positive favours the candidate. Position: 57,420 all-pair contrasts; strict append: 69,300 retained-rule contrasts; companion: 177,408 retained-target contrasts; task: 115,236 exact-rule task-pair contrasts (per generator). Equal weight per $k$ (position, companion, task) or transition (append), then pool, task and context. The zero-change row is the MSE of predicting no change. Comparisons 5--8: Appendix\nobreakspace  {}\ref  {app:incremental}; by-stratum values and $\Delta $-MAE in Appendices Pos-B, K-B, C-B and D-C.}}{9}{table.5}\protected@file@percent }
+\newlabel{tab:eval2}{{5}{9}{Evaluation~2, Objective~1 predictor skill on the 22 held-out test groups: paired $\Delta $-MSE reduction ($\times 10^{4}$, i.e.\ squared points) [95\% interval] of the predicted versus observed change in a rule's violation probability, MSE(comparator) $-$ MSE(candidate); positive favours the candidate. Position: 57,420 all-pair contrasts; strict append: 69,300 retained-rule contrasts; companion: 177,408 retained-target contrasts; task: 115,236 exact-rule task-pair contrasts (per generator). Equal weight per $k$ (position, companion, task) or transition (append), then pool, task and context. The zero-change row is the MSE of predicting no change. Comparisons 5--8: Appendix~\ref {app:incremental}; by-stratum values and $\Delta $-MAE in Appendices Pos-B, K-B, C-B and D-C}{table.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Task context.}{9}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Evaluation 2: forecasting the changes}{9}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:e2skill}{{6.4}{9}{Evaluation 2: forecasting the changes}{subsection.6.4}{}}
+\citation{jain2019attention,wiegreffe2019attention}
+\citation{li2023iti,stolfo2025steering,zhang2024pasta}
+\citation{ashok2025predict}
+\citation{wallace2024hierarchy,sirdeshmukh2025multichallenge}
+\bibstyle{plainnat}
+\bibdata{refs}
+\bibcite{alain2016probes}{{1}{2016}{{Alain and Bengio}}{{}}}
+\bibcite{ashok2025predict}{{2}{2025}{{Ashok and May}}{{}}}
+\bibcite{azaria2023internal}{{3}{2023}{{Azaria and Mitchell}}{{}}}
+\bibcite{belinkov2022probing}{{4}{2022}{{Belinkov}}{{}}}
+\bibcite{binder2025looking}{{5}{2025}{{Binder et~al.}}{{Binder, Chua, Korbak, Sleight, Hughes, Long, Perez, Turpin, and Evans}}}
+\bibcite{burns2023discovering}{{6}{2023}{{Burns et~al.}}{{Burns, Ye, Klein, and Steinhardt}}}
+\bibcite{cawley2010overfitting}{{7}{2010}{{Cawley and Talbot}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and limitations}{10}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{10}{Discussion and limitations}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reading the outcomes.}{10}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{10}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{10}{section.8}\protected@file@percent }
+\newlabel{sec:conclusion}{{8}{10}{Conclusion}{section.8}{}}
+\newlabel{end:main}{{8}{10}{Conclusion}{section.8}{}}
+\bibcite{chen2024bge}{{8}{2024}{{Chen et~al.}}{{Chen, Xiao, Zhang, Luo, Lian, and Liu}}}
+\bibcite{chuang2024lookback}{{9}{2024}{{Chuang et~al.}}{{Chuang, Qiu, Hsieh, Krishna, Kim, and Glass}}}
+\bibcite{sirdeshmukh2025multichallenge}{{10}{2025}{{Deshpande et~al.}}{{Deshpande, Sirdeshmukh, Mols, Jin, Hernandez-Cardona, Lee, Kritz, Primack, Yue, and Xing}}}
+\bibcite{ding2024hybrid}{{11}{2024}{{Ding et~al.}}{{Ding, Mallick, Wang, Sim, Mukherjee, Ruhle, Lakshmanan, and Awadallah}}}
+\bibcite{efron1979bootstrap}{{12}{1979}{{Efron}}{{}}}
+\bibcite{farquhar2024detecting}{{13}{2024}{{Farquhar et~al.}}{{Farquhar, Kossen, Kuhn, and Gal}}}
+\bibcite{gottesman2024estimating}{{14}{2024}{{Gottesman and Geva}}{{}}}
+\bibcite{grattafiori2024llama3}{{15}{2024}{{Grattafiori et~al.}}{{}}}
+\bibcite{guo2017calibration}{{16}{2017}{{Guo et~al.}}{{Guo, Pleiss, Sun, and Weinberger}}}
+\bibcite{harada2025instructions}{{17}{2025}{{Harada et~al.}}{{Harada, Yamazaki, Taniguchi, Marrese-Taylor, Kojima, Iwasawa, and Matsuo}}}
+\bibcite{hasanaliyev2026expected}{{18}{2026}{{Hasanaliyev et~al.}}{{Hasanaliyev, Alberti, Hamer, Rajagopal, Robinson, Snoek, Veitch, and D'Amour}}}
+\bibcite{he2024multiif}{{19}{2024}{{He et~al.}}{{He, Jin, Wang, Bi, Mandyam, Zhang, Zhu, Li, Xu, Lv, Bhosale, Zhu, Sankararaman, Helenowski, Kambadur, Tayade, Ma, Fang, and Wang}}}
+\bibcite{heo2025know}{{20}{2025{a}}{{Heo et~al.}}{{Heo, Heinze-Deml, Elachqar, Chan, Ren, Nallasamy, Miller, and Narain}}}
+\bibcite{heo2025uncertainty}{{21}{2025{b}}{{Heo et~al.}}{{Heo, Xiong, Heinze-Deml, and Narain}}}
+\bibcite{hewitt2019control}{{22}{2019}{{Hewitt and Liang}}{{}}}
+\bibcite{hewitt2021conditional}{{23}{2021}{{Hewitt et~al.}}{{Hewitt, Ethayarajh, Liang, and Manning}}}
+\bibcite{jain2019attention}{{24}{2019}{{Jain and Wallace}}{{}}}
+\bibcite{jaroslawicz2025many}{{25}{2025}{{Jaroslawicz et~al.}}{{Jaroslawicz, Whiting, Shah, and Maamari}}}
+\bibcite{jiang2024followbench}{{26}{2024}{{Jiang et~al.}}{{Jiang, Wang, Zeng, Zhong, Li, Mi, Shang, Jiang, Liu, and Wang}}}
+\bibcite{kadavath2022know}{{27}{2022}{{Kadavath et~al.}}{{Kadavath, Conerly, Askell, Henighan, Drain, Perez, Schiefer, Hatfield-Dodds, DasSarma, Tran-Johnson, et~al.}}}
+\bibcite{kossen2024sep}{{28}{2024}{{Kossen et~al.}}{{Kossen, Han, Razzak, Schut, Malik, and Gal}}}
+\bibcite{kuhn2023semantic}{{29}{2023}{{Kuhn et~al.}}{{Kuhn, Gal, and Farquhar}}}
+\bibcite{kwon2023vllm}{{30}{2023}{{Kwon et~al.}}{{Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang, and Stoica}}}
+\bibcite{landis1977kappa}{{31}{1977}{{Landis and Koch}}{{}}}
+\bibcite{li2023iti}{{32}{2023}{{Li et~al.}}{{Li, Patel, Vi{\'e}gas, Pfister, and Wattenberg}}}
+\bibcite{lin2022teaching}{{33}{2022}{{Lin et~al.}}{{Lin, Hilton, and Evans}}}
+\bibcite{lugoloobi2026encode}{{34}{2026}{{Lugoloobi et~al.}}{{Lugoloobi, Foster, Bankes, and Russell}}}
+\bibcite{marks2023geometry}{{35}{2023}{{Marks and Tegmark}}{{}}}
+\bibcite{ong2025routellm}{{36}{2025}{{Ong et~al.}}{{Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and Stoica}}}
+\bibcite{pal2023future}{{37}{2023}{{Pal et~al.}}{{Pal, Sun, Yuan, Wallace, and Bau}}}
+\bibcite{purpura2026mosaic}{{38}{2026}{{Purpura et~al.}}{{Purpura, Wang, Badyal, Beaufrand, and Faulkner}}}
+\bibcite{pyatkin2025ifbench}{{39}{2025}{{Pyatkin et~al.}}{{Pyatkin, Malik, Graf, Ivison, Huang, Dasigi, Lambert, and Hajishirzi}}}
+\bibcite{qin2024infobench}{{40}{2024}{{Qin et~al.}}{{Qin, Song, Hu, Yao, Cho, Wang, Wu, Liu, Liu, and Yu}}}
+\bibcite{robinette2026repeatedly}{{41}{2026}{{Robinette et~al.}}{{Robinette, Hard, Ramaswamy, Amid, Mathews, and Johnson}}}
+\bibcite{rocchetti2026follow}{{42}{2026}{{Rocchetti and Ferrara}}{{}}}
+\bibcite{stolfo2025steering}{{43}{2025}{{Stolfo et~al.}}{{Stolfo, Balachandran, Yousefi, Horvitz, and Nushi}}}
+\bibcite{tian2023just}{{44}{2023}{{Tian et~al.}}{{Tian, Mitchell, Zhou, Sharma, Rafailov, Yao, Finn, and Manning}}}
+\bibcite{vasileva2026cse}{{45}{2026}{{Vasileva}}{{}}}
+\bibcite{wallace2024hierarchy}{{46}{2024}{{Wallace et~al.}}{{Wallace, Xiao, Leike, Weng, Heidecke, and Beutel}}}
+\bibcite{wang2026compaction}{{47}{2026}{{Wang et~al.}}{{Wang, Zhang, Lee, Baracaldo, and Yang}}}
+\bibcite{wen2024complexbench}{{48}{2024}{{Wen et~al.}}{{Wen, Ke, Gu, Wu, Huang, Zhou, Li, Hu, Gao, Xu, Liu, Tang, Wang, and Huang}}}
+\bibcite{wiegreffe2019attention}{{49}{2019}{{Wiegreffe and Pinter}}{{}}}
+\bibcite{xiong2024express}{{50}{2024}{{Xiong et~al.}}{{Xiong, Hu, Lu, Li, Fu, He, and Hooi}}}
+\bibcite{yang2025qwen3}{{51}{2025}{{Yang et~al.}}{{}}}
+\bibcite{yang2021coa}{{52}{2021}{{Yang et~al.}}{{Yang, Sun, and Xu}}}
+\bibcite{yuksekgonul2024attention}{{53}{2024}{{Yuksekgonul et~al.}}{{Yuksekgonul, Chandrasekaran, Jones, Gunasekar, Naik, Palangi, Kamar, and Nushi}}}
+\bibcite{zeng2025order}{{54}{2025}{{Zeng et~al.}}{{Zeng, He, Ren, Liang, Zhou, Sun, Yu, and Xiao}}}
+\bibcite{zhang2024pasta}{{55}{2024}{{Zhang et~al.}}{{Zhang, Singh, Liu, Liu, Yu, Gao, and Zhao}}}
+\bibcite{zhou2023ifeval}{{56}{2023}{{Zhou et~al.}}{{Zhou, Lu, Mishra, Brahma, Basu, Luan, Zhou, and Hou}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Study overview}{15}{appendix.A}\protected@file@percent }
+\newlabel{app:overview}{{A}{15}{Study overview}{appendix.A}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Overview. Each generator supplies labels (from its sampled responses) and internal feature blocks (from one forward pass on the prompt alone). Matched heads read different blocks and are compared on held-out groups.}}{15}{figure.5}\protected@file@percent }
+\newlabel{fig:overview}{{5}{15}{Overview. Each generator supplies labels (from its sampled responses) and internal feature blocks (from one forward pass on the prompt alone). Matched heads read different blocks and are compared on held-out groups}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Rule types and an example prompt}{15}{appendix.B}\protected@file@percent }
+\newlabel{app:types}{{B}{15}{Rule types and an example prompt}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces The 15 rule types, the parameters drawn by the released code's default generators (``rel.'' is ``less than'' or ``at least'', each with probability one half), and the number of training and test groups whose six-rule pool contains the type under the adopted split.}}{15}{table.6}\protected@file@percent }
+\newlabel{tab:types}{{6}{15}{The 15 rule types, the parameters drawn by the released code's default generators (``rel.'' is ``less than'' or ``at least'', each with probability one half), and the number of training and test groups whose six-rule pool contains the type under the adopted split}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Design details}{16}{appendix.C}\protected@file@percent }
+\newlabel{app:design}{{C}{16}{Design details}{appendix.C}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Counts per task by $k$ in the original design and in the test expansion.}}{16}{table.7}\protected@file@percent }
+\newlabel{tab:perk}{{7}{16}{Counts per task by $k$ in the original design and in the test expansion}{table.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Split construction}{16}{appendix.D}\protected@file@percent }
+\newlabel{app:split}{{D}{16}{Split construction}{appendix.D}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Feature and fitting details}{16}{appendix.E}\protected@file@percent }
+\newlabel{app:recipe}{{E}{16}{Feature and fitting details}{appendix.E}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Pair coverage of the adopted split: the number of test groups (upper triangle) and training groups (lower triangle) whose rule pool contains both types. Hatched cells are type pairs that ManyIFEval never combines. Derived from pool metadata only.}}{17}{figure.6}\protected@file@percent }
+\newlabel{fig:pairs}{{6}{17}{Pair coverage of the adopted split: the number of test groups (upper triangle) and training groups (lower triangle) whose rule pool contains both types. Hatched cells are type pairs that ManyIFEval never combines. Derived from pool metadata only}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Evaluation 2: matching, estimands and weights}{18}{appendix.F}\protected@file@percent }
+\newlabel{app:eval2}{{F}{18}{Evaluation 2: matching, estimands and weights}{appendix.F}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}Appendix exhibits: where they are}{18}{appendix.G}\protected@file@percent }
+\newlabel{app:planned}{{G}{18}{Appendix exhibits: where they are}{appendix.G}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}Does a feature block add information? Comparisons 5--8}{18}{appendix.H}\protected@file@percent }
+\newlabel{app:incremental}{{H}{18}{Does a feature block add information? Comparisons 5--8}{appendix.H}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Evaluation\nobreakspace  {}1 on the 22 test groups, comparisons 5--8: NLL reduction (nats per outcome), AUROC gain ($\times 100$) and rule types with lower NLL. Positive favours the candidate; paired 95\% pool-bootstrap intervals.}}{19}{table.8}\protected@file@percent }
+\newlabel{tab:inc_e1}{{8}{19}{Evaluation~1 on the 22 test groups, comparisons 5--8: NLL reduction (nats per outcome), AUROC gain ($\times 100$) and rule types with lower NLL. Positive favours the candidate; paired 95\% pool-bootstrap intervals}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Evaluation\nobreakspace  {}2 on the 22 test groups, comparisons 5--8: paired $\Delta $-MSE reduction ($\times 10^{4}$) [95\% interval], same matches and weights as Table\nobreakspace  {}\ref  {tab:eval2}.}}{19}{table.9}\protected@file@percent }
+\newlabel{tab:inc_e2}{{9}{19}{Evaluation~2 on the 22 test groups, comparisons 5--8: paired $\Delta $-MSE reduction ($\times 10^{4}$) [95\% interval], same matches and weights as Table~\ref {tab:eval2}}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Held-out test results: Objective\nobreakspace  {}1 appendix exhibits}{19}{appendix.I}\protected@file@percent }
+\newlabel{app:test}{{I}{19}{Held-out test results: Objective~1 appendix exhibits}{appendix.I}{}}
+\@writefile{toc}{\contentsline {paragraph}{Provenance.}{19}{section*.30}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces A1. Pooled test scores (22 held-out groups; unit: one response $\times $ rule outcome) with 95\% pool-bootstrap intervals. ECE uses ten bins fixed from each predictor's training out-of-fold deciles.}}{20}{table.10}\protected@file@percent }
+\newlabel{tab:A1}{{10}{20}{A1. Pooled test scores (22 held-out groups; unit: one response $\times $ rule outcome) with 95\% pool-bootstrap intervals. ECE uses ten bins fixed from each predictor's training out-of-fold deciles}{table.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces A1 (contrasts) and A4 (sensitivity). Raw NLL (nats) and AUROC ($\times 100$), comparator / candidate; Brier reduction with paired interval; NLL-reduction $t_{21}$ jackknife interval and leave-one-pool-out range (nats).}}{20}{table.11}\protected@file@percent }
+\newlabel{tab:A1c}{{11}{20}{A1 (contrasts) and A4 (sensitivity). Raw NLL (nats) and AUROC ($\times 100$), comparator / candidate; Brier reduction with paired interval; NLL-reduction $t_{21}$ jackknife interval and leave-one-pool-out range (nats)}{table.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces A2. Reliability curves on the test groups for five key predictors; bins are deciles of each predictor's \emph  {training} out-of-fold predictions (fixed before test scoring); unit: response $\times $ rule outcome. Bin support: \texttt  {tables/eval1\_calibration.csv}.}}{21}{figure.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces A3. Per-type test NLL reduction (nats) for the seven comparisons; five fixed-wording types above the line, ten parameterised types below; positive (red) favours the candidate. All 210 values per generator with paired intervals and support: \texttt  {tables/eval1\_per\_type.csv}.}}{21}{figure.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces A3b. NLL reductions of the same seven predictor comparisons, calculated separately on rule-level outcomes from the five fixed and ten parameterised ManyIFEval rule types (nats). Positive improvement favours the candidate (right of the arrow). The fixed-minus-parameterised column compares improvements between subgroups, not raw violation rates. Intervals are paired pointwise 95\% intervals from resampling the 22 test rule pools (identical draws for both classes); all seven subgroup differences are exploratory. Last column: type-equal-weight sensitivity (simple mean of per-type reductions). Observed violation rates: Llama: fixed 8.2\% (803,160 outcomes), parameterised 20.6\% (1,501,560); Qwen: fixed 3.1\% (803,160 outcomes), parameterised 13.9\% (1,501,560).}}{22}{table.12}\protected@file@percent }
+\newlabel{tab:A3b}{{12}{22}{A3b. NLL reductions of the same seven predictor comparisons, calculated separately on rule-level outcomes from the five fixed and ten parameterised ManyIFEval rule types (nats). Positive improvement favours the candidate (right of the arrow). The fixed-minus-parameterised column compares improvements between subgroups, not raw violation rates. Intervals are paired pointwise 95\% intervals from resampling the 22 test rule pools (identical draws for both classes); all seven subgroup differences are exploratory. Last column: type-equal-weight sensitivity (simple mean of per-type reductions). Observed violation rates: Llama: fixed 8.2\% (803,160 outcomes), parameterised 20.6\% (1,501,560); Qwen: fixed 3.1\% (803,160 outcomes), parameterised 13.9\% (1,501,560)}{table.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Pos-A. Observed target violation risk at every slot by $k$ (COA-balanced across exact matched contexts, 95\% pool intervals) with the paired last $-$ first difference. Observed outcomes only.}}{22}{figure.9}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Pos-A. Signed change (later slot $-$ earlier slot, points) for all 20 position-pair strata, 22 test pools.}}{23}{table.13}\protected@file@percent }
+\newlabel{tab:posA}{{13}{23}{Pos-A. Signed change (later slot $-$ earlier slot, points) for all 20 position-pair strata, 22 test pools}{table.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Pos-B. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by $k$ on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt  {tables/eval2\_position\_skill.csv}.}}{23}{table.14}\protected@file@percent }
+\newlabel{tab:Pos-B}{{14}{23}{Pos-B. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by $k$ on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt {tables/eval2\_position\_skill.csv}}{table.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Pos-C (Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and binomial noise floor ($\times 10^4$), baseline risk (\%) and pools, by target type.}}{24}{table.15}\protected@file@percent }
+\newlabel{tab:posC}{{15}{24}{Pos-C (Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and binomial noise floor ($\times 10^4$), baseline risk (\%) and pools, by target type}{table.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Pos-C (Panel B numbers). Signed last $-$ first change (points) [pointwise 95\% interval] (supporting pools) by target type and $k$.}}{24}{table.16}\protected@file@percent }
+\newlabel{tab:posCs}{{16}{24}{Pos-C (Panel B numbers). Signed last $-$ first change (points) [pointwise 95\% interval] (supporting pools) by target type and $k$}{table.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces K-A. Mean change in retained-rule violation risk (points) by transition and retained slot $j$ (its absolute position, unchanged by the append); the new rule is excluded; 95\% pool intervals. Coverage: realised strict prefix pairs equal the design (1,980 / 7,920 / 11,880 / 3,960 prompt pairs; 1,980 / 15,840 / 35,640 / 15,840 retained targets); 3$\to $4 and 4$\to $5 cover only COA orders with an exact prefix. Weights: retained targets equal within a pair, then pairs, tasks and pools.}}{25}{table.17}\protected@file@percent }
+\newlabel{tab:KA}{{17}{25}{K-A. Mean change in retained-rule violation risk (points) by transition and retained slot $j$ (its absolute position, unchanged by the append); the new rule is excluded; 95\% pool intervals. Coverage: realised strict prefix pairs equal the design (1,980 / 7,920 / 11,880 / 3,960 prompt pairs; 1,980 / 15,840 / 35,640 / 15,840 retained targets); 3$\to $4 and 4$\to $5 cover only COA orders with an exact prefix. Weights: retained targets equal within a pair, then pairs, tasks and pools}{table.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces K-B. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by transition on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt  {tables/eval2\_append\_skill.csv}.}}{25}{table.18}\protected@file@percent }
+\newlabel{tab:K-B}{{18}{25}{K-B. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by transition on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt {tables/eval2\_append\_skill.csv}}{table.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces C-A. Noise-adjusted RMS companion-replacement sensitivity (points) by $k$ and whether the replaced companion is earlier or later than the target (all target types). Signed target $\times $ companion cells (Figure\nobreakspace  {}\ref  {fig:e2comp}B) with intervals, pools, tasks, contexts and alternatives: \texttt  {tables/eval2\_companion\_signed\_matrix.csv}.}}{25}{table.19}\protected@file@percent }
+\newlabel{tab:CA}{{19}{25}{C-A. Noise-adjusted RMS companion-replacement sensitivity (points) by $k$ and whether the replaced companion is earlier or later than the target (all target types). Signed target $\times $ companion cells (Figure~\ref {fig:e2comp}B) with intervals, pools, tasks, contexts and alternatives: \texttt {tables/eval2\_companion\_signed\_matrix.csv}}{table.19}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces C-A (by target type, Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and binomial noise floor ($\times 10^4$), baseline risk (\%) and supporting pools.}}{26}{table.20}\protected@file@percent }
+\newlabel{tab:CAt}{{20}{26}{C-A (by target type, Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and binomial noise floor ($\times 10^4$), baseline risk (\%) and supporting pools}{table.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces C-B. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by $k$ on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt  {tables/eval2\_companion\_skill.csv}.}}{26}{table.21}\protected@file@percent }
+\newlabel{tab:C-B}{{21}{26}{C-B. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by $k$ on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt {tables/eval2\_companion\_skill.csv}}{table.21}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces D-A. Noise-adjusted RMS task sensitivity (points) [95\% interval] by target type and $k$; baseline rates, corrected squares and support in \texttt  {tables/eval2\_task\_rms\_type\_k.csv}.}}{26}{table.22}\protected@file@percent }
+\newlabel{tab:DA}{{22}{26}{D-A. Noise-adjusted RMS task sensitivity (points) [95\% interval] by target type and $k$; baseline rates, corrected squares and support in \texttt {tables/eval2\_task\_rms\_type\_k.csv}}{table.22}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {23}{\ignorespaces D-A (by target type, Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and noise floor ($\times 10^4$), baseline risk (\%) and pools.}}{26}{table.23}\protected@file@percent }
+\newlabel{tab:DAt}{{23}{26}{D-A (by target type, Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and noise floor ($\times 10^4$), baseline risk (\%) and pools}{table.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces D-B. Signed family-task minus mean of the other two matched tasks (points) by target type and family; hatched = unsupported. Descriptive associations; family is confounded with task text. Intervals and support: \texttt  {tables/eval2\_task\_type\_family.csv}.}}{27}{figure.10}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {24}{\ignorespaces D-B (family pairs). Within-pool directed family-pair differences (points), shown where at least 3 pools contain both families.}}{27}{table.24}\protected@file@percent }
+\newlabel{tab:DBp}{{24}{27}{D-B (family pairs). Within-pool directed family-pair differences (points), shown where at least 3 pools contain both families}{table.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {25}{\ignorespaces D-C. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by $k$ on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt  {tables/eval2\_task\_skill.csv}.}}{27}{table.25}\protected@file@percent }
+\newlabel{tab:D-C}{{25}{27}{D-C. Paired $\Delta $-MSE reduction ($\times 10^4$) [95\% interval] by $k$ on the test groups; positive favours the candidate. Also: zero-change MSE and the $\Delta $-MAE reduction (points) for comparison 2; all $\Delta $-MAE values: \texttt {tables/eval2\_task\_skill.csv}}{table.25}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {26}{\ignorespaces Factor E. Types grouped by their $k=1$ violation rate on the 50 training groups (5 per tercile, frozen before test scoring); mean test violation rate (\%) and median test noise-adjusted RMS (points) within tercile. Descriptive stratification, not a manipulated factor.}}{28}{table.26}\protected@file@percent }
+\newlabel{tab:E}{{26}{28}{Factor E. Types grouped by their $k=1$ violation rate on the 50 training groups (5 per tercile, frozen before test scoring); mean test violation rate (\%) and median test noise-adjusted RMS (points) within tercile. Descriptive stratification, not a manipulated factor}{table.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {J}Training cross-validation diagnostics}{29}{appendix.J}\protected@file@percent }
+\newlabel{app:cv}{{J}{29}{Training cross-validation diagnostics}{appendix.J}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {27}{\ignorespaces Training cross-validation log loss per completion at the selected setting (5 grouped folds over the 50 training groups) and the number of input features. From \texttt  {results/v2\_s3/cv/}.}}{29}{table.27}\protected@file@percent }
+\newlabel{tab:cv}{{27}{29}{Training cross-validation log loss per completion at the selected setting (5 grouped folds over the 50 training groups) and the number of input features. From \texttt {results/v2\_s3/cv/}}{table.27}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {K}Project history and pre-registration log}{29}{appendix.K}\protected@file@percent }
+\newlabel{app:history}{{K}{29}{Project history and pre-registration log}{appendix.K}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {L}Compute}{29}{appendix.L}\protected@file@percent }
+\newlabel{app:compute}{{L}{29}{Compute}{appendix.L}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {M}Reproducibility and use of AI tools}{30}{appendix.M}\protected@file@percent }
+\newlabel{app:repro}{{M}{30}{Reproducibility and use of AI tools}{appendix.M}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reproducibility.}{30}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Use of AI tools.}{30}{section*.49}\protected@file@percent }
+\gdef \@abspage@last{30}

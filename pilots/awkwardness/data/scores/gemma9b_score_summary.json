@@ -1,0 +1,25 @@
+{
+ "model": "gemma9b",
+ "cells": 2160,
+ "responses": 4320,
+ "eot_cut": 0,
+ "hit_max_tokens": 1,
+ "mean_output_tokens": 399.78564814814814,
+ "natural_pass_rate_by_type": {
+  "change_case:capital_word_frequency": 0.503,
+  "change_case:english_capital": 0.024,
+  "change_case:english_lowercase": 0.024,
+  "detectable_content:number_placeholders": 0.185,
+  "detectable_format:number_bullet_lists": 0.063,
+  "detectable_format:title": 0.024,
+  "keywords:existence": 0.024,
+  "keywords:forbidden_words": 0.932,
+  "keywords:frequency": 0.463,
+  "keywords:letter_frequency": 0.541,
+  "length_constraints:number_paragraphs": 0.214,
+  "length_constraints:number_sentences": 0.655,
+  "length_constraints:number_words": 0.546,
+  "punctuation:no_comma": 0.034,
+  "startend:quotation": 0.028
+ }
+}

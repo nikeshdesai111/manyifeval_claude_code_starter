@@ -1,0 +1,1 @@
+# Parsed from Nicky's Mac run of position_decomposition.py (2026-11-29 ~17:48 ET); printed subset (#2-#4; dmse, pct, corr_diff), 3 decimals. Full CSV is on the Mac at /tmp/tables/position_decomposition_{split}.csv

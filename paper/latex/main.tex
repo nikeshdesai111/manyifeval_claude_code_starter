@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{longtable,array,calc}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{../figures/outputs/}}
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{−}{\ensuremath{-}}
+\newcommand{\figbox}[2]{\fbox{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering\small\itshape #2}}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\title{[Working title] Forecasting Per-Instruction Violations from Pre-Generation Hidden States}
+\author{Anonymous authors}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Large language models often fail to follow several simple instructions at once. We extend ManyIFEval to ten instructions per prompt, each a formatting or content constraint on a writing task (e.g., a word limit, a required keyword, no commas). Across three open-weight models, responses that satisfy every instruction fall from 74--87\% with one instruction to under 4\% with ten. Checking after generation costs a full response and a retry, may come too late in agentic settings, and is impossible for instructions without an automatic checker. To forecast violations before generation, we fit one logistic probe per instruction type on the hidden state at the final prompt token and compare it with matched regressions on frozen text embeddings of the prompt and instruction. On held-out tasks, the probe mis-ranks 12--18\% fewer violated--followed pairs of the same instruction type, in every model. Our design varies instruction position, count, companions and task one at a time, and the probe better predicts the shift in violation risk under all four. In exploratory analyses replicated on training data, the gap is largest for position and task, whose effects the text reveals least. Among instructions of the same type and predicted risk, the text baseline explains 0.3--1.4\% and 2--8\% of the noise-free variation in these shifts, the probe 12--14\% and 15--26\%. The task, the strongest factor, acts mostly in an instruction-specific way, and the probe captures that pattern, not only a task's overall shift. Pre-generation hidden states thus carry information beyond the prompt text about which instructions a model will fail in a given context.
+\end{abstract}
+
+\input{sections/body.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{../refs}
+
+\clearpage
+\appendix
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}
+\input{sections/appendix.tex}
+\end{document}

@@ -1,0 +1,109 @@
+# Registry of every experiment in the K10 investigation. One entry per experiment. Edited by hand; read by build_master.py.
+# status: completed | running | pending | superseded | redundant | removed
+# tier:   A = pre-specified, TEST (TRAIN used for selection only)
+#         B = exploratory, spec frozen and hashed before the run, TEST with TRAIN beside it (chosen after TEST was opened 2026-11-27)
+#         C = exploratory, TRAIN out-of-fold only, no frozen spec yet
+#         D = generation-assisted behavioural reference (uses outcomes of single-instruction responses), TRAIN only
+#         E = supporting, fragile to an analysis choice; TRAIN only
+# Paths are relative to the starter checkout; P = pilots/results_page_v2, T = P/tables, RT = results/k10_paper/test/tables.
+tiers:
+  A: "Pre-specified, TEST"
+  B: "Exploratory, frozen spec, TEST + TRAIN"
+  C: "Exploratory, TRAIN only"
+  D: "Generation-assisted reference, TRAIN only"
+  E: "Supporting, fragile, TRAIN only"
+experiments:
+  # ---------------- RQ0 the failure and the design
+  - {id: failure_by_k, rq: 0, name: "Violation rate and all-followed rate by instruction count", status: completed, tier: A,
+     question: "How fast does compliance fall as instructions are added?", script: "src/mife/k10paper/ev", tables: ["RT/failure_by_k.csv", "RT/failure_type_k1_k10.csv"], spec: "results/k10_paper/prespec/K10_TEST_PRESPEC.md", methods: "METHODS_EXPLAINED 4.3"}
+  - {id: truncation, rq: 0, name: "Truncated responses: share and sensitivity", status: completed, tier: B,
+     question: "Do responses cut at the token limit change any result?", script: "P/completion_b.py, P/trunc_rates.py", tables: ["T/comp_trunc_test.csv", "T/trunc_rates_test.csv"], spec: "P/PRESPEC_completion.md (F7)"}
+  - {id: clustering, rq: 0, name: "Do failures cluster within a response?", status: completed, tier: B,
+     question: "Is the all-followed collapse just independent per-instruction risks multiplying?", script: "P/new_claims.py", tables: ["T/n2_clustering_test.csv"], spec: "P/PRESPEC_new_claims_N1_N4.md"}
+  # ---------------- RQ1 prediction
+  - {id: eval1, rq: 1, name: "Evaluation 1: who breaks which instruction", status: completed, tier: A,
+     question: "Does the hidden-state probe (H2) predict individual violations better than the text baseline (B2)?", script: "src/mife/k10paper/ev/eval1.py", tables: ["RT/eval1_contrasts.csv", "RT/eval1_per_type.csv", "RT/eval1_calibration.csv"], spec: "results/k10_paper/prespec/K10_TEST_PRESPEC.md", methods: "METHODS_EXPLAINED 3.12, 4.9"}
+  - {id: eval1_extra, rq: 1, name: "Within-type ranking, macro NLL, recalibration", status: completed, tier: B,
+     question: "Is the gain more than knowing the instruction type, base rates or calibration?", script: "P/completion_a.py", tables: ["T/auroc_within_type_gain.csv", "T/comp_eval1_extra_test.csv"], spec: "P/PRESPEC_completion.md (F5)"}
+  - {id: multiplicity, rq: 1, name: "Multiplicity sensitivity for Evaluations 1 and 2", status: completed, tier: B,
+     question: "Do the primary cells survive Holm / BH?", script: "P/completion_b.py", tables: ["T/comp_multiplicity_noattn.csv"], spec: "P/PRESPEC_completion.md"}
+  - {id: attention, rq: 1, name: "Attention-based predictors (A2; comparisons #3, #4, #7, #8)", status: removed, tier: A,
+     question: "Does attention to the instruction span add to the probe?", script: "P/remove_attention.py", tables: [], spec: "owner decision 2026-12-02", note: "Removed from page and paper; tables remain for the audit trail."}
+  # ---------------- RQ2 four controlled factors: size, and probe vs text
+  - {id: eval2, rq: 2, name: "Evaluation 2: forecasting how risk shifts under each controlled change", status: completed, tier: A,
+     question: "Does H2 predict the change in violation risk better than B2 when position, count, a companion or the task changes?", script: "src/mife/k10paper/ev/eval2.py", tables: ["RT/eval2_position_skill.csv", "RT/eval2_append_skill.csv", "RT/eval2_companion_skill.csv", "RT/eval2_task_skill.csv"], spec: "results/k10_paper/prespec/K10_TEST_PRESPEC.md", methods: "METHODS_EXPLAINED 3.2, 3.10, 4.10"}
+  - {id: factor_sizes, rq: 2, name: "Size of each factor per instruction type (noise-corrected RMS)", status: completed, tier: A,
+     question: "How much does each factor move an instruction's risk?", script: "P/fig_sizes.py, src/mife/k10paper/ev/position_rms_ordercorr.py", tables: ["T/comp_sizes_test.csv"], spec: "K10_TEST_PRESPEC (size); P/PRESPEC_completion.md (ordering correction)", methods: "METHODS_EXPLAINED 3.9, 8.0"}
+  - {id: position_last_mid, rq: 2, name: "Position: last slot vs middle", status: completed, tier: B,
+     question: "Is the last instruction the riskiest?", script: "P/sig_last_mid.py", tables: ["T/sig_position_last_mid_test.csv", "T/A_last_mid_by_k_holm.csv", "T/comp_loto_test.csv"], spec: "P/PRESPEC_inference_hygiene.md, PRESPEC_completion.md (F6)"}
+  - {id: position_matched, rq: 2, name: "Position: matched pairs where only the target moves", status: completed, tier: B,
+     question: "Does the position effect survive when the other instructions keep their order?", script: "P/matched_position.py", tables: ["T/matched_position_compare_test.csv", "T/matched_position_skill_test.csv"], spec: "P/PRESPEC_matched_position.md"}
+  - {id: last_slot_shift, rq: 2, name: "Probes on the last-slot shift", status: completed, tier: B,
+     question: "Do probes forecast the last-slot shift better?", script: "P/last_slot_shift.py", tables: ["T/last_slot_shift_test.csv"], spec: "P/PRESPEC_last_slot_shift.md"}
+  - {id: append_trend, rq: 2, name: "Appending an instruction: cost per added instruction and its shape", status: completed, tier: B,
+     question: "How much does one more instruction raise the risk of those already there, and does the cost grow?", script: "P/append_trend.py, P/subset_append.py", tables: ["T/append_trend_shape_test.csv", "T/append_trend_steps_test.csv"], spec: "P/PRESPEC_append_trend.md, PRESPEC_subset_append.md"}
+  - {id: append_former_last, rq: 2, name: "The instruction that was last before the append", status: completed, tier: B,
+     question: "Does the pushed-out instruction get riskier?", script: "P/inference_hygiene.py", tables: ["T/hyg_tost.csv", "T/B_append_former_last_summary.csv"], spec: "P/PRESPEC_inference_hygiene.md"}
+  - {id: companion_additive, rq: 2, name: "Companions: which companion types raise or lower a target's risk", status: completed, tier: B,
+     question: "Which companion instructions matter, in every model?", script: "P/companion_additive.py", tables: ["T/companion_additive_theta_test.csv", "T/companion_additive_compare_test.csv", "T/companion_side.csv"], spec: "P/PRESPEC_companion_additive.md"}
+  - {id: task_families, rq: 2, name: "Task families", status: completed, tier: A,
+     question: "Does the proposed task-family label explain the task effect?", script: "src/mife/k10paper/ev/eval2.py", tables: ["RT/eval2_task_family.csv"], spec: "K10_TEST_PRESPEC (descriptive)"}
+  - {id: task_varsplit, rq: 2, name: "Task effect: shared across instructions vs instruction-specific", status: completed, tier: B,
+     question: "Is 'this task is hard' mostly the same for every instruction, or specific to the instruction?", script: "P/completion_a.py", tables: ["T/comp_varsplit_test.csv"], spec: "P/PRESPEC_completion.md (F2)"}
+  - {id: arrangement_n3, rq: 2, name: "Arrangement of the other instructions beyond the target's slot", status: completed, tier: B,
+     question: "Does the order of the companions matter beyond where the target sits?", script: "P/new_claims.py", tables: ["T/n3_arrangement_test.csv"], spec: "P/PRESPEC_new_claims_N1_N4.md"}
+  - {id: order_choice_n1, rq: 2, name: "Choosing a lower-risk order with the probe", status: completed, tier: B,
+     question: "Could the probe pick a better instruction order?", script: "P/new_claims.py", tables: ["T/n1_order_choice_test.csv"], spec: "P/PRESPEC_new_claims_N1_N4.md", note: "Cut from the paper (owner decision 2026-12-03); internal only."}
+  # ---------------- RQ2 why the probe wins within each factor
+  - {id: encompassing, rq: 2, name: "Why the probe wins: noise-free R2 and encompassing regression, with type and risk controls", status: completed, tier: B,
+     question: "Within the same instruction type and the same text-predicted risk, does the probe still explain shifts the text does not?", script: "P/encompassing.py", tables: ["T/encompassing_test.csv", "T/encompassing_train.csv", "T/n4_r2true_summary.csv"], spec: "P/PRESPEC_encompassing.md", methods: "METHODS_EXPLAINED 8.1"}
+  - {id: errorcut, rq: 2, name: "Where the probe wins: noise-corrected error cut by subset", status: completed, tier: B,
+     question: "Is the gain concentrated (last slot, strong pairs, high-effect tasks) or spread out?", script: "P/completion_a.py", tables: ["T/comp_errorcut_test.csv", "T/comp_errorcut_diff_test.csv"], spec: "P/PRESPEC_completion.md (F1)"}
+  - {id: crossfit, rq: 2, name: "Cross-fitted subsets for 'where the probe wins'", status: completed, tier: B,
+     question: "Do the strong / weak subset results survive when the subsets are defined on other pools?", script: "P/crossfit_splits.py", tables: ["T/crossfit_companion_probe_train.csv", "T/crossfit_task_probe_train.csv"], spec: "P/PRESPEC_crossfit_splits.md"}
+  - {id: old_decompositions, rq: 2, name: "Demean-then-correlate decompositions (position, append, companion, task) and position risk control", status: superseded, tier: B,
+     question: "Earlier 'why' analysis", script: "P/position_decomposition.py, append_decomposition.py, companion_decomposition.py, task_decomposition.py, position_risk_control.py", tables: ["T/*_decomposition_*printed.csv"], spec: "their PRESPEC files", note: "Replaced by the encompassing analysis; kept because build_v2.py reads their tables."}
+  - {id: cross_model_agreement, rq: 2, name: "Do the three models' shifts agree, and is the probe's gain on the shared or the model-specific part?", status: completed, tier: C,
+     question: "Is what the probe adds the part of a shift that every model shows (a property of the prompt) or the part only this model shows?", script: "P/explain_e2.py", tables: ["T/explain_e2_train.csv"], spec: "P/PRESPEC_explain_gain_DRAFT.md (draft, not frozen)", note: "Llama's shared shares come out negative; unexplained, not to be reported until resolved."}
+  - {id: swapped_state, rq: 4, name: "Another model's hidden state in place of the generator's own", status: running, tier: C,
+     question: "Is the probe's gain specific to the generating model's own state?", script: "P/explain_fit.py, explain_fit_all.sh, explain_e1.py", tables: [], spec: "P/PRESPEC_explain_gain_DRAFT.md (draft)", note: "Refits running; Gemma-2B done, analysis script not yet run."}
+  # ---------------- RQ3 task: behaviour and edge decomposition
+  - {id: joint_decomposition, rq: 3, name: "Five-part joint decomposition of the task effect and of the probe's edge", status: completed, tier: B,
+     question: "How much of the task-by-instruction effect is the same in every list, how much changes with the count, the target's slot, which companions are present and how they are arranged; and where is the probe's edge?", script: "P/explain_b2.py", tables: ["T/explain_b2_train.csv", "T/explain_b2_test.csv", "T/explain_b2_by_type_train.csv"], spec: "P/PRESPEC_task_explanation.md (frozen 2026-12-04T03:27:24Z)", note: "PRIMARY decomposition. Held-out run 2026-12-03 night; P1 and P2 replicate in all three models."}
+  - {id: ledger_three, rq: 3, name: "Three-part ledger (persistent, load-dependent, list-specific) with four explanatory properties: length, organisation, propensity, single-instruction compliance", status: completed, tier: B,
+     question: "Same split at cell level, used to test explanations on each part", script: "P/explain_g.py", tables: ["T/explain_g_train.csv", "T/explain_g_test.csv", "T/explain_g_by_type_train.csv"], spec: "P/PRESPEC_task_explanation.md (frozen)", note: "Nested in the five-part decomposition (persistent and count parts are identical)."}
+  - {id: ceiling_test, rq: 3, name: "Ceiling test: list-independent vs list-specific (cross-half definition)", status: completed, tier: C,
+     question: "What share of the effect could any task-property-only predictor reach?", script: "P/explain_t0b.py", tables: ["T/explain_t0b_train.csv"], spec: "none yet", note: "Alternative definition; kept as sensitivity. See reconciliation."}
+  - {id: reconciliation, rq: 3, name: "Reconciliation of the ceiling test with the joint decomposition", status: running, tier: C,
+     question: "Which definitional choice produces the different shares?", script: "P/explain_reconcile.py", tables: ["T/explain_reconcile_train.csv"], spec: "none"}
+  - {id: load_support, rq: 3, name: "Task effect by instruction count, and its relation to the single-instruction pattern", status: completed, tier: C,
+     question: "Does task sensitivity look the same with one instruction as with many?", script: "P/explain_g6_support.py", tables: ["T/explain_g6_support_train.csv"], spec: "none yet", note: "Uses centring within pool and count (defined at k = 1), not the configuration centring of the main endpoint."}
+  - {id: task_by_factor, rq: 3, name: "Task-by-factor interactions (position, append, companions) within matched triplets", status: completed, tier: B,
+     question: "Does the effect of a context change differ by task, and does the probe predict that difference better?", script: "P/explain_b1.py", tables: ["T/explain_b1_train.csv", "T/explain_b1_test.csv"], spec: "P/PRESPEC_task_explanation.md (frozen)", note: "P4 (position) replicates in all three models on held-out pools."}
+  # ---------------- RQ3 explanations of the persistent / load parts
+  - {id: awkwardness, rq: 3, name: "Awkwardness (distance of the rule-free answer from compliance) and the probe's task edge", status: completed, tier: B,
+     question: "Does how far a task's natural answer is from satisfying an instruction account for the probe's edge?", script: "pilots/awkwardness/code/analysis.py", tables: ["T/awk_overlap_test.csv", "T/awk_scores_test.csv", "T/awk_overlap_train.csv"], spec: "pilots/awkwardness/PRESPEC_awkwardness.md, PRESPEC_awkwardness_overlap.md", note: "ARCHIVE: earlier formulation; replaced in the main presentation by the four separate properties (owner decision 2026-12-03)."}
+  - {id: shared_vs_specific, rq: 3, name: "Probe's task edge on the shared vs instruction-specific part", status: completed, tier: B,
+     question: "Is the edge only in the instruction-specific part?", script: "pilots/k10_task_extras", tables: ["T/partB_task_edge_test.csv"], spec: "pilots/k10_task_extras/PRESPEC_task_extras.md (B)"}
+  - {id: natural_features, rq: 3, name: "Natural-response features: length, organisation, propensity (construction and reliability)", status: completed, tier: C,
+     question: "Can the rule-free answers be summarised reliably?", script: "P/explain_t1.py", tables: ["T/task_feature_dictionary.csv", "T/task_feature_reliability.csv"], spec: "none yet"}
+  - {id: overlap_natural, rq: 3, name: "Two-sided overlap of length, organisation and propensity with the probe's edge (row level, all counts)", status: superseded, tier: C,
+     question: "How much of the edge disappears when both predictors get the feature?", script: "P/explain_t3.py", tables: ["T/explain_t3_train.csv", "T/explain_t3_by_type_train.csv"], spec: "none yet", note: "Superseded by the same blocks scored on each part in the three-part ledger; row-level numbers kept as the all-list view."}
+  - {id: single_instruction, rq: 3, name: "Single-instruction compliance as a behavioural reference", status: completed, tier: D,
+     question: "Is the long-list task pattern already visible in how the model handles the instruction alone?", script: "P/explain_g2_features.py, P/explain_g.py", tables: ["T/g2_feature_reliability.csv", "T/explain_g_train.csv", "T/explain_g_test.csv"], spec: "P/PRESPEC_task_explanation.md (frozen)", note: "Held-out as frozen: stable on the Gemma models, unstable on Llama (scaling fault on one type). Post-hoc corrected version: P/explain_g_corrected.py, tables T/explain_g_{train,test}_corrected.csv, addendum P/PRESPEC_task_explanation_ADDENDUM_scaling.md."}
+  - {id: awk_large_rest, rq: 3, name: "Awkwardness on cells where the other models show a large effect vs the rest", status: completed, tier: C,
+     question: "Is awkwardness useful only where the task effect is large?", script: "P/explain_e4.py", tables: ["T/explain_e4_train.csv"], spec: "P/PRESPEC_explain_gain_DRAFT.md (draft)"}
+  - {id: failure_modes, rq: 3, name: "Failure-mode audit for bullets, quotation and title", status: completed, tier: C,
+     question: "How do responses fail these three instructions, and does it change with the list?", script: "P/explain_audit.py, P/explain_e5.py", tables: ["T/explain_audit_modes_train.csv", "T/explain_e5_train.csv"], spec: "none yet", note: "Descriptive audit done. The second half (does a matching natural-response property predict each mode by task) is not started."}
+  - {id: distributional_propensity, rq: 3, name: "Distributional natural propensity (probability of natural compliance, spread)", status: pending, tier: C,
+     question: "Does the distribution of natural behaviour add to its mean?", script: "not written", tables: [], spec: "none"}
+  # ---------------- RQ4 representation
+  - {id: decode_awkwardness, rq: 4, name: "Decoding awkwardness from the full-prompt hidden state vs text", status: completed, tier: B,
+     question: "Does the hidden state hold more of the instruction-specific awkwardness than the text?", script: "pilots/k10_task_extras", tables: ["T/partA_decode_awk_test.csv"], spec: "pilots/k10_task_extras/PRESPEC_task_extras.md (A)"}
+  - {id: decode_natural, rq: 4, name: "Decoding natural-response properties from the task-only hidden state vs task-only text", status: completed, tier: C,
+     question: "Before any instruction is given, does the model's state anticipate what its natural answer will look like better than the task text does?", script: "P/explain_taskonly.py, P/explain_t24.py", tables: ["T/explain_t2_train.csv"], spec: "none yet", note: "New task-only extraction on the Mac (CPU, BF16); own block, never mixed with the K10 full-prompt states."}
+  - {id: taskonly_vs_full, rq: 4, name: "Task-only state vs full-prompt state as predictors of the task effect", status: completed, tier: E,
+     question: "Does the task-only state hold anything the full-prompt probe lacks?", script: "P/explain_t24.py", tables: ["T/explain_t4_train.csv"], spec: "none yet", note: "Sign changes with the number of components (5, 10, 20); 150 tasks."}
+  # ---------------- RQ5 difficulty dataset
+  - {id: difficulty_confirmation, rq: 5, name: "Difficulty dataset: frozen confirmation of 12 K10 claims", status: pending, tier: A,
+     question: "Do the K10 exploratory claims hold on independently built, sealed data?", script: "~/Documents/manyifeval_difficulty", tables: [], spec: "results/k10_paper/prespec/CONFIRMATION_difficulty_2026-12-02.md", note: "TEST sealed. No result is shown anywhere in these documents."}

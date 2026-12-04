@@ -1,0 +1,72 @@
+{
+ "version": "awkwardness-2026-12-01",
+ "run_name": "awkwardness_rulefree_20261201",
+ "n_samples": 20,
+ "max_model_len": 4096,
+ "n_tasks": 216,
+ "split_tasks": {
+  "train": 150,
+  "test": 66
+ },
+ "tasks_sha256": "60c0992ff180d9fa27d4729d95076b084aec3bf43b748e2135b3ad6b6e751d07",
+ "k10_pools_sha256": "a34b2e7034591d168335e2ff3f94d2293fb0f905bfde4de3f6550d9bf55dc0f9",
+ "models": {
+  "gemma2b": {
+   "hf_id": "google/gemma-2-2b-it",
+   "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+   "chat_template_kwargs": {},
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "n_samples": 20,
+   "native_context": 8192,
+   "records": 4320,
+   "max_input_tokens": 76,
+   "worklist_sha256": "4104fbb62eff54617c361ced32b3c105b521185faba17b3d9d1c56788c904a81",
+   "tokenized_sha256": "384bfbff8bc8871b294baac34a12716606fae7d0c984515712c5b72e5633ef74"
+  },
+  "llama": {
+   "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "chat_template_kwargs": {},
+   "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "n_samples": 20,
+   "native_context": 131072,
+   "records": 4320,
+   "max_input_tokens": 104,
+   "worklist_sha256": "9ce99205795f4de5ac508171d7052a614c0c86d82c973141cb8e30ec9ba5b821",
+   "tokenized_sha256": "5278628e70e48b65728f1ad35a8bb78958060686ec3fa238bff3da7bf2c81499"
+  },
+  "gemma9b": {
+   "hf_id": "google/gemma-2-9b-it",
+   "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+   "chat_template_kwargs": {},
+   "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+   "decoding": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "max_new_tokens": 2048
+   },
+   "n_samples": 20,
+   "native_context": 8192,
+   "records": 4320,
+   "max_input_tokens": 76,
+   "worklist_sha256": "3b4e4464b3f152adff053e14c215b11e6bbc7c8eae71123438e28e89e79fc898",
+   "tokenized_sha256": "384bfbff8bc8871b294baac34a12716606fae7d0c984515712c5b72e5633ef74"
+  }
+ }
+}

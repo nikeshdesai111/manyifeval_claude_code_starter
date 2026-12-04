@@ -1,0 +1,185 @@
+<title>Probe vs Baseline by Rule</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column for findings, wide scrollable tables for the full grid */
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --fg:#1b2230; --muted:#5d6676; --line:#dfe3ea;
+  --accent:#2f5fd0; --pos:#17794a; --pos-bg:#e3f3ea; --neg:#b2362b; --neg-bg:#fbe9e7; --hl:#fff6d8;
+  --c0:#9aa3b2; --c1:#c0392b; --c2:#2f5fd0; --c3:#d68910;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1a202a; --fg:#e6e9ef; --muted:#9aa3b2; --line:#2c3442;
+  --accent:#7ea2ff; --pos:#5fd39a; --pos-bg:#173326; --neg:#ff8a7d; --neg-bg:#3a1d1a; --hl:#2e2a17;
+  --c0:#6f7888; --c1:#ff7a6b; --c2:#7ea2ff; --c3:#f5b041; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1a202a; --fg:#e6e9ef; --muted:#9aa3b2; --line:#2c3442;
+  --accent:#7ea2ff; --pos:#5fd39a; --pos-bg:#173326; --neg:#ff8a7d; --neg-bg:#3a1d1a; --hl:#2e2a17;
+  --c0:#6f7888; --c1:#ff7a6b; --c2:#7ea2ff; --c3:#f5b041; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.col{max-width:760px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+.take{border-left:3px solid var(--accent);padding:2px 0 2px 12px;font-weight:500}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.v{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pill{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.pill.ok{background:var(--pos-bg);color:var(--pos)} .pill.no{background:var(--neg-bg);color:var(--neg)} .pill.mid{background:var(--hl);color:var(--fg)}
+.tw{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 8px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th[scope=row]{text-align:left;font-weight:500}
+thead th{font-size:12px;color:var(--muted);font-weight:600;text-align:right}
+thead th:first-child{text-align:left}
+table.m td:not(.pos):not(.neg):not(.ns){font-family:var(--mono);font-size:13.5px}
+td.pos,td.neg,td.ns{font-family:var(--mono);font-size:12.5px;line-height:1.3}
+td .g{display:block;font-weight:500} td .ci,td .p{display:block;font-size:11px;color:var(--muted)}
+td.pos{background:var(--pos-bg)} td.pos .g{color:var(--pos)}
+td.neg{background:var(--neg-bg)} td.neg .g{color:var(--neg)}
+tr.gaprow th{font-size:13px;color:var(--muted)}
+tr.hl th{background:var(--hl)}
+.full th .sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.full td.num{font-family:var(--mono);font-size:12.5px}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+figcaption{font-size:13px;color:var(--muted)}
+svg{width:100%;max-width:420px;height:auto}
+svg .grid{stroke:var(--line);stroke-width:1} svg .diag{stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1}
+svg .tick{fill:var(--muted);font-family:var(--mono);font-size:9px} svg .ax{fill:var(--muted);font-size:10px}
+svg .ln{fill:none;stroke-width:2} svg .pt{stroke:none}
+.c0{stroke:var(--c0);fill:var(--c0)} .c1{stroke:var(--c1);fill:var(--c1)} .c2{stroke:var(--c2);fill:var(--c2)} .c3{stroke:var(--c3);fill:var(--c3)}
+svg polyline.c0,svg polyline.c1,svg polyline.c2,svg polyline.c3{fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+.legend span::before{content:"";display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.l0{color:var(--c0)} .l1{color:var(--c1)} .l2{color:var(--c2)} .l3{color:var(--c3)}
+.legend span{color:var(--fg)} .legend span.l0::before{background:var(--c0)} .legend span.l1::before{background:var(--c1)} .legend span.l2::before{background:var(--c2)} .legend span.l3::before{background:var(--c3)}
+.key{font-size:13px;color:var(--muted)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+code{font-family:var(--mono);font-size:13px}
+svg .band{fill:var(--hl);opacity:.6}
+code{overflow-wrap:anywhere}
+</style>
+<main>
+<header class="col" style="display:flex;flex-direction:column;gap:10px">
+  <p class="eyebrow">ManyIFEval · pilot slice search · 25 Nov 2026</p>
+  <h1>Probe vs baseline, rule by rule</h1>
+  <p>Within each model, does the probe (hidden state or attention) predict rule violations better than the text baseline? Four measures for every rule type: NLL, AUROC, Brier score and calibration error (ECE). The text baseline is B2 (structure + prompt + rule text, frozen BGE-M3).</p>
+</header>
+
+<section class="col">
+  <h2>Bottom line</h2>
+  <div class="verdicts">
+    {{FAM_VERDICTS}}
+    <div class="v"><span class="pill ok">Confirmed on test</span><h3>Qwen · wrap in quotes</h3><p>Pre-registered test check: the hidden-state probe's AUROC gain over the baseline is +0.123 [+0.046, +0.172], p &lt; 0.001. NLL also improves; Brier and ECE do not reach significance. Llama shows a smaller gain on the same rule (+0.059 [+0.027, +0.118]).</p></div>
+    <div class="v"><span class="pill no">Not confirmed on test</span><h3>Llama · exactly N bullets</h3><p>Clear on training folds (all four measures, each p ≤ 0.01). On the pre-registered test check the AUROC gain was +0.084 [−0.005, +0.214], p = 0.067 (permutation p = {{L_TEST_P}}). Direction held, but the interval crosses zero with only 11 test pools.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Test set · format rules as a group vs every other rule</h2>
+    <p class="take">{{FAM_TAKE}}</p>
+  </div>
+  {{FAM_L}}
+  {{FAM_Q}}
+  <p class="key col">Format rules are ManyIFEval's own <code>formatting</code> and <code>beginning_ending</code> categories: title, exactly N bullets, placeholders and wrap in quotes. The check was written down before it ran (<code>pilots/slice_search/prespec_test_format_family.md</code>): confirmed for a model if the hidden-state AUROC gain's 95% interval is above zero, and general if that holds in both models. Intervals are paired bootstraps over the 22 test pools (10,000 draws). The bottom row bootstraps the difference between the two groups' AUROC gains (2,000 draws). Interest in this group came partly from the quotes and bullets slices found on training, so it is not a fully independent test.</p>
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Test set · every rule type</h2>
+    <p class="take">{{TEST_TAKE}}</p>
+  </div>
+  {{TEST_L}}
+  {{TEST_Q}}
+  <p class="key col">Frozen training refits scored on the 22 held-out test pools; nothing was refitted. Holm and Benjamini–Hochberg (BH) correct across the 15 rule types within each model and predictor, separately for each measure. “Training” is the hidden-state AUROC gain on the training folds, marked ✓ where its interval was above zero. Test intervals use 4,000 bootstrap draws.</p>
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>How often does each prompt × rule fail, out of 20 completions?</h2>
+    <p class="take">{{VD_TAKE}}</p>
+  </div>
+  {{VD_TILES}}
+  <div class="legend"><span class="l2">Training pools</span><span class="l3">Test pools</span></div>
+  <div class="plots">{{VD_HIST}}</div>
+  <p class="key col">Each prompt × rule pair has 20 sampled completions, so its empirical violation rate is a count from 0 to 20. The bars leave out 0/20 and 20/20 (in the table above) so the middle is readable. Hover a bar for its exact share. Descriptive only; nothing was fitted or compared.</p>
+  {{VD_TYPES}}
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Qwen · “wrap the whole response in double quotes”</h2>
+    <p class="take">The probe ranks, scores and calibrates these failures better than the baseline. The baseline does no better than knowing the prompt structure.</p>
+  </div>
+  {{Q_TRAIN}}
+  <p class="key col">Shaded green: the 95% interval is above zero (probe better). Red: below zero (baseline better). Gaps are baseline minus probe for NLL, Brier and ECE, and probe minus baseline for AUROC, so positive always favours the probe. Intervals are paired bootstraps over rule pools; p is the two-sided bootstrap p-value.</p>
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Llama · “exactly N bullet points”</h2>
+    <p class="take">Very clear on training folds, where the baseline is at chance. On the held-out test set the probe still leads, but the baseline is much stronger there and the gain is not significant.</p>
+  </div>
+  {{L_TRAIN}}
+  {{L_TEST}}
+  <p class="key col">The test check was written down before it ran (<code>pilots/slice_search/prespec_test_bullets.md</code>): confirmed only if the AUROC gain's 95% interval is above zero. It is not.</p>
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Same rule in Qwen · “exactly N bullet points”</h2>
+    <p class="take">No gain in training, a modest gain on test. The two splits disagree, so bullets are not yet a cross-model result.</p>
+  </div>
+  {{Q_BUL_TRAIN}}
+  {{Q_BUL_TEST}}
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Calibration of the two highlighted slices (training folds)</h2>
+    <p class="take">Points on the dashed line are perfectly calibrated. For Qwen quotes, the baseline's top bins promise up to 33% but deliver 4%; the probe's bins track the truth much more closely.</p>
+  </div>
+  <div class="legend"><span class="l0">Structure only</span><span class="l1">Text baseline (B2)</span><span class="l2">Hidden-state probe (H2)</span><span class="l3">Attention probe (A2)</span></div>
+  <div class="plots">
+    <figure>{{REL_Q}}<figcaption>Qwen, quotes. Ten bins by each predictor's own deciles; axes run to 0.35.</figcaption></figure>
+    <figure>{{REL_L}}<figcaption>Llama, bullets. Ten bins by each predictor's own deciles; axes run to 0.80.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Every rule type · Llama-3.1-8B</h2>
+    <p class="take">Clear hidden-state gains on bullets, paragraphs, no-comma, existence and title. Most other rules are a tie, and the attention probe is worse on capital-word counts and sentence counts.</p>
+  </div>
+  {{FULL_L}}
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:8px">
+    <h2>Every rule type · Qwen3-8B</h2>
+    <p class="take">Clear gains on quotes, placeholders, forbidden words and letter frequency. Most other rules are a tie, with no rule where the probe is clearly worse.</p>
+  </div>
+  {{FULL_Q}}
+</section>
+
+<section class="col">
+  <h2>How these numbers were made</h2>
+  <ul>
+    <li>Training numbers use the saved 5-fold grouped cross-validation predictions on the 50 S3 training pools. Each prediction comes from a model that never saw that prompt's rule pool or tasks.</li>
+    <li>The unit is one response × rule outcome (20 responses per prompt). Rows are sorted by violation rate; highlighted rows are the two slices above.</li>
+    <li>ECE uses ten bins at each predictor's own deciles within the slice. Training intervals use 2,000 bootstrap draws; the test check uses 10,000, plus a permutation test that swaps the two predictors' scores within whole pools.</li>
+    <li>The two highlighted slices were found by a search that picked slices on half of the training pools and checked them on the other half, 20 times. The training intervals here were computed after that choice, so treat them as optimistic; the test check is the honest one.</li>
+    <li>Comparisons are within one model only. Code and CSV tables are in <code>pilots/slice_search/</code>; nothing else in the repository was changed.</li>
+  </ul>
+</section>
+</main>

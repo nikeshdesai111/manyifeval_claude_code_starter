@@ -1,0 +1,27 @@
+{
+ "family_size": 53,
+ "pools": [
+  "sc01",
+  "sc05",
+  "sc06",
+  "sc09",
+  "sc10",
+  "sc13",
+  "sc14",
+  "sc16",
+  "sc18",
+  "sc19",
+  "sc21",
+  "sc23",
+  "sc25",
+  "sc26",
+  "sc28",
+  "sc29",
+  "sc33",
+  "sc35",
+  "sc39",
+  "sc40"
+ ],
+ "interval": "delete-one-pool jackknife-t, 19 df (TRAIN)",
+ "note": "A2 / #3 / #4 rows of the K10 tables are placeholders (attention removed) and are not read here"
+}

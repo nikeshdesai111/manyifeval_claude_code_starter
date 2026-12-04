@@ -1,0 +1,1 @@
+# Parsed from Nicky's Mac run of append_decomposition.py (2026-11-29 ~20:40 ET), printed values (2-3 decimals). TRAIN design has no 5->6 or 6->7 transitions. Risk bins 5/5/4. Full CSVs on the Mac in /tmp/tables.

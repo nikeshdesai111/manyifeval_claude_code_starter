@@ -1,0 +1,1 @@
+# Parsed from Nicky's Mac run of pilots/results_page_v2/last_slot_shift.py (2026-11-29 ~17:15 ET), printed to 3 decimals.

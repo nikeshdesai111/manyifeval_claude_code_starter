@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{K10 held-out evaluation inventory: the 22 S3 test groups (all 1,023 rule subsets of each pool, 11,750 ordered configurations per task, $k=1..10$). Responses: 5 verified per prompt, all present. Matched target contrasts per generator (metadata only, from the test design): position 4,561,920, strict append 2,750,880, companion replacement 11,857,560, task 4,526,940.}
+\label{tab:inventory-k10}
+\begin{tabular}{lcccccc}
+\toprule
+Generator & Pools & Tasks & Prompts & Prompt--rule rows & Responses & Violation rate \\
+\midrule
+Llama & 22 & 66 & 775,500 & 4,526,940 & 3,877,500 & 22.0\% \\
+Gemma-2B & 22 & 66 & 775,500 & 4,526,940 & 3,877,500 & 37.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+

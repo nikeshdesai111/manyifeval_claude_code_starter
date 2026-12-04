@@ -1,0 +1,1 @@
+{"model": "gemma2b", "spec": "T", "blocks": [["S", "S"], ["T", "S"]], "setting": {}, "oof_loss": 0.507828349679369, "wall_s": 144.5, "prespec": "PRESPEC_explain_gain_DRAFT.md (TRAIN development)"}

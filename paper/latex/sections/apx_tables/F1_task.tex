@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering\scriptsize
+\caption{Task (exploratory): noise-corrected standard deviations across tasks (points) of the part of the task effect shared by a list's instructions and the instruction-specific part (double-centred residuals), and the share of B2's noise-free error H2 removes on each. The 10--90\% row keeps instructions whose rate lies in that range on two responses and measures the interaction on the other three. 95\% pool-bootstrap intervals.}
+\label{tab:apx-task}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{1}{c}{Llama-3.1-8B} & \multicolumn{1}{c}{Gemma-2-2B} & \multicolumn{1}{c}{Gemma-2-9B} \\
+\midrule
+Instruction-specific part (SD, $k\ge3$) & 18.9 [17.7, 20.2] & 22.0 [20.4, 23.6] & 21.1 [19.2, 23.0] \\
+Shared part (SD, $k\ge3$) & 8.2 [7.7, 8.7] & 9.8 [8.7, 10.9] & 8.2 [7.7, 8.8] \\
+One instruction across tasks (SD) & 19.1 [17.9, 20.2] & 22.1 [20.5, 23.7] & 20.9 [19.1, 22.6] \\
+Instruction-specific, rates 10--90\% (cross-fitted) & 26.9 [25.2, 28.7] & 30.6 [28.6, 32.5] & 32.7 [30.0, 35.3] \\
+H2 vs B2 error removed: instruction-specific part (\%) & +21.6 [+15.8, +26.9] & +13.8 [+7.1, +19.6] & +18.9 [+9.3, +27.1] \\
+H2 vs B2 error removed: shared part (\%) & +21.2 [+14.6, +27.1] & +10.8 [+0.2, +20.9] & +15.4 [+3.0, +27.0] \\
+\bottomrule
+\end{tabular}
+\end{table}

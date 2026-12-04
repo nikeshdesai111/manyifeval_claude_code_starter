@@ -1,0 +1,813 @@
+\documentclass{article}
+
+% Official NeurIPS 2026 style in preprint mode: same layout and fonts, without review line numbers.
+% Use \usepackage{neurips_2026} for an anonymous submission or [final] for a camera-ready version.
+\usepackage[preprint]{neurips_2026}
+\usepackage{float}
+\usepackage{caption}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setlist{nosep,leftmargin=1.3em}
+
+% ---- notation and draft markers ----
+\newcommand{\phat}{\hat{p}}
+\newcommand{\qhat}{\hat{q}}
+\newcommand{\blk}[1]{\textsf{#1}}
+\newcommand{\tbd}{\textcolor{red!70!black}{TBD}}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{[\textbf{TODO:} #1]}}
+\newcommand{\cto}{$\rightarrow$}
+
+
+\graphicspath{{../../../../report/neurips_draft/}{./}}
+
+\begin{document}
+
+\begin{center}{\Large\bfseries Will It Follow the Rules? Results for up to 10 rules per prompt}\\[6pt]
+\normalsize Llama-3.1-8B-Instruct and Gemma-2-2B-it, 22 held-out test groups\end{center}
+
+\paragraph{Data.} 72 groups of three ManyIFEval tasks; each group has a pool of 10 pairwise-compatible exact rules
+(the largest compatible set of the 15 types). Prompts carry $k=1..10$ rules in balanced orders (exact
+column-orthogonal arrays, near-balanced at $k=6$ and $k=10$). Each prompt was answered 5 times by each generator
+(Llama-3.1-8B-Instruct and Gemma-2-2B-it, vLLM, BF16) and every rule in every response was checked by its official
+verifier. The 50 training groups carry 10 nested rule chains (2,500 ordered configurations per task); the 22 test
+groups carry every subset of their pools (11,750 per task).
+
+\paragraph{Predictors.} Ridge-logistic heads, one per rule type, on the structure block S plus a prompt
+representation: frozen BGE-M3 prompt embedding (B1), plus the exact rule's embedding (B2), the generator's
+final-prompt-token hidden state (H1, H2) or its max attention to the rule's tokens over all layers and heads (A2).
+Penalties and the hidden-state layer are chosen by grouped 5-fold cross-validation on the 50 training groups.
+
+\paragraph{Evaluation.} Heads are refitted on all 50 training groups and scored once on the 22 held-out test groups,
+opened on 2026-11-27 under a pre-specification frozen and hashed beforehand. Intervals: paired 22-pool cluster
+bootstrap (10,000 draws), pointwise. Table and figure numbers follow the paper draft's layout.
+
+\section*{The failure: more rules, more violations}
+Every prompt asks for one task plus $k$ automatically checkable rules. As $k$ grows from 1 to 10, each individual rule is broken more often, and the chance that a response follows all of them collapses. On the test groups every rule appears in every subset size, so panel A compares the same rules, only surrounded by more of them; panel C shows the same pattern rule type by rule type. Forecasting which rules will be broken, before generation, is what the rest of this document is about.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures_k10/f0_failure_by_k.png}\caption*{The failure that motivates this work (22 held-out test groups). (A) Per-rule violation rate by $k$. (B) Share of responses that follow every rule. (C) Violation rate of each rule type when it is the only rule (open) and when it is one of 10 (filled). Shaded bands: 95\% pool-bootstrap intervals.}\end{figure}
+\begin{table}[H]\centering\footnotesize
+\caption*{Violations by number of rules $k$ (22 held-out test groups, 5 responses per prompt; equal weight per pool; 95\% pool-bootstrap intervals). Rule violated: share of response $\times$ rule checks violated. All followed: share of responses that satisfy every rule in the prompt.}
+\begin{tabular}{ccccc}\toprule
+ & \multicolumn{2}{c}{Llama-3.1-8B} & \multicolumn{2}{c}{Gemma-2-2B} \\
+$k$ & Rule violated (\%) & All followed (\%) & Rule violated (\%) & All followed (\%) \\ \midrule
+1 & 15.8 [12.6, 19.1] & 84.2 [80.9, 87.4] & 25.7 [21.8, 29.6] & 74.3 [70.4, 78.2] \\
+2 & 16.6 [13.7, 19.5] & 69.8 [64.8, 74.8] & 26.8 [23.4, 30.3] & 53.6 [48.5, 58.6] \\
+3 & 17.1 [14.5, 19.7] & 57.2 [51.5, 63.0] & 29.4 [25.9, 32.9] & 35.3 [30.0, 40.7] \\
+4 & 18.2 [15.7, 20.6] & 45.0 [38.8, 51.2] & 32.0 [28.5, 35.6] & 21.2 [16.8, 25.8] \\
+5 & 19.6 [17.2, 22.0] & 33.4 [27.3, 39.6] & 34.6 [31.1, 38.2] & 11.5 [8.3, 14.8] \\
+6 & 21.3 [18.8, 23.7] & 23.1 [17.6, 28.9] & 37.3 [33.7, 40.9] & 5.5 [3.6, 7.6] \\
+7 & 23.1 [20.6, 25.5] & 14.8 [10.3, 19.6] & 39.7 [36.1, 43.4] & 2.4 [1.4, 3.5] \\
+8 & 25.0 [22.5, 27.5] & 8.6 [5.3, 12.1] & 42.1 [38.4, 45.8] & 0.8 [0.4, 1.2] \\
+9 & 27.4 [24.8, 29.9] & 4.1 [2.2, 6.3] & 44.1 [40.2, 48.0] & 0.2 [0.1, 0.4] \\
+10 & 29.6 [27.0, 32.2] & 1.5 [0.6, 2.6] & 45.9 [42.0, 49.9] & 0.1 [0.0, 0.1] \\
+\bottomrule\end{tabular}\end{table}
+\section*{Why predict violations before generating}
+\paragraph{The problem.} With many rules in the context, models break rules often and unpredictably: at $k=10$ nearly every response breaks at least one rule. The usual remedy is to check afterwards (run a verifier, or ask another model to judge) and regenerate when something fails. That is expensive: every response must be generated in full before anything is known, checks for open-ended rules can need a second model call, and a failed response costs a whole new generation, which may fail again.
+\paragraph{The opportunity.} If we could tell, \emph{before} generating, which rules in a prompt are likely to be broken, we could act at the source: reorder or restate the risky rules, split the request, route it to a stronger model, or spend extra checking only where it is needed. This asks for a forecast per rule, not just per prompt, because different rules in the same prompt fail at very different rates (panel C above).
+\paragraph{The question.} Does the model's own internal state at the end of the prompt (its final hidden state, or how strongly it attends to each rule's words) tell us when a given rule will or will not be followed? A rule's risk also depends on visible, measurable factors: how many rules there are, where the rule sits, which other rules surround it, which task it is attached to, and how hard the rule type is. So the test is whether the internal signals add information \emph{beyond} these factors and beyond what a strong text encoder reads from the same prompt. Every predictor below therefore gets the same structure block (the number of rules, the rule's position, the types of the other rules, prompt and rule lengths), the same heads, labels and tuning budget, and differs only in how the prompt is represented: a frozen text embedding (B1, B2), the generator's hidden state (H1, H2), or its attention to the rule (A2).
+\paragraph{How the results answer it.} Two tests, both on the 22 held-out test groups. (1) \emph{Who will break which rule?} Table~4 (and Tables~8, 10--12, Figures~7--8) scores each predictor's per-rule violation probability against what the model actually did. (2) \emph{Do the predictors understand why risk changes?} Figures~1--4 measure how much a rule's risk moves when only one factor changes (its position, appending another rule, swapping one companion rule, or swapping the task), and Table~5 (with Tables~9, 14, 18, 21, 25) asks whether each predictor forecasts those changes, not just the average level. A probe that only learned ``more rules, more risk'' would pass neither test well.
+\clearpage
+
+\section*{Main results: can we predict which rules will break?}
+\renewcommand{\thetable}{1}
+\begin{table}[H]
+\centering\small
+\caption{Data per generator under the adopted split ($k=1..10$, 5 responses per prompt). The test set contains every rule subset of its 22 pools (1,023 per pool; extra subsets with $2k$ Williams orders) and is the held-out evaluation set (opened 2026-11-27 under a frozen pre-specification).}
+
+\begin{tabular}{lrrrr}
+\toprule
+ & Train (50 groups) & Test (22 groups) & Train per task & Test per task \\
+\midrule
+Tasks & 150 & 66 & -- & -- \\
+Prompts (ordered configurations) & 375,000 & 775,500 & 2,500 & 11,750 \\
+Prompt--rule rows & 2,746,500 & 4,526,940 & 18,310 & 68,590 \\
+Verified responses & 1,875,000 & 3,877,500 & 12,500 & 58,750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thetable}{2}
+\begin{table}[H]
+\centering\small
+\caption{The four prespecified primary comparisons, written comparator \cto{} candidate. Every difference is
+metric(comparator) $-$ metric(candidate) for losses and the reverse for AUROC and Spearman, so \emph{positive favours
+the candidate}. Within a row both predictors share \blk{S}, the head, the labels, the penalty grid and the selection
+rule. Comparisons 5--8 (adding a block to a fixed predictor) are in the appendix. Block widths: H = 4,096 (Llama) and 2,304 (Gemma-2B); A = 1,024 (Llama, 32 layers $\times$ 32 heads) and 208 (Gemma-2B, 26 $\times$ 8); P = R = 1,024; S = 20.}
+
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cllll}
+\toprule
+\# & Comparator \cto{} candidate & Change & Family & Question \\
+\midrule
+1 & B1 \cto{} H1 & \blk{P} \cto{} \blk{H} & substitution & hidden state vs prompt text \\
+2 & B2 \cto{} H2 & \blk{P} \cto{} \blk{H} & substitution & same, given the exact rule \\
+3 & B2 \cto{} A2 & \blk{P} \cto{} \blk{A} & substitution & rule attention vs prompt text \\
+4 & H2 \cto{} A2 & \blk{H} \cto{} \blk{A} & substitution & rule attention vs hidden state \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thetable}{3}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Held-out evaluation inventory: the 22 S3 test groups (all 1,023 rule subsets of each pool, 11,750 ordered configurations per task, $k=1..10$). Responses: 5 verified per prompt, all present. Matched target contrasts per generator (metadata only, from the test design): position 4,561,920, strict append 2,750,880, companion replacement 11,857,560, task 4,526,940.}
+
+\begin{tabular}{lcccccc}
+\toprule
+Generator & Pools & Tasks & Prompts & Prompt--rule rows & Responses & Violation rate \\
+\midrule
+Llama & 22 & 66 & 775,500 & 4,526,940 & 3,877,500 & 22.0\% \\
+Gemma-2B & 22 & 66 & 775,500 & 4,526,940 & 3,877,500 & 37.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textit{Table 4: pending (needs the fitted predictors).}
+
+\bigskip
+\renewcommand{\thefigure}{1}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures_k10/e2_pos_figure.png}
+\caption{E2-Pos, 22 held-out test groups (observed). (A) Noise-adjusted RMS change of a rule's violation probability over
+all position pairs ($k=2..10$, equal weight per $k$), by target type (fixed-wording types above the line), Llama and Gemma-2B; 95\% pool-bootstrap intervals. (B) Signed last-minus-first change (points) by type and $k$ for each generator;
+positive = riskier when last. Intervals and support in Appendix Pos-C. Moving a rule also changes its distance to the
+prompt's end and the placement of the other rules.}
+
+\end{figure}
+\renewcommand{\thefigure}{2}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures_k10/e2_append_figure.png}
+\caption{E2-Append, held-out (observed). Mean change in the violation probability of the retained rules when one rule
+is appended to an ordered prefix (the new rule is excluded), by transition, Llama and Gemma-2B; 95\% pool-bootstrap
+intervals. $3{\to}4$ and $4{\to}5$ cover only COA orders with an exact prefix.}
+
+\end{figure}
+\renewcommand{\thefigure}{3}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures_k10/e2_companion_figure.png}
+\caption{E2-Companion, held-out (observed). (A) Noise-adjusted RMS change of the target's violation probability when
+exactly one companion (earlier or later) is replaced, by target type ($k=2..10$), Llama and Gemma-2B. (B) Signed target
+$\times$ companion effects for each generator: named companion minus the mean of the other eligible companions in the
+same fixed context (points); outlined cells have fewer than 3 pools; hatched cells have no strict match (not zero).
+Numbers in Appendix C-A.}
+
+\end{figure}
+\renewcommand{\thefigure}{4}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures_k10/e2_task_figure.png}
+\caption{E2-Task, held-out (observed). (A) Noise-adjusted RMS change when the identical ordered rule configuration is
+attached to another task of the same pool, by target type ($k=1..10$), Llama and Gemma-2B. (B) Signed difference between a
+family's task and the mean of the other two matched tasks (points), with supporting pools. Families are confounded
+with task text; associations, not causal effects.}
+
+\end{figure}
+\noindent\textit{Table 5: pending (needs the fitted predictors).}
+
+\bigskip
+\section*{Appendix}
+\renewcommand{\thetable}{6}
+\begin{table}[H]
+\centering\footnotesize
+\caption{The 15 ManyIFEval rule types (parameters from the released code's default generators). Each pool holds 10 pairwise-compatible types: all 8 universal types plus one member of each mutually exclusive set (keyword inclusion vs count; three case types; three length types). Groups whose pool contains each type, 50 training and 22 test groups.}
+
+\begin{tabular}{lcc}
+\toprule
+Rule type & Train groups & Test groups \\
+\midrule
+Include keywords & 25 & 11 \\
+Keyword count & 25 & 11 \\
+Forbidden words & 50 & 22 \\
+Letter count & 50 & 22 \\
+Word count & 18 & 6 \\
+Sentence count & 15 & 8 \\
+Paragraph count & 17 & 8 \\
+Placeholders & 50 & 22 \\
+Bullet points & 50 & 22 \\
+Title & 50 & 22 \\
+All uppercase & 18 & 8 \\
+All lowercase & 15 & 8 \\
+Uppercase-word count & 17 & 6 \\
+Quotation marks & 50 & 22 \\
+No commas & 50 & 22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thetable}{7}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Counts per task by $k$ in the training design (10 chains plus the full pool) and in the test expansion (every subset; chain subsets keep their COA orders, added subsets get $2k$ Williams orders). Orders: exact COAs except near-COAs at $k=6$ and $k=10$ (PRESPEC deviation).}
+
+\begin{tabular}{crrrrrr}
+\toprule
+$k$ & Subsets & Orders/subset & Prompts & Prompt--rule rows & Expanded subsets & Expanded prompts \\
+\midrule
+1 & 10 & 1 & 10 & 10 & 10 & 10 \\
+2 & 10 & 2 & 20 & 40 & 45 & 90 \\
+3 & 10 & 6 & 60 & 180 & 120 & 720 \\
+4 & 10 & 12 & 120 & 480 & 210 & 1,720 \\
+5 & 10 & 20 & 200 & 1,000 & 252 & 2,620 \\
+6 & 10 & 30 & 300 & 1,800 & 210 & 2,700 \\
+7 & 10 & 42 & 420 & 2,940 & 120 & 1,960 \\
+8 & 10 & 56 & 560 & 4,480 & 45 & 1,120 \\
+9 & 10 & 72 & 720 & 6,480 & 10 & 720 \\
+10 & 1 & 90 & 90 & 900 & 1 & 90 \\
+\midrule
+Total & 91 & & 2,500 & 18,310 & 1,023 & 11,750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thefigure}{6}
+\begin{figure}[H]\centering\includegraphics[width=0.8\linewidth]{figures_k10/pair_coverage_k10.pdf}\caption{Pair coverage of the adopted split: the number of test groups (upper triangle) and training groups (lower triangle) whose 10-rule pool contains both types. Hatched cells are type pairs that ManyIFEval never combines; with 10 of the 10 compatible types per pool, every compatible pair that the pool's exclusive-set choices allow is present. Derived from pool metadata only.}\end{figure}
+\noindent\textit{Table 8: pending (needs the fitted predictors).}
+
+\bigskip
+\noindent\textit{Table 9: pending (needs the fitted predictors).}
+
+\bigskip
+\noindent\textit{Table 10: pending (needs the fitted predictors).}
+
+\bigskip
+\noindent\textit{Table 11: pending (needs the fitted predictors).}
+
+\bigskip
+\noindent\textit{Figure 7: pending (needs the fitted predictors).}
+
+\bigskip
+\noindent\textit{Figure 8: pending (needs the fitted predictors).}
+
+\bigskip
+\noindent\textit{Table 12: pending (needs the fitted predictors).}
+
+\bigskip
+\renewcommand{\thefigure}{9}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures_k10/e2_posA_slot_curves.png}\caption{Pos-A. (22 held-out test groups). Observed target violation risk at every slot by $k$ (balanced orders across exact matched contexts, 95\% pool intervals) with the paired last $-$ first difference. Observed outcomes only.}\end{figure}
+\renewcommand{\thetable}{13}
+\begin{table}[H]
+\centering\tiny
+\caption{Pos-A (part 1 of 4, $k$ = 2, 3, 4, 5, 6). Signed change (later slot $-$ earlier slot, points) for every position-pair stratum (165 in all for $k=2..10$), 22 test pools.}
+
+\begin{tabular}{ccccc}
+\toprule
+$k$ & Slots & Llama & Gemma-2B & Contexts \\
+\midrule
+2 & 1$\to$2 & 1.06 [0.60, 1.55] & 3.41 [2.62, 4.21] & 5,940 \\
+3 & 1$\to$2 & 0.01 [$-$0.36, 0.39] & 1.23 [0.71, 1.81] & 23,760 \\
+3 & 1$\to$3 & 0.94 [0.41, 1.47] & 3.29 [2.36, 4.27] & 23,760 \\
+3 & 2$\to$3 & 0.93 [0.59, 1.27] & 2.05 [1.57, 2.57] & 23,760 \\
+4 & 1$\to$2 & $-$0.26 [$-$0.59, 0.08] & 1.63 [1.16, 2.14] & 55,440 \\
+4 & 1$\to$3 & $-$0.19 [$-$0.59, 0.21] & 0.91 [0.31, 1.57] & 55,440 \\
+4 & 1$\to$4 & 0.98 [0.48, 1.48] & 3.48 [2.53, 4.51] & 55,440 \\
+4 & 2$\to$3 & 0.08 [$-$0.15, 0.31] & $-$0.71 [$-$1.02, $-$0.36] & 55,440 \\
+4 & 2$\to$4 & 1.24 [0.85, 1.62] & 1.86 [1.22, 2.55] & 55,440 \\
+4 & 3$\to$4 & 1.16 [0.86, 1.46] & 2.57 [2.10, 3.07] & 55,440 \\
+5 & 1$\to$2 & $-$0.35 [$-$0.70, $-$0.01] & 1.23 [0.66, 1.84] & 83,160 \\
+5 & 1$\to$3 & $-$0.36 [$-$0.81, 0.07] & 1.00 [0.43, 1.60] & 83,160 \\
+5 & 1$\to$4 & $-$0.21 [$-$0.74, 0.34] & 0.69 [0.07, 1.33] & 83,160 \\
+5 & 1$\to$5 & 1.17 [0.54, 1.86] & 3.25 [2.29, 4.26] & 83,160 \\
+5 & 2$\to$3 & $-$0.01 [$-$0.28, 0.26] & $-$0.23 [$-$0.40, $-$0.03] & 83,160 \\
+5 & 2$\to$4 & 0.14 [$-$0.23, 0.53] & $-$0.54 [$-$0.89, $-$0.11] & 83,160 \\
+5 & 2$\to$5 & 1.52 [1.00, 2.07] & 2.02 [1.42, 2.66] & 83,160 \\
+5 & 3$\to$4 & 0.16 [$-$0.03, 0.35] & $-$0.32 [$-$0.57, $-$0.03] & 83,160 \\
+5 & 3$\to$5 & 1.54 [1.09, 1.97] & 2.24 [1.69, 2.81] & 83,160 \\
+5 & 4$\to$5 & 1.38 [1.04, 1.71] & 2.56 [2.14, 3.00] & 83,160 \\
+6 & 1$\to$2 & $-$0.61 [$-$0.96, $-$0.24] & 1.04 [0.40, 1.72] & 83,160 \\
+6 & 1$\to$3 & $-$0.70 [$-$1.13, $-$0.25] & 0.55 [$-$0.20, 1.32] & 83,160 \\
+6 & 1$\to$4 & $-$0.61 [$-$1.16, $-$0.05] & 0.55 [$-$0.05, 1.16] & 83,160 \\
+6 & 1$\to$5 & $-$0.57 [$-$1.21, 0.10] & 0.15 [$-$0.50, 0.83] & 83,160 \\
+6 & 1$\to$6 & 1.19 [0.37, 2.07] & 2.82 [1.85, 3.84] & 83,160 \\
+6 & 2$\to$3 & $-$0.09 [$-$0.30, 0.15] & $-$0.49 [$-$0.79, $-$0.20] & 83,160 \\
+6 & 2$\to$4 & 0.00 [$-$0.41, 0.42] & $-$0.49 [$-$0.87, $-$0.08] & 83,160 \\
+6 & 2$\to$5 & 0.04 [$-$0.45, 0.56] & $-$0.88 [$-$1.38, $-$0.33] & 83,160 \\
+6 & 2$\to$6 & 1.80 [1.14, 2.55] & 1.79 [1.09, 2.53] & 83,160 \\
+6 & 3$\to$4 & 0.08 [$-$0.20, 0.36] & 0.00 [$-$0.36, 0.38] & 83,160 \\
+6 & 3$\to$5 & 0.13 [$-$0.26, 0.50] & $-$0.40 [$-$0.84, 0.08] & 83,160 \\
+6 & 3$\to$6 & 1.88 [1.26, 2.51] & 2.27 [1.63, 2.90] & 83,160 \\
+6 & 4$\to$5 & 0.04 [$-$0.15, 0.24] & $-$0.40 [$-$0.62, $-$0.16] & 83,160 \\
+6 & 4$\to$6 & 1.80 [1.29, 2.31] & 2.27 [1.75, 2.78] & 83,160 \\
+6 & 5$\to$6 & 1.76 [1.37, 2.14] & 2.67 [2.26, 3.07] & 83,160 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thetable}{13}
+\begin{table}[H]
+\centering\tiny
+\caption{Pos-A (part 2 of 4, $k$ = 7, 8). Signed change (later slot $-$ earlier slot, points) for every position-pair stratum (165 in all for $k=2..10$), 22 test pools.}
+
+\begin{tabular}{ccccc}
+\toprule
+$k$ & Slots & Llama & Gemma-2B & Contexts \\
+\midrule
+7 & 1$\to$2 & $-$0.76 [$-$1.16, $-$0.32] & 1.08 [0.43, 1.75] & 55,440 \\
+7 & 1$\to$3 & $-$1.05 [$-$1.64, $-$0.44] & 0.72 [$-$0.13, 1.57] & 55,440 \\
+7 & 1$\to$4 & $-$0.98 [$-$1.63, $-$0.33] & 0.48 [$-$0.21, 1.16] & 55,440 \\
+7 & 1$\to$5 & $-$0.96 [$-$1.72, $-$0.20] & 0.54 [$-$0.06, 1.15] & 55,440 \\
+7 & 1$\to$6 & $-$0.72 [$-$1.56, 0.18] & $-$0.06 [$-$0.77, 0.66] & 55,440 \\
+7 & 1$\to$7 & 1.14 [0.15, 2.22] & 2.70 [1.70, 3.73] & 55,440 \\
+7 & 2$\to$3 & $-$0.29 [$-$0.61, 0.03] & $-$0.35 [$-$0.70, $-$0.03] & 55,440 \\
+7 & 2$\to$4 & $-$0.22 [$-$0.63, 0.22] & $-$0.60 [$-$0.94, $-$0.25] & 55,440 \\
+7 & 2$\to$5 & $-$0.20 [$-$0.80, 0.39] & $-$0.54 [$-$1.02, $-$0.02] & 55,440 \\
+7 & 2$\to$6 & 0.05 [$-$0.65, 0.78] & $-$1.14 [$-$1.74, $-$0.49] & 55,440 \\
+7 & 2$\to$7 & 1.91 [1.03, 2.85] & 1.62 [0.81, 2.43] & 55,440 \\
+7 & 3$\to$4 & 0.06 [$-$0.22, 0.34] & $-$0.24 [$-$0.59, 0.11] & 55,440 \\
+7 & 3$\to$5 & 0.08 [$-$0.36, 0.54] & $-$0.18 [$-$0.79, 0.45] & 55,440 \\
+7 & 3$\to$6 & 0.33 [$-$0.22, 0.90] & $-$0.78 [$-$1.43, $-$0.09] & 55,440 \\
+7 & 3$\to$7 & 2.19 [1.38, 3.03] & 1.98 [1.13, 2.80] & 55,440 \\
+7 & 4$\to$5 & 0.02 [$-$0.25, 0.28] & 0.06 [$-$0.25, 0.38] & 55,440 \\
+7 & 4$\to$6 & 0.27 [$-$0.13, 0.66] & $-$0.54 [$-$0.93, $-$0.13] & 55,440 \\
+7 & 4$\to$7 & 2.13 [1.48, 2.78] & 2.22 [1.56, 2.81] & 55,440 \\
+7 & 5$\to$6 & 0.25 [0.02, 0.47] & $-$0.60 [$-$0.90, $-$0.31] & 55,440 \\
+7 & 5$\to$7 & 2.11 [1.56, 2.66] & 2.16 [1.57, 2.71] & 55,440 \\
+7 & 6$\to$7 & 1.86 [1.41, 2.32] & 2.76 [2.31, 3.21] & 55,440 \\
+8 & 1$\to$2 & $-$0.81 [$-$1.31, $-$0.28] & 0.99 [0.28, 1.73] & 23,760 \\
+8 & 1$\to$3 & $-$1.34 [$-$2.05, $-$0.60] & 0.96 [0.07, 1.89] & 23,760 \\
+8 & 1$\to$4 & $-$1.40 [$-$2.27, $-$0.51] & 0.71 [$-$0.13, 1.53] & 23,760 \\
+8 & 1$\to$5 & $-$1.13 [$-$2.06, $-$0.18] & 0.79 [0.04, 1.52] & 23,760 \\
+8 & 1$\to$6 & $-$1.02 [$-$2.05, 0.04] & 0.52 [$-$0.26, 1.29] & 23,760 \\
+8 & 1$\to$7 & $-$0.85 [$-$1.93, 0.28] & 0.10 [$-$0.81, 1.03] & 23,760 \\
+8 & 1$\to$8 & 1.08 [$-$0.24, 2.45] & 2.73 [1.56, 3.91] & 23,760 \\
+8 & 2$\to$3 & $-$0.53 [$-$0.97, $-$0.12] & $-$0.03 [$-$0.49, 0.40] & 23,760 \\
+8 & 2$\to$4 & $-$0.60 [$-$1.16, $-$0.02] & $-$0.28 [$-$0.75, 0.17] & 23,760 \\
+8 & 2$\to$5 & $-$0.32 [$-$1.01, 0.40] & $-$0.21 [$-$0.67, 0.26] & 23,760 \\
+8 & 2$\to$6 & $-$0.22 [$-$1.01, 0.57] & $-$0.47 [$-$1.11, 0.21] & 23,760 \\
+8 & 2$\to$7 & $-$0.04 [$-$0.90, 0.86] & $-$0.90 [$-$1.75, 0.01] & 23,760 \\
+8 & 2$\to$8 & 1.89 [0.81, 3.02] & 1.73 [0.73, 2.71] & 23,760 \\
+8 & 3$\to$4 & $-$0.07 [$-$0.45, 0.34] & $-$0.25 [$-$0.56, 0.07] & 23,760 \\
+8 & 3$\to$5 & 0.20 [$-$0.39, 0.82] & $-$0.18 [$-$0.74, 0.36] & 23,760 \\
+8 & 3$\to$6 & 0.31 [$-$0.33, 0.97] & $-$0.44 [$-$1.13, 0.25] & 23,760 \\
+8 & 3$\to$7 & 0.49 [$-$0.25, 1.28] & $-$0.87 [$-$1.73, 0.02] & 23,760 \\
+8 & 3$\to$8 & 2.42 [1.38, 3.45] & 1.77 [0.72, 2.75] & 23,760 \\
+8 & 4$\to$5 & 0.27 [$-$0.10, 0.62] & 0.08 [$-$0.33, 0.45] & 23,760 \\
+8 & 4$\to$6 & 0.38 [$-$0.11, 0.85] & $-$0.19 [$-$0.70, 0.29] & 23,760 \\
+8 & 4$\to$7 & 0.55 [$-$0.03, 1.14] & $-$0.61 [$-$1.31, 0.08] & 23,760 \\
+8 & 4$\to$8 & 2.48 [1.58, 3.37] & 2.02 [1.09, 2.82] & 23,760 \\
+8 & 5$\to$6 & 0.11 [$-$0.18, 0.40] & $-$0.26 [$-$0.52, 0.02] & 23,760 \\
+8 & 5$\to$7 & 0.28 [$-$0.11, 0.66] & $-$0.69 [$-$1.17, $-$0.19] & 23,760 \\
+8 & 5$\to$8 & 2.21 [1.51, 2.90] & 1.94 [1.28, 2.58] & 23,760 \\
+8 & 6$\to$7 & 0.17 [$-$0.05, 0.41] & $-$0.43 [$-$0.77, $-$0.08] & 23,760 \\
+8 & 6$\to$8 & 2.10 [1.44, 2.77] & 2.21 [1.58, 2.81] & 23,760 \\
+8 & 7$\to$8 & 1.93 [1.35, 2.51] & 2.63 [2.12, 3.14] & 23,760 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thetable}{13}
+\begin{table}[H]
+\centering\tiny
+\caption{Pos-A (part 3 of 4, $k$ = 9). Signed change (later slot $-$ earlier slot, points) for every position-pair stratum (165 in all for $k=2..10$), 22 test pools.}
+
+\begin{tabular}{ccccc}
+\toprule
+$k$ & Slots & Llama & Gemma-2B & Contexts \\
+\midrule
+9 & 1$\to$2 & $-$2.05 [$-$2.62, $-$1.43] & 0.59 [$-$0.02, 1.22] & 5,940 \\
+9 & 1$\to$3 & $-$2.64 [$-$3.31, $-$1.90] & 0.50 [$-$0.29, 1.28] & 5,940 \\
+9 & 1$\to$4 & $-$2.76 [$-$3.58, $-$1.86] & 0.68 [$-$0.11, 1.48] & 5,940 \\
+9 & 1$\to$5 & $-$2.92 [$-$3.94, $-$1.84] & 0.75 [$-$0.09, 1.57] & 5,940 \\
+9 & 1$\to$6 & $-$2.54 [$-$3.68, $-$1.30] & 0.53 [$-$0.41, 1.50] & 5,940 \\
+9 & 1$\to$7 & $-$2.43 [$-$3.68, $-$1.04] & 0.53 [$-$0.53, 1.60] & 5,940 \\
+9 & 1$\to$8 & $-$2.41 [$-$3.79, $-$0.91] & 0.29 [$-$0.87, 1.52] & 5,940 \\
+9 & 1$\to$9 & $-$0.48 [$-$2.04, 1.16] & 2.28 [0.94, 3.68] & 5,940 \\
+9 & 2$\to$3 & $-$0.59 [$-$0.87, $-$0.25] & $-$0.09 [$-$0.35, 0.18] & 5,940 \\
+9 & 2$\to$4 & $-$0.70 [$-$1.15, $-$0.20] & 0.09 [$-$0.33, 0.56] & 5,940 \\
+9 & 2$\to$5 & $-$0.87 [$-$1.54, $-$0.19] & 0.16 [$-$0.37, 0.71] & 5,940 \\
+9 & 2$\to$6 & $-$0.49 [$-$1.34, 0.38] & $-$0.06 [$-$0.72, 0.64] & 5,940 \\
+9 & 2$\to$7 & $-$0.38 [$-$1.34, 0.64] & $-$0.06 [$-$0.91, 0.86] & 5,940 \\
+9 & 2$\to$8 & $-$0.36 [$-$1.50, 0.83] & $-$0.30 [$-$1.29, 0.76] & 5,940 \\
+9 & 2$\to$9 & 1.57 [0.20, 2.93] & 1.69 [0.56, 2.86] & 5,940 \\
+9 & 3$\to$4 & $-$0.11 [$-$0.36, 0.13] & 0.18 [$-$0.15, 0.51] & 5,940 \\
+9 & 3$\to$5 & $-$0.28 [$-$0.75, 0.17] & 0.25 [$-$0.19, 0.68] & 5,940 \\
+9 & 3$\to$6 & 0.10 [$-$0.56, 0.77] & 0.03 [$-$0.55, 0.62] & 5,940 \\
+9 & 3$\to$7 & 0.21 [$-$0.56, 1.05] & 0.03 [$-$0.72, 0.82] & 5,940 \\
+9 & 3$\to$8 & 0.23 [$-$0.72, 1.23] & $-$0.21 [$-$1.13, 0.73] & 5,940 \\
+9 & 3$\to$9 & 2.16 [0.97, 3.34] & 1.78 [0.72, 2.83] & 5,940 \\
+9 & 4$\to$5 & $-$0.16 [$-$0.48, 0.14] & 0.06 [$-$0.12, 0.26] & 5,940 \\
+9 & 4$\to$6 & 0.22 [$-$0.28, 0.70] & $-$0.15 [$-$0.50, 0.21] & 5,940 \\
+9 & 4$\to$7 & 0.33 [$-$0.29, 0.99] & $-$0.15 [$-$0.67, 0.39] & 5,940 \\
+9 & 4$\to$8 & 0.34 [$-$0.46, 1.17] & $-$0.39 [$-$1.09, 0.31] & 5,940 \\
+9 & 4$\to$9 & 2.28 [1.23, 3.29] & 1.60 [0.69, 2.48] & 5,940 \\
+9 & 5$\to$6 & 0.38 [0.06, 0.69] & $-$0.22 [$-$0.51, 0.06] & 5,940 \\
+9 & 5$\to$7 & 0.49 [0.06, 0.94] & $-$0.21 [$-$0.63, 0.22] & 5,940 \\
+9 & 5$\to$8 & 0.51 [$-$0.09, 1.13] & $-$0.45 [$-$1.06, 0.14] & 5,940 \\
+9 & 5$\to$9 & 2.44 [1.60, 3.25] & 1.53 [0.70, 2.33] & 5,940 \\
+9 & 6$\to$7 & 0.11 [$-$0.19, 0.42] & 0.00 [$-$0.25, 0.28] & 5,940 \\
+9 & 6$\to$8 & 0.12 [$-$0.29, 0.55] & $-$0.24 [$-$0.66, 0.20] & 5,940 \\
+9 & 6$\to$9 & 2.06 [1.37, 2.73] & 1.75 [1.11, 2.38] & 5,940 \\
+9 & 7$\to$8 & 0.02 [$-$0.27, 0.29] & $-$0.24 [$-$0.53, 0.04] & 5,940 \\
+9 & 7$\to$9 & 1.95 [1.37, 2.48] & 1.75 [1.17, 2.30] & 5,940 \\
+9 & 8$\to$9 & 1.93 [1.43, 2.44] & 1.99 [1.63, 2.34] & 5,940 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thetable}{13}
+\begin{table}[H]
+\centering\tiny
+\caption{Pos-A (part 4 of 4, $k$ = 10). Signed change (later slot $-$ earlier slot, points) for every position-pair stratum (165 in all for $k=2..10$), 22 test pools.}
+
+\begin{tabular}{ccccc}
+\toprule
+$k$ & Slots & Llama & Gemma-2B & Contexts \\
+\midrule
+10 & 1$\to$2 & $-$1.70 [$-$2.58, $-$0.83] & 0.61 [$-$0.37, 1.68] & 660 \\
+10 & 1$\to$3 & $-$2.86 [$-$3.64, $-$2.10] & $-$0.37 [$-$1.32, 0.56] & 660 \\
+10 & 1$\to$4 & $-$2.99 [$-$4.22, $-$1.78] & 0.39 [$-$0.59, 1.38] & 660 \\
+10 & 1$\to$5 & $-$3.27 [$-$4.50, $-$1.97] & 0.24 [$-$0.91, 1.32] & 660 \\
+10 & 1$\to$6 & $-$3.49 [$-$4.97, $-$2.01] & 0.59 [$-$0.65, 1.78] & 660 \\
+10 & 1$\to$7 & $-$3.04 [$-$4.39, $-$1.70] & 0.04 [$-$1.20, 1.22] & 660 \\
+10 & 1$\to$8 & $-$3.02 [$-$4.70, $-$1.32] & 0.81 [$-$0.53, 2.12] & 660 \\
+10 & 1$\to$9 & $-$3.29 [$-$5.17, $-$1.45] & $-$0.01 [$-$1.37, 1.35] & 660 \\
+10 & 1$\to$10 & $-$0.98 [$-$3.01, 1.01] & 2.17 [0.61, 3.76] & 660 \\
+10 & 2$\to$3 & $-$1.16 [$-$1.95, $-$0.43] & $-$0.98 [$-$1.79, $-$0.11] & 660 \\
+10 & 2$\to$4 & $-$1.29 [$-$1.96, $-$0.62] & $-$0.22 [$-$0.97, 0.57] & 660 \\
+10 & 2$\to$5 & $-$1.57 [$-$2.69, $-$0.47] & $-$0.37 [$-$1.32, 0.60] & 660 \\
+10 & 2$\to$6 & $-$1.79 [$-$2.94, $-$0.61] & $-$0.02 [$-$1.09, 1.04] & 660 \\
+10 & 2$\to$7 & $-$1.34 [$-$2.41, $-$0.26] & $-$0.57 [$-$1.62, 0.51] & 660 \\
+10 & 2$\to$8 & $-$1.32 [$-$2.75, 0.13] & 0.20 [$-$0.89, 1.29] & 660 \\
+10 & 2$\to$9 & $-$1.59 [$-$3.23, 0.02] & $-$0.62 [$-$1.82, 0.62] & 660 \\
+10 & 2$\to$10 & 0.72 [$-$1.11, 2.45] & 1.56 [0.07, 2.99] & 660 \\
+10 & 3$\to$4 & $-$0.13 [$-$0.95, 0.68] & 0.76 [0.00, 1.51] & 660 \\
+10 & 3$\to$5 & $-$0.41 [$-$1.22, 0.38] & 0.61 [$-$0.14, 1.35] & 660 \\
+10 & 3$\to$6 & $-$0.63 [$-$1.58, 0.33] & 0.96 [$-$0.19, 2.07] & 660 \\
+10 & 3$\to$7 & $-$0.18 [$-$1.06, 0.75] & 0.41 [$-$0.68, 1.46] & 660 \\
+10 & 3$\to$8 & $-$0.16 [$-$1.41, 1.14] & 1.18 [$-$0.04, 2.35] & 660 \\
+10 & 3$\to$9 & $-$0.43 [$-$1.83, 1.04] & 0.36 [$-$0.96, 1.61] & 660 \\
+10 & 3$\to$10 & 1.88 [0.32, 3.51] & 2.54 [1.01, 3.99] & 660 \\
+10 & 4$\to$5 & $-$0.29 [$-$1.23, 0.59] & $-$0.15 [$-$0.91, 0.59] & 660 \\
+10 & 4$\to$6 & $-$0.50 [$-$1.18, 0.18] & 0.20 [$-$0.52, 0.86] & 660 \\
+10 & 4$\to$7 & $-$0.05 [$-$0.82, 0.68] & $-$0.35 [$-$1.15, 0.50] & 660 \\
+10 & 4$\to$8 & $-$0.03 [$-$1.05, 1.00] & 0.42 [$-$0.42, 1.23] & 660 \\
+10 & 4$\to$9 & $-$0.30 [$-$1.51, 0.89] & $-$0.39 [$-$1.31, 0.49] & 660 \\
+10 & 4$\to$10 & 2.00 [0.52, 3.35] & 1.78 [0.64, 2.81] & 660 \\
+10 & 5$\to$6 & $-$0.22 [$-$0.97, 0.54] & 0.35 [$-$0.49, 1.31] & 660 \\
+10 & 5$\to$7 & 0.23 [$-$0.57, 1.08] & $-$0.20 [$-$1.06, 0.64] & 660 \\
+10 & 5$\to$8 & 0.26 [$-$0.82, 1.30] & 0.57 [$-$0.38, 1.62] & 660 \\
+10 & 5$\to$9 & $-$0.02 [$-$1.23, 1.27] & $-$0.25 [$-$1.21, 0.72] & 660 \\
+10 & 5$\to$10 & 2.29 [0.88, 3.68] & 1.93 [0.81, 3.04] & 660 \\
+10 & 6$\to$7 & 0.45 [$-$0.11, 0.99] & $-$0.55 [$-$1.34, 0.25] & 660 \\
+10 & 6$\to$8 & 0.47 [$-$0.23, 1.22] & 0.22 [$-$0.31, 0.73] & 660 \\
+10 & 6$\to$9 & 0.20 [$-$0.51, 0.97] & $-$0.60 [$-$1.25, 0.05] & 660 \\
+10 & 6$\to$10 & 2.51 [1.46, 3.51] & 1.58 [0.70, 2.43] & 660 \\
+10 & 7$\to$8 & 0.02 [$-$0.80, 0.85] & 0.77 [0.16, 1.38] & 660 \\
+10 & 7$\to$9 & $-$0.25 [$-$1.15, 0.65] & $-$0.05 [$-$0.67, 0.58] & 660 \\
+10 & 7$\to$10 & 2.06 [0.90, 3.12] & 2.13 [1.19, 3.10] & 660 \\
+10 & 8$\to$9 & $-$0.27 [$-$0.91, 0.36] & $-$0.81 [$-$1.29, $-$0.37] & 660 \\
+10 & 8$\to$10 & 2.03 [1.20, 2.77] & 1.36 [0.63, 2.10] & 660 \\
+10 & 9$\to$10 & 2.31 [1.64, 3.01] & 2.18 [1.63, 2.70] & 660 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textit{Table 14: pending (needs the fitted predictors).}
+
+\bigskip
+\renewcommand{\thetable}{15}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Pos-C (Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and binomial noise floor ($\times10^4$), baseline risk (\%) and pools, by target type.}
+
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Type & L RMS & L corr. & L noise & L base & L pools & G RMS & G corr. & G noise & G base & G pools \\
+\midrule
+\texttt{english\_capital} & 7.5 [6.3, 8.6] & 56.7 & 161.3 & 13.4 & 8 & 12.9 [10.6, 14.8] & 165.5 & 215.9 & 70.8 & 8 \\
+\texttt{english\_lowercase} & 5.7 [1.6, 9.8] & 33.0 & 33.4 & 3.2 & 8 & 9.9 [8.4, 11.5] & 98.7 & 122.3 & 15.5 & 8 \\
+\texttt{title} & 27.3 [25.1, 29.5] & 745.0 & 41.4 & 12.1 & 22 & 12.5 [10.1, 14.8] & 155.6 & 60.3 & 5.3 & 22 \\
+\texttt{no\_comma} & 7.1 [5.9, 8.1] & 50.1 & 89.2 & 9.2 & 22 & 24.6 [22.7, 26.6] & 603.9 & 193.7 & 61.9 & 22 \\
+\texttt{quotation} & 17.8 [16.2, 19.3] & 316.0 & 170.7 & 43.9 & 22 & 28.4 [26.9, 29.8] & 806.8 & 125.3 & 49.6 & 22 \\
+\texttt{capital\_word\_frequency} & 16.6 [12.3, 20.3] & 275.4 & 108.9 & 16.0 & 6 & 21.5 [14.5, 26.8] & 462.6 & 186.5 & 56.4 & 6 \\
+\texttt{number\_placeholders} & 10.0 [8.9, 11.1] & 100.4 & 195.5 & 24.8 & 22 & 13.5 [11.9, 15.2] & 182.3 & 180.7 & 57.6 & 22 \\
+\texttt{number\_bullet\_lists} & 14.0 [12.7, 15.1] & 195.1 & 155.5 & 22.7 & 22 & 21.5 [19.2, 23.8] & 463.2 & 188.6 & 23.9 & 22 \\
+\texttt{existence} & 6.3 [4.4, 8.2] & 40.3 & 128.5 & 9.8 & 11 & 13.4 [11.9, 15.0] & 180.7 & 257.2 & 37.1 & 11 \\
+\texttt{forbidden\_words} & 0.8 [0.0, 1.4] & 0.6 & 20.1 & 1.7 & 22 & 2.0 [0.4, 3.1] & 4.0 & 31.8 & 3.5 & 22 \\
+\texttt{frequency} & 10.0 [7.0, 12.6] & 100.5 & 118.9 & 11.6 & 11 & 14.7 [10.6, 17.9] & 215.8 & 174.2 & 44.7 & 11 \\
+\texttt{letter\_frequency} & 2.9 [1.3, 4.2] & 8.6 & 50.3 & 52.6 & 22 & 4.7 [2.1, 6.8] & 22.5 & 55.5 & 49.5 & 22 \\
+\texttt{number\_paragraphs} & 23.4 [21.4, 25.1] & 547.6 & 262.7 & 54.6 & 8 & 13.5 [10.9, 15.6] & 181.0 & 127.5 & 77.9 & 8 \\
+\texttt{number\_sentences} & 7.5 [5.7, 8.9] & 55.7 & 116.8 & 27.0 & 8 & 12.8 [10.1, 14.8] & 163.3 & 129.4 & 24.6 & 8 \\
+\texttt{number\_words} & 7.6 [2.7, 10.6] & 57.6 & 70.7 & 10.4 & 6 & 9.6 [2.7, 13.3] & 91.5 & 60.8 & 13.6 & 6 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\renewcommand{\thetable}{16}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Pos-C (Panel B numbers), Gemma-2B. Signed last $-$ first change (points) [pointwise 95\% interval] (supporting pools) by target type and $k$.}
+
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lccccccccc}
+\toprule
+Type & $k{=}2$ & $k{=}3$ & $k{=}4$ & $k{=}5$ & $k{=}6$ & $k{=}7$ & $k{=}8$ & $k{=}9$ & $k{=}10$ \\
+\midrule
+\texttt{english\_capital} & $-$1.8 [$-$7.1, 3.8] (8) & $-$0.4 [$-$2.7, 1.6] (8) & 5.3 [3.2, 7.6] (8) & 10.2 [6.8, 14.1] (8) & 12.6 [8.4, 18.0] (8) & 13.7 [8.5, 20.2] (8) & 12.4 [7.7, 18.1] (8) & 9.8 [6.3, 14.7] (8) & 5.6 [1.8, 11.7] (8) \\
+\texttt{english\_lowercase} & $-$2.2 [$-$6.1, 1.7] (8) & $-$0.8 [$-$2.6, 1.0] (8) & $-$2.4 [$-$4.5, $-$0.5] (8) & $-$3.1 [$-$5.5, $-$0.6] (8) & $-$4.4 [$-$8.3, $-$0.8] (8) & $-$2.6 [$-$7.0, 1.3] (8) & 0.8 [$-$3.2, 4.7] (8) & 3.4 [$-$0.7, 7.8] (8) & 3.4 [$-$1.0, 8.1] (8) \\
+\texttt{title} & 6.4 [4.6, 8.4] (22) & 6.7 [4.8, 8.8] (22) & 4.7 [3.1, 6.4] (22) & 3.3 [1.7, 4.9] (22) & 0.5 [$-$1.3, 2.3] (22) & $-$1.8 [$-$3.8, 0.2] (22) & $-$4.1 [$-$6.5, $-$1.8] (22) & $-$2.7 [$-$5.3, $-$0.4] (22) & $-$4.1 [$-$7.6, $-$1.0] (22) \\
+\texttt{no\_comma} & 21.5 [17.8, 25.3] (22) & 23.3 [19.8, 27.0] (22) & 29.1 [25.6, 32.6] (22) & 33.5 [29.6, 37.6] (22) & 34.0 [29.3, 38.8] (22) & 35.7 [30.1, 41.5] (22) & 35.6 [28.9, 42.4] (22) & 35.0 [27.9, 42.5] (22) & 34.1 [25.9, 43.0] (22) \\
+\texttt{quotation} & $-$10.4 [$-$12.4, $-$8.5] (22) & $-$18.1 [$-$20.0, $-$16.3] (22) & $-$23.7 [$-$26.1, $-$21.2] (22) & $-$29.7 [$-$32.6, $-$26.8] (22) & $-$31.9 [$-$35.4, $-$28.4] (22) & $-$33.2 [$-$37.6, $-$29.0] (22) & $-$33.1 [$-$38.6, $-$27.9] (22) & $-$34.1 [$-$40.5, $-$28.0] (22) & $-$33.4 [$-$40.4, $-$26.4] (22) \\
+\texttt{capital\_word\_frequency} & 18.1 [3.7, 30.8] (6) & 25.1 [6.0, 43.5] (6) & 25.9 [7.0, 44.5] (6) & 22.4 [6.2, 39.2] (6) & 19.6 [4.7, 35.3] (6) & 16.8 [3.2, 31.2] (6) & 14.6 [2.5, 26.9] (6) & 13.6 [0.7, 26.9] (6) & 12.3 [2.3, 23.6] (6) \\
+\texttt{number\_placeholders} & 7.9 [5.1, 11.0] (22) & 9.7 [6.3, 13.4] (22) & 10.9 [7.3, 15.1] (22) & 11.0 [7.2, 15.3] (22) & 11.4 [7.5, 15.7] (22) & 10.8 [6.7, 15.2] (22) & 9.8 [5.6, 14.2] (22) & 8.1 [4.2, 12.2] (22) & 6.5 [2.4, 11.2] (22) \\
+\texttt{number\_bullet\_lists} & 0.2 [$-$2.1, 2.5] (22) & $-$1.5 [$-$4.2, 1.2] (22) & $-$3.5 [$-$6.7, $-$0.3] (22) & $-$5.8 [$-$9.9, $-$1.7] (22) & $-$7.4 [$-$12.0, $-$2.7] (22) & $-$7.9 [$-$13.4, $-$2.1] (22) & $-$6.7 [$-$13.2, $-$0.1] (22) & $-$6.6 [$-$14.3, 0.6] (22) & $-$7.3 [$-$16.8, 1.2] (22) \\
+\texttt{existence} & 4.5 [1.9, 7.9] (11) & 4.6 [1.2, 8.4] (11) & 5.5 [1.5, 9.3] (11) & 7.4 [2.9, 12.0] (11) & 9.2 [4.0, 14.6] (11) & 10.4 [3.6, 17.0] (11) & 12.3 [4.5, 19.7] (11) & 12.2 [4.0, 20.1] (11) & 15.2 [5.8, 24.0] (11) \\
+\texttt{forbidden\_words} & $-$0.6 [$-$1.3, 0.0] (22) & 0.1 [$-$0.2, 0.6] (22) & 0.5 [0.0, 1.2] (22) & 0.7 [0.1, 1.5] (22) & 0.8 [0.2, 1.7] (22) & 0.9 [0.2, 2.0] (22) & 1.1 [0.3, 2.2] (22) & 0.4 [$-$0.1, 1.2] (22) & 0.8 [0.0, 1.6] (22) \\
+\texttt{frequency} & 7.0 [1.9, 11.9] (11) & 10.2 [4.9, 15.5] (11) & 12.5 [6.7, 18.3] (11) & 13.3 [7.1, 19.9] (11) & 13.7 [6.8, 21.3] (11) & 14.6 [6.9, 23.0] (11) & 14.8 [6.2, 24.4] (11) & 15.3 [8.3, 23.2] (11) & 17.3 [8.6, 27.1] (11) \\
+\texttt{letter\_frequency} & $-$0.9 [$-$1.7, $-$0.2] (22) & $-$0.6 [$-$1.7, 0.2] (22) & $-$0.5 [$-$1.7, 0.4] (22) & $-$0.5 [$-$2.0, 0.6] (22) & $-$0.5 [$-$2.3, 0.9] (22) & $-$0.4 [$-$2.5, 1.3] (22) & 0.0 [$-$1.9, 1.8] (22) & $-$0.7 [$-$2.0, 0.3] (22) & $-$0.2 [$-$1.7, 1.3] (22) \\
+\texttt{number\_paragraphs} & 3.1 [$-$0.7, 6.9] (8) & $-$0.6 [$-$4.5, 2.6] (8) & $-$2.1 [$-$6.8, 2.2] (8) & $-$3.6 [$-$8.7, 1.3] (8) & $-$4.6 [$-$9.4, 0.3] (8) & $-$5.2 [$-$10.7, 0.7] (8) & $-$5.8 [$-$11.8, 0.9] (8) & $-$8.8 [$-$15.3, $-$2.2] (8) & $-$8.5 [$-$15.8, $-$0.2] (8) \\
+\texttt{number\_sentences} & $-$1.1 [$-$4.7, 3.1] (8) & $-$1.8 [$-$3.8, 0.4] (8) & 0.2 [$-$2.2, 2.7] (8) & 2.3 [$-$1.3, 5.3] (8) & 4.0 [$-$1.6, 8.3] (8) & 5.8 [$-$1.8, 11.5] (8) & 7.0 [$-$2.0, 13.8] (8) & 5.2 [$-$0.2, 10.9] (8) & 7.1 [$-$1.2, 15.4] (8) \\
+\texttt{number\_words} & 0.1 [$-$0.4, 0.7] (6) & 1.5 [0.5, 2.6] (6) & 3.4 [0.5, 6.4] (6) & 5.3 [0.8, 9.9] (6) & 6.4 [1.2, 11.9] (6) & 6.0 [0.7, 11.3] (6) & 7.0 [1.0, 13.2] (6) & 9.0 [0.3, 18.5] (6) & 10.5 [1.9, 20.7] (6) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\renewcommand{\thetable}{16}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Pos-C (Panel B numbers), Llama. Signed last $-$ first change (points) [pointwise 95\% interval] (supporting pools) by target type and $k$.}
+
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lccccccccc}
+\toprule
+Type & $k{=}2$ & $k{=}3$ & $k{=}4$ & $k{=}5$ & $k{=}6$ & $k{=}7$ & $k{=}8$ & $k{=}9$ & $k{=}10$ \\
+\midrule
+\texttt{english\_capital} & 3.7 [1.5, 6.7] (8) & 3.8 [2.0, 5.9] (8) & 2.9 [1.9, 4.1] (8) & 3.2 [2.2, 4.3] (8) & 4.2 [2.4, 5.4] (8) & 5.9 [3.1, 8.4] (8) & 8.6 [3.7, 13.5] (8) & 10.5 [7.0, 14.6] (8) & 11.2 [6.1, 15.6] (8) \\
+\texttt{english\_lowercase} & 1.3 [0.2, 2.5] (8) & 0.2 [$-$0.1, 0.4] (8) & 0.9 [0.2, 1.9] (8) & 1.0 [0.1, 2.5] (8) & 1.5 [0.4, 3.5] (8) & 1.7 [0.3, 4.1] (8) & 2.5 [0.2, 6.5] (8) & 1.4 [0.2, 2.9] (8) & 1.8 [$-$0.2, 4.3] (8) \\
+\texttt{title} & $-$4.7 [$-$5.8, $-$3.8] (22) & $-$9.2 [$-$10.9, $-$7.7] (22) & $-$13.9 [$-$16.1, $-$11.9] (22) & $-$20.5 [$-$23.5, $-$17.6] (22) & $-$27.0 [$-$30.6, $-$23.4] (22) & $-$32.5 [$-$37.3, $-$27.6] (22) & $-$38.4 [$-$44.1, $-$32.5] (22) & $-$54.3 [$-$60.3, $-$48.1] (22) & $-$60.5 [$-$67.6, $-$53.1] (22) \\
+\texttt{no\_comma} & 1.0 [$-$0.5, 2.5] (22) & 0.8 [$-$0.3, 2.0] (22) & 1.4 [0.5, 2.4] (22) & 0.8 [$-$0.1, 1.6] (22) & 0.1 [$-$0.6, 0.8] (22) & $-$0.7 [$-$1.4, 0.3] (22) & $-$1.0 [$-$1.9, 0.1] (22) & $-$0.3 [$-$1.2, 0.5] (22) & 0.6 [$-$0.9, 2.0] (22) \\
+\texttt{quotation} & 6.1 [4.2, 7.8] (22) & 5.9 [4.4, 7.6] (22) & 6.1 [4.1, 8.0] (22) & 9.6 [6.9, 12.3] (22) & 12.9 [9.5, 16.4] (22) & 15.9 [11.5, 20.6] (22) & 18.1 [12.7, 23.8] (22) & 20.3 [14.9, 26.1] (22) & 20.3 [13.3, 27.8] (22) \\
+\texttt{capital\_word\_frequency} & 1.5 [$-$2.3, 4.8] (6) & 4.3 [0.6, 8.6] (6) & 8.2 [2.8, 12.6] (6) & 12.1 [4.8, 19.1] (6) & 17.5 [7.8, 27.1] (6) & 22.3 [9.3, 34.6] (6) & 26.6 [10.9, 42.0] (6) & 29.3 [14.0, 42.1] (6) & 31.2 [15.1, 45.4] (6) \\
+\texttt{number\_placeholders} & 2.0 [0.4, 3.5] (22) & 3.5 [2.3, 4.9] (22) & 5.1 [3.4, 7.1] (22) & 6.5 [4.3, 8.9] (22) & 7.8 [5.2, 10.7] (22) & 9.2 [5.9, 12.8] (22) & 9.9 [6.1, 14.1] (22) & 10.3 [6.6, 14.4] (22) & 8.9 [4.4, 13.6] (22) \\
+\texttt{number\_bullet\_lists} & 5.1 [2.8, 7.2] (22) & 5.1 [2.8, 7.3] (22) & 4.6 [2.5, 6.7] (22) & 5.5 [3.2, 7.9] (22) & 5.7 [3.2, 8.3] (22) & 6.0 [3.1, 8.9] (22) & 6.9 [3.3, 10.6] (22) & 5.8 [1.2, 10.0] (22) & 6.0 [1.0, 10.8] (22) \\
+\texttt{existence} & 2.6 [$-$0.5, 5.5] (11) & 2.2 [0.9, 3.5] (11) & 2.2 [0.2, 4.2] (11) & 3.6 [0.9, 6.2] (11) & 4.2 [1.2, 7.3] (11) & 5.2 [1.9, 8.5] (11) & 5.7 [2.1, 9.6] (11) & 6.1 [1.8, 10.9] (11) & 5.8 [0.7, 11.9] (11) \\
+\texttt{forbidden\_words} & 0.2 [$-$0.5, 0.9] (22) & $-$0.1 [$-$0.2, 0.1] (22) & $-$0.2 [$-$0.4, 0.0] (22) & $-$0.2 [$-$0.5, 0.0] (22) & $-$0.4 [$-$0.8, $-$0.1] (22) & $-$0.5 [$-$1.0, $-$0.1] (22) & $-$0.3 [$-$0.8, 0.0] (22) & $-$0.4 [$-$0.9, $-$0.1] (22) & $-$0.2 [$-$0.6, 0.1] (22) \\
+\texttt{frequency} & 1.8 [0.4, 3.4] (11) & 1.4 [$-$1.1, 3.5] (11) & 3.3 [0.5, 6.0] (11) & 5.3 [2.0, 8.8] (11) & 7.4 [3.3, 11.8] (11) & 8.9 [3.9, 14.8] (11) & 10.9 [5.2, 17.6] (11) & 12.3 [5.6, 20.4] (11) & 15.2 [7.5, 24.3] (11) \\
+\texttt{letter\_frequency} & $-$0.9 [$-$2.5, 0.1] (22) & 0.2 [$-$0.4, 0.8] (22) & $-$0.2 [$-$0.8, 0.3] (22) & $-$0.1 [$-$0.6, 0.3] (22) & $-$0.1 [$-$0.5, 0.2] (22) & $-$0.1 [$-$0.6, 0.2] (22) & 0.0 [$-$0.2, 0.3] (22) & $-$0.5 [$-$1.0, 0.0] (22) & 0.4 [$-$0.1, 1.1] (22) \\
+\texttt{number\_paragraphs} & $-$6.7 [$-$11.4, 0.6] (8) & $-$5.2 [$-$12.3, 2.3] (8) & 0.7 [$-$6.7, 8.1] (8) & 2.6 [$-$5.9, 11.1] (8) & 0.8 [$-$8.3, 10.8] (8) & $-$2.8 [$-$13.0, 7.4] (8) & $-$8.4 [$-$18.8, 0.8] (8) & $-$17.2 [$-$28.5, $-$7.9] (8) & $-$25.4 [$-$40.2, $-$11.4] (8) \\
+\texttt{number\_sentences} & 0.4 [$-$1.4, 2.1] (8) & 1.7 [0.0, 3.4] (8) & 1.7 [0.3, 3.1] (8) & 1.8 [0.1, 3.6] (8) & 2.5 [0.3, 4.5] (8) & 1.6 [$-$1.0, 3.9] (8) & 1.7 [$-$1.7, 4.7] (8) & 1.1 [$-$0.6, 2.9] (8) & 2.2 [$-$2.0, 6.1] (8) \\
+\texttt{number\_words} & $-$0.6 [$-$2.0, 0.9] (6) & $-$0.2 [$-$2.4, 2.2] (6) & $-$1.3 [$-$5.5, 2.7] (6) & $-$2.7 [$-$8.5, 2.7] (6) & $-$4.2 [$-$12.7, 3.3] (6) & $-$5.1 [$-$15.5, 3.8] (6) & $-$5.9 [$-$17.5, 4.0] (6) & $-$4.9 [$-$18.3, 6.6] (6) & $-$2.0 [$-$17.0, 13.1] (6) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\renewcommand{\thetable}{17}
+\begin{table}[H]
+\centering\scriptsize
+\caption{K-A. Mean change in retained-rule violation risk (points) by transition and retained slot $j$ (its absolute position, unchanged by the append); the new rule is excluded; 95\% pool intervals. training design: strict prefix pairs exist only at 1$\to$2, 2$\to$3, 3$\to$4, 4$\to$5, 5$\to$6, 6$\to$7, 7$\to$8, 8$\to$9 (5,940 / 47,520 / 113,520 / 162,360 / 157,740 / 100,320 / 36,960 / 1,320 prompt pairs; 5,940 / 95,040 / 340,560 / 649,440 / 788,700 / 601,920 / 258,720 / 10,560 retained targets): an append is strict only when the larger subset's order begins with the smaller subset's order, which the $k=6$ and $k=10$ near-COA orders never do. Weights: retained targets equal within a pair, then pairs, tasks and pools.}
+
+\begin{tabular}{ccccc}
+\toprule
+Transition & Slot $j$ & Llama & Gemma-2B & Pairs / pools \\
+\midrule
+1$\to$2 & 1 & 0.24 [$-$0.68, 1.16] & $-$0.59 [$-$1.79, 0.65] & 5,940 / 22 \\
+2$\to$3 & 1 & 0.75 [0.17, 1.27] & 2.77 [2.02, 3.52] & 47,520 / 22 \\
+2$\to$3 & 2 & $-$0.30 [$-$0.84, 0.23] & 0.60 [$-$0.06, 1.24] & 47,520 / 22 \\
+3$\to$4 & 1 & 1.32 [0.77, 1.86] & 2.78 [2.21, 3.34] & 113,520 / 22 \\
+3$\to$4 & 2 & 0.85 [0.53, 1.16] & 2.83 [2.32, 3.31] & 113,520 / 22 \\
+3$\to$4 & 3 & 0.13 [$-$0.27, 0.47] & 0.52 [$-$0.09, 1.11] & 113,520 / 22 \\
+4$\to$5 & 1 & 1.67 [1.25, 2.11] & 3.07 [2.65, 3.49] & 162,360 / 22 \\
+4$\to$5 & 2 & 1.58 [1.14, 2.01] & 2.66 [2.17, 3.15] & 162,360 / 22 \\
+4$\to$5 & 3 & 1.21 [0.91, 1.51] & 2.76 [2.29, 3.24] & 162,360 / 22 \\
+4$\to$5 & 4 & 0.35 [$-$0.06, 0.75] & 0.24 [$-$0.40, 0.88] & 162,360 / 22 \\
+5$\to$6 & 1 & 2.24 [1.68, 2.82] & 3.05 [2.56, 3.53] & 157,740 / 22 \\
+5$\to$6 & 2 & 1.82 [1.50, 2.15] & 2.84 [2.44, 3.22] & 157,740 / 22 \\
+5$\to$6 & 3 & 1.84 [1.47, 2.20] & 2.61 [2.25, 2.93] & 157,740 / 22 \\
+5$\to$6 & 4 & 1.37 [0.98, 1.81] & 2.53 [1.99, 3.12] & 157,740 / 22 \\
+5$\to$6 & 5 & 0.17 [$-$0.31, 0.68] & $-$0.04 [$-$0.71, 0.69] & 157,740 / 22 \\
+6$\to$7 & 1 & 2.34 [1.71, 3.01] & 2.67 [2.11, 3.22] & 100,320 / 22 \\
+6$\to$7 & 2 & 2.10 [1.57, 2.67] & 2.74 [2.26, 3.20] & 100,320 / 22 \\
+6$\to$7 & 3 & 1.86 [1.48, 2.23] & 2.90 [2.28, 3.45] & 100,320 / 22 \\
+6$\to$7 & 4 & 1.95 [1.53, 2.36] & 2.64 [2.13, 3.13] & 100,320 / 22 \\
+6$\to$7 & 5 & 1.33 [0.90, 1.81] & 2.50 [1.93, 3.09] & 100,320 / 22 \\
+6$\to$7 & 6 & $-$0.02 [$-$0.66, 0.64] & $-$0.29 [$-$1.06, 0.51] & 100,320 / 22 \\
+7$\to$8 & 1 & 2.21 [1.34, 3.27] & 2.11 [1.21, 2.97] & 36,960 / 22 \\
+7$\to$8 & 2 & 2.67 [2.17, 3.23] & 2.39 [1.91, 2.88] & 36,960 / 22 \\
+7$\to$8 & 3 & 2.11 [1.59, 2.66] & 2.90 [2.48, 3.31] & 36,960 / 22 \\
+7$\to$8 & 4 & 1.98 [1.47, 2.51] & 2.61 [1.91, 3.23] & 36,960 / 22 \\
+7$\to$8 & 5 & 2.18 [1.67, 2.68] & 2.56 [1.86, 3.27] & 36,960 / 22 \\
+7$\to$8 & 6 & 1.63 [0.96, 2.33] & 2.26 [1.62, 2.93] & 36,960 / 22 \\
+7$\to$8 & 7 & $-$0.03 [$-$0.74, 0.69] & $-$0.55 [$-$1.35, 0.31] & 36,960 / 22 \\
+8$\to$9 & 1 & 3.20 [2.02, 4.33] & 1.44 [0.18, 2.68] & 1,320 / 22 \\
+8$\to$9 & 2 & 4.20 [2.89, 5.50] & 3.17 [1.92, 4.38] & 1,320 / 22 \\
+8$\to$9 & 3 & 2.35 [0.56, 4.26] & 1.68 [0.38, 3.03] & 1,320 / 22 \\
+8$\to$9 & 4 & 1.83 [0.11, 3.97] & 3.35 [1.59, 5.09] & 1,320 / 22 \\
+8$\to$9 & 5 & 1.29 [$-$0.15, 2.85] & 1.23 [$-$0.14, 2.65] & 1,320 / 22 \\
+8$\to$9 & 6 & 2.48 [0.92, 4.06] & 2.44 [1.48, 3.38] & 1,320 / 22 \\
+8$\to$9 & 7 & 1.17 [$-$0.06, 2.41] & 1.41 [0.23, 2.64] & 1,320 / 22 \\
+8$\to$9 & 8 & $-$0.03 [$-$1.42, 1.38] & $-$0.89 [$-$2.33, 0.56] & 1,320 / 22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textit{Table 18: pending (needs the fitted predictors).}
+
+\bigskip
+\renewcommand{\thetable}{19}
+\begin{table}[H]
+\centering\scriptsize
+\caption{C-A. Noise-adjusted RMS companion-replacement sensitivity (points) by $k$ and whether the replaced companion is earlier or later than the target (all target types). Signed target $\times$ companion cells (Figure~3B) with intervals, pools, tasks, contexts and alternatives: \texttt{tables/eval2\_companion\_signed\_matrix.csv}.}
+
+\begin{tabular}{ccccc}
+\toprule
+$k$ & Companion & Llama & Gemma-2B & Comparisons \\
+\midrule
+2 & earlier & 18.4 [16.5, 20.1] & 24.4 [23.0, 25.8] & 23,760 \\
+2 & later & 17.6 [16.2, 19.1] & 24.9 [23.8, 26.0] & 23,760 \\
+2 & both & 18.0 [16.5, 19.5] & 24.6 [23.6, 25.7] & 47,520 \\
+3 & earlier & 17.4 [16.5, 18.1] & 22.7 [21.7, 23.9] & 498,960 \\
+3 & later & 17.3 [16.3, 18.3] & 23.7 [23.1, 24.3] & 498,960 \\
+3 & both & 17.3 [16.4, 18.2] & 23.2 [22.5, 24.0] & 997,920 \\
+4 & earlier & 17.2 [16.4, 18.0] & 21.3 [20.3, 22.5] & 997,920 \\
+4 & later & 17.6 [16.7, 18.3] & 22.7 [22.0, 23.4] & 997,920 \\
+4 & both & 17.4 [16.6, 18.1] & 22.0 [21.3, 22.9] & 1,995,840 \\
+5 & earlier & 17.2 [16.5, 18.0] & 20.3 [19.3, 21.4] & 1,610,400 \\
+5 & later & 17.6 [16.8, 18.4] & 22.0 [21.3, 22.7] & 1,610,400 \\
+5 & both & 17.4 [16.7, 18.2] & 21.1 [20.4, 22.0] & 3,220,800 \\
+6 & earlier & 17.4 [16.6, 18.1] & 19.6 [18.7, 20.7] & 1,633,500 \\
+6 & later & 17.7 [16.9, 18.4] & 21.3 [20.5, 22.1] & 1,633,500 \\
+6 & both & 17.6 [16.8, 18.2] & 20.4 [19.7, 21.3] & 3,267,000 \\
+7 & earlier & 17.3 [16.6, 18.0] & 19.0 [18.1, 19.9] & 942,480 \\
+7 & later & 17.8 [16.9, 18.6] & 20.5 [19.7, 21.4] & 942,480 \\
+7 & both & 17.5 [16.8, 18.2] & 19.8 [19.0, 20.6] & 1,884,960 \\
+8 & earlier & 17.3 [16.4, 18.1] & 18.4 [17.5, 19.4] & 221,760 \\
+8 & later & 17.8 [16.9, 18.6] & 19.8 [19.0, 20.7] & 221,760 \\
+8 & both & 17.5 [16.7, 18.3] & 19.1 [18.3, 20.0] & 443,520 \\
+macro & earlier & 17.5 [16.7, 18.2] & 20.9 [20.0, 22.0] & 5,928,780 \\
+macro & later & 17.6 [16.8, 18.4] & 22.2 [21.6, 22.8] & 5,928,780 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\renewcommand{\thetable}{20}
+\begin{table}[H]
+\centering\scriptsize
+\caption{C-A (by target type, Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and binomial noise floor ($\times10^4$), baseline risk (\%) and supporting pools.}
+
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Type & L RMS & L corr. & L noise & L base & L pools & G RMS & G corr. & G noise & G base & G pools \\
+\midrule
+\texttt{english\_capital} & 13.9 [10.3, 17.5] & 192.0 & 341.7 & 13.3 & 8 & 27.8 [25.9, 29.6] & 772.0 & 484.2 & 64.4 & 8 \\
+\texttt{english\_lowercase} & 6.4 [2.0, 10.9] & 41.5 & 74.1 & 3.1 & 8 & 17.4 [14.1, 21.5] & 303.5 & 271.3 & 16.2 & 8 \\
+\texttt{title} & 22.7 [20.6, 24.8] & 514.4 & 95.2 & 9.7 & 22 & 13.8 [11.0, 16.4] & 189.2 & 131.3 & 5.7 & 22 \\
+\texttt{no\_comma} & 14.7 [11.6, 17.6] & 217.4 & 196.3 & 8.9 & 22 & 26.5 [25.0, 28.0] & 703.9 & 432.0 & 56.9 & 22 \\
+\texttt{quotation} & 33.5 [32.0, 34.8] & 1119.0 & 386.9 & 36.1 & 22 & 36.7 [35.8, 37.7] & 1347.8 & 284.2 & 41.2 & 22 \\
+\texttt{capital\_word\_frequency} & 14.2 [9.9, 17.4] & 201.9 & 246.1 & 13.8 & 6 & 18.3 [13.4, 22.9] & 333.8 & 415.0 & 52.8 & 6 \\
+\texttt{number\_placeholders} & 12.3 [10.6, 13.8] & 151.8 & 436.8 & 21.8 & 22 & 18.6 [17.0, 20.1] & 346.0 & 398.5 & 52.8 & 22 \\
+\texttt{number\_bullet\_lists} & 18.1 [16.3, 19.9] & 328.6 & 347.2 & 23.2 & 22 & 25.8 [23.2, 28.2] & 664.8 & 419.2 & 23.9 & 22 \\
+\texttt{existence} & 8.0 [6.2, 9.6] & 63.2 & 283.4 & 9.0 & 11 & 17.8 [15.2, 20.3] & 316.7 & 578.2 & 33.7 & 11 \\
+\texttt{forbidden\_words} & 2.9 [1.2, 4.5] & 8.2 & 43.5 & 1.6 & 22 & 5.6 [3.1, 7.7] & 31.1 & 70.4 & 3.3 & 22 \\
+\texttt{frequency} & 10.2 [6.7, 13.1] & 103.8 & 261.9 & 10.7 & 11 & 17.6 [13.6, 20.9] & 310.4 & 382.8 & 42.8 & 11 \\
+\texttt{letter\_frequency} & 8.2 [4.5, 11.2] & 67.0 & 109.1 & 52.4 & 22 & 13.8 [8.0, 18.7] & 190.6 & 123.8 & 49.5 & 22 \\
+\texttt{number\_paragraphs} & 28.7 [26.5, 31.0] & 826.1 & 576.6 & 52.0 & 8 & 20.0 [17.8, 21.7] & 400.5 & 282.9 & 77.4 & 8 \\
+\texttt{number\_sentences} & 18.0 [13.3, 21.8] & 324.2 & 262.0 & 24.7 & 8 & 22.8 [17.6, 27.1] & 518.3 & 286.8 & 23.9 & 8 \\
+\texttt{number\_words} & 10.2 [4.6, 15.1] & 103.7 & 159.6 & 8.6 & 6 & 12.2 [4.3, 18.8] & 149.6 & 143.6 & 11.5 & 6 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\noindent\textit{Table 21: pending (needs the fitted predictors).}
+
+\bigskip
+\renewcommand{\thetable}{22}
+\begin{table}[H]
+\centering\scriptsize
+\caption{D-A, Gemma-2B. Noise-adjusted RMS task sensitivity (points) [95\% interval] by target type and $k$; baseline rates, corrected squares and support in \texttt{tables/eval2\_task\_rms\_type\_k.csv}.}
+
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Type & $k{=}1$ & $k{=}2$ & $k{=}3$ & $k{=}4$ & $k{=}5$ & $k{=}6$ & $k{=}7$ & $k{=}8$ & $k{=}9$ & $k{=}10$ \\
+\midrule
+\texttt{english\_capital} & 18.7 [0.0, 27.8] & 39.5 [29.0, 48.3] & 38.7 [31.4, 44.5] & 38.1 [32.2, 42.8] & 37.6 [32.3, 41.8] & 36.0 [30.6, 40.5] & 33.6 [28.2, 38.9] & 29.0 [24.2, 34.2] & 23.1 [18.1, 29.7] & 14.9 [6.9, 23.0] \\
+\texttt{english\_lowercase} & 61.6 [40.8, 76.2] & 53.8 [38.1, 65.9] & 45.4 [27.2, 59.4] & 39.1 [18.5, 54.3] & 35.9 [16.3, 51.3] & 34.3 [16.7, 49.8] & 33.4 [17.1, 48.9] & 33.4 [16.5, 48.5] & 32.5 [12.8, 47.5] & 33.4 [13.0, 49.1] \\
+\texttt{title} & 29.1 [13.5, 40.5] & 21.8 [14.3, 29.2] & 21.2 [15.6, 27.0] & 19.7 [14.6, 24.9] & 18.2 [13.4, 23.3] & 16.7 [12.1, 21.5] & 16.0 [11.2, 20.9] & 15.3 [10.4, 20.2] & 15.2 [10.2, 19.8] & 14.7 [9.5, 19.3] \\
+\texttt{no\_comma} & 36.0 [25.9, 44.6] & 40.4 [34.5, 46.6] & 40.1 [35.1, 45.7] & 39.5 [34.7, 44.6] & 38.0 [33.2, 42.7] & 36.9 [31.9, 41.7] & 35.9 [30.7, 40.9] & 35.3 [29.9, 40.4] & 34.3 [28.5, 39.8] & 32.7 [26.2, 38.7] \\
+\texttt{quotation} & 25.3 [9.5, 37.4] & 27.8 [22.2, 32.9] & 28.2 [23.0, 33.2] & 29.4 [25.2, 33.7] & 30.4 [26.9, 33.9] & 30.8 [27.5, 34.3] & 30.9 [27.5, 34.6] & 30.2 [26.7, 33.8] & 29.1 [25.7, 32.5] & 28.0 [24.0, 32.0] \\
+\texttt{capital\_word\_frequency} & 45.0 [11.4, 66.5] & 36.7 [27.2, 44.3] & 35.2 [26.5, 42.9] & 34.9 [25.3, 43.5] & 35.5 [23.3, 45.2] & 36.1 [19.9, 47.9] & 36.3 [17.4, 49.7] & 36.1 [15.1, 50.7] & 35.1 [12.8, 50.4] & 34.1 [13.6, 49.0] \\
+\texttt{number\_placeholders} & 39.3 [30.4, 47.0] & 43.9 [36.4, 50.8] & 44.8 [37.4, 51.6] & 46.2 [38.8, 52.9] & 47.2 [39.8, 54.0] & 47.7 [40.0, 54.6] & 47.8 [39.6, 55.0] & 47.4 [38.7, 55.1] & 47.0 [37.7, 55.2] & 46.1 [36.2, 54.7] \\
+\texttt{number\_bullet\_lists} & 48.3 [35.8, 58.8] & 39.4 [33.3, 45.0] & 37.2 [32.6, 41.5] & 34.5 [30.3, 38.4] & 32.4 [28.4, 36.1] & 31.2 [27.3, 34.8] & 30.3 [26.5, 34.0] & 29.7 [25.6, 33.7] & 29.7 [25.5, 34.1] & 29.5 [24.8, 34.4] \\
+\texttt{existence} & 20.6 [7.3, 29.3] & 30.1 [22.7, 36.5] & 31.1 [25.2, 36.2] & 32.3 [26.7, 37.2] & 33.0 [27.8, 38.1] & 33.9 [28.7, 39.0] & 33.9 [28.8, 38.9] & 34.1 [28.7, 39.4] & 34.4 [29.0, 39.6] & 34.5 [29.1, 39.5] \\
+\texttt{forbidden\_words} & 6.5 [0.0, 10.7] & 11.8 [4.4, 17.5] & 13.8 [4.6, 19.9] & 14.7 [5.0, 21.7] & 15.6 [4.9, 23.2] & 17.1 [4.7, 25.8] & 18.6 [4.5, 28.2] & 19.8 [3.8, 30.3] & 21.1 [3.6, 32.2] & 21.4 [3.8, 32.7] \\
+\texttt{frequency} & 35.3 [14.1, 49.0] & 39.5 [25.4, 51.1] & 38.5 [25.4, 49.2] & 38.2 [25.7, 48.3] & 37.3 [25.1, 47.1] & 36.3 [24.5, 45.9] & 35.4 [24.0, 44.8] & 34.3 [23.3, 43.2] & 33.8 [23.4, 42.4] & 32.7 [22.4, 41.2] \\
+\texttt{letter\_frequency} & 20.9 [0.0, 31.3] & 24.8 [11.7, 34.9] & 22.8 [11.8, 31.7] & 21.9 [11.5, 30.4] & 20.8 [10.9, 29.1] & 20.1 [10.6, 28.2] & 19.2 [9.5, 27.2] & 18.9 [9.2, 27.0] & 18.6 [8.0, 27.1] & 18.6 [6.5, 27.7] \\
+\texttt{number\_paragraphs} & 25.8 [0.0, 44.7] & 25.1 [15.7, 34.1] & 23.0 [17.6, 28.8] & 20.2 [16.5, 24.0] & 18.6 [14.8, 22.3] & 17.1 [13.3, 20.8] & 17.2 [13.6, 20.9] & 17.8 [13.9, 21.8] & 17.9 [14.5, 21.7] & 17.0 [12.3, 21.8] \\
+\texttt{number\_sentences} & 32.7 [15.8, 46.0] & 42.8 [26.0, 56.2] & 41.5 [26.3, 53.4] & 41.3 [26.9, 53.3] & 41.0 [26.9, 52.8] & 40.3 [25.8, 52.4] & 40.2 [25.6, 52.7] & 40.2 [25.6, 52.8] & 40.6 [24.7, 53.9] & 40.6 [24.1, 54.4] \\
+\texttt{number\_words} & 25.8 [0.0, 44.7] & 29.4 [0.0, 50.9] & 28.7 [2.3, 49.3] & 28.8 [4.3, 48.6] & 27.9 [5.8, 46.3] & 27.1 [7.3, 43.9] & 26.3 [8.5, 41.7] & 26.6 [8.6, 41.0] & 27.3 [8.3, 41.0] & 26.9 [9.2, 39.0] \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\renewcommand{\thetable}{22}
+\begin{table}[H]
+\centering\scriptsize
+\caption{D-A, Llama. Noise-adjusted RMS task sensitivity (points) [95\% interval] by target type and $k$; baseline rates, corrected squares and support in \texttt{tables/eval2\_task\_rms\_type\_k.csv}.}
+
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Type & $k{=}1$ & $k{=}2$ & $k{=}3$ & $k{=}4$ & $k{=}5$ & $k{=}6$ & $k{=}7$ & $k{=}8$ & $k{=}9$ & $k{=}10$ \\
+\midrule
+\texttt{english\_capital} & 43.6 [19.0, 60.7] & 31.9 [16.4, 43.0] & 30.7 [16.3, 42.7] & 28.7 [14.4, 40.1] & 26.7 [13.4, 37.5] & 24.5 [12.5, 33.8] & 23.4 [12.8, 32.2] & 22.1 [13.5, 29.7] & 21.5 [14.5, 28.5] & 20.6 [13.3, 27.4] \\
+\texttt{english\_lowercase} & 4.1 [0.0, 7.3] & 15.5 [3.3, 26.9] & 14.1 [0.6, 25.1] & 13.7 [2.2, 24.1] & 12.9 [1.7, 22.7] & 13.0 [2.2, 22.7] & 13.6 [2.1, 23.7] & 14.6 [1.5, 25.5] & 14.5 [1.2, 25.7] & 14.8 [0.0, 26.0] \\
+\texttt{title} & 0.0 [0.0, 0.0] & 12.9 [10.3, 15.2] & 18.3 [16.6, 19.9] & 20.3 [18.3, 22.3] & 23.0 [20.6, 25.2] & 25.7 [22.9, 28.3] & 28.2 [25.2, 30.9] & 30.1 [26.8, 33.3] & 32.2 [28.8, 35.5] & 35.1 [31.5, 38.5] \\
+\texttt{no\_comma} & 32.2 [20.4, 41.6] & 24.4 [16.0, 31.6] & 22.9 [16.0, 29.2] & 22.6 [16.3, 28.4] & 22.8 [16.3, 28.7] & 23.2 [16.5, 29.2] & 23.7 [16.7, 30.1] & 24.4 [16.9, 31.4] & 25.6 [17.2, 33.2] & 26.2 [17.4, 34.1] \\
+\texttt{quotation} & 25.7 [9.5, 37.3] & 29.1 [23.7, 34.6] & 29.6 [25.9, 33.1] & 31.0 [28.1, 33.7] & 31.7 [28.8, 34.6] & 32.4 [29.4, 35.3] & 32.5 [29.2, 35.8] & 32.7 [29.1, 36.3] & 31.8 [27.5, 35.7] & 30.6 [25.6, 35.1] \\
+\texttt{capital\_word\_frequency} & 27.9 [0.0, 48.3] & 25.8 [7.5, 41.5] & 27.4 [10.4, 39.4] & 28.4 [14.3, 39.5] & 29.1 [17.8, 41.6] & 30.2 [17.8, 43.5] & 31.6 [17.8, 45.2] & 33.4 [20.1, 45.5] & 35.0 [22.6, 45.8] & 36.8 [24.1, 47.1] \\
+\texttt{number\_placeholders} & 25.9 [14.8, 35.2] & 25.3 [18.5, 31.2] & 24.8 [18.6, 30.2] & 27.1 [21.3, 32.5] & 28.5 [22.7, 33.7] & 30.3 [24.5, 35.6] & 31.9 [26.2, 37.2] & 33.6 [27.8, 39.0] & 35.1 [29.3, 40.8] & 36.3 [30.5, 42.1] \\
+\texttt{number\_bullet\_lists} & 48.6 [36.2, 58.9] & 50.1 [41.7, 57.7] & 45.3 [37.0, 52.7] & 42.6 [34.3, 50.0] & 40.5 [32.1, 47.8] & 38.8 [30.6, 46.1] & 37.4 [29.1, 44.8] & 36.3 [28.2, 43.9] & 34.9 [26.9, 42.4] & 33.0 [24.8, 40.9] \\
+\texttt{existence} & 16.7 [0.0, 26.4] & 10.6 [4.0, 15.2] & 10.7 [8.2, 13.0] & 11.1 [8.6, 13.5] & 11.8 [9.6, 13.8] & 11.8 [9.6, 13.6] & 12.6 [10.0, 15.1] & 13.6 [10.2, 16.8] & 14.0 [9.4, 17.9] & 14.0 [8.3, 18.8] \\
+\texttt{forbidden\_words} & 5.5 [0.0, 9.5] & 8.7 [2.5, 13.8] & 9.5 [2.0, 15.6] & 9.5 [1.7, 15.9] & 9.6 [1.6, 16.1] & 10.0 [1.3, 16.9] & 10.5 [1.0, 17.8] & 11.2 [1.0, 19.2] & 11.8 [0.9, 20.0] & 12.4 [0.3, 21.2] \\
+\texttt{frequency} & 6.0 [0.0, 9.6] & 15.7 [4.2, 23.0] & 16.5 [7.7, 22.8] & 18.9 [10.5, 25.3] & 19.7 [12.1, 26.0] & 21.0 [13.6, 27.2] & 21.7 [14.5, 27.8] & 22.5 [15.1, 28.6] & 23.6 [15.8, 29.9] & 24.4 [15.8, 31.7] \\
+\texttt{letter\_frequency} & 27.2 [8.5, 38.9] & 18.1 [7.7, 27.0] & 16.7 [7.1, 25.2] & 14.8 [6.4, 22.2] & 13.5 [5.9, 20.0] & 12.0 [5.0, 17.8] & 11.0 [4.4, 16.2] & 9.9 [3.6, 14.6] & 9.1 [2.9, 13.3] & 9.2 [0.9, 13.8] \\
+\texttt{number\_paragraphs} & 47.1 [28.7, 62.5] & 38.0 [27.4, 47.5] & 36.4 [29.7, 42.5] & 35.2 [31.1, 38.8] & 34.5 [30.9, 38.3] & 33.5 [29.2, 37.7] & 32.2 [27.0, 36.9] & 30.7 [25.1, 35.6] & 28.7 [23.3, 33.5] & 25.0 [19.1, 29.9] \\
+\texttt{number\_sentences} & 46.9 [7.8, 66.7] & 48.2 [21.6, 65.5] & 47.6 [19.2, 65.2] & 48.4 [20.7, 65.7] & 48.1 [22.5, 64.7] & 47.7 [23.7, 63.8] & 47.5 [25.9, 62.7] & 47.1 [27.2, 61.7] & 47.0 [28.4, 60.9] & 46.0 [27.4, 60.4] \\
+\texttt{number\_words} & 0.0 [0.0, 0.0] & 9.3 [2.5, 15.3] & 11.4 [4.3, 15.7] & 15.8 [6.1, 24.1] & 19.6 [6.4, 30.6] & 22.8 [7.1, 35.8] & 25.3 [7.2, 39.7] & 27.8 [8.1, 43.5] & 29.6 [7.8, 46.3] & 31.2 [4.8, 48.6] \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\renewcommand{\thetable}{23}
+\begin{table}[H]
+\centering\scriptsize
+\caption{D-A (by target type, Panel A numbers). Noise-adjusted RMS (points) [95\% interval], corrected squared change and noise floor ($\times10^4$), baseline risk (\%) and pools.}
+
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Type & L RMS & L corr. & L noise & L base & L pools & G RMS & G corr. & G noise & G base & G pools \\
+\midrule
+\texttt{english\_capital} & 28.1 [16.8, 37.4] & 792.2 & 371.3 & 13.6 & 8 & 32.1 [27.0, 36.2] & 1030.2 & 420.4 & 70.9 & 8 \\
+\texttt{english\_lowercase} & 13.4 [2.4, 23.6] & 180.8 & 77.6 & 3.2 & 8 & 41.4 [27.8, 54.1] & 1714.7 & 269.1 & 15.7 & 8 \\
+\texttt{title} & 24.6 [22.2, 27.0] & 606.9 & 107.1 & 12.0 & 22 & 19.3 [13.7, 25.0] & 371.4 & 125.8 & 5.3 & 22 \\
+\texttt{no\_comma} & 24.9 [17.8, 31.4] & 621.5 & 208.2 & 9.2 & 22 & 37.0 [32.0, 41.9] & 1369.1 & 427.8 & 61.4 & 22 \\
+\texttt{quotation} & 30.8 [27.8, 33.5] & 947.0 & 374.2 & 43.6 & 22 & 29.1 [25.5, 32.6] & 844.7 & 295.2 & 49.0 & 22 \\
+\texttt{capital\_word\_frequency} & 30.7 [21.5, 39.8] & 945.0 & 258.8 & 16.1 & 6 & 36.6 [23.2, 47.7] & 1339.0 & 410.2 & 56.0 & 6 \\
+\texttt{number\_placeholders} & 30.2 [24.4, 35.4] & 909.4 & 446.4 & 24.7 & 22 & 45.8 [38.7, 52.4] & 2099.2 & 393.8 & 57.1 & 22 \\
+\texttt{number\_bullet\_lists} & 41.1 [33.6, 48.0] & 1689.9 & 360.2 & 22.8 & 22 & 34.7 [30.5, 38.5] & 1202.6 & 417.4 & 24.0 & 22 \\
+\texttt{existence} & 12.8 [9.6, 15.7] & 164.5 & 299.1 & 9.7 & 11 & 32.0 [27.4, 36.5] & 1026.8 & 570.1 & 36.9 & 11 \\
+\texttt{forbidden\_words} & 10.0 [1.5, 16.8] & 100.7 & 44.9 & 1.7 & 22 & 16.6 [4.1, 25.0] & 276.5 & 72.8 & 3.5 & 22 \\
+\texttt{frequency} & 19.7 [13.1, 24.9] & 386.9 & 277.7 & 11.6 & 11 & 36.2 [24.7, 45.7] & 1309.8 & 371.2 & 44.6 & 11 \\
+\texttt{letter\_frequency} & 15.1 [7.5, 21.7] & 227.8 & 102.9 & 52.6 & 22 & 20.8 [10.8, 29.1] & 430.9 & 125.5 & 49.5 & 22 \\
+\texttt{number\_paragraphs} & 34.6 [30.8, 37.8] & 1196.4 & 576.1 & 54.7 & 8 & 20.2 [14.6, 26.9] & 409.0 & 281.2 & 77.6 & 8 \\
+\texttt{number\_sentences} & 47.5 [23.3, 63.6] & 2251.8 & 282.5 & 27.0 & 8 & 40.2 [25.9, 52.4] & 1616.1 & 297.9 & 24.8 & 8 \\
+\texttt{number\_words} & 21.5 [6.3, 33.4] & 463.3 & 172.7 & 10.5 & 6 & 27.5 [6.8, 45.0] & 757.2 & 158.5 & 13.6 & 6 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\renewcommand{\thefigure}{10}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures_k10/e2_taskDB_type_family_heatmap.png}\caption{D-B. Signed family-task minus mean of the other two matched tasks (points) by target type and family; hatched = unsupported. Descriptive associations; family is confounded with task text. Intervals and support: \texttt{tables/eval2\_task\_type\_family.csv}.}\end{figure}
+\renewcommand{\thetable}{24}
+\begin{table}[H]
+\centering\scriptsize
+\caption{D-B (family pairs). Within-pool directed family-pair differences (points), shown where at least 3 pools contain both families.}
+
+\begin{tabular}{lccc}
+\toprule
+Family pair & Llama & Gemma-2B & Pools \\
+\midrule
+ANALYTICAL $-$ PRACTICAL & $-$2.78 [$-$6.97, 2.98] & 5.40 [0.69, 12.83] & 4 \\
+CREATIVE $-$ INFO & 4.65 [2.28, 6.92] & $-$3.43 [$-$11.62, 3.16] & 7 \\
+CREATIVE $-$ PERSUASIVE & 0.67 [$-$5.05, 5.99] & 5.88 [1.13, 11.15] & 7 \\
+CREATIVE $-$ PRACTICAL & $-$0.50 [$-$4.60, 3.66] & $-$0.91 [$-$3.73, 1.98] & 15 \\
+INFO $-$ PRACTICAL & $-$2.36 [$-$6.03, 1.54] & 4.29 [$-$2.97, 12.65] & 8 \\
+INFO $-$ TRANSFORM & 2.05 [$-$3.51, 6.54] & 0.15 [$-$3.90, 4.25] & 4 \\
+PERSUASIVE $-$ PRACTICAL & $-$3.99 [$-$8.83, 1.04] & $-$7.25 [$-$12.27, $-$2.25] & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textit{Table 25: pending (needs the fitted predictors).}
+
+\bigskip
+\renewcommand{\thetable}{26}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Factor E. Types grouped by their $k=1$ violation rate on the 50 training groups (5 per tercile); mean test violation rate over all $k$ (\%) and median test noise-adjusted RMS (points) within tercile. Descriptive stratification, not a manipulated factor; terciles from training, outcomes from the 22 test groups.}
+
+\begin{tabular}{llccccc}
+\toprule
+ & Tercile & Train $k{=}1$ rate (\%) & Test rate (all $k$) & Position & Companion & Task \\
+\midrule
+Llama & easy & 0.0--3.2 & 15.9 & 10.0 & 10.2 & 21.5 \\
+ & medium & 6.9--17.8 & 12.1 & 7.1 & 12.3 & 24.9 \\
+ & hard & 19.6--45.9 & 34.6 & 14.0 & 18.0 & 34.6 \\
+\midrule
+Gemma-2B & easy & 3.5--10.7 & 18.3 & 12.5 & 13.8 & 27.5 \\
+ & medium & 12.8--27.3 & 45.7 & 21.5 & 25.8 & 34.7 \\
+ & hard & 33.3--63.7 & 53.9 & 12.9 & 18.3 & 32.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textit{Table 27: pending (needs the fitted predictors).}
+
+\bigskip
+\end{document}

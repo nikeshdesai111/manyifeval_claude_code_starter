@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{K10 evaluation inventory: the 50 S3 training groups (all 2,500 ordered configurations per task, $k=1..10$; the 22 test groups stay sealed). Responses: 5 verified per prompt, all present. Matched target contrasts per generator (metadata only, from the training design): position 1,372,500, strict append 111,000, companion replacement 564,000, task 2,746,500.}
+\label{tab:inventory-k10}
+\begin{tabular}{lcccccc}
+\toprule
+Generator & Pools & Tasks & Prompts & Prompt--rule rows & Responses & Violation rate \\
+\midrule
+Llama & 50 & 150 & 375,000 & 2,746,500 & 1,875,000 & 23.1\% \\
+Gemma-2B & 50 & 150 & 375,000 & 2,746,500 & 1,875,000 & 37.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+

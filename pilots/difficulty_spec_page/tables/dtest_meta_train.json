@@ -1,0 +1,152 @@
+{
+ "split": "train",
+ "spec": "DRAFT_DIFFICULTY_TEST_PRESPEC_2026-12-02.md (draft, not frozen)",
+ "bootstrap": {
+  "B": 10000,
+  "seed": 20261203
+ },
+ "diagnostics": {
+  "llama": {
+   "pools": 20,
+   "rows": 1098600,
+   "step_cells": 366200,
+   "configurations_dropped": 0,
+   "min_types_varying_D1": 12,
+   "min_types_varying_D3": 12,
+   "min_types_varying_D7": 12,
+   "D6_denominator": 0.015748815682527232,
+   "stacking": {
+    "B2c": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "H2c": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "B2+D": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "H2+D": {
+     "fits": 5,
+     "not_converged": 0
+    }
+   }
+  },
+  "gemma2b": {
+   "pools": 20,
+   "rows": 1098600,
+   "step_cells": 366200,
+   "configurations_dropped": 0,
+   "min_types_varying_D1": 12,
+   "min_types_varying_D3": 12,
+   "min_types_varying_D7": 12,
+   "D6_denominator": 0.02366373880109927,
+   "stacking": {
+    "B2c": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "H2c": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "B2+D": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "H2+D": {
+     "fits": 5,
+     "not_converged": 0
+    }
+   }
+  },
+  "gemma9b": {
+   "pools": 20,
+   "rows": 1098600,
+   "step_cells": 366200,
+   "configurations_dropped": 0,
+   "min_types_varying_D1": 12,
+   "min_types_varying_D3": 12,
+   "min_types_varying_D7": 12,
+   "D6_denominator": 0.02804277826812852,
+   "stacking": {
+    "B2c": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "H2c": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "B2+D": {
+     "fits": 5,
+     "not_converged": 0
+    },
+    "H2+D": {
+     "fits": 5,
+     "not_converged": 0
+    }
+   }
+  }
+ },
+ "holm_first_rejection_t_on_11df": {
+  "M (9)": 3.4368413385337977,
+  "E (15, with W1)": 3.728294466770608,
+  "E (12, without W1)": 3.600446714413349,
+  "E reduced D4/D5b/W1 (9)": 3.4368413385337977,
+  "single family (24)": 4.000802517572916
+ },
+ "W1": "from ev/awkwardness.py (awk_W1_train.csv) when present; tested only where the reliability gate passed",
+ "extras": {
+  "llama": {
+   "D4_nll_point": {
+    "B2c": 0.5027953457186747,
+    "H2c": 0.48704653003614745,
+    "B2+D": 0.5049205263057508,
+    "H2+D": 0.48926470470179473,
+    "B2": 0.5087045722308601,
+    "H2": 0.49170620282771116
+   },
+   "D5_noise_share": {
+    "raw": 0.8002982924573364,
+    "shared": 0.7499185141700874,
+    "rule_specific": 0.8121125368337949
+   },
+   "D6_numerator": 0.015655821603956253
+  },
+  "gemma2b": {
+   "D4_nll_point": {
+    "B2c": 0.4917722629836675,
+    "H2c": 0.46810852418256826,
+    "B2+D": 0.4950016644289392,
+    "H2+D": 0.46852290063953755,
+    "B2": 0.49394257837282707,
+    "H2": 0.4722747126965558
+   },
+   "D5_noise_share": {
+    "raw": 0.7704670914414713,
+    "shared": 0.7667050252262737,
+    "rule_specific": 0.7713017267301623
+   },
+   "D6_numerator": 0.02647876378940154
+  },
+  "gemma9b": {
+   "D4_nll_point": {
+    "B2c": 0.4511264351922687,
+    "H2c": 0.4230836569241402,
+    "B2+D": 0.45423053620112447,
+    "H2+D": 0.42362360220429707,
+    "B2": 0.4559835139718535,
+    "H2": 0.43316038511826127
+   },
+   "D5_noise_share": {
+    "raw": 0.7142772764029689,
+    "shared": 0.6967902457828694,
+    "rule_specific": 0.7181279583901683
+   },
+   "D6_numerator": 0.030606933996827446
+  }
+ }
+}

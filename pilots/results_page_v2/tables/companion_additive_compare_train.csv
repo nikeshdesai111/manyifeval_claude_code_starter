@@ -1,0 +1,4 @@
+generator,n_cells,corr,sig_old,sig_new,sig_both_same_sign,old_only,new_only,old_negative_sig,old_negative_sig_still_negative_sig
+gemma2b,196,0.8825787451886474,56,45,32,24,13,33,16
+gemma9b,196,0.8676018171425647,36,28,25,11,3,19,10
+llama,196,0.912332649122459,46,50,29,16,20,29,18

@@ -1,0 +1,5 @@
+awk_overlap_{train,test}.csv, awk_overlap_by_type_test.csv, awk_scores_{train,test}.csv, awk_reliability_train.csv are copies of
+pilots/awkwardness/tables/ (branch claude/awkwardness), made 2026-12-02 for insert_awkwardness.py.
+Specs: pilots/awkwardness/PRESPEC_awkwardness.md (original) and PRESPEC_awkwardness_overlap.md (sha256 14b5c378...,
+the overlap addendum). Results note: pilots/awkwardness/RESULTS_overlap.md. Code: pilots/awkwardness/code/analysis.py,
+overlap.py. Do not edit these copies; regenerate them from the awkwardness branch.

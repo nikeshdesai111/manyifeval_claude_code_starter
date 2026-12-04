@@ -1,0 +1,494 @@
+# Claims ledger source. Every number is a pointer to a saved table row; build_master.py resolves them and check.py
+# fails if a pointer finds no row. Edit the wording here; never type a result into a document.
+# value: {label, file, where, cols: [est, lo, hi] (default), by: generator (default) or model, scale, dp, unit}
+# evidence: supported | partial | inconclusive | unsupported.   placement: main | appendix | internal
+# P = pilots/results_page_v2/tables, RT = results/k10_paper/test/tables. Model order: Llama-3.1-8B / Gemma-2-2B / Gemma-2-9B.
+claims:
+- id: C0.1
+  rq: 0
+  experiment: failure_by_k
+  claim: Responses that satisfy every instruction become rare as instructions accumulate.
+  wording: The share of responses that follow every instruction falls from 74-87% with one instruction to under 4% with ten.
+  evidence: supported
+  placement: main
+  limits: Descriptive; one decoding setting; 5 responses per prompt.
+  values:
+  - {label: 'all followed, k = 1 (%)', file: RT/failure_by_k.csv, where: {quantity: all_rules_followed, k: 1}, cols: [pct, lo, hi], dp: 1}
+  - {label: 'all followed, k = 10 (%)', file: RT/failure_by_k.csv, where: {quantity: all_rules_followed, k: 10}, cols: [pct, lo, hi], dp: 1}
+  - {label: 'per-instruction violation, k = 1 (%)', file: RT/failure_by_k.csv, where: {quantity: rule_violation_rate, k: 1}, cols: [pct, lo, hi], dp: 1}
+  - {label: 'per-instruction violation, k = 10 (%)', file: RT/failure_by_k.csv, where: {quantity: rule_violation_rate, k: 10}, cols: [pct, lo, hi], dp: 1}
+- id: C0.2
+  rq: 0
+  experiment: clustering
+  claim: Failures on different instructions of one response are close to independent.
+  wording: Within a response, violations are close to independent (variance ratio near 1), so the collapse is mostly per-instruction risks multiplying.
+  evidence: supported
+  placement: appendix
+  limits: Llama's ratio is slightly above 1; 'close to', not 'exactly'.
+  values:
+  - {label: variance ratio (1 = independent), file: P/n2_clustering_test.csv, where: {part: N2, quantity: variance_ratio, k: all}, dp: 2}
+- id: C1.1
+  rq: 1
+  experiment: eval1
+  claim: A per-type logistic probe on the final-prompt-token hidden state (H2) predicts individual violations better than the matched text-embedding baseline (B2), in every model.
+  wording: H2 has lower negative log-likelihood and higher AUROC than B2 on held-out pools in all three models (pre-specified).
+  evidence: supported
+  placement: main
+  limits: Three open-weight models; ManyIFEval's 15 instruction types; read pointwise as pre-specified.
+  values:
+  - {label: 'NLL reduction, B2 -> H2', file: RT/eval1_contrasts.csv, where: {comparison: '#2'}, cols: [nll_reduction, nll_reduction_lo, nll_reduction_hi], dp: 3}
+  - {label: 'AUROC gain, B2 -> H2', file: RT/eval1_contrasts.csv, where: {comparison: '#2'}, cols: [auroc_gain, auroc_gain_lo, auroc_gain_hi], dp: 3}
+- id: C1.2
+  rq: 1
+  experiment: eval1_extra
+  claim: The gain is not explained by knowing the instruction type.
+  wording: Ranking within an instruction type also improves (macro within-type AUROC).
+  evidence: supported
+  placement: main
+  limits: Exploratory, spec frozen before the run.
+  values:
+  - {label: 'within-type AUROC, B2', file: P/auroc_within_type_gain.csv, where: {row: B2}, cols: [macro_auroc, lo, hi], dp: 3}
+  - {label: 'within-type AUROC, H2', file: P/auroc_within_type_gain.csv, where: {row: H2}, cols: [macro_auroc, lo, hi], dp: 3}
+- id: C2.1
+  rq: 2
+  experiment: eval2
+  claim: H2 forecasts how violation risk shifts under each of the four controlled changes better than B2.
+  wording: The probe's squared error on the shift is lower than the baseline's for position, appending, companions and task, in all three models (12 of 12 cells; pre-specified).
+  evidence: supported
+  placement: main
+  limits: Size of the gain differs a lot by factor; smallest for appending.
+  values:
+  - {label: 'position: error reduction x1e3', file: RT/eval2_position_skill.csv, where: {stratum: macro, quantity: dmse_#2}, scale: 1000, dp: 2}
+  - {label: 'append: error reduction x1e3', file: RT/eval2_append_skill.csv, where: {stratum: macro, quantity: dmse_#2}, scale: 1000, dp: 2}
+  - {label: 'companions: error reduction x1e3', file: RT/eval2_companion_skill.csv, where: {stratum: macro, quantity: dmse_#2}, scale: 1000, dp: 2}
+  - {label: 'task: error reduction x1e3', file: RT/eval2_task_skill.csv, where: {stratum: macro, quantity: dmse_#2}, scale: 1000, dp: 2}
+- id: C2.2
+  rq: 2
+  experiment: position_last_mid
+  claim: The last instruction in a list is the riskiest position.
+  wording: An instruction in the last slot is violated 1-2 points more often than in a middle slot, in every model.
+  evidence: supported
+  placement: appendix
+  limits: Leave-two-types-out is not detectable on TRAIN for Llama and Gemma-9B.
+  values:
+  - {label: last minus middle (points), file: P/sig_position_last_mid_test.csv, where: {contrast: last_mid}, cols: [pp, lo, hi], dp: 2}
+- id: C2.3
+  rq: 2
+  experiment: append_trend
+  claim: Each added instruction raises the risk of the instructions already present.
+  wording: One more instruction raises the violation rate of the others by about 1.4-2.4 points on average.
+  evidence: supported
+  placement: appendix
+  values:
+  - {label: mean cost per added instruction (points), file: P/append_trend_shape_test.csv, where: {quantity: mean_cost_a}, dp: 2}
+- id: C2.4
+  rq: 2
+  experiment: task_varsplit
+  claim: The task effect is mostly specific to the instruction.
+  wording: The instruction-specific part of the task effect (SD about 19-22 points) is more than twice the part shared by all instructions (about 8-10 points), for lists of three or more.
+  evidence: supported
+  placement: main
+  limits: Exploratory, frozen spec, TRAIN replicated.
+  values:
+  - {label: instruction-specific SD (points), file: P/comp_varsplit_test.csv, where: {part: varsplit_k3plus, quantity: interaction_var}, cols: [sd_pp, sd_lo, sd_hi], dp: 1}
+  - {label: shared SD (points), file: P/comp_varsplit_test.csv, where: {part: varsplit_k3plus, quantity: main_task_var}, cols: [sd_pp, sd_lo, sd_hi], dp: 1}
+- id: C2.5
+  rq: 2
+  experiment: encompassing
+  claim: Within the same instruction type and the same text-predicted risk, the probe explains shifts that the text baseline does not, for every factor.
+  wording: Holding instruction type and baseline-predicted risk fixed, H2 explains a larger share of the noise-free shift than B2 for all four factors; the gap is widest for task and position.
+  evidence: supported
+  placement: main
+  limits: Exploratory, frozen spec, TEST with TRAIN beside it. Shares are of shift variance within control cells, not of total risk.
+  values:
+  - {label: 'position: B2 share', file: P/encompassing_test.csv, where: {factor: position, control: type_risk, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'position: H2 share', file: P/encompassing_test.csv, where: {factor: position, control: type_risk, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'append: B2 share', file: P/encompassing_test.csv, where: {factor: append, control: type_risk, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'append: H2 share', file: P/encompassing_test.csv, where: {factor: append, control: type_risk, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'companions: B2 share', file: P/encompassing_test.csv, where: {factor: companion, control: type_risk, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'companions: H2 share', file: P/encompassing_test.csv, where: {factor: companion, control: type_risk, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'task: B2 share', file: P/encompassing_test.csv, where: {factor: task, control: type_risk, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'task: H2 share', file: P/encompassing_test.csv, where: {factor: task, control: type_risk, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'task: B2 share (TRAIN)', file: P/encompassing_train.csv, where: {factor: task, control: type_risk, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'task: H2 share (TRAIN)', file: P/encompassing_train.csv, where: {factor: task, control: type_risk, quantity: r2true_within_H2}, dp: 3}
+- id: C2.6
+  rq: 2
+  experiment: arrangement_n3
+  claim: The order of the other instructions matters beyond the target's slot.
+  wording: With the target's slot fixed, rearranging the other instructions still moves its risk.
+  evidence: supported
+  placement: appendix
+  values:
+  - {label: 'arrangement effect, RMS (points)', file: P/n3_arrangement_test.csv, where: {part: size, quantity: arrangement_rms_pp, k: all}, dp: 1}
+- id: C2.7
+  rq: 2
+  experiment: cross_model_agreement
+  claim: Whether the probe's gain sits on the part of a shift shared by all models or on the model-specific part.
+  wording: Not to be stated. Llama's shared shares come out negative and the cause is not understood.
+  evidence: inconclusive
+  placement: internal
+  limits: Draft spec, TRAIN only, unresolved anomaly.
+  values: []
+- id: C3.0
+  rq: 3
+  experiment: joint_decomposition
+  claim: 'Held-out replication of the task-explanation analyses under the frozen specification: three of four primary statements replicate in all three models, the fourth in two of three.'
+  wording: 'On the 22 held-out pools, with every coefficient taken from the training pools: (P1) the persistent part carries a positive edge and the majority of the probe''s advantage in all three models; (P2) the probe''s advantage on the list-specific parts is positive in all three; (P3) as frozen, the four properties jointly overlap with the persistent edge on Gemma-2B and Gemma-9B but not on Llama; with a post-hoc correction of a feature-scaling fault the overlap is positive in all three; (P4) the probe predicts the task-dependent part of position shifts better than the text in all three.'
+  evidence: supported
+  placement: main
+  limits: 'Exploratory: the analyses were developed on training pools after the held-out pools had been opened for earlier work. Spec pilots/results_page_v2/PRESPEC_task_explanation.md, sha256 3df77ad9..., frozen 2026-12-04T03:27:24Z before the run. Holm across the four statements within each model, on one-sided bootstrap p-values. Holm-adjusted p: P1 0.0015 / 0.0015 / 0.002; P2 0.0015 / 0.003 / 0.009; P3 0.62 / 0.0015 / 0.002; P4 0.0004 / 0.0004 / 0.002. POST-HOC CORRECTION (addendum PRESPEC_task_explanation_ADDENDUM_scaling.md, sha256 0f2ce138..., hashed 2026-12-04T04:25:54Z after the frozen run and before the corrected run): reliability gate for single-instruction features and clipping of standardised values to the training range. Corrected P3 one-sided p below 0.0005 in all three models, and below 0.05 after Holm with the unchanged P1, P2, P4. The frozen outcome of P3 remains two of three; the corrected result is a separate, post-hoc finding designed after the held-out pools had been seen.'
+  values:
+  - {label: P1 persistent edge x1e3 (held-out), file: P/explain_b2_test.csv, where: {support: all_types, component: persistent, quantity: edge_x1e3}, dp: 2}
+  - {label: 'P1 persistent share of the edge (held-out; rule: at least 0.50)', file: P/explain_b2_test.csv, where: {support: all_types, component: persistent, quantity: share_of_edge}, dp: 2}
+  - {label: P1 persistent share of the edge (training), file: P/explain_b2_train.csv, where: {support: all_types, component: persistent, quantity: share_of_edge}, dp: 2}
+  - {label: P2 list-specific edge x1e3 (held-out), file: P/explain_g_test.csv, where: {component: list_specific, block: none, quantity: edge_x1e3}, dp: 2}
+  - {label: P2 list-specific edge x1e3 (training), file: P/explain_g_train.csv, where: {component: list_specific, block: none, quantity: edge_x1e3}, dp: 2}
+  - {label: P3 share of persistent edge removed by all four properties (held-out), file: P/explain_g_test.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, dp: 2}
+  - {label: P3 POST-HOC CORRECTED scaling (held-out), file: P/explain_g_test_corrected.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, dp: 2}
+  - {label: P3 POST-HOC CORRECTED scaling (training), file: P/explain_g_train_corrected.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, dp: 2}
+  - {label: P3 same (training), file: P/explain_g_train.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, dp: 2}
+  - {label: 'P4 probe minus text, task-dependent part of position shifts (held-out)', file: P/explain_b1_test.csv, where: {factor: position, quantity: r2true_within_gain_#2}, dp: 3}
+  - {label: P4 same (training), file: P/explain_b1_train.csv, where: {factor: position, quantity: r2true_within_gain_#2}, dp: 3}
+- id: C3.1
+  rq: 3
+  experiment: joint_decomposition
+  claim: About half of the real task-by-instruction effect is the same in every list; the rest depends on the count, the target's slot, which companions are present and how they are arranged.
+  wording: Of the noise-free task-by-instruction variation in lists of two or more instructions, about half is persistent across lists on both training and held-out pools; the rest depends on the count, the target's slot, which companions are present and their arrangement, with companion identity the largest context-dependent part.
+  evidence: supported
+  placement: main
+  limits: Exploratory. Replicated on the 22 held-out pools under the frozen spec (secondary quantity). Shares are of BEHAVIOURAL variation. The held-out design contains every subset of instructions, the training design only consecutive runs, so the companion share is larger on held-out pools (22-27%) and the count share smaller (7-8%); the persistent share is the same (about half).
+  values:
+  - {label: persistent, file: P/explain_b2_train.csv, where: {component: persistent, quantity: share_of_signal}, dp: 2}
+  - {label: 'HELD-OUT: persistent', file: P/explain_b2_test.csv, where: {component: persistent, quantity: share_of_signal}, dp: 2}
+  - {label: count, file: P/explain_b2_train.csv, where: {component: count, quantity: share_of_signal}, dp: 2}
+  - {label: 'HELD-OUT: count', file: P/explain_b2_test.csv, where: {component: count, quantity: share_of_signal}, dp: 2}
+  - {label: target slot, file: P/explain_b2_train.csv, where: {component: slot, quantity: share_of_signal}, dp: 2}
+  - {label: 'HELD-OUT: target slot', file: P/explain_b2_test.csv, where: {component: slot, quantity: share_of_signal}, dp: 2}
+  - {label: which companions, file: P/explain_b2_train.csv, where: {component: companions, quantity: share_of_signal}, dp: 2}
+  - {label: 'HELD-OUT: which companions', file: P/explain_b2_test.csv, where: {component: companions, quantity: share_of_signal}, dp: 2}
+  - {label: arrangement, file: P/explain_b2_train.csv, where: {component: arrangement, quantity: share_of_signal}, dp: 2}
+  - {label: 'HELD-OUT: arrangement', file: P/explain_b2_test.csv, where: {component: arrangement, quantity: share_of_signal}, dp: 2}
+- id: C3.2
+  rq: 3
+  experiment: joint_decomposition
+  claim: The probe's edge over text on the task effect is concentrated in the persistent part.
+  wording: On both training and held-out pools, the majority of the probe's advantage over the text baseline on the task-by-instruction effect (about three-fifths to four-fifths) comes from the part that is the same in every list.
+  evidence: supported
+  placement: main
+  limits: 'Exploratory; PRIMARY statement P1 of the frozen spec, replicated on held-out pools in all three models (Holm-adjusted p <= 0.002; share 0.59 / 0.79 / 0.81, rule: at least 0.50). Shares are of the PROBE''S EDGE, a different denominator from C3.1.'
+  values:
+  - {label: total edge x1e3, file: P/explain_b2_train.csv, where: {component: total, quantity: edge_x1e3}, dp: 2}
+  - {label: 'HELD-OUT: total edge x1e3', file: P/explain_b2_test.csv, where: {component: total, quantity: edge_x1e3}, dp: 2}
+  - {label: persistent, file: P/explain_b2_train.csv, where: {component: persistent, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: persistent', file: P/explain_b2_test.csv, where: {component: persistent, quantity: share_of_edge}, dp: 2}
+  - {label: count, file: P/explain_b2_train.csv, where: {component: count, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: count', file: P/explain_b2_test.csv, where: {component: count, quantity: share_of_edge}, dp: 2}
+  - {label: target slot, file: P/explain_b2_train.csv, where: {component: slot, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: target slot', file: P/explain_b2_test.csv, where: {component: slot, quantity: share_of_edge}, dp: 2}
+  - {label: which companions, file: P/explain_b2_train.csv, where: {component: companions, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: which companions', file: P/explain_b2_test.csv, where: {component: companions, quantity: share_of_edge}, dp: 2}
+  - {label: arrangement, file: P/explain_b2_train.csv, where: {component: arrangement, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: arrangement', file: P/explain_b2_test.csv, where: {component: arrangement, quantity: share_of_edge}, dp: 2}
+- id: C3.3
+  rq: 3
+  experiment: joint_decomposition
+  claim: Text sees almost none of the context-dependent task effect; the probe sees some of it; most is predicted by neither.
+  wording: Of the whole real task-by-instruction effect the probe captures roughly a fifth to a quarter and the text baseline roughly a tenth; about three quarters is captured by neither. The probe's advantage on the list-specific parts is positive in every model on held-out pools.
+  evidence: supported
+  placement: main
+  limits: Exploratory; the list-specific edge is PRIMARY statement P2, replicated on held-out pools in all three models (Holm-adjusted p 0.002 / 0.003 / 0.009). On held-out pools the text baseline captures more of the whole effect than on training pools (10-14% vs 6-8%), the probe 20-28%. Gemma-2B's count and companion edges are not distinguishable from zero on either split.
+  values:
+  - {label: 'ALL PARTS: share of the whole real effect captured by text', file: P/explain_b2_train.csv, where: {component: total, quantity: captured_B2_of_total}, dp: 3}
+  - {label: 'HELD-OUT: ALL PARTS: share of the whole real effect captured by text', file: P/explain_b2_test.csv, where: {component: total, quantity: captured_B2_of_total}, dp: 3}
+  - {label: 'ALL PARTS: share of the whole real effect captured by the probe', file: P/explain_b2_train.csv, where: {component: total, quantity: captured_H2_of_total}, dp: 3}
+  - {label: 'HELD-OUT: ALL PARTS: share of the whole real effect captured by the probe', file: P/explain_b2_test.csv, where: {component: total, quantity: captured_H2_of_total}, dp: 3}
+  - {label: 'persistent: text', file: P/explain_b2_train.csv, where: {component: persistent, quantity: captured_B2}, dp: 2}
+  - {label: 'HELD-OUT: persistent: text', file: P/explain_b2_test.csv, where: {component: persistent, quantity: captured_B2}, dp: 2}
+  - {label: 'persistent: probe', file: P/explain_b2_train.csv, where: {component: persistent, quantity: captured_H2}, dp: 2}
+  - {label: 'HELD-OUT: persistent: probe', file: P/explain_b2_test.csv, where: {component: persistent, quantity: captured_H2}, dp: 2}
+  - {label: 'count: text', file: P/explain_b2_train.csv, where: {component: count, quantity: captured_B2}, dp: 2}
+  - {label: 'HELD-OUT: count: text', file: P/explain_b2_test.csv, where: {component: count, quantity: captured_B2}, dp: 2}
+  - {label: 'count: probe', file: P/explain_b2_train.csv, where: {component: count, quantity: captured_H2}, dp: 2}
+  - {label: 'HELD-OUT: count: probe', file: P/explain_b2_test.csv, where: {component: count, quantity: captured_H2}, dp: 2}
+  - {label: 'slot: text', file: P/explain_b2_train.csv, where: {component: slot, quantity: captured_B2}, dp: 2}
+  - {label: 'HELD-OUT: slot: text', file: P/explain_b2_test.csv, where: {component: slot, quantity: captured_B2}, dp: 2}
+  - {label: 'slot: probe', file: P/explain_b2_train.csv, where: {component: slot, quantity: captured_H2}, dp: 2}
+  - {label: 'HELD-OUT: slot: probe', file: P/explain_b2_test.csv, where: {component: slot, quantity: captured_H2}, dp: 2}
+  - {label: 'companions: text', file: P/explain_b2_train.csv, where: {component: companions, quantity: captured_B2}, dp: 2}
+  - {label: 'HELD-OUT: companions: text', file: P/explain_b2_test.csv, where: {component: companions, quantity: captured_B2}, dp: 2}
+  - {label: 'companions: probe', file: P/explain_b2_train.csv, where: {component: companions, quantity: captured_H2}, dp: 2}
+  - {label: 'HELD-OUT: companions: probe', file: P/explain_b2_test.csv, where: {component: companions, quantity: captured_H2}, dp: 2}
+  - {label: 'arrangement: text', file: P/explain_b2_train.csv, where: {component: arrangement, quantity: captured_B2}, dp: 2}
+  - {label: 'HELD-OUT: arrangement: text', file: P/explain_b2_test.csv, where: {component: arrangement, quantity: captured_B2}, dp: 2}
+  - {label: 'arrangement: probe', file: P/explain_b2_train.csv, where: {component: arrangement, quantity: captured_H2}, dp: 2}
+  - {label: 'HELD-OUT: arrangement: probe', file: P/explain_b2_test.csv, where: {component: arrangement, quantity: captured_H2}, dp: 2}
+- id: C3.4
+  rq: 3
+  experiment: ledger_three
+  claim: Of four properties tested one at a time on the persistent edge, natural propensity (two models) and single-instruction compliance overlap with a substantial part; natural length does not; natural organisation overlaps with a small part on Llama only.
+  wording: 'Alone, natural response length removes little or none of the persistent edge on either split. Natural propensity removes a detectable share in most model-split combinations (0.07-0.43). Natural organisation is small and inconsistent. Single-instruction compliance removes roughly two-fifths to two-thirds: on both splits for the two Gemma models, and for Llama on training pools and, after a post-hoc correction of a scaling fault, on held-out pools (0.46); as originally frozen its held-out value on Llama was unstable.'
+  evidence: partial
+  placement: main
+  limits: Exploratory. Held-out values are secondary (pointwise). Predictive overlap, not causal attribution; shares are not additive. Single-instruction compliance is generation-assisted. The corrected rows use the post-hoc scaling correction (reliability gate, clipping to the training range); the natural-response rows are unchanged by it. Propensity is undefined for word count (where it equals length), title and quotation.
+  values:
+  - {label: 'length alone: share of persistent edge removed', file: P/explain_g_train.csv, where: {component: persistent, block: L, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: length alone: share of persistent edge removed', file: P/explain_g_test.csv, where: {component: persistent, block: L, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: length alone: share of persistent edge removed', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: L, quantity: share_of_edge}, dp: 2}
+  - {label: organisation alone, file: P/explain_g_train.csv, where: {component: persistent, block: F, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: organisation alone', file: P/explain_g_test.csv, where: {component: persistent, block: F, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: organisation alone', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: F, quantity: share_of_edge}, dp: 2}
+  - {label: natural propensity alone, file: P/explain_g_train.csv, where: {component: persistent, block: N, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: natural propensity alone', file: P/explain_g_test.csv, where: {component: persistent, block: N, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: natural propensity alone', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: N, quantity: share_of_edge}, dp: 2}
+  - {label: single-instruction compliance alone (generation-assisted), file: P/explain_g_train.csv, where: {component: persistent, block: S, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: single-instruction compliance alone (generation-assisted)', file: P/explain_g_test.csv, where: {component: persistent, block: S, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: single-instruction compliance alone (generation-assisted)', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: S, quantity: share_of_edge}, dp: 2}
+  - {label: all four jointly, file: P/explain_g_train.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: all four jointly', file: P/explain_g_test.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: all four jointly', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: L+F+N+S, quantity: share_of_edge}, dp: 2}
+- id: C3.5
+  rq: 3
+  experiment: ledger_three
+  claim: All four properties jointly overlap with over half of the persistent edge on training pools. On held-out pools this replicated as frozen for the two Gemma models only; with a post-hoc correction of a feature-scaling fault it holds in all three.
+  wording: Jointly the four properties overlap with over half of the persistent edge on training pools in all three models. On held-out pools, as frozen, this replicates for Gemma-2B and Gemma-9B and not for Llama. The Llama failure was traced to a scaling fault in one feature; with a correction specified after the fact (post hoc), the held-out joint overlap is 0.56 / 0.69 / 0.74 with all intervals above zero. The three natural-response properties without the generation-assisted block overlap with a third to a half of the edge on held-out pools in all three models, with or without the correction.
+  evidence: partial
+  placement: main
+  limits: 'PRIMARY statement P3 of the frozen spec: replicates in two of three models as frozen (Holm-adjusted p 0.0015 for both Gemma models; Llama p = 0.62). Cause on Llama: for the all-capitals instruction the single-instruction distance feature is almost constant on training pools (SD 0.005), so two held-out cells received standardised values near 86. The correction (reliability gate at the existing 0.70 threshold; clipping to the training range; applied to all models, types and blocks; no type removed) was written and hashed after the frozen run and before the corrected run. It is a post-hoc result: it was designed after the held-out pools had been seen for this analysis. It also removes Gemma-9B''s held-out share above 1. Leave-one-out increments are secondary.'
+  values:
+  - {label: length beyond the other three, file: P/explain_g_train.csv, where: {component: persistent, block: L_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT: length beyond the other three', file: P/explain_g_test.csv, where: {component: persistent, block: L_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: length beyond the other three', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: L_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: organisation beyond the other three, file: P/explain_g_train.csv, where: {component: persistent, block: F_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT: organisation beyond the other three', file: P/explain_g_test.csv, where: {component: persistent, block: F_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: organisation beyond the other three', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: F_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: propensity beyond the other three, file: P/explain_g_train.csv, where: {component: persistent, block: N_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT: propensity beyond the other three', file: P/explain_g_test.csv, where: {component: persistent, block: N_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: propensity beyond the other three', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: N_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: single-instruction beyond the other three, file: P/explain_g_train.csv, where: {component: persistent, block: S_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT: single-instruction beyond the other three', file: P/explain_g_test.csv, where: {component: persistent, block: S_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: single-instruction beyond the other three', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: S_beyond_other_three, quantity: share_of_edge_increment}, dp: 2}
+  - {label: three natural-response properties jointly (no generation-assisted block), file: P/explain_g_train.csv, where: {component: persistent, block: L+F+N, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: three natural-response properties jointly (no generation-assisted block)', file: P/explain_g_test.csv, where: {component: persistent, block: L+F+N, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: three natural-response properties jointly (no generation-assisted block)', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: L+F+N, quantity: share_of_edge}, dp: 2}
+  - {label: propensity + single-instruction, file: P/explain_g_train.csv, where: {component: persistent, block: N+S, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: propensity + single-instruction', file: P/explain_g_test.csv, where: {component: persistent, block: N+S, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: propensity + single-instruction', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: N+S, quantity: share_of_edge}, dp: 2}
+  - {label: probe's own gain from all four jointly (x1e3), file: P/explain_g_train.csv, where: {component: persistent, block: L+F+N+S, quantity: gain_H2_x1e3}, dp: 2}
+  - {label: 'HELD-OUT: probe''s own gain from all four jointly (x1e3)', file: P/explain_g_test.csv, where: {component: persistent, block: L+F+N+S, quantity: gain_H2_x1e3}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: probe''s own gain from all four jointly (x1e3)', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: L+F+N+S, quantity: gain_H2_x1e3}, dp: 2}
+  - {label: probe's own gain from single-instruction alone (x1e3), file: P/explain_g_train.csv, where: {component: persistent, block: S, quantity: gain_H2_x1e3}, dp: 2}
+  - {label: 'HELD-OUT: probe''s own gain from single-instruction alone (x1e3)', file: P/explain_g_test.csv, where: {component: persistent, block: S, quantity: gain_H2_x1e3}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: probe''s own gain from single-instruction alone (x1e3)', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: S, quantity: gain_H2_x1e3}, dp: 2}
+- id: C3.6
+  rq: 3
+  experiment: single_instruction
+  claim: How the model handles an instruction alone is about as informative about the persistent task effect as the probe is.
+  wording: 'A behavioural reference built from the five single-instruction responses per task and instruction captures about as much of the persistent task-by-instruction effect as the hidden-state probe: on both splits for the two Gemma models, and for Llama on training pools and, with the post-hoc scaling correction, on held-out pools; as originally frozen, Llama''s held-out interval included zero.'
+  evidence: partial
+  placement: main
+  limits: 'Generation-assisted: it uses verified outcomes of other responses, so it is a yardstick, not a pre-generation predictor and not a mechanism. Five responses per cell. Held-out values are secondary.'
+  values:
+  - {label: 'persistent effect captured: single-instruction alone', file: P/explain_g_train.csv, where: {component: persistent, block: S, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT: persistent effect captured: single-instruction alone', file: P/explain_g_test.csv, where: {component: persistent, block: S, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: single-instruction alone', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: S, quantity: captured_alone}, dp: 2}
+  - {label: 'persistent effect captured: natural propensity alone', file: P/explain_g_train.csv, where: {component: persistent, block: N, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT: persistent effect captured: natural propensity alone', file: P/explain_g_test.csv, where: {component: persistent, block: N, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: natural propensity alone', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: N, quantity: captured_alone}, dp: 2}
+  - {label: 'persistent effect captured: length alone', file: P/explain_g_train.csv, where: {component: persistent, block: L, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT: persistent effect captured: length alone', file: P/explain_g_test.csv, where: {component: persistent, block: L, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: length alone', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: L, quantity: captured_alone}, dp: 2}
+  - {label: 'persistent effect captured: organisation alone', file: P/explain_g_train.csv, where: {component: persistent, block: F, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT: persistent effect captured: organisation alone', file: P/explain_g_test.csv, where: {component: persistent, block: F, quantity: captured_alone}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: organisation alone', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: F, quantity: captured_alone}, dp: 2}
+  - {label: 'persistent effect captured: probe', file: P/explain_g_train.csv, where: {component: persistent, block: none, quantity: captured_H2c}, dp: 2}
+  - {label: 'HELD-OUT: persistent effect captured: probe', file: P/explain_g_test.csv, where: {component: persistent, block: none, quantity: captured_H2c}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: probe', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: none, quantity: captured_H2c}, dp: 2}
+  - {label: 'persistent effect captured: text', file: P/explain_g_train.csv, where: {component: persistent, block: none, quantity: captured_B2c}, dp: 2}
+  - {label: 'HELD-OUT: persistent effect captured: text', file: P/explain_g_test.csv, where: {component: persistent, block: none, quantity: captured_B2c}, dp: 2}
+  - {label: 'HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: text', file: P/explain_g_test_corrected.csv, where: {component: persistent, block: none, quantity: captured_B2c}, dp: 2}
+- id: C3.7
+  rq: 3
+  experiment: ledger_three
+  claim: The probe predicts how task sensitivity changes with the number of instructions; the text baseline barely does.
+  wording: For the part of the task effect that changes with instruction count alone, the probe captures about a fifth on Llama and Gemma-9B and the text baseline about a twentieth; on Gemma-2B neither captures a measurable share.
+  evidence: partial
+  placement: main
+  limits: Exploratory; held-out values secondary. This part is 7-12% of the behavioural variation and 1-11% of the edge. On the probability scale, a rising base rate can make visible a task difference that a floor was hiding. Not detectable on Gemma-2B on either split.
+  values:
+  - {label: captured by text, file: P/explain_g_train.csv, where: {component: load, block: none, quantity: captured_B2c}, dp: 2}
+  - {label: 'HELD-OUT: captured by text', file: P/explain_g_test.csv, where: {component: load, block: none, quantity: captured_B2c}, dp: 2}
+  - {label: captured by probe, file: P/explain_g_train.csv, where: {component: load, block: none, quantity: captured_H2c}, dp: 2}
+  - {label: 'HELD-OUT: captured by probe', file: P/explain_g_test.csv, where: {component: load, block: none, quantity: captured_H2c}, dp: 2}
+  - {label: edge x1e3, file: P/explain_g_train.csv, where: {component: load, block: none, quantity: edge_x1e3}, dp: 2}
+  - {label: 'HELD-OUT: edge x1e3', file: P/explain_g_test.csv, where: {component: load, block: none, quantity: edge_x1e3}, dp: 2}
+  - {label: share of this edge removed by propensity and single-instruction blocks scaled by count, file: P/explain_g_train.csv, where: {component: load, block: N+S+K, quantity: share_of_edge}, dp: 2}
+  - {label: 'HELD-OUT: share of this edge removed by propensity and single-instruction blocks scaled by count', file: P/explain_g_test.csv, where: {component: load, block: N+S+K, quantity: share_of_edge}, dp: 2}
+- id: C3.8
+  rq: 3
+  experiment: load_support
+  claim: Which tasks hurt which instruction changes as instructions are added.
+  wording: The task-by-instruction pattern with one instruction correlates about 0.8-0.9 with the pattern at two instructions and about 0.35 with the pattern at ten.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN only. Uses centring within pool and count, a different endpoint from the main decomposition. The single-instruction variance rests on a 2-vs-3 response split.
+  values:
+  - {label: 'correlation with the k = 1 pattern, at k = 2', file: P/explain_g6_support_train.csv, where: {scope: ALL, k: 2}, cols: [rho_k1, rho_lo, rho_hi], by: model, dp: 2}
+  - {label: at k = 5, file: P/explain_g6_support_train.csv, where: {scope: ALL, k: 5}, cols: [rho_k1, rho_lo, rho_hi], by: model, dp: 2}
+  - {label: at k = 10, file: P/explain_g6_support_train.csv, where: {scope: ALL, k: 10}, cols: [rho_k1, rho_lo, rho_hi], by: model, dp: 2}
+- id: C3.9
+  rq: 3
+  experiment: reconciliation
+  claim: The size of the 'same in every list' share depends on the definition, in a known direction.
+  wording: Depending on whether list-independence is defined over the lists in the design or over held-out lists, and on whether the count is allowed to vary, the list-independent share of the effect ranges from about one half to about two thirds.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN only.
+  values:
+  - {label: 'effect: design lists, equal weight per count (= persistent)', file: P/explain_reconcile_train.csv, where: {quantity: share_signal_design_kequal_allk}, dp: 2}
+  - {label: 'effect: design lists, long lists dominate', file: P/explain_reconcile_train.csv, where: {quantity: share_signal_design_row_allk}, dp: 2}
+  - {label: 'effect: held-out half of lists, long lists dominate', file: P/explain_reconcile_train.csv, where: {quantity: share_signal_crosshalf_row_allk}, dp: 2}
+  - {label: 'effect: held-out half, equal weight per count', file: P/explain_reconcile_train.csv, where: {quantity: share_signal_crosshalf_kequal_allk}, dp: 2}
+  - {label: 'effect: per count, design lists (= persistent + count)', file: P/explain_reconcile_train.csv, where: {quantity: share_signal_design_samek}, dp: 2}
+  - {label: 'effect: per count, held-out half', file: P/explain_reconcile_train.csv, where: {quantity: share_signal_crosshalf_samek}, dp: 2}
+  - {label: 'effect: ceiling test as first run (k = 1 included)', file: P/explain_reconcile_train.csv, where: {quantity: share_signal_ceiling_test_original}, dp: 2}
+  - {label: 'edge: equal weight per count (= persistent)', file: P/explain_reconcile_train.csv, where: {quantity: share_edge_kequal_allk}, dp: 2}
+  - {label: 'edge: long lists dominate', file: P/explain_reconcile_train.csv, where: {quantity: share_edge_row_allk}, dp: 2}
+  - {label: 'edge: per count (= persistent + count)', file: P/explain_reconcile_train.csv, where: {quantity: share_edge_samek}, dp: 2}
+  - {label: 'edge: ceiling test as first run (refitted slope)', file: P/explain_reconcile_train.csv, where: {quantity: share_edge_ceiling_test_original}, dp: 2}
+- id: C3.10
+  rq: 3
+  experiment: task_by_factor
+  claim: The effect of moving, appending or swapping an instruction differs by task, and the probe predicts part of that difference where the text predicts almost none.
+  wording: Between a third and two-fifths of each context shift's noise-free variance is task-dependent, on both splits. The probe predicts the task-dependent part of position shifts better than the text in all three models on held-out pools. For appending and companion swaps it does so on Llama only; on the Gemma models neither predictor captures a measurable part.
+  evidence: supported
+  placement: main
+  limits: Exploratory; the position statement is PRIMARY statement P4, replicated in all three models (Holm-adjusted p <= 0.002). Appending and companions are secondary. Shares are of shift variance within matched triplets; not on the same scale as the edge shares in C3.2. No risk-level sensitivity check yet.
+  values:
+  - {label: 'position: task-dependent share of shift variance', file: P/explain_b1_train.csv, where: {factor: position, quantity: share_within}, dp: 2}
+  - {label: 'HELD-OUT: position: task-dependent share of shift variance', file: P/explain_b1_test.csv, where: {factor: position, quantity: share_within}, dp: 2}
+  - {label: 'position: text', file: P/explain_b1_train.csv, where: {factor: position, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'HELD-OUT: position: text', file: P/explain_b1_test.csv, where: {factor: position, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'position: probe', file: P/explain_b1_train.csv, where: {factor: position, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'HELD-OUT: position: probe', file: P/explain_b1_test.csv, where: {factor: position, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'append: task-dependent share', file: P/explain_b1_train.csv, where: {factor: append, quantity: share_within}, dp: 2}
+  - {label: 'HELD-OUT: append: task-dependent share', file: P/explain_b1_test.csv, where: {factor: append, quantity: share_within}, dp: 2}
+  - {label: 'append: text', file: P/explain_b1_train.csv, where: {factor: append, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'HELD-OUT: append: text', file: P/explain_b1_test.csv, where: {factor: append, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'append: probe', file: P/explain_b1_train.csv, where: {factor: append, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'HELD-OUT: append: probe', file: P/explain_b1_test.csv, where: {factor: append, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'companions: task-dependent share', file: P/explain_b1_train.csv, where: {factor: companion, quantity: share_within}, dp: 2}
+  - {label: 'HELD-OUT: companions: task-dependent share', file: P/explain_b1_test.csv, where: {factor: companion, quantity: share_within}, dp: 2}
+  - {label: 'companions: text', file: P/explain_b1_train.csv, where: {factor: companion, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'HELD-OUT: companions: text', file: P/explain_b1_test.csv, where: {factor: companion, quantity: r2true_within_B2}, dp: 3}
+  - {label: 'companions: probe', file: P/explain_b1_train.csv, where: {factor: companion, quantity: r2true_within_H2}, dp: 3}
+  - {label: 'HELD-OUT: companions: probe', file: P/explain_b1_test.csv, where: {factor: companion, quantity: r2true_within_H2}, dp: 3}
+- id: C3.11
+  rq: 3
+  experiment: awkwardness
+  claim: Awkwardness accounts for a modest part of the probe's task edge on held-out pools.
+  wording: Giving both predictors the awkwardness of the task for the instruction removes about 16-25% of the probe's task edge on the test pools.
+  evidence: supported
+  placement: archive
+  limits: EARLIER FORMULATION, kept for the record and not part of the main presentation. Awkwardness is a composite of natural propensity and binary natural compliance; on TRAIN it behaves like natural propensity. Exploratory, spec written after the task results were seen and hashed before the run. Row-level endpoint, all lists.
+  values:
+  - {label: share of edge removed (TEST), file: P/awk_overlap_test.csv, where: {variant: primary, metric: overlap_share}, dp: 2}
+  - {label: share of edge removed (TRAIN), file: P/awk_overlap_train.csv, where: {variant: primary, metric: overlap_share}, dp: 2}
+  - {label: 'on the persistent edge, same method as the four properties (TRAIN)', file: P/explain_g_train.csv, where: {component: persistent, block: W, quantity: share_of_edge}, dp: 2}
+- id: C3.12
+  rq: 3
+  experiment: ledger_three
+  claim: The four properties cover the persistent edge very unevenly across instruction types; quotation on Llama is not covered at all.
+  wording: After all four properties, most of the persistent edge on bullets (Llama) and placeholders is gone, while the edge on quotation is essentially unchanged on Llama and roughly halved on the Gemma models.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN only; about 33 instructions per type, so per-type intervals are wide. Propensity is undefined for these types because the form never occurs naturally.
+  values:
+  - {label: 'quotation: persistent edge x1e3', file: P/explain_g_by_type_train.csv, where: {type_id: 'startend:quotation', component: persistent, block: none, quantity: edge_x1e3}, dp: 2}
+  - {label: 'quotation: edge left after all four properties', file: P/explain_g_by_type_train.csv, where: {type_id: 'startend:quotation', component: persistent, block: L+F+N+S, quantity: edge_left_x1e3}, dp: 2}
+  - {label: 'bullets: persistent edge x1e3', file: P/explain_g_by_type_train.csv, where: {type_id: 'detectable_format:number_bullet_lists', component: persistent, block: none, quantity: edge_x1e3}, dp: 2}
+  - {label: 'bullets: edge left after all four properties', file: P/explain_g_by_type_train.csv, where: {type_id: 'detectable_format:number_bullet_lists', component: persistent, block: L+F+N+S, quantity: edge_left_x1e3}, dp: 2}
+  - {label: 'placeholders: persistent edge x1e3', file: P/explain_g_by_type_train.csv, where: {type_id: 'detectable_content:number_placeholders', component: persistent, block: none, quantity: edge_x1e3}, dp: 2}
+  - {label: 'placeholders: edge left after all four properties', file: P/explain_g_by_type_train.csv, where: {type_id: 'detectable_content:number_placeholders', component: persistent, block: L+F+N+S, quantity: edge_left_x1e3}, dp: 2}
+- id: C3.13
+  rq: 3
+  experiment: failure_modes
+  claim: Quotation fails far more often when a title instruction is in the same list.
+  wording: With a title instruction present, the quotation instruction is violated in 35-65% of responses, against 6-12% without.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN only, descriptive, no intervals computed. This is a companion effect, not a task effect; it explains why quotation's task pattern is list-dependent, not which tasks are affected.
+  values:
+  - {label: 'quotation violated, no title in list (%)', file: P/explain_e5_train.csv, where: {title_present: false}, cols: [quotation_violated_pct], dp: 1}
+  - {label: 'quotation violated, title in list (%)', file: P/explain_e5_train.csv, where: {title_present: true}, cols: [quotation_violated_pct], dp: 1}
+- id: C3.14
+  rq: 3
+  experiment: failure_modes
+  claim: The three instructions the explanatory blocks do not reach fail in model-specific ways.
+  wording: In lists of five to ten instructions, bullet failures are mostly too many bullets on Llama and Gemma-9B but no list at all on Gemma-2B; quotation failures are almost all text after the closing quotation mark on Llama but mostly no quotation marks at all on Gemma-2B; title failures are mostly no title at all.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN only; descriptive shares of failing responses from fixed text rules; no intervals; no link to tasks tested yet. Gemma-9B almost never fails title, so its title modes rest on very few responses.
+  values:
+  - {label: 'bullets: too many bullets (share of failures)', file: P/explain_audit_modes_train.csv, where: {type: bullets, band: k5_10, mode: too_many}, cols: [share_of_failures], by: model, dp: 2}
+  - {label: 'bullets: no list at all', file: P/explain_audit_modes_train.csv, where: {type: bullets, band: k5_10, mode: no_list}, cols: [share_of_failures], by: model, dp: 2}
+  - {label: 'quotation: text after the closing quote', file: P/explain_audit_modes_train.csv, where: {type: quotation, band: k5_10, mode: text_after_close}, cols: [share_of_failures], by: model, dp: 2}
+  - {label: 'quotation: no quotation marks at all', file: P/explain_audit_modes_train.csv, where: {type: quotation, band: k5_10, mode: no_quotes}, cols: [share_of_failures], by: model, dp: 2}
+  - {label: 'title: no title at all', file: P/explain_audit_modes_train.csv, where: {type: title, band: k5_10, mode: no_title}, cols: [share_of_failures], by: model, dp: 2}
+- id: C4.1
+  rq: 4
+  experiment: decode_natural
+  claim: Before any instruction is shown, the model's hidden state anticipates properties of its natural answer better than the task text does.
+  wording: From the task-only prompt, a linear readout of the hidden state predicts the natural answer's length, whether it opens with a heading, and how list-like it is better than the same readout of a text embedding, on held-out tasks in all three models.
+  evidence: supported
+  placement: appendix
+  limits: 'TRAIN tasks only (150), 10 principal components fixed in advance, new task-only extraction. Representational evidence: it shows the information is linearly available, not that the probe uses it.'
+  values:
+  - {label: 'length: text R2', file: P/explain_t2_train.csv, where: {scope: across_tasks, q: 10, target: L, predictor: PT}, cols: [r2, lo, hi], dp: 2}
+  - {label: 'length: hidden R2', file: P/explain_t2_train.csv, where: {scope: across_tasks, q: 10, target: L, predictor: HT}, cols: [r2, lo, hi], dp: 2}
+  - {label: 'opens with heading: text R2', file: P/explain_t2_train.csv, where: {scope: across_tasks, q: 10, target: F1, predictor: PT}, cols: [r2, lo, hi], dp: 2}
+  - {label: 'opens with heading: hidden R2', file: P/explain_t2_train.csv, where: {scope: across_tasks, q: 10, target: F1, predictor: HT}, cols: [r2, lo, hi], dp: 2}
+  - {label: 'list share: text R2', file: P/explain_t2_train.csv, where: {scope: across_tasks, q: 10, target: F2, predictor: PT}, cols: [r2, lo, hi], dp: 2}
+  - {label: 'list share: hidden R2', file: P/explain_t2_train.csv, where: {scope: across_tasks, q: 10, target: F2, predictor: HT}, cols: [r2, lo, hi], dp: 2}
+  - {label: 'propensity (all types): text R2', file: P/explain_t2_train.csv, where: {scope: within_instruction, q: 10, target: N|ALL, predictor: PT}, cols: [r2, lo, hi], dp: 2}
+  - {label: 'propensity (all types): hidden R2', file: P/explain_t2_train.csv, where: {scope: within_instruction, q: 10, target: N|ALL, predictor: HT}, cols: [r2, lo, hi], dp: 2}
+- id: C4.2
+  rq: 4
+  experiment: decode_natural
+  claim: Being decodable from the hidden state does not make a property responsible for the probe's edge.
+  wording: Length and organisation are decoded well from the hidden state, yet they overlap little with the probe's advantage (C3.4).
+  evidence: supported
+  placement: main
+  limits: Follows from C4.1 and C3.4 together; both TRAIN only.
+  values: []
+- id: C4.3
+  rq: 4
+  experiment: decode_awkwardness
+  claim: The full-prompt hidden state decodes more of the instruction-specific awkwardness than the text.
+  wording: On held-out pools the hidden state predicts instruction-specific awkwardness slightly better than the text embedding (R2 difference 0.04-0.08; clearly above zero for Llama).
+  evidence: partial
+  placement: appendix
+  limits: Exploratory, frozen spec with one documented deviation (penalty grid widened before the test run).
+  values:
+  - {label: 'R2 difference, hidden minus text (TEST)', file: P/partA_decode_awk_test.csv, where: {metric: r2_hidden_minus_text}, dp: 3}
+- id: C4.4
+  rq: 4
+  experiment: taskonly_vs_full
+  claim: Whether the task-only state adds to the full-prompt probe.
+  wording: Adding the task-only hidden state to the full-prompt probe does not improve it at any tested dimensionality. Whether the task-only state alone beats task-only text depends on the number of components.
+  evidence: inconclusive
+  placement: internal
+  limits: 150 tasks; sign of 'alone' results flips between 10 and 20 components. Supporting sentence at most.
+  values:
+  - {label: 'task-only hidden alone, 5 components (x1e3)', file: P/explain_t4_train.csv, where: {quantity: gain_HT_alone, q: 5}, cols: [est_x1e3, lo_x1e3, hi_x1e3], dp: 2}
+  - {label: 10 components, file: P/explain_t4_train.csv, where: {quantity: gain_HT_alone, q: 10}, cols: [est_x1e3, lo_x1e3, hi_x1e3], dp: 2}
+  - {label: 20 components, file: P/explain_t4_train.csv, where: {quantity: gain_HT_alone, q: 20}, cols: [est_x1e3, lo_x1e3, hi_x1e3], dp: 2}
+  - {label: 'added to the full-prompt probe, 10 components', file: P/explain_t4_train.csv, where: {quantity: gain_H2_from_HT, q: 10}, cols: [est_x1e3, lo_x1e3, hi_x1e3], dp: 2}
+- id: C5.1
+  rq: 5
+  experiment: difficulty_confirmation
+  claim: Confirmation of K10 exploratory claims on the difficulty dataset.
+  wording: No statement yet. The test groups are sealed and the confirmation specification is frozen.
+  evidence: unsupported
+  placement: internal
+  limits: No result exists.
+  values: []

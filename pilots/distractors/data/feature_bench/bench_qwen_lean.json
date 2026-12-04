@@ -1,0 +1,90 @@
+{
+ "model_key": "qwen",
+ "mode": "lean",
+ "equivalence_vs_original": [
+  {
+   "prompt_id": "g41-c6-k4-o08-t1287-d0",
+   "hidden_bits_equal": true,
+   "attn_stats_equal": true,
+   "attn_stats_max_abs_diff": 0.0
+  },
+  {
+   "prompt_id": "g41-c3-k4-o09-t1287-d0",
+   "hidden_bits_equal": true,
+   "attn_stats_equal": true,
+   "attn_stats_max_abs_diff": 0.0
+  },
+  {
+   "prompt_id": "g08-c4-k3-o03-t1531-d0",
+   "hidden_bits_equal": true,
+   "attn_stats_equal": true,
+   "attn_stats_max_abs_diff": 0.0
+  },
+  {
+   "prompt_id": "g34-c5-k4-o10-t2084-d1k",
+   "hidden_bits_equal": true,
+   "attn_stats_equal": true,
+   "attn_stats_max_abs_diff": 0.0
+  },
+  {
+   "prompt_id": "g31-c1-k5-o04-t1566-d1k",
+   "hidden_bits_equal": true,
+   "attn_stats_equal": true,
+   "attn_stats_max_abs_diff": 0.0
+  },
+  {
+   "prompt_id": "g46-c1-k4-o04-t1203-d1k",
+   "hidden_bits_equal": true,
+   "attn_stats_equal": true,
+   "attn_stats_max_abs_diff": 0.0
+  }
+ ],
+ "device": "mps",
+ "backend": "transformers+torch-mps",
+ "attn": "eager",
+ "dtype": "bfloat16",
+ "n_per_level": 10,
+ "seed": 20261126,
+ "model_load_s": 10.030640840530396,
+ "status": {
+  "d0": "ok",
+  "d1k": "ok",
+  "d4k": "ok"
+ },
+ "per_level": {
+  "d0": {
+   "n": 10,
+   "mean_s": 0.195,
+   "median_s": 0.199,
+   "max_s": 0.24,
+   "mean_tokens": 110.4,
+   "peak_driver_gb": 17.746
+  },
+  "d1k": {
+   "n": 10,
+   "mean_s": 1.908,
+   "median_s": 1.881,
+   "max_s": 2.169,
+   "mean_tokens": 1240.1,
+   "peak_driver_gb": 20.967
+  },
+  "d4k": {
+   "n": 10,
+   "mean_s": 9.209,
+   "median_s": 9.067,
+   "max_s": 10.701,
+   "mean_tokens": 4402.9,
+   "peak_driver_gb": 44.734
+  }
+ },
+ "projected_hours_per_level_2460_prompts": {
+  "d0": 0.13307543516159057,
+  "d1k": 1.3035352996985117,
+  "d4k": 6.292871727546056
+ },
+ "projected_hours_total_7380": 7.729482462406159,
+ "torch_version": "2.15.0",
+ "transformers_version": "5.22.2",
+ "platform": "macOS-15.7.3-arm64-arm-64bit",
+ "created_unix": 1795672381.907705
+}

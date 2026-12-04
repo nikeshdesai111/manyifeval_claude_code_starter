@@ -1,0 +1,118 @@
+{
+ "model_key": "llama",
+ "run_name": "pilot_distractors_20261125",
+ "version": "pilot-distractors-2026-11-25",
+ "chunk": 1,
+ "tag": "c01_j11254082",
+ "backend": "vllm",
+ "settings": {
+  "model_key": "llama",
+  "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "precision": "bfloat16",
+  "quantization": null,
+  "backend": "vllm",
+  "chat_template_kwargs": {},
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "top_k": 0,
+  "min_p": 0.0,
+  "max_new_tokens": 2048,
+  "n_samples": 20,
+  "sampler_semantics": "logits / T, then top_k, then top_p (on tempered, renormalised probs), then min_p"
+ },
+ "settings_hash": "bf9020d626e864ec",
+ "sampling_params": {
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "top_k": -1,
+  "min_p": 0.0,
+  "max_tokens": 2048,
+  "repetition_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "frequency_penalty": 0.0,
+  "stop_token_ids": [
+   128001,
+   128008,
+   128009
+  ],
+  "n": 1,
+  "seeding": "per-sample"
+ },
+ "engine": {
+  "model_dir": "/vast/home/d/desai7/mife/hf/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+  "vllm_dtype": "torch.bfloat16",
+  "vllm_quantization": null,
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.85,
+  "max_num_seqs": 512,
+  "enable_prefix_caching": true
+ },
+ "environment": {
+  "hostname": "dgx005",
+  "platform": "Linux-6.8.0-117-generic-x86_64-with-glibc2.39",
+  "SLURM_JOB_ID": "11254082",
+  "SLURM_ARRAY_JOB_ID": "11248260",
+  "SLURM_ARRAY_TASK_ID": "1",
+  "SLURM_JOB_PARTITION": "dgx-b200",
+  "CUDA_VISIBLE_DEVICES": "0",
+  "HF_HUB_OFFLINE": "1",
+  "torch_version": "2.11.0+cu129",
+  "vllm_version": "0.25.0",
+  "transformers_version": "5.22.2",
+  "tokenizers_version": "0.23.3",
+  "flashinfer_version": "0.6.13",
+  "triton_version": "3.6.0",
+  "torch_cuda_runtime": "12.9",
+  "cudnn": 91701,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA B200",
+  "gpu_total_memory_gb": 191.503138816,
+  "gpu_capability": [
+   10,
+   0
+  ],
+  "nvidia_smi": "NVIDIA B200, 580.95.05, 183359 MiB, Disabled",
+  "nvidia_smi_cuda_version": "13.0",
+  "nvidia_smi_L": "GPU 0: NVIDIA B200 (UUID: GPU-f1507976-afa5-c18c-313d-14f5cc6c1a1c)"
+ },
+ "max_num_seqs": 512,
+ "worklist_sha256": "d3ce2cc8dbd4f34c7545f3514001dd763b8ba9a3dc687a30dc9cdf80c3a22b44",
+ "tokenized_sha256": "5c806317ece55febb5de7ce2598102bfa896447f14efe701856d74e8ea704f9d",
+ "chunk_records": 18450,
+ "records_generated_this_call": 18450,
+ "model_load_s": 40.158512592315674,
+ "generation_wall_s": 319.2427361011505,
+ "output_tokens": 6062399,
+ "aggregate_output_tok_per_s": 18989.935602102967,
+ "batches": [
+  {
+   "shard": "shard_c01_j11254082_00000",
+   "n_records": 5000,
+   "output_tokens": 956833,
+   "generate_s": 52.610581159591675,
+   "peak_gpu_memory_used_gb": 154.974609375
+  },
+  {
+   "shard": "shard_c01_j11254082_00001",
+   "n_records": 5000,
+   "output_tokens": 1724351,
+   "generate_s": 86.95862555503845,
+   "peak_gpu_memory_used_gb": 154.9765625
+  },
+  {
+   "shard": "shard_c01_j11254082_00002",
+   "n_records": 5000,
+   "output_tokens": 1950439,
+   "generate_s": 101.08175659179688,
+   "peak_gpu_memory_used_gb": 154.9765625
+  },
+  {
+   "shard": "shard_c01_j11254082_00003",
+   "n_records": 3450,
+   "output_tokens": 1430776,
+   "generate_s": 78.59177279472351,
+   "peak_gpu_memory_used_gb": 154.9765625
+  }
+ ]
+}

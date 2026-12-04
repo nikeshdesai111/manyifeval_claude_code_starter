@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering\scriptsize
+\caption{Position (exploratory): end contrasts pooled over $k=3$--$10$ (points; 95\% pool-bootstrap intervals; test and training pools), and the noise-adjusted RMS change when only the order of the other instructions changes with the target's slot fixed.}
+\label{tab:apx-position}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{1}{c}{Llama-3.1-8B} & \multicolumn{1}{c}{Gemma-2-2B} & \multicolumn{1}{c}{Gemma-2-9B} \\
+\midrule
+Last $-$ middle (test) & +1.71 [+1.18, +2.22] & +2.07 [+1.52, +2.61] & +1.30 [+0.64, +1.97] \\
+First $-$ middle (test) & +1.08 [+0.47, +1.65] & $-$0.77 [$-$1.36, $-$0.17] & +1.94 [+1.43, +2.41] \\
+Last $-$ middle (train) & +1.23 [+0.85, +1.63] & +1.93 [+1.59, +2.26] & +0.70 [+0.34, +1.07] \\
+First $-$ middle (train) & +0.65 [+0.16, +1.14] & $-$0.32 [$-$0.84, +0.22] & +1.43 [+1.05, +1.79] \\
+Others reordered, slot fixed (RMS, test) & 13.3 [12.8, 13.8] & 16.5 [15.9, 17.1] & 16.5 [15.9, 17.1] \\
+\bottomrule
+\end{tabular}
+\end{table}

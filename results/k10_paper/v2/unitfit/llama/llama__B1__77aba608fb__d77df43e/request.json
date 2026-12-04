@@ -1,0 +1,56 @@
+{
+ "request_id": "llama__B1__77aba608fb__d77df43e",
+ "model": "llama",
+ "objective": 1,
+ "spec": {
+  "name": "B1",
+  "blocks": [
+   [
+    "EP",
+    "P"
+   ],
+   [
+    "S",
+    "S"
+   ]
+  ],
+  "fixed": [],
+  "baseline": null,
+  "key": "B1__77aba608fb"
+ },
+ "todo": [
+  {
+   "P": 10000000.0
+  },
+  {
+   "P": 1000000.0
+  },
+  {
+   "P": 100000.0
+  },
+  {
+   "P": 10000.0
+  },
+  {
+   "P": 1000.0
+  },
+  {
+   "P": 100.0
+  }
+ ],
+ "settings_keys": [
+  "P=1e+07",
+  "P=1e+06",
+  "P=100000",
+  "P=10000",
+  "P=1000",
+  "P=100"
+ ],
+ "structure_lambda": 10.0,
+ "fallback_units": [],
+ "widths": [
+  1024,
+  20
+ ],
+ "created": 1795875796.12797
+}

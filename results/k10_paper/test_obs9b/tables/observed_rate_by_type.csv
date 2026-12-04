@@ -1,0 +1,16 @@
+type_id,viol_rate,n_pools,n_rows,generator
+change_case:capital_word_frequency,0.20668707780531662,6.0,123462.0,gemma9b
+change_case:english_capital,0.2930541381153715,8.0,164616.0,gemma9b
+change_case:english_lowercase,0.026341303396996647,8.0,164616.0,gemma9b
+detectable_content:number_placeholders,0.37612250217586274,22.0,452694.0,gemma9b
+detectable_format:number_bullet_lists,0.13243206227606286,22.0,452694.0,gemma9b
+detectable_format:title,0.0007868449769601541,22.0,452694.0,gemma9b
+keywords:existence,0.1462948481755888,11.0,226347.0,gemma9b
+keywords:forbidden_words,0.016325376523656156,22.0,452694.0,gemma9b
+keywords:frequency,0.2511100213389177,11.0,226347.0,gemma9b
+keywords:letter_frequency,0.47661731765828574,22.0,452694.0,gemma9b
+length_constraints:number_paragraphs,0.6154626524760655,8.0,164616.0,gemma9b
+length_constraints:number_sentences,0.3077209991738349,8.0,164616.0,gemma9b
+length_constraints:number_words,0.15083183489656737,6.0,123462.0,gemma9b
+punctuation:no_comma,0.08487366742214388,22.0,452694.0,gemma9b
+startend:quotation,0.2631243179719634,22.0,452694.0,gemma9b

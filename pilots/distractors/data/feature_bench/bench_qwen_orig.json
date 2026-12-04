@@ -1,0 +1,51 @@
+{
+ "model_key": "qwen",
+ "device": "mps",
+ "backend": "transformers+torch-mps",
+ "attn": "eager",
+ "dtype": "bfloat16",
+ "n_per_level": 10,
+ "seed": 20261126,
+ "model_load_s": 10.489460945129395,
+ "status": {
+  "d0": "ok",
+  "d1k": "ok",
+  "d4k": "OutOfMemoryError: MPS command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). This error may have been asynchronously reported, so the stack trace below might be incorrect."
+ },
+ "per_level": {
+  "d0": {
+   "n": 10,
+   "mean_s": 0.188,
+   "median_s": 0.194,
+   "max_s": 0.231,
+   "mean_tokens": 110.4,
+   "peak_driver_gb": 17.824
+  },
+  "d1k": {
+   "n": 10,
+   "mean_s": 1.716,
+   "median_s": 1.685,
+   "max_s": 1.94,
+   "mean_tokens": 1240.1,
+   "peak_driver_gb": 24.255
+  },
+  "d4k": {
+   "n": 1,
+   "mean_s": 35.939,
+   "median_s": 35.939,
+   "max_s": 35.939,
+   "mean_tokens": 4375.0,
+   "peak_driver_gb": 71.984
+  }
+ },
+ "projected_hours_per_level_2460_prompts": {
+  "d0": 0.12855610092480976,
+  "d1k": 1.1725749814510344,
+  "d4k": 24.558363350232444
+ },
+ "projected_hours_total_7380": 25.859494432608287,
+ "torch_version": "2.15.0",
+ "transformers_version": "5.22.2",
+ "platform": "macOS-15.7.3-arm64-arm-64bit",
+ "created_unix": 1795672076.853594
+}

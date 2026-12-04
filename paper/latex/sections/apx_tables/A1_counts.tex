@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Data per model. Training counts from the design; test counts and matched contrasts from the match coverage file written before any outcome was read.}
+\label{tab:apx-counts}
+\begin{tabular}{lrr}
+\toprule
+& Training (50 pools) & Test (22 pools) \\
+\midrule
+Prompts & 375{,}000 & 775{,}500 \\
+Prompt--instruction pairs & 2{,}746{,}500 & 4{,}526{,}940 \\
+Responses (5 per prompt) & 1{,}875{,}000 & 3{,}877{,}500 \\
+Position contexts / slot-pair contrasts & -- & 337{,}260 / 4{,}561{,}920 \\
+Adding: prompt pairs / scored instructions & -- & 625{,}680 / 2{,}750{,}880 \\
+Companion: scored swaps & -- & 11{,}857{,}560 \\
+Task: scored task pairs & -- & 4{,}526{,}940 \\
+\bottomrule
+\end{tabular}
+\end{table}

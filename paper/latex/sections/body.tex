@@ -1,0 +1,455 @@
+\hypertarget{sec1}{%
+\section{Introduction}\label{sec1}}
+
+A request to a language model rarely carries a single instruction. Users and agent frameworks attach constraints on
+length, format, wording and content to a task, and the model has to satisfy all of them at once. Often it does not:
+compliance falls as instructions accumulate \citep{harada2025instructions,jaroslawicz2025many}. Extending ManyIFEval
+to ten instructions per prompt, we find that the share of responses satisfying every instruction falls from 74--87\%
+with one instruction to under 4\% with ten, in each of three open-weight models (Figure 1).
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{failure.pdf}
+  \caption{\textbf{More instructions, more violations.} (A) Per-instruction violation rate by $k$. (B) Share of
+  responses that follow every instruction (dots) and the share predicted if each instruction failed independently
+  at its own rate (line). Test pools; 95\% pool-bootstrap intervals.}
+  \label{fig:failure}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{design.pdf}
+  \caption{\textbf{Design.} Each of 72 pools pairs three tasks with ten verifiable instructions; a prompt is a task
+  plus $k=1$--$10$ ordered instructions, answered five times per model and scored by verifiers. Each contrast changes
+  one thing. Text baselines (B1, B2) and hidden-state probes (H1, H2) forecast each instruction's violation
+  probability before generation; fitted on 50 pools, evaluated once on 22 held-out pools.}
+  \label{fig:design}
+\end{figure}
+
+Violations are usually discovered after the fact. Detecting one costs a full response and a retry, failing to keep a
+user's constraints has practical costs in long-context and agentic systems
+\citep{robinette2026repeatedly,wang2026compaction}, and many instructions have no automatic checker at all. A
+forecast of which instructions a model is likely to break, made before it generates anything, would let a system
+restate or reorder a risky instruction, route the request, or check only where needed. Instructions whose compliance
+a program can verify \citep{zhou2023ifeval} make such a forecast measurable.
+
+Two lines of work suggest that it is possible. Compliance depends on visible properties of the prompt, such as the
+number of instructions, their order and their types \citep{harada2025instructions,zeng2025order,purpura2026mosaic}.
+And a model's state before generation carries information about how it will behave: linear probes on the state after
+the prompt predict whether a response follows a single instruction \citep{heo2025know}, and pre-generation
+activations predict behaviours and success rates \citep{ashok2025predict,lugoloobi2026encode}. What remains open is
+whether the model's own state adds to what a reader of the prompt text could infer, for each instruction in a
+prompt with several, and whether it tracks how risk changes when the prompt changes. A frozen prompt embedding alone
+can predict a model's expected outcomes \citep{hasanaliyev2026expected}.
+
+Existing prompts cannot answer this cleanly. In ordinary prompts, and in ManyIFEval's own, the number of
+instructions, their order, which instructions appear together and the task change together, and any predictor can
+exploit which instruction is present. We therefore extend ManyIFEval to ten instructions with a controlled design in
+which tasks share instruction pools and instructions appear in balanced subsets and orders (Figure 2). This lets us
+change one factor at a time (an instruction's position, the number of instructions, one companion, or the task)
+with everything else fixed. Five responses per prompt from each of three models, each instruction checked by its
+verifier, give a violation probability per instruction and prompt. We fit one
+logistic probe per instruction type on the model's hidden state at the final prompt token and compare it with
+matched regressions on frozen text embeddings of the prompt and the instruction, using the same heads, structural
+features and tuning.
+
+The hidden state forecasts violations better than the text in every model: within an instruction type, the probe
+mis-ranks 12--18\% fewer violated--followed pairs than the text baseline. It also better predicts how violation risk
+shifts under each of the four controlled changes. The gap is largest for position and task, the two factors whose
+effects the text reveals least. Among instructions of the same type and predicted risk, and after removing sampling
+noise, the text baseline explains 0.3--1.4\% of the variation in position shifts and 2--8\% in task shifts, the probe
+12--14\% and 15--26\%. The task, the factor with the largest effect, acts mostly in a way specific to the instruction
+rather than as a shift shared by all instructions of a prompt, and the probe captures that pattern as well. These results are predictive: they show that the information is available before generation, not that the
+model uses it.
+
+Our contributions are:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A controlled design} extending ManyIFEval to ten instructions, in which position, count, companions and task
+  can each be varied with everything else fixed (Section 3).
+\item
+  \textbf{Forecasting beyond the prompt text:} the pre-generation hidden state forecasts per-instruction violations better
+  than matched text-embedding baselines, in three models (pre-specified; Section 5.2).
+\item
+  \textbf{Forecasting context-dependent change} under each controlled change (pre-specified), with the largest gaps for
+  position and task (exploratory; Section 5.3).
+\item
+  \textbf{An instruction-specific task effect} that the probe captures (exploratory, replicated on training pools;
+  Section 5.4).
+\end{itemize}
+\hypertarget{sec2}{%
+\section{Related work}\label{sec2}}
+
+\textbf{Following many instructions at once.} IFEval made instruction following measurable with instructions that a
+program can check \citep{zhou2023ifeval}. ManyIFEval combines up to ten of them in one prompt and shows compliance
+falling as they are added \citep{harada2025instructions}; the decline continues to hundreds of instructions
+\citep{jaroslawicz2025many}, with failures accumulating almost multiplicatively \citep{vasileva2026cse}. Other
+benchmarks vary constraint difficulty, composition and turns
+\citep{jiang2024followbench,qin2024infobench,wen2024complexbench,he2024multiif} or test unseen constraint types
+\citep{pyatkin2025ifbench}, and compliance depends on constraint order, type, count and position
+\citep{zeng2025order,chen2024sifo,purpura2026mosaic}, as model behaviour depends on where information sits in a
+long context \citep{liu2024lost}. These studies measure compliance after generation, as rates over prompts or
+levels of a factor. We use the same factors as controlled design variables and ask whether each instruction's
+violation probability in a given prompt, and its change under one factor, can be forecast before generation.
+
+\textbf{Predicting behaviour from internal states.} Probe accuracy shows that information is present in a
+representation, not that the model uses it \citep{alain2016probes,belinkov2022probing}, and representations should
+be compared with probes of fixed capacity \citep{hewitt2019control}. Hidden states carry information about later
+tokens \citep{pal2023future}, the truth of statements \citep{azaria2023internal,burns2023discovering,orgad2025llms}
+and whether a model knows an answer before generating \citep{kadavath2022know,gottesman2024estimating}. Closest to
+our work, \citet{heo2025know} pair five instruction types with the same tasks and show that a linear probe on the
+state after the full prompt predicts whether a greedy response follows a single instruction, but does not transfer
+to unseen instruction types. \citet{ashok2025predict} predict behaviours, including instruction-format failures,
+from input-token activations and compare the probes with a fine-tuned reader of the prompt. Pre-generation probes
+also predict success rates estimated from rollouts \citep{lugoloobi2026encode}, answer and code correctness
+\citep{cencerrado2025noanswer,dicicco2026code} and agent failure \citep{ruan2026doomed}, and attention patterns
+predict which constraints of a factual query will be satisfied \citep{yuksekgonul2024attention}. These studies
+forecast one outcome per prompt or a single instruction; we forecast a separate violation probability for each of
+up to ten instructions and test the forecasts under controlled changes to the prompt.
+
+\textbf{What internal states add to the prompt text.} Outcomes can also be forecast without a model's internals: routers
+choose a model from the query alone \citep{ding2024hybrid,ong2025routellm}, and a regression on a frozen prompt
+embedding predicts a model's expected reward \citep{hasanaliyev2026expected}. A probe's accuracy therefore does not
+show that internal states add to the prompt text. Conditional probing frames this as the gain from adding a
+representation to a baseline \citep{hewitt2021conditional}; we both replace the prompt embedding with the hidden
+state and add the hidden state to a matched text predictor. Uncertainty and calibration methods
+\citep{guo2017calibration,kuhn2023semantic,farquhar2024detecting,heo2025uncertainty} mostly score a response that
+has already been generated; our forecasts are made before any response exists and for each instruction.
+\hypertarget{sec3}{%
+\section{Setup and controlled design}\label{sec3}}
+
+\hypertarget{sec3-1}{%
+\subsection{What is predicted}\label{sec3-1}}
+
+A prompt \(x\) is a task description followed by an ordered list of \(k\) instructions, one per line, in ManyIFEval's
+format. Each instruction is a formatting or content constraint that a program can check, such as ``use no commas'',
+``include at least three placeholders in square brackets'' or ``write fewer than 200 words''. For a given model, the target is
+the probability that a sampled response violates instruction \(i\):
+
+\[p_i(x) = \Pr_{y \sim \text{model}(\cdot \mid x)}\big[\, y \text{ violates } i \,\big].\]
+
+We estimate \(p_i(x)\) from five sampled responses, each scored by the instruction's official verifier, and a
+forecast \(q_i(x)\) must be made before any of them exists: from the prompt and one forward pass of the model over
+it. The target is a probability because a single response is one draw from the risk that a decision made before
+sampling would act on.
+
+\hypertarget{sec3-2}{%
+\subsection{Separating four sources of risk}\label{sec3-2}}
+
+Whether an instruction is followed can depend on where it sits in the list, how many instructions surround it,
+which instructions those are, and the task. In ordinary prompts these change together; in the released ManyIFEval
+prompts, for instance, the \(k\)-th instruction is always appended last, so position, count and identity are
+confounded. We build prompts in which each factor can be changed with everything else held fixed (Figure 2).
+
+\emph{Pools.} We group ManyIFEval's 216 tasks into 72 pools of three tasks, each from a different task family (our own
+grouping, Appendix A). Each pool gets one set of ten exact instructions: ten mutually compatible instruction types,
+each with parameters drawn from ManyIFEval's released generators.
+The three tasks of a pool share these instructions, so the same instructions can be compared across tasks. Every
+pool has a constructed response that passes all ten verifiers for each of its tasks, so every prompt is
+satisfiable.
+
+\emph{Subsets.} With a pool's instructions labelled A--J in a random cyclic order, the prefixes of ten chains (A, AB,
+ABC, \ldots; B, BC, \ldots) give the subsets of size \(k \le 9\), and the full set gives \(k = 10\). Each instruction appears
+in exactly \(k\) of the ten subsets at every \(k\), and moving along a chain appends one instruction.
+
+\emph{Orders.} Each subset is shown in \(k(k-1)\) orders in which every instruction occupies every slot equally often
+and every ordered pair occupies every pair of slots once (a component orthogonal array; stacked Williams squares
+at \(k = 6\) and \(10\), where none exists). A pool has 2,500 ordered lists, each shown with all three tasks; test pools
+add all 1,023 subsets, each in \(2k\) balanced orders, so any two instructions co-occur at every \(k\).
+
+\emph{Matched contrasts.} From these prompts we form pairs that differ in one factor only, chosen from prompt metadata
+before any outcome was read:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}@{}}
+\toprule
+Contrast & Held fixed & Varies \\
+\midrule
+\endhead
+Position & task, \(k\), target instruction, set of companions & the order; a slot's risk averages the orders that put the target there \\
+Adding an instruction & task, the exact ordered first \(k\) instructions & one instruction appended (not scored) \\
+Companion & task, \(k\), target and its slot, every other slot & exactly one companion instruction \\
+Task & the exact ordered instruction list & the task (the pool's other tasks) \\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+
+The size of adding an instruction is reported on a position-balanced variant of this contrast, which compares
+whole subsets and averages each instruction's risk over orders that keep it away from the first and last slots, so
+the end-of-list effect does not enter (Appendix E).
+
+\hypertarget{sec3-3}{%
+\subsection{Models, responses and split}\label{sec3-3}}
+
+Three open-weight instruction-tuned models, Llama-3.1-8B-Instruct, Gemma-2-2B-it and Gemma-2-9B-it, each answer
+every prompt five times, with temperature 0.6, top-p 0.9 and at most 2,048 new tokens. These are Llama's
+recommended settings; we use them for all three models because Gemma publishes none.\footnote{Gemma-2-9B-it did not stop at its end-of-turn token under our generation settings; its responses are scored up
+  to the first end-of-turn marker, as declared before the test set was opened (Appendix G). Fewer than 0.5\% of test
+  responses reach the token limit in any model; excluding them changes no result.} Every instruction in every response is scored by its official
+verifier. We hold out 22 of the 72 pools as the test set and use the other 50 for training and model selection; no
+task appears in both. This gives 375,000 training and 775,500 test prompts per model. Because prompts within a pool
+share tasks and instructions, the pool is the independent unit for every interval in this paper (Section 4.5).
+
+\hypertarget{sec4}{%
+\section{Predictors and evaluation}\label{sec4}}
+
+\hypertarget{sec4-1}{%
+\subsection{Predictors}\label{sec4-1}}
+
+Every predictor combines feature blocks computed from the prompt alone:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{S}, structure: \(k\), the target instruction's slot, which instruction types its companions are, prompt length,
+  and the target's length and distance from the end of the prompt.
+\item
+  \textbf{P}, prompt embedding: a frozen text encoder (BGE-M3) applied to the whole prompt.
+\item
+  \textbf{R}, instruction embedding: the same encoder applied to the target instruction's text.
+\item
+  \textbf{H}, hidden state: the model's own activation at the final prompt token, the position from which the first
+  response token is sampled, at one layer.
+\end{itemize}
+
+The text baselines are B1 = S+P and B2 = S+P+R (the main baseline); the hidden-state probes H1 = S+H and H2 = S+R+H
+(the main probe) replace the prompt embedding with the hidden state; B1+H and B2+H add the hidden state to a text
+baseline; structure alone is the reference (Figure 2).
+
+Each predictor is fitted as fifteen ridge-penalised logistic regressions, one per instruction type, on the
+(violated, followed) counts of each prompt--instruction pair; instructions of one type but different parameters
+share a head, so test instructions with unseen parameters can be scored. All predictors share the heads, the
+structure block, the labels, the penalty grid, the folds and the selection rule; they differ in dimension and
+source, and only H gets a search, over five depths from a quarter of the way through the model to the final layer.
+Layer and penalties are chosen by 5-fold cross-validation over the 50 training pools, grouped by pool. The selected settings were refitted on all training
+pools and frozen before any test outcome, feature or prediction was read.
+
+\hypertarget{sec4-2}{%
+\subsection{Comparisons}\label{sec4-2}}
+
+We compare predictors in pairs, written comparator → candidate, with positive differences favouring the
+candidate. The primary comparisons, fixed in the pre-specification, are B1 → H1 and B2 → H2, which replace the
+prompt embedding by the hidden state; B2 → H2 is the main one, since both sides then also see the target instruction's text. Two
+are secondary: B1 → B1+H and B2 → B2+H, which add the hidden state to a fixed text baseline and so ask whether it
+carries information the text predictor lacks, the question of conditional probing \citep{hewitt2021conditional}.
+
+\hypertarget{sec4-3}{%
+\subsection{Who breaks which instruction}\label{sec4-3}}
+
+Evaluation 1 scores each predictor's forecast against every test response--instruction outcome. The
+pre-specified primary metric is the negative log-likelihood (NLL) per outcome; it includes the irreducible noise of
+sampled responses, so we report differences between predictors and the structure-only reference. We also report
+AUROC, the probability that a violated outcome receives a higher forecast than a followed one. Because instruction
+types differ greatly in base rate, a predictor earns pooled AUROC simply by knowing the type; \emph{within-type} AUROC,
+computed separately for each type and averaged over the fifteen, removes that credit.
+
+\hypertarget{sec4-4}{%
+\subsection{How risk shifts}\label{sec4-4}}
+
+Evaluation 2 asks whether a predictor tracks how an instruction's risk changes under each contrast of
+Section 3.2. For a matched pair, skill is the reduction in mean squared error between the predicted and observed
+change in the target's violation rate (Δ-MSE), relative to the comparator. Sampling noise in the observed changes
+adds the same expected amount to both predictors' errors, since neither saw those responses, and cancels in the
+difference. Pairs are weighted equally per \(k\) (or appended step), then per pool, task and context.
+
+To compare factors, we also report \(R^2_{\text{true}}\), the share of the variation in shifts that a predictor
+explains after the binomial sampling noise is removed from both the error and the variance (Appendix C). Unless
+stated otherwise, it is computed among pairs with the same instruction type, the same contrast cell (\(k\) and the
+slots involved, or the appended step) and the same predicted risk, where predicted risk comes from B2's forecasts
+rather than the outcomes. A factor's size is the noise-adjusted root-mean-square change in violation
+probability, in percentage points: the typical true change regardless of sign, after removing sampling noise and,
+for position, the variation between orders that put the target in the same slot.
+
+\hypertarget{sec4-5}{%
+\subsection{Statistics and status of each result}\label{sec4-5}}
+
+All intervals are 95\% percentile intervals from 10,000 paired bootstrap resamples of the pools (22 test, 50
+training), with every quantity in an analysis using the same resamples; per-type estimates, some resting on 6--8
+test pools, use delete-one-pool jackknife-t intervals. A test pre-specification, frozen on 2026-11-27 before the
+test set was opened (with a dated addendum for Gemma-2-9B), fixed the predictors, comparisons, both evaluations and
+the factor sizes; its intervals are read pointwise, with Holm and Benjamini--Hochberg adjustments as a check. We label every result as \textbf{pre-specified} (fixed in that document), \textbf{exploratory}
+(chosen after the test set was opened, with its specification recorded before it was run and replicated on the 50
+training pools) or \textbf{descriptive} (no test).
+\hypertarget{sec5}{%
+\section{Results}\label{sec5}}
+
+\hypertarget{sec5-1}{%
+\subsection{Compliance collapses as instructions accumulate}\label{sec5-1}}
+
+On the test pools, the per-instruction violation rate rises from 15.8\% with one instruction to 29.6\% with ten for
+Llama, from 25.7\% to 45.9\% for Gemma-2B and from 13.2\% to 25.9\% for Gemma-9B (Figure 1A). Because every instruction
+appears at every \(k\) in the test pools, this compares the same instructions surrounded by more companions. The
+share of responses that satisfy every instruction falls much faster, from 84.2\%, 74.3\% and 86.8\% to 1.5\%, 0.1\% and
+3.8\%.
+
+Is this collapse a phenomenon of its own, with some responses failing wholesale? Given the prompt, an
+instruction's failure within a response is close to independent of the others. The variance of the number of instructions a response breaks is 1.04, 0.99 and 1.01
+times its value under independence, and the observed all-followed share matches the product of per-instruction
+rates to within 0.14 points (Figure 1B; exploratory, the same on the training pools). Because failures are nearly
+independent, the all-followed rate behaves like any all-correct metric: it decays as the product of the
+per-instruction risks \citep{schaeffer2023mirage}. The quantity worth
+forecasting is therefore each instruction's risk in its prompt.
+
+\hypertarget{sec5-2}{%
+\subsection{The probe ranks violations better than the text baselines}\label{sec5-2}}
+
+Table 1 gives each predictor's test NLL and AUROC. Structure alone (the per-type heads with \(k\), slot and the
+companion types) reaches AUROC 0.785--0.799, the text baseline B2 0.844--0.852, and the hidden-state probe H2 0.866--0.879. In
+the pre-specified primary comparisons, replacing the prompt embedding with the hidden state lowers NLL in every
+model: B2 → H2 by 0.033, 0.032 and 0.035 nats per outcome (95\% intervals 0.026--0.041, 0.026--0.039 and
+0.025--0.046), and B1 → H1 by 0.051, 0.044 and 0.055. Adding the hidden state to the text baseline helps by similar
+amounts (B2 → B2+H: 0.025, 0.031 and 0.032). All six primary contrasts remain significant after Holm adjustment.
+
+
+\begin{table}[t]
+  \centering\small
+  \caption{\textbf{Forecast quality on the 22 held-out pools.} Negative log-likelihood per response--instruction
+  outcome (lower is better) and pooled AUROC. Paired differences with intervals are in the text and
+  Appendix~D. Pre-specified.}
+  \label{tab:levels}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{2}{c}{Llama-3.1-8B} & \multicolumn{2}{c}{Gemma-2-2B} & \multicolumn{2}{c}{Gemma-2-9B} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Predictor & NLL & AUROC & NLL & AUROC & NLL & AUROC \\
+    \midrule
+    Structure only & 0.424 & 0.799 & 0.545 & 0.785 & 0.423 & 0.791 \\
+    B1 = S+P       & 0.413 & 0.814 & 0.534 & 0.794 & 0.408 & 0.814 \\
+    B2 = S+P+R     & 0.373 & 0.852 & 0.474 & 0.844 & 0.375 & 0.845 \\
+    H1 = S+H       & 0.363 & 0.861 & 0.490 & 0.839 & 0.353 & 0.866 \\
+    H2 = S+R+H     & 0.340 & 0.879 & 0.441 & 0.866 & 0.339 & 0.878 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Pooled AUROC partly rewards knowing which instruction types are often broken. Within each type, every predictor
+scores lower, but H2's advantage over B2 grows (0.054, 0.037 and 0.050 against 0.027, 0.022 and 0.032 pooled): H2
+mis-ranks 17.5\%, 12.3\% and 15.5\% fewer violated--followed pairs of the same type. The NLL gains survive weighting
+types equally and recalibrating every predictor on training-pool predictions, so they reflect ranking rather than
+calibration (exploratory; Appendix D).
+
+\hypertarget{sec5-3}{%
+\subsection{Four factors move an instruction's risk, and the probe tracks the shifts}\label{sec5-3}}
+
+How much does each controlled change move a target instruction's violation probability (Figure \ref{fig:apx-sizes})? The task
+matters most: attaching the same ordered instructions to another task moves a target's risk by a median of 24.9,
+32.1 and 27.6 points across instruction types (noise-adjusted RMS). The effect is detectable for 12, 13 and 12 of
+the 15 types (jackknife-t interval above zero after Benjamini--Hochberg across types and models).
+Swapping one companion moves it by 13.9, 18.3 and 14.2 points (12, 14 and 14 types), and moving the target within
+the list by 6.7, 10.5 and 7.6 points (11, 12 and 10 types). Each added instruction raises the risk of those already
+present, by 1.8, 2.4 and 1.4 points on average (exploratory, position-balanced measure; Appendix E). In all three models, an instruction
+placed last is more likely to be broken than the same instruction in the middle slots, by 1.7, 2.1 and 1.3 points
+averaged over \(k = 3\)--\(10\) (exploratory; 1.2, 1.9 and 0.7 on the training pools). Its per-type effects are larger
+and can reverse between models (Appendix E). The factors thus change risk by different amounts for different
+instructions, which a forecast must capture prompt by prompt.
+
+
+% Table 2 (factor sizes) removed 2026-12-03 to meet the page limit: every value is stated in Section 5.3 prose.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{sizes_predictability.pdf}
+  \caption{\textbf{How much of each factor's effect each predictor anticipates.} (A) Noise-free variance of the
+  shifts in an instruction's risk under each controlled change that is explained by B2 (open) and H2 (filled),
+  under the control of Section~4.4. (B) Paired gain H2$-$B2, 95\% percentile intervals from 10,000 bootstrap
+  resamples of the 22 test pools. Exploratory, replicated on the training pools.}
+  \label{fig:sizes}
+\end{figure}
+
+In the pre-specified evaluation, H2 predicts the change in a target's risk more accurately than B2 for all four
+contrasts in all three models (Δ-MSE positive in 12 of 12 cells; Appendix D), and so does adding the hidden state to
+B2. Without the instruction embedding the picture is less uniform: H1 is worse than B1 for Gemma-2B when an
+instruction is added or a companion is swapped. Figure 3 shows how much of each factor's noise-free
+variation each predictor explains, under the control of Section 4.4. The
+text baseline explains almost none of the position shifts (0.3--1.4\%), where H2 explains 12--14\%. For an added
+instruction and a swapped companion, the baseline already explains 12--28\% and H2 adds 4 to 10 points. The task's
+gap is similar or larger (Section 5.4): position and task, the two factors whose shifts the text reveals least,
+show the largest gains in every model. All these shares are exploratory and similar on the training pools.
+
+Where the gain is modest, it is concentrated where the factor acts: for companion swaps, H2 removes 16--19\% of
+B2's noise-free error on strongly interacting pairs (chosen on the training pools) and is slightly worse than B2 on
+weak pairs (Appendix E).
+
+\hypertarget{sec5-4}{%
+\subsection{The task effect is instruction-specific, and the probe captures it}\label{sec5-4}}
+
+Under its pool's three tasks, with the same ordered companions, half of all exact instructions move by at least
+12, 15 and 10 points between their best and worst task, and 12\%, 21\% and 19\% by 40 points or more (Figure 4A).
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{task.pdf}
+  \caption{\textbf{The task changes which instructions break.} (A) One unselected test pool (Llama): each line is
+  one instruction's violation rate under the pool's three tasks (the three that vary most are coloured); the lines
+  cross. (B) All pools, $k\ge 3$: noise-corrected standard deviation of the task effect shared by a list's
+  instructions (squares) and specific to the instruction (circles). (C) Share of B2's noise-free error H2 removes
+  on each. 95\% pool-bootstrap intervals; exploratory, replicated on the training pools.}
+  \label{fig:task}
+\end{figure}
+
+Does a task shift every instruction of the prompt by the same amount, or does it hurt some instructions and
+not others? For each pool and instruction list we arrange the violation rates in a table of three tasks by \(k\)
+instructions and subtract each task's average and each instruction's average. What remains is how much more a task
+hurts one instruction than another; it would be zero if each task shifted all instructions of the list by the same amount. After removing
+the sampling noise of five responses, this instruction-specific part varies across tasks with a standard deviation
+of 18.9, 22.0 and 21.1 points (\(k \ge 3\)), against 8.2, 9.8 and 8.2 points for the part shared by all instructions
+of the list (Figure 4B). It is nearly as large as the variation of a single instruction across tasks (19.1, 22.1
+and 20.9 points). The pattern is the same on the training pools (exploratory): in these data, a single score per task cannot describe
+how tasks change instruction risk.
+
+The hidden state captures this pattern. On the instruction-specific part, H2 removes 21.6\%, 13.8\% and 18.9\% of
+B2's noise-free error, and on the shared part 21.2\%, 10.8\% and 15.4\% (all intervals above zero; similar on the
+training pools; exploratory; Figure 4C). Among task swaps of the same instruction type and predicted risk, B2 explains 2.0--7.5\%
+of the noise-free variation in the shift and H2 15--26\% (Figure 3); with position, this is one of the two largest gaps
+of the four factors.
+
+What makes the task predictable from the hidden state? One candidate is awkwardness: an instruction is awkward for
+a task when following it is far from what the model writes for that task anyway, measured on 20 responses per task
+written without instructions. Measured on the model's own responses, adding awkwardness to both predictors accounts
+for 16\%, 25\% and 16\% of H2's advantage on the instruction-specific part (interval above zero for Llama only);
+measured on the other two models' responses, it accounts for 17\%, 25\% and 31\% (exploratory; Appendix F). Most of
+the advantage remains unexplained, and quotation, which carries much of it, is not covered by the measure.
+\hypertarget{sec6}{%
+\section{Discussion and limitations}\label{sec6}}
+
+\textbf{What the results show together.} The hidden state adds most where the prompt text reveals least about how risk
+will change: position and task, whose shifts the text baseline barely explains.
+When an instruction is added or a companion swapped, much of the change follows from which instructions are
+involved, which the text already encodes. Because most of the task effect is specific to the instruction, a
+forecast that gives each task a single shift shared by all its instructions would miss most of it; the hidden state carries information that depends on the
+particular combination of task and instructions, not only on their identities.
+
+These results are predictive: they do not show that the model uses this information or that the features cause
+violations, which would need interventions such as activation steering \citep{li2023iti,stolfo2025steering}. Uses
+of the forecasts (reordering or restating instructions, routing, targeted checking) are left to future work.
+
+\textbf{Limitations.} \emph{Scope.} We study three open-weight models up to 9B parameters under one decoding setting
+(temperature 0.6, top-p 0.9), with five responses per prompt, on ManyIFEval's fifteen instruction types and its
+tasks; differences between models are differences under these settings. All instructions in a prompt are
+compatible and of equal priority, unlike conflicting instructions of different privilege
+\citep{wallace2024hierarchy}; prompts are single-turn, unlike multi-turn evaluations
+\citep{deshpande2025multichallenge}; and we forecast violations of instructions present in the prompt, not of
+constraints lost before it is assembled \citep{wang2026compaction}. \emph{Inference.} All intervals rest on 22
+independent test pools, and some instruction types occur in only six to eight of them, so per-type estimates are
+uncertain. Several analyses, including the last-slot contrast, the task decomposition and the breakdowns of where
+the probe gains, were chosen after the test set was opened. Each was specified before it was run and replicated on
+the training pools, and a confirmation specification for them has been frozen for a separate dataset whose test
+groups remain sealed. \emph{Interpretation.} The text baselines use a frozen general-purpose encoder with linear heads; a
+prompt reader fine-tuned for the task \citep{ashok2025predict} could narrow the gap. The predictors share heads,
+structural features and tuning, but only the hidden state receives a layer search. Finally, because the tasks and
+instructions were not chosen to vary in difficulty, these data do not identify why a task affects one instruction
+more than another.
+
+\hypertarget{sec7}{%
+\section{Conclusion}\label{sec7}}
+
+Given several simple instructions, a model's hidden state at the end of the prompt forecasts which of them it
+will break better than matched text embeddings, in each of three models. It also better predicts how an instruction's
+risk shifts when one factor of the prompt changes, most where the text reveals least. Pre-generation
+representations thus carry usable, context-dependent information about instruction failure, and the controlled
+design provides a setting in which methods that act on such forecasts can be developed and tested.

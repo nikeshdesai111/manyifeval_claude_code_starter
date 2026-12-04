@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering\scriptsize
+\caption{Adding an instruction (exploratory): position-balanced cost per added instruction (points) over steps 3$\rightarrow$4 to 9$\rightarrow$10, decomposed into mean, linear trend and curvature (orthogonal polynomials). Bold = significant after Holm across the six trend and curvature tests per split.}
+\label{tab:apx-adding}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{1}{c}{Llama-3.1-8B} & \multicolumn{1}{c}{Gemma-2-2B} & \multicolumn{1}{c}{Gemma-2-9B} \\
+\midrule
+Mean cost (test) & +1.76 [+1.52, +1.97] & +2.38 [+2.15, +2.61] & +1.44 [+1.24, +1.63] \\
+Linear trend (test) & \textbf{+0.20 [+0.14, +0.26]} & \textbf{$-$0.14 [$-$0.22, $-$0.06]} & $-$0.05 [$-$0.11, +0.01] \\
+Curvature (test) & \textbf{$-$0.021 [$-$0.037, $-$0.005]} & \textbf{$-$0.034 [$-$0.058, $-$0.011]} & \textbf{$-$0.020 [$-$0.038, $-$0.002]} \\
+Mean cost (train) & +1.61 [+1.43, +1.78] & +2.31 [+2.07, +2.54] & +1.39 [+1.22, +1.56] \\
+Linear trend (train) & \textbf{+0.16 [+0.11, +0.22]} & \textbf{$-$0.25 [$-$0.34, $-$0.16]} & \textbf{$-$0.13 [$-$0.20, $-$0.07]} \\
+Curvature (train) & $-$0.022 [$-$0.048, +0.003] & $-$0.001 [$-$0.042, +0.040] & $-$0.012 [$-$0.038, +0.014] \\
+\bottomrule
+\end{tabular}
+\end{table}

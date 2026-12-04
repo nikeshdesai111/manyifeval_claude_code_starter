@@ -1,0 +1,5 @@
+Copied 2026-12-03 from the difficulty worktree (branch difficulty-dataset; working tree after commit 5c0a518, TRAIN run of 2026-12-03, committed as 089252b):
+- results/difficulty/probe/tables/{dtest_*, awk_*, dsec_*}_train.*  (src/mife/difficulty/probe/ev/{difficulty_tests,awkwardness,difficulty_robust,difficulty_secondary}.py)
+- pilots/difficulty_confirm/tables/confirmation_*_train.*            (pilots/difficulty_confirm/{run_k10,collect}.py, unchanged K10 scripts)
+- results/difficulty/rulefree/{reliability_gate.json, floor_by_type.csv}  (pilots/difficulty_rulefree/code/gate.py)
+TRAIN out of fold, 20 pools. No TEST pool, label or feature read.

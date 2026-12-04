@@ -1,0 +1,28 @@
+{
+  "blocks": [
+    [
+      "A1",
+      "P"
+    ],
+    [
+      "ER",
+      "R"
+    ],
+    [
+      "S",
+      "S"
+    ]
+  ],
+  "fallback_types": [],
+  "fitted_as": "RCAP",
+  "fixed": {},
+  "n_fitting_groups": 50,
+  "predictor": "RCAP",
+  "setting": "P=100000,R=1e+08",
+  "version": "k10-v2-2026-11-27",
+  "widths": [
+    672,
+    1024,
+    20
+  ]
+}

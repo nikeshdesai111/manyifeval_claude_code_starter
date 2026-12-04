@@ -1,0 +1,58 @@
+generator,claim,label,rule,in_family,p_claim,direction_ok,p_holm,passes_unadjusted,passes_holm
+llama,P1,last rule riskier than middle rules,>0,True,6.478221881159004e-13,True,2.979982065333142e-11,True,True
+llama,P2,probe beyond baseline on matched position pairs,>0,True,9.777381012021084e-09,True,3.51985716432759e-07,True,True
+llama,P3-position,probe beyond baseline: ordering-averaged position,>0,True,4.963185092092876e-08,True,1.637851080390649e-06,True,True
+llama,P3-append,probe beyond baseline: append,>0,True,3.292957942487906e-08,True,1.152535279870767e-06,True,True
+llama,P3-companion,probe beyond baseline: companion,>0,True,4.3015389438239876e-07,True,1.2904616831471963e-05,True,True
+llama,P3-task,probe beyond baseline: step (task swaps),>0,True,3.678721052537722e-05,True,0.0007114348830309916,True,True
+llama,P4,every added rule raises the others' risk (all 7 steps),>0,True,0.11151765650681679,True,0.44607062602726716,False,False
+llama,P5,append trend direction,>0,True,0.8002653213698714,False,1.0,False,False
+llama,P6,"companion effects mostly additive (share ≥ 0.70, point)",>=0.70,False,,True,,True,True
+llama,P7,step effect is rule-specific (interaction variance),>0,True,2.118555264276444e-12,True,9.321643162816355e-11,True,True
+llama,P8,ordering by the probe lowers violations and beats the baseline's ordering,>0,True,1.0365052789781308e-06,True,2.7985642532409532e-05,True,True
+llama,P9,"failures close to independent (90% interval inside [0.90, 1.10])",equiv,True,2.8031395131351727e-05,True,0.000616690692889738,True,True
+llama,P10,the other rules' order is a factor the probe predicts,>0,True,1.5629632219177028e-15,True,8.127408753972055e-14,True,True
+llama,P11-position,R²true H2 − B2: ordering-averaged position,>0,True,9.84925927489465e-06,True,0.00023114559203234604,True,True
+llama,P11-position_matched,R²true H2 − B2: matched position,>0,True,4.966848559710781e-07,True,1.4403860823161265e-05,True,True
+llama,P11-append,R²true H2 − B2: append,>0,True,0.013606358523365811,True,0.1360635852336581,True,False
+llama,P11-companion,R²true H2 − B2: companion,>0,True,0.046333271368315256,True,0.23166635684157627,True,False
+llama,P11-task,R²true H2 − B2: step,>0,True,0.031082669013945213,True,0.21396324236427655,True,False
+llama,P12,probe beats baseline on who breaks which rule (Evaluation 1),>0,True,0.000764277780999519,True,0.012228444495992304,True,True
+gemma2b,P1,last rule riskier than middle rules,>0,True,2.3368666999500283e-12,True,1.0048526809785122e-10,True,True
+gemma2b,P2,probe beyond baseline on matched position pairs,>0,True,1.6033002961366376e-12,True,7.214851332614869e-11,True,True
+gemma2b,P3-position,probe beyond baseline: ordering-averaged position,>0,True,1.739456396774008e-09,True,6.60993430774123e-08,True,True
+gemma2b,P3-append,probe beyond baseline: append,>0,True,1.8072032059853815e-11,True,7.409533144540064e-10,True,True
+gemma2b,P3-companion,probe beyond baseline: companion,>0,True,1.2288563710194687e-13,True,5.775624943791503e-12,True,True
+gemma2b,P3-task,probe beyond baseline: step (task swaps),>0,True,3.1435196494183405e-05,True,0.0006601391263778515,True,True
+gemma2b,P4,every added rule raises the others' risk (all 7 steps),>0,True,7.462904154802699e-06,True,0.00019403550802487017,True,True
+gemma2b,P5,append trend direction,<0,True,0.0013619411423789912,True,0.020429117135684866,True,True
+gemma2b,P6,"companion effects mostly additive (share ≥ 0.70, point)",>=0.70,False,,True,,True,True
+gemma2b,P7,step effect is rule-specific (interaction variance),>0,True,4.3736251977346314e-15,True,2.1868125988673157e-13,True,True
+gemma2b,P8,ordering by the probe lowers violations and beats the baseline's ordering,>0,True,4.270872888119302e-08,True,1.4520967819605626e-06,True,True
+gemma2b,P9,"failures close to independent (90% interval inside [0.90, 1.10])",equiv,True,3.326360566499939e-07,True,1.0311717756149812e-05,True,True
+gemma2b,P10,the other rules' order is a factor the probe predicts,>0,True,8.324570846040097e-17,True,4.412022548401252e-15,True,True
+gemma2b,P11-position,R²true H2 − B2: ordering-averaged position,>0,True,0.00022071810819545472,True,0.0037522078393227303,True,True
+gemma2b,P11-position_matched,R²true H2 − B2: matched position,>0,True,7.76613531937582e-06,True,0.0001941533829843955,True,True
+gemma2b,P11-append,R²true H2 − B2: append,>0,True,0.0222745203888306,True,0.1781961631106448,True,False
+gemma2b,P11-companion,R²true H2 − B2: companion,>0,True,9.631066334681085e-06,True,0.00023114559203234604,True,True
+gemma2b,P11-task,R²true H2 − B2: step,>0,True,0.6544887075517775,False,1.0,False,False
+gemma2b,P12,probe beats baseline on who breaks which rule (Evaluation 1),>0,True,0.00430958776921364,True,0.05602464099977732,True,False
+gemma9b,P1,last rule riskier than middle rules,>0,True,2.615112700814317e-15,True,1.3337074774153017e-13,True,True
+gemma9b,P2,probe beyond baseline on matched position pairs,>0,True,7.06171375210372e-12,True,2.9659197758835625e-10,True,True
+gemma9b,P3-position,probe beyond baseline: ordering-averaged position,>0,True,1.8138081890819995e-10,True,7.255232756327998e-09,True,True
+gemma9b,P3-append,probe beyond baseline: append,>0,True,1.8087819926860075e-09,True,6.692493372938228e-08,True,True
+gemma9b,P3-companion,probe beyond baseline: companion,>0,True,7.365430917628949e-10,True,2.8725180578752902e-08,True,True
+gemma9b,P3-task,probe beyond baseline: step (task swaps),>0,True,0.2815830761264319,True,0.8447492283792957,False,False
+gemma9b,P4,every added rule raises the others' risk (all 7 steps),>0,True,0.005984104600279687,True,0.07180925520335624,True,False
+gemma9b,P5,append trend direction (no prediction),none,False,0.0008058159551756723,,,,
+gemma9b,P6,"companion effects mostly additive (share ≥ 0.70, point)",>=0.70,False,,False,,False,False
+gemma9b,P7,step effect is rule-specific (interaction variance),>0,True,4.9366510118620605e-15,True,2.4189589958124094e-13,True,True
+gemma9b,P8,ordering by the probe lowers violations and beats the baseline's ordering,>0,True,0.002329707314268285,True,0.03261590239975599,True,True
+gemma9b,P9,"failures close to independent (90% interval inside [0.90, 1.10])",equiv,True,2.4835972359891453e-07,True,7.947511155165265e-06,True,True
+gemma9b,P10,the other rules' order is a factor the probe predicts,>0,True,1.1346129036120407e-14,True,5.446141937337795e-13,True,True
+gemma9b,P11-position,R²true H2 − B2: ordering-averaged position,>0,True,0.00012425821016243523,True,0.002236647782923834,True,True
+gemma9b,P11-position_matched,R²true H2 − B2: matched position,>0,True,5.678413736528779e-07,True,1.5899558462280582e-05,True,True
+gemma9b,P11-append,R²true H2 − B2: append,>0,True,0.030566177480610936,True,0.21396324236427655,True,False
+gemma9b,P11-companion,R²true H2 − B2: companion,>0,True,3.557174415154958e-05,True,0.0007114348830309916,True,True
+gemma9b,P11-task,R²true H2 − B2: step,>0,True,0.011030323244353005,False,0.12133355568788305,False,False
+gemma9b,P12,probe beats baseline on who breaks which rule (Evaluation 1),>0,True,0.01836995247289896,True,0.16532957225609066,True,False

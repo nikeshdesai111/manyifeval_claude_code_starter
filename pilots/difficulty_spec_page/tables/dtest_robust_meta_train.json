@@ -1,0 +1,203 @@
+{
+ "llama": {
+  "no_truncated": {
+   "flag": "hit_max_tokens",
+   "rule_checks_removed": 152642,
+   "rule_checks": 5493000,
+   "responses_removed": 20242,
+   "rule_lists_dropped": 50,
+   "rule_lists": 50000
+  },
+  "length_control": {
+   "D3": "absorbed by the (pool, rule list) fixed effects: the length shift is constant within each rule list (max within-list spread 0.00e+00); D3 is length-controlled as estimated",
+   "mean_log_length_shift_s20_minus_s02": 0.016878614659914346
+  },
+  "solver_cap": {
+   "fits": 8520,
+   "not_converged": 13,
+   "share": 0.0015258215962441314,
+   "by_spec": [
+    {
+     "spec": "B1",
+     "fits": 420,
+     "not_converged": 1
+    },
+    {
+     "spec": "B1+H1",
+     "fits": 420,
+     "not_converged": 0
+    },
+    {
+     "spec": "B2",
+     "fits": 2520,
+     "not_converged": 11
+    },
+    {
+     "spec": "B2+H1",
+     "fits": 420,
+     "not_converged": 0
+    },
+    {
+     "spec": "H1",
+     "fits": 2100,
+     "not_converged": 0
+    },
+    {
+     "spec": "H2",
+     "fits": 2520,
+     "not_converged": 1
+    },
+    {
+     "spec": "REF_design",
+     "fits": 60,
+     "not_converged": 0
+    },
+    {
+     "spec": "REF_structure",
+     "fits": 60,
+     "not_converged": 0
+    }
+   ]
+  }
+ },
+ "gemma2b": {
+  "no_truncated": {
+   "flag": "hit_max_tokens",
+   "rule_checks_removed": 151195,
+   "rule_checks": 5493000,
+   "responses_removed": 20703,
+   "rule_lists_dropped": 109,
+   "rule_lists": 50000
+  },
+  "no_eot_cut": {
+   "flag": "eot_cut",
+   "rule_checks_removed": 0,
+   "rule_checks": 5493000,
+   "responses_removed": 0,
+   "rule_lists_dropped": 0,
+   "rule_lists": 50000,
+   "note": "no flagged responses: identical to the baseline"
+  },
+  "length_control": {
+   "D3": "absorbed by the (pool, rule list) fixed effects: the length shift is constant within each rule list (max within-list spread 0.00e+00); D3 is length-controlled as estimated",
+   "mean_log_length_shift_s20_minus_s02": -0.01890932565891457
+  },
+  "solver_cap": {
+   "fits": 7320,
+   "not_converged": 6,
+   "share": 0.000819672131147541,
+   "by_spec": [
+    {
+     "spec": "B1",
+     "fits": 360,
+     "not_converged": 0
+    },
+    {
+     "spec": "B1+H1",
+     "fits": 360,
+     "not_converged": 0
+    },
+    {
+     "spec": "B2",
+     "fits": 2160,
+     "not_converged": 5
+    },
+    {
+     "spec": "B2+H1",
+     "fits": 360,
+     "not_converged": 0
+    },
+    {
+     "spec": "H1",
+     "fits": 1800,
+     "not_converged": 0
+    },
+    {
+     "spec": "H2",
+     "fits": 2160,
+     "not_converged": 1
+    },
+    {
+     "spec": "REF_design",
+     "fits": 60,
+     "not_converged": 0
+    },
+    {
+     "spec": "REF_structure",
+     "fits": 60,
+     "not_converged": 0
+    }
+   ]
+  }
+ },
+ "gemma9b": {
+  "no_truncated": {
+   "flag": "hit_max_tokens",
+   "rule_checks_removed": 1369,
+   "rule_checks": 5493000,
+   "responses_removed": 222,
+   "rule_lists_dropped": 4,
+   "rule_lists": 50000
+  },
+  "no_eot_cut": {
+   "flag": "eot_cut",
+   "rule_checks_removed": 0,
+   "rule_checks": 5493000,
+   "responses_removed": 0,
+   "rule_lists_dropped": 0,
+   "rule_lists": 50000,
+   "note": "no flagged responses: identical to the baseline"
+  },
+  "length_control": {
+   "D3": "absorbed by the (pool, rule list) fixed effects: the length shift is constant within each rule list (max within-list spread 0.00e+00); D3 is length-controlled as estimated",
+   "mean_log_length_shift_s20_minus_s02": 0.056719800955283346
+  },
+  "solver_cap": {
+   "fits": 7320,
+   "not_converged": 3,
+   "share": 0.0004098360655737705,
+   "by_spec": [
+    {
+     "spec": "B1",
+     "fits": 360,
+     "not_converged": 0
+    },
+    {
+     "spec": "B1+H1",
+     "fits": 360,
+     "not_converged": 0
+    },
+    {
+     "spec": "B2",
+     "fits": 2160,
+     "not_converged": 3
+    },
+    {
+     "spec": "B2+H1",
+     "fits": 360,
+     "not_converged": 0
+    },
+    {
+     "spec": "H1",
+     "fits": 1800,
+     "not_converged": 0
+    },
+    {
+     "spec": "H2",
+     "fits": 2160,
+     "not_converged": 0
+    },
+    {
+     "spec": "REF_design",
+     "fits": 60,
+     "not_converged": 0
+    },
+    {
+     "spec": "REF_structure",
+     "fits": 60,
+     "not_converged": 0
+    }
+   ]
+  }
+ }
+}
