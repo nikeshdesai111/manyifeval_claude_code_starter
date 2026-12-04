@@ -219,7 +219,15 @@ Correction (2026-12-04): one further analysis was needed and has been run, 2.5.
   `results/k10_paper/explain/registered_tbl/`). Scoring only. Checks: with the switch unset the three scripts
   regenerate their TRAIN tables and coefficient files byte for byte; the frozen `results/k10_paper/tables` and
   `test/tables` trees were not modified by the runs. P1-P4 read with the frozen thresholds and Holm. The registered
-  pair is reported beside the table-augmented pair everywhere. Claim C0.1.
+  pair is reported beside the table-augmented pair everywhere. Claim C1.0.
+- **Extension (2026-12-04).** `P/PRESPEC_table_throughout_EXTENSION.md` (POST HOC, sha256 5e957566..., hashed
+  2026-12-04T17:31:37Z). `P/run_tbl.py` runs an existing script unchanged on the new pair and redirects every CSV to
+  `<name>_tbl.csv`: `robustness_extra.py` (within-type AUROC, held-out), `completion_a.py` (error cuts), `explain_t0b.py`
+  and `explain_reconcile.py` (TRAIN only). In `claims.yaml` every baseline-dependent value now points at the new
+  pair and its registered pointer follows as a "registered pair" row; behaviour-only rows are identical under both
+  pairs and are left as they were. Page charts default to the new pair (`REG` in `build_master.py`; suffix `_reg`
+  draws the registered pair). Not switched: the archived awkwardness analyses, the task-only-state comparison (4.2),
+  the static paper figures, and analyses that appear only on the older results page.
 - **Limitations.** Designed after TEST had been opened for other work. A few per-type heads did not converge
   (listed in the convergence table); kept as fitted. The closing share is a ratio of two gaps and is unstable where
   the original gap is small.
@@ -247,7 +255,23 @@ applied to each predictor's probabilities (r_B2, r_H2) and to every feature colu
   type and risk controls; `task_varsplit` separates shared and instruction-specific variance. r_obs is the
   instruction-specific part, per list.
 
-### 3.2 Five-part joint decomposition (`joint_decomposition`, PRIMARY) - `P/explain_b2.py`
+### 3.2 Two-stage decomposition: context-averaged effect and context-dependent modulation (`joint_decomposition`, PRIMARY) - `P/explain_b2.py`
+
+**Terminology and presentation (owner's decision, 2026-12-04).** The decomposition and its numbers are unchanged; it is
+presented in two stages and two parts are renamed.
+- *Context-averaged task-instruction effect* (short: context-averaged) = the component called "persistent" in the
+  code and tables (`component: persistent`, level L0): the average task-instruction relationship across the designed
+  list contexts.
+- *Context-dependent modulation* (short: context-dependent) = count + target slot + which companions + arrangement:
+  departures from that average that go with list context. As a share it is 1 minus the context-averaged share, with
+  the interval ends swapped (`one_minus` in `claims.yaml`).
+- Stage 1 reports the two-part split of the real effect, of what each predictor captures, and of the probe's
+  advantage. Stage 2 breaks the context-dependent modulation into count-, target-slot-, companion- and
+  arrangement-dependent modulation. The five-part figure is supplementary.
+- Not to be used: "direct" and "indirect" effect, or any wording that implies mediation. The split describes
+  variance, not a causal pathway. "Persistent", "load-dependent" and "list-specific" remain only as code and table
+  names (in the three-part ledger, load = count and list-specific = slot + companions + arrangement).
+
 
 - **Hypothesis.** The task-by-instruction effect has a part common to all lists and parts that depend on the count,
   the target's slot, the identity of the companions and their arrangement; the probe's edge is not spread across

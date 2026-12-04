@@ -33,11 +33,11 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 
 ## RQ1 Prediction
 
-### C0.1  Every headline result holds when the text baseline and the probe are both given an explicit table of structural facts (the stronger baseline adopted as primary on 2026-12-04).
+### C1.0  Every headline result holds when the text baseline and the probe are both given an explicit table of structural facts (the stronger baseline adopted as primary on 2026-12-04).
 
 - **Strongest defensible wording:** Against the table-augmented text baseline the probe still predicts individual violations better in all three models, still forecasts the shift better for position, appending, companions and task in all three, and the four statements about the task effect (P1 to P4) all hold in all three. The advantage on position, appending and companions is smaller than against the registered baseline; the task results are essentially unchanged.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
-- **Experiment:** Table-augmented pair as the primary baseline throughout (`table_throughout`) · code `P/explain_base.py, P/explain_registered_tbl.py, P/explain_b2.py, P/explain_g_corrected.py, P/explain_b1.py` · spec: P/PRESPEC_table_throughout_ADDENDUM.md (POST HOC, sha256 6c1b0f95..., hashed 2026-12-04T16:27:56Z)
+- **Experiment:** Table-augmented pair as the primary baseline throughout (`table_throughout`) · code `P/explain_base.py, P/explain_registered_tbl.py, P/explain_b2.py, P/explain_g_corrected.py, P/explain_b1.py` · spec: P/PRESPEC_table_throughout_ADDENDUM.md (POST HOC, sha256 6c1b0f95..., hashed 2026-12-04T16:27:56Z) and P/PRESPEC_table_throughout_EXTENSION.md (POST HOC, sha256 5e957566..., hashed 2026-12-04T17:31:37Z)
 - **Limits and assumptions:** POST HOC. The stronger baseline was adopted after held-out results under both baselines had been seen; addendum pilots/results_page_v2/PRESPEC_table_throughout_ADDENDUM.md (sha256 6c1b0f95..., hashed 2026-12-04T16:27:56Z before these held-out runs). Scoring only, no predictor refitted. The registered text-against-probe results are unchanged and shown in the adjacent rows. P3 uses the corrected scaling, itself post hoc. Holm across P1 to P4 within each model on the one-sided p-values listed. Figures elsewhere on this page still show the registered pair.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
@@ -58,14 +58,14 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 | HELD-OUT: Q3 share of the real task effect captured by text, TABLE-AUGMENTED pair | 0.140 [0.072, 0.205] | 0.106 [0.043, 0.156] | 0.119 [0.038, 0.186] | `P/explain_b2_test_tbl.csv` |
 | HELD-OUT: Q3 share of the real task effect captured by the probe, registered pair | 0.281 [0.200, 0.357] | 0.197 [0.117, 0.263] | 0.275 [0.178, 0.351] | `P/explain_b2_test.csv` |
 | HELD-OUT: Q3 share of the real task effect captured by the probe, TABLE-AUGMENTED pair | 0.280 [0.199, 0.356] | 0.201 [0.119, 0.266] | 0.280 [0.184, 0.355] | `P/explain_b2_test_tbl.csv` |
-| HELD-OUT: P1 persistent share of the edge (rule at least 0.50), registered pair | 0.59 [0.47, 0.69] | 0.79 [0.68, 0.89] | 0.81 [0.75, 0.87] | `P/explain_b2_test.csv` |
-| HELD-OUT: P1 persistent share of the edge (rule at least 0.50), TABLE-AUGMENTED pair | 0.60 [0.48, 0.69] | 0.80 [0.69, 0.91] | 0.79 [0.73, 0.85] | `P/explain_b2_test_tbl.csv` |
-| HELD-OUT: P1 persistent edge x1e3, registered pair | 1.58 [0.95, 2.35] | 1.92 [1.03, 2.92] | 3.01 [1.45, 4.78] | `P/explain_b2_test.csv` |
-| HELD-OUT: P1 persistent edge x1e3, TABLE-AUGMENTED pair | 1.58 [0.94, 2.37] | 1.95 [1.03, 3.00] | 2.96 [1.38, 4.71] | `P/explain_b2_test_tbl.csv` |
+| HELD-OUT: P1 context-averaged share of the edge (rule at least 0.50), registered pair | 0.59 [0.47, 0.69] | 0.79 [0.68, 0.89] | 0.81 [0.75, 0.87] | `P/explain_b2_test.csv` |
+| HELD-OUT: P1 context-averaged share of the edge (rule at least 0.50), TABLE-AUGMENTED pair | 0.60 [0.48, 0.69] | 0.80 [0.69, 0.91] | 0.79 [0.73, 0.85] | `P/explain_b2_test_tbl.csv` |
+| HELD-OUT: P1 context-averaged edge x1e3, registered pair | 1.58 [0.95, 2.35] | 1.92 [1.03, 2.92] | 3.01 [1.45, 4.78] | `P/explain_b2_test.csv` |
+| HELD-OUT: P1 context-averaged edge x1e3, TABLE-AUGMENTED pair | 1.58 [0.94, 2.37] | 1.95 [1.03, 3.00] | 2.96 [1.38, 4.71] | `P/explain_b2_test_tbl.csv` |
 | HELD-OUT: P2 list-specific edge x1e3, registered pair | 0.88 [0.54, 1.20] | 0.48 [0.13, 0.81] | 0.53 [0.11, 0.94] | `P/explain_g_test_corrected.csv` |
 | HELD-OUT: P2 list-specific edge x1e3, TABLE-AUGMENTED pair | 0.85 [0.52, 1.17] | 0.49 [0.12, 0.82] | 0.56 [0.18, 0.93] | `P/explain_g_test_corrected_tbl.csv` |
-| HELD-OUT: P3 four properties jointly, share of persistent edge (corrected scaling), registered pair | 0.56 [0.43, 0.71] | 0.69 [0.45, 0.93] | 0.74 [0.54, 0.98] | `P/explain_g_test_corrected.csv` |
-| HELD-OUT: P3 four properties jointly, share of persistent edge (corrected scaling), TABLE-AUGMENTED pair | 0.56 [0.43, 0.72] | 0.68 [0.45, 0.92] | 0.74 [0.53, 0.98] | `P/explain_g_test_corrected_tbl.csv` |
+| HELD-OUT: P3 four properties jointly, share of context-averaged edge (corrected scaling), registered pair | 0.56 [0.43, 0.71] | 0.69 [0.45, 0.93] | 0.74 [0.54, 0.98] | `P/explain_g_test_corrected.csv` |
+| HELD-OUT: P3 four properties jointly, share of context-averaged edge (corrected scaling), TABLE-AUGMENTED pair | 0.56 [0.43, 0.72] | 0.68 [0.45, 0.92] | 0.74 [0.53, 0.98] | `P/explain_g_test_corrected_tbl.csv` |
 | HELD-OUT: P4 probe minus text on the task-dependent part of position shifts, registered pair | 0.119 [0.078, 0.156] | 0.060 [0.044, 0.075] | 0.070 [0.028, 0.113] | `P/explain_b1_test.csv` |
 | HELD-OUT: P4 probe minus text on the task-dependent part of position shifts, TABLE-AUGMENTED pair | 0.120 [0.082, 0.156] | 0.058 [0.042, 0.073] | 0.064 [0.027, 0.101] | `P/explain_b1_test_tbl.csv` |
 | HELD-OUT: one-sided p, TABLE-AUGMENTED pair, P1 share | 0.0000 | 0.0000 | 0.0000 | `P/explain_b2_test_tbl.csv` |
@@ -75,43 +75,51 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 
 ### C1.1  A per-type logistic probe on the final-prompt-token hidden state (H2) predicts individual violations better than the matched text-embedding baseline (B2), in every model.
 
-- **Strongest defensible wording:** H2 has lower negative log-likelihood and higher AUROC than B2 on held-out pools in all three models (pre-specified).
+- **Strongest defensible wording:** H2 has lower negative log-likelihood and higher AUROC than B2 on held-out pools in all three models (pre-specified). The same holds against the table-augmented text baseline (post hoc), with a somewhat smaller gain.
 - **Evidence:** supported · tier A (Pre-specified, TEST) · placement: main
 - **Experiment:** Evaluation 1: who breaks which instruction (`eval1`) · code `src/mife/k10paper/ev/eval1.py` · spec: results/k10_paper/prespec/K10_TEST_PRESPEC.md
-- **Limits and assumptions:** Three open-weight models; ManyIFEval's 15 instruction types; read pointwise as pre-specified.
+- **Limits and assumptions:** Three open-weight models; ManyIFEval's 15 instruction types; read pointwise as pre-specified. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| NLL reduction, B2 -> H2 | 0.033 [0.026, 0.041] | 0.032 [0.026, 0.039] | 0.035 [0.025, 0.046] | `RT/eval1_contrasts.csv` |
-| AUROC gain, B2 -> H2 | 0.027 [0.021, 0.033] | 0.022 [0.016, 0.027] | 0.032 [0.025, 0.040] | `RT/eval1_contrasts.csv` |
+| NLL reduction, B2+T -> H2+T | 0.031 [0.024, 0.038] | 0.025 [0.019, 0.032] | 0.029 [0.018, 0.040] | `RB/eval1_contrasts.csv` |
+| AUROC gain, B2+T -> H2+T | 0.025 [0.019, 0.030] | 0.017 [0.012, 0.023] | 0.026 [0.019, 0.033] | `RB/eval1_contrasts.csv` |
+| registered pair: NLL reduction, B2 -> H2 | 0.033 [0.026, 0.041] | 0.032 [0.026, 0.039] | 0.035 [0.025, 0.046] | `RT/eval1_contrasts.csv` |
+| registered pair: AUROC gain, B2 -> H2 | 0.027 [0.021, 0.033] | 0.022 [0.016, 0.027] | 0.032 [0.025, 0.040] | `RT/eval1_contrasts.csv` |
 
 ### C1.2  The gain is not explained by knowing the instruction type.
 
 - **Strongest defensible wording:** Ranking within an instruction type also improves (macro within-type AUROC).
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Within-type ranking, macro NLL, recalibration (`eval1_extra`) · code `P/completion_a.py` · spec: P/PRESPEC_completion.md (F5)
-- **Limits and assumptions:** Exploratory, spec frozen before the run.
+- **Limits and assumptions:** Exploratory, spec frozen before the run. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| within-type AUROC, B2 | 0.692 [0.645, 0.713] | 0.700 [0.653, 0.723] | 0.683 [0.623, 0.702] | `P/auroc_within_type_gain.csv` |
-| within-type AUROC, H2 | 0.746 [0.692, 0.762] | 0.737 [0.692, 0.754] | 0.732 [0.667, 0.748] | `P/auroc_within_type_gain.csv` |
+| within-type AUROC, B2+T | 0.694 [0.649, 0.715] | 0.709 [0.662, 0.731] | 0.688 [0.632, 0.706] | `P/auroc_within_type_gain_tbl.csv` |
+| within-type AUROC, H2+T | 0.746 [0.694, 0.762] | 0.740 [0.696, 0.757] | 0.733 [0.672, 0.749] | `P/auroc_within_type_gain_tbl.csv` |
+| registered pair: within-type AUROC, B2 | 0.692 [0.645, 0.713] | 0.700 [0.653, 0.723] | 0.683 [0.623, 0.702] | `P/auroc_within_type_gain.csv` |
+| registered pair: within-type AUROC, H2 | 0.746 [0.692, 0.762] | 0.737 [0.692, 0.754] | 0.732 [0.667, 0.748] | `P/auroc_within_type_gain.csv` |
 
 ## RQ2 Four controlled factors
 
 ### C2.1  H2 forecasts how violation risk shifts under each of the four controlled changes better than B2.
 
-- **Strongest defensible wording:** The probe's squared error on the shift is lower than the baseline's for position, appending, companions and task, in all three models (12 of 12 cells; pre-specified).
+- **Strongest defensible wording:** The probe's squared error on the shift is lower than the baseline's for position, appending, companions and task, in all three models (12 of 12 cells; pre-specified). Against the table-augmented baseline (post hoc) the probe is still ahead in all 12 cells, with clearly smaller gains on position, appending and companions and an unchanged gain on task.
 - **Evidence:** supported · tier A (Pre-specified, TEST) · placement: main
 - **Experiment:** Evaluation 2: forecasting how risk shifts under each controlled change (`eval2`) · code `src/mife/k10paper/ev/eval2.py` · spec: results/k10_paper/prespec/K10_TEST_PRESPEC.md
-- **Limits and assumptions:** Size of the gain differs a lot by factor; smallest for appending.
+- **Limits and assumptions:** Size of the gain differs a lot by factor; smallest for appending. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| position: error reduction x1e3 | 2.00 [1.50, 2.53] | 4.56 [4.10, 5.03] | 2.44 [1.89, 2.99] | `RT/eval2_position_skill.csv` |
-| append: error reduction x1e3 | 1.58 [1.22, 1.95] | 1.67 [1.20, 2.16] | 1.98 [1.66, 2.29] | `RT/eval2_append_skill.csv` |
-| companions: error reduction x1e3 | 1.96 [1.54, 2.39] | 3.24 [2.46, 4.05] | 2.34 [1.68, 3.12] | `RT/eval2_companion_skill.csv` |
-| task: error reduction x1e3 | 13.63 [9.59, 17.77] | 10.37 [3.98, 16.28] | 13.30 [4.64, 21.86] | `RT/eval2_task_skill.csv` |
+| position: error reduction x1e3 | 1.49 [1.14, 1.86] | 1.25 [0.92, 1.56] | 0.86 [0.50, 1.25] | `RB/eval2_position_skill.csv` |
+| append: error reduction x1e3 | 0.93 [0.66, 1.20] | 0.53 [0.10, 0.97] | 0.51 [0.23, 0.84] | `RB/eval2_append_skill.csv` |
+| companions: error reduction x1e3 | 1.60 [1.19, 2.05] | 1.43 [0.73, 2.16] | 1.13 [0.45, 1.96] | `RB/eval2_companion_skill.csv` |
+| task: error reduction x1e3 | 13.06 [9.00, 17.25] | 10.56 [4.21, 16.44] | 13.40 [4.76, 21.84] | `RB/eval2_task_skill.csv` |
+| registered pair: position: error reduction x1e3 | 2.00 [1.50, 2.53] | 4.56 [4.10, 5.03] | 2.44 [1.89, 2.99] | `RT/eval2_position_skill.csv` |
+| registered pair: append: error reduction x1e3 | 1.58 [1.22, 1.95] | 1.67 [1.20, 2.16] | 1.98 [1.66, 2.29] | `RT/eval2_append_skill.csv` |
+| registered pair: companions: error reduction x1e3 | 1.96 [1.54, 2.39] | 3.24 [2.46, 4.05] | 2.34 [1.68, 3.12] | `RT/eval2_companion_skill.csv` |
+| registered pair: task: error reduction x1e3 | 13.63 [9.59, 17.77] | 10.37 [3.98, 16.28] | 13.30 [4.64, 21.86] | `RT/eval2_task_skill.csv` |
 
 ### C2.2  The last instruction in a list is the riskiest position.
 
@@ -152,20 +160,30 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 - **Strongest defensible wording:** Holding instruction type and baseline-predicted risk fixed, H2 explains a larger share of the noise-free shift than B2 for all four factors; the gap is widest for task and position.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Why the probe wins: noise-free R2 and encompassing regression, with type and risk controls (`encompassing`) · code `P/encompassing.py` · spec: P/PRESPEC_encompassing.md
-- **Limits and assumptions:** Exploratory, frozen spec, TEST with TRAIN beside it. Shares are of shift variance within control cells, not of total risk.
+- **Limits and assumptions:** Exploratory, frozen spec, TEST with TRAIN beside it. Shares are of shift variance within control cells, not of total risk. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| position: B2 share | 0.003 [-0.002, 0.007] | 0.012 [0.008, 0.017] | 0.014 [0.007, 0.022] | `P/encompassing_test.csv` |
-| position: H2 share | 0.131 [0.100, 0.163] | 0.124 [0.110, 0.139] | 0.136 [0.094, 0.172] | `P/encompassing_test.csv` |
-| append: B2 share | 0.219 [0.186, 0.251] | 0.125 [0.091, 0.153] | 0.192 [0.161, 0.223] | `P/encompassing_test.csv` |
-| append: H2 share | 0.305 [0.265, 0.341] | 0.170 [0.132, 0.198] | 0.294 [0.246, 0.343] | `P/encompassing_test.csv` |
-| companions: B2 share | 0.284 [0.253, 0.313] | 0.197 [0.167, 0.224] | 0.116 [0.092, 0.141] | `P/encompassing_test.csv` |
-| companions: H2 share | 0.349 [0.313, 0.381] | 0.267 [0.240, 0.288] | 0.200 [0.168, 0.229] | `P/encompassing_test.csv` |
-| task: B2 share | 0.075 [0.012, 0.141] | 0.046 [0.013, 0.080] | 0.020 [-0.061, 0.087] | `P/encompassing_test.csv` |
-| task: H2 share | 0.260 [0.186, 0.321] | 0.151 [0.067, 0.221] | 0.201 [0.071, 0.295] | `P/encompassing_test.csv` |
-| task: B2 share (TRAIN) | 0.033 [-0.003, 0.074] | 0.043 [0.028, 0.059] | 0.045 [0.002, 0.091] | `P/encompassing_train.csv` |
-| task: H2 share (TRAIN) | 0.183 [0.119, 0.257] | 0.163 [0.126, 0.203] | 0.186 [0.125, 0.248] | `P/encompassing_train.csv` |
+| position: B2+T share | 0.019 [0.005, 0.034] | 0.100 [0.087, 0.114] | 0.097 [0.073, 0.127] | `P/explain_e1_test.csv` |
+| position: H2+T share | 0.136 [0.104, 0.171] | 0.164 [0.145, 0.182] | 0.155 [0.112, 0.195] | `P/explain_e1_test.csv` |
+| append: B2+T share | 0.245 [0.209, 0.279] | 0.164 [0.123, 0.197] | 0.297 [0.245, 0.353] | `P/explain_e1_test.csv` |
+| append: H2+T share | 0.310 [0.270, 0.345] | 0.185 [0.144, 0.217] | 0.320 [0.271, 0.370] | `P/explain_e1_test.csv` |
+| companions: B2+T share | 0.296 [0.262, 0.329] | 0.248 [0.215, 0.274] | 0.174 [0.144, 0.205] | `P/explain_e1_test.csv` |
+| companions: H2+T share | 0.349 [0.313, 0.381] | 0.278 [0.250, 0.301] | 0.215 [0.182, 0.243] | `P/explain_e1_test.csv` |
+| task: B2+T share | 0.082 [0.019, 0.149] | 0.047 [0.014, 0.080] | 0.028 [-0.052, 0.096] | `P/explain_e1_test.csv` |
+| task: H2+T share | 0.259 [0.186, 0.320] | 0.153 [0.070, 0.224] | 0.208 [0.082, 0.300] | `P/explain_e1_test.csv` |
+| task: B2+T share (TRAIN) | 0.035 [-0.002, 0.077] | 0.042 [0.027, 0.058] | 0.052 [0.008, 0.097] | `P/explain_e1_train.csv` |
+| task: H2+T share (TRAIN) | 0.182 [0.118, 0.256] | 0.167 [0.132, 0.206] | 0.196 [0.136, 0.257] | `P/explain_e1_train.csv` |
+| registered pair: position: B2 share | 0.003 [-0.002, 0.007] | 0.012 [0.008, 0.017] | 0.014 [0.007, 0.022] | `P/encompassing_test.csv` |
+| registered pair: position: H2 share | 0.131 [0.100, 0.163] | 0.124 [0.110, 0.139] | 0.136 [0.094, 0.172] | `P/encompassing_test.csv` |
+| registered pair: append: B2 share | 0.219 [0.186, 0.251] | 0.125 [0.091, 0.153] | 0.192 [0.161, 0.223] | `P/encompassing_test.csv` |
+| registered pair: append: H2 share | 0.305 [0.265, 0.341] | 0.170 [0.132, 0.198] | 0.294 [0.246, 0.343] | `P/encompassing_test.csv` |
+| registered pair: companions: B2 share | 0.284 [0.253, 0.313] | 0.197 [0.167, 0.224] | 0.116 [0.092, 0.141] | `P/encompassing_test.csv` |
+| registered pair: companions: H2 share | 0.349 [0.313, 0.381] | 0.267 [0.240, 0.288] | 0.200 [0.168, 0.229] | `P/encompassing_test.csv` |
+| registered pair: task: B2 share | 0.075 [0.012, 0.141] | 0.046 [0.013, 0.080] | 0.020 [-0.061, 0.087] | `P/encompassing_test.csv` |
+| registered pair: task: H2 share | 0.260 [0.186, 0.321] | 0.151 [0.067, 0.221] | 0.201 [0.071, 0.295] | `P/encompassing_test.csv` |
+| registered pair: task: B2 share (TRAIN) | 0.033 [-0.003, 0.074] | 0.043 [0.028, 0.059] | 0.045 [0.002, 0.091] | `P/encompassing_train.csv` |
+| registered pair: task: H2 share (TRAIN) | 0.183 [0.119, 0.257] | 0.163 [0.126, 0.203] | 0.186 [0.125, 0.248] | `P/encompassing_train.csv` |
 
 ### C2.6  The order of the other instructions matters beyond the target's slot.
 
@@ -239,36 +257,47 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 
 ### C3.0  Held-out replication of the task-explanation analyses under the frozen specification: three of four primary statements replicate in all three models, the fourth in two of three.
 
-- **Strongest defensible wording:** On the 22 held-out pools, with every coefficient taken from the training pools: (P1) the persistent part carries a positive edge and the majority of the probe's advantage in all three models; (P2) the probe's advantage on the list-specific parts is positive in all three; (P3) as frozen, the four properties jointly overlap with the persistent edge on Gemma-2B and Gemma-9B but not on Llama; with a post-hoc correction of a feature-scaling fault the overlap is positive in all three; (P4) the probe predicts the task-dependent part of position shifts better than the text in all three.
+- **Strongest defensible wording:** On the 22 held-out pools, with every coefficient taken from the training pools: (P1) the context-averaged component carries a positive edge and the majority of the probe's advantage in all three models; (P2) the probe's advantage on the list-specific parts is positive in all three; (P3) as frozen, the four properties jointly overlap with the context-averaged edge on Gemma-2B and Gemma-9B but not on Llama; with a post-hoc correction of a feature-scaling fault the overlap is positive in all three; (P4) the probe predicts the task-dependent part of position shifts better than the text in all three.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Five-part joint decomposition of the task effect and of the probe's edge (`joint_decomposition`) · code `P/explain_b2.py` · spec: P/PRESPEC_task_explanation.md (frozen 2026-12-04T03:27:24Z)
-- **Limits and assumptions:** Exploratory: the analyses were developed on training pools after the held-out pools had been opened for earlier work. Spec pilots/results_page_v2/PRESPEC_task_explanation.md, sha256 3df77ad9..., frozen 2026-12-04T03:27:24Z before the run. Holm across the four statements within each model, on one-sided bootstrap p-values. Holm-adjusted p: P1 0.0015 / 0.0015 / 0.002; P2 0.0015 / 0.003 / 0.009; P3 0.62 / 0.0015 / 0.002; P4 0.0004 / 0.0004 / 0.002. POST-HOC CORRECTION (addendum PRESPEC_task_explanation_ADDENDUM_scaling.md, sha256 0f2ce138..., hashed 2026-12-04T04:25:54Z after the frozen run and before the corrected run): reliability gate for single-instruction features and clipping of standardised values to the training range. Corrected P3 one-sided p below 0.0005 in all three models, and below 0.05 after Holm with the unchanged P1, P2, P4. The frozen outcome of P3 remains two of three; the corrected result is a separate, post-hoc finding designed after the held-out pools had been seen.
+- **Limits and assumptions:** Exploratory: the analyses were developed on training pools after the held-out pools had been opened for earlier work. Spec pilots/results_page_v2/PRESPEC_task_explanation.md, sha256 3df77ad9..., frozen 2026-12-04T03:27:24Z before the run. Holm across the four statements within each model, on one-sided bootstrap p-values. Holm-adjusted p: P1 0.0015 / 0.0015 / 0.002; P2 0.0015 / 0.003 / 0.009; P3 0.62 / 0.0015 / 0.002; P4 0.0004 / 0.0004 / 0.002. POST-HOC CORRECTION (addendum PRESPEC_task_explanation_ADDENDUM_scaling.md, sha256 0f2ce138..., hashed 2026-12-04T04:25:54Z after the frozen run and before the corrected run): reliability gate for single-instruction features and clipping of standardised values to the training range. Corrected P3 one-sided p below 0.0005 in all three models, and below 0.05 after Holm with the unchanged P1, P2, P4. The frozen outcome of P3 remains two of three; the corrected result is a separate, post-hoc finding designed after the held-out pools had been seen. Rows use the table-augmented pair (B2+T, H2+T; post hoc, primary since 2026-12-04); rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| P1 persistent edge x1e3 (held-out) | 1.58 [0.95, 2.35] | 1.92 [1.03, 2.92] | 3.01 [1.45, 4.78] | `P/explain_b2_test.csv` |
-| P1 persistent share of the edge (held-out; rule: at least 0.50) | 0.59 [0.47, 0.69] | 0.79 [0.68, 0.89] | 0.81 [0.75, 0.87] | `P/explain_b2_test.csv` |
-| P1 persistent share of the edge (training) | 0.64 [0.53, 0.72] | 0.80 [0.70, 0.87] | 0.74 [0.67, 0.79] | `P/explain_b2_train.csv` |
-| P2 list-specific edge x1e3 (held-out) | 0.88 [0.54, 1.20] | 0.48 [0.13, 0.81] | 0.53 [0.11, 0.94] | `P/explain_g_test.csv` |
-| P2 list-specific edge x1e3 (training) | 0.76 [0.58, 0.94] | 0.33 [0.08, 0.56] | 0.51 [0.30, 0.72] | `P/explain_g_train.csv` |
-| P3 share of persistent edge removed by all four properties (held-out) | -0.24 [-1.91, 0.57] | 0.76 [0.54, 1.03] | 1.04 [0.68, 1.81] | `P/explain_g_test.csv` |
-| P3 POST-HOC CORRECTED scaling (held-out) | 0.56 [0.43, 0.71] | 0.69 [0.45, 0.93] | 0.74 [0.54, 0.98] | `P/explain_g_test_corrected.csv` |
-| P3 POST-HOC CORRECTED scaling (training) | 0.58 [0.41, 0.74] | 0.54 [0.11, 0.77] | 0.58 [0.36, 0.79] | `P/explain_g_train_corrected.csv` |
-| P3 same (training) | 0.62 [0.44, 0.78] | 0.57 [0.16, 0.78] | 0.56 [0.34, 0.80] | `P/explain_g_train.csv` |
-| P4 probe minus text, task-dependent part of position shifts (held-out) | 0.119 [0.078, 0.156] | 0.060 [0.044, 0.075] | 0.070 [0.028, 0.113] | `P/explain_b1_test.csv` |
-| P4 same (training) | 0.133 [0.106, 0.162] | 0.050 [0.036, 0.063] | 0.108 [0.071, 0.143] | `P/explain_b1_train.csv` |
+| P1 context-averaged edge x1e3 (held-out) | 1.58 [0.94, 2.37] | 1.95 [1.03, 3.00] | 2.96 [1.38, 4.71] | `P/explain_b2_test_tbl.csv` |
+| P1 context-averaged share of the edge (held-out; rule: at least 0.50) | 0.60 [0.48, 0.69] | 0.80 [0.69, 0.91] | 0.79 [0.73, 0.85] | `P/explain_b2_test_tbl.csv` |
+| P1 context-averaged share of the edge (training) | 0.65 [0.55, 0.73] | 0.81 [0.73, 0.88] | 0.74 [0.67, 0.79] | `P/explain_b2_train_tbl.csv` |
+| P2 list-specific edge x1e3 (held-out) (corrected scaling) | 0.85 [0.52, 1.17] | 0.49 [0.12, 0.82] | 0.56 [0.18, 0.93] | `P/explain_g_test_corrected_tbl.csv` |
+| P2 list-specific edge x1e3 (training) (corrected scaling) | 0.72 [0.54, 0.90] | 0.35 [0.11, 0.57] | 0.51 [0.31, 0.71] | `P/explain_g_train_corrected_tbl.csv` |
+| registered pair, as frozen: P3 share of context-averaged edge removed by all four properties (held-out) | -0.24 [-1.91, 0.57] | 0.76 [0.54, 1.03] | 1.04 [0.68, 1.81] | `P/explain_g_test.csv` |
+| P3 POST-HOC CORRECTED scaling (held-out) | 0.56 [0.43, 0.72] | 0.68 [0.45, 0.92] | 0.74 [0.53, 0.98] | `P/explain_g_test_corrected_tbl.csv` |
+| P3 POST-HOC CORRECTED scaling (training) | 0.58 [0.41, 0.74] | 0.53 [0.09, 0.76] | 0.59 [0.38, 0.81] | `P/explain_g_train_corrected_tbl.csv` |
+| registered pair, as frozen: P3 same (training) | 0.62 [0.44, 0.78] | 0.57 [0.16, 0.78] | 0.56 [0.34, 0.80] | `P/explain_g_train.csv` |
+| P4 probe minus text, task-dependent part of position shifts (held-out) | 0.120 [0.082, 0.156] | 0.058 [0.042, 0.073] | 0.064 [0.027, 0.101] | `P/explain_b1_test_tbl.csv` |
+| P4 same (training) | 0.127 [0.099, 0.156] | 0.052 [0.036, 0.068] | 0.095 [0.056, 0.130] | `P/explain_b1_train_tbl.csv` |
+| registered pair: P1 context-averaged edge x1e3 (held-out) | 1.58 [0.95, 2.35] | 1.92 [1.03, 2.92] | 3.01 [1.45, 4.78] | `P/explain_b2_test.csv` |
+| registered pair: P1 context-averaged share of the edge (held-out; rule: at least 0.50) | 0.59 [0.47, 0.69] | 0.79 [0.68, 0.89] | 0.81 [0.75, 0.87] | `P/explain_b2_test.csv` |
+| registered pair: P1 context-averaged share of the edge (training) | 0.64 [0.53, 0.72] | 0.80 [0.70, 0.87] | 0.74 [0.67, 0.79] | `P/explain_b2_train.csv` |
+| registered pair, uncorrected scaling: P2 list-specific edge x1e3 (held-out) | 0.88 [0.54, 1.20] | 0.48 [0.13, 0.81] | 0.53 [0.11, 0.94] | `P/explain_g_test.csv` |
+| registered pair, uncorrected scaling: P2 list-specific edge x1e3 (training) | 0.76 [0.58, 0.94] | 0.33 [0.08, 0.56] | 0.51 [0.30, 0.72] | `P/explain_g_train.csv` |
+| registered pair: P3 POST-HOC CORRECTED scaling (held-out) | 0.56 [0.43, 0.71] | 0.69 [0.45, 0.93] | 0.74 [0.54, 0.98] | `P/explain_g_test_corrected.csv` |
+| registered pair: P3 POST-HOC CORRECTED scaling (training) | 0.58 [0.41, 0.74] | 0.54 [0.11, 0.77] | 0.58 [0.36, 0.79] | `P/explain_g_train_corrected.csv` |
+| registered pair: P4 probe minus text, task-dependent part of position shifts (held-out) | 0.119 [0.078, 0.156] | 0.060 [0.044, 0.075] | 0.070 [0.028, 0.113] | `P/explain_b1_test.csv` |
+| registered pair: P4 same (training) | 0.133 [0.106, 0.162] | 0.050 [0.036, 0.063] | 0.108 [0.071, 0.143] | `P/explain_b1_train.csv` |
 
-### C3.1  About half of the real task-by-instruction effect is the same in every list; the rest depends on the count, the target's slot, which companions are present and how they are arranged.
+### C3.1  About half of the real task-instruction effect is context-averaged (the average task-instruction relationship across the designed list contexts) and about half is context-dependent modulation (it changes with the count, the target's slot, which companions are present and how they are arranged).
 
-- **Strongest defensible wording:** Of the noise-free task-by-instruction variation in lists of two or more instructions, about half is persistent across lists on both training and held-out pools; the rest depends on the count, the target's slot, which companions are present and their arrangement, with companion identity the largest context-dependent part.
+- **Strongest defensible wording:** Of the noise-free task-instruction variation in lists of two or more instructions, about half is the context-averaged task-instruction effect on both training and held-out pools. The other half is context-dependent modulation; within it, the task-instruction relationship changes most with which companions are present, then with the count and the arrangement, and least with the target's slot.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Five-part joint decomposition of the task effect and of the probe's edge (`joint_decomposition`) · code `P/explain_b2.py` · spec: P/PRESPEC_task_explanation.md (frozen 2026-12-04T03:27:24Z)
-- **Limits and assumptions:** Exploratory. Replicated on the 22 held-out pools under the frozen spec (secondary quantity). Shares are of BEHAVIOURAL variation. The held-out design contains every subset of instructions, the training design only consecutive runs, so the companion share is larger on held-out pools (22-27%) and the count share smaller (7-8%); the persistent share is the same (about half).
+- **Limits and assumptions:** Exploratory. Replicated on the 22 held-out pools under the frozen spec (secondary quantity). Shares are of BEHAVIOURAL variation. The held-out design contains every subset of instructions, the training design only consecutive runs, so the companion share is larger on held-out pools (22-27%) and the count share smaller (7-8%); the context-averaged share is the same (about half).
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| persistent | 0.49 [0.45, 0.53] | 0.52 [0.49, 0.55] | 0.54 [0.51, 0.57] | `P/explain_b2_train.csv` |
-| HELD-OUT: persistent | 0.50 [0.44, 0.54] | 0.49 [0.44, 0.53] | 0.54 [0.49, 0.58] | `P/explain_b2_test.csv` |
+| context-dependent modulation, total (count + slot + companions + arrangement) | 0.51 [0.47, 0.55] | 0.48 [0.45, 0.51] | 0.46 [0.43, 0.49] | `P/explain_b2_train.csv` |
+| HELD-OUT: context-dependent modulation, total | 0.50 [0.46, 0.56] | 0.51 [0.47, 0.56] | 0.46 [0.42, 0.51] | `P/explain_b2_test.csv` |
+| context-averaged | 0.49 [0.45, 0.53] | 0.52 [0.49, 0.55] | 0.54 [0.51, 0.57] | `P/explain_b2_train.csv` |
+| HELD-OUT: context-averaged | 0.50 [0.44, 0.54] | 0.49 [0.44, 0.53] | 0.54 [0.49, 0.58] | `P/explain_b2_test.csv` |
 | count | 0.12 [0.10, 0.13] | 0.11 [0.10, 0.12] | 0.11 [0.10, 0.12] | `P/explain_b2_train.csv` |
 | HELD-OUT: count | 0.07 [0.06, 0.08] | 0.07 [0.06, 0.08] | 0.08 [0.07, 0.10] | `P/explain_b2_test.csv` |
 | target slot | 0.07 [0.06, 0.08] | 0.07 [0.06, 0.07] | 0.05 [0.05, 0.06] | `P/explain_b2_train.csv` |
@@ -278,166 +307,245 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 | arrangement | 0.14 [0.13, 0.16] | 0.12 [0.11, 0.13] | 0.13 [0.11, 0.14] | `P/explain_b2_train.csv` |
 | HELD-OUT: arrangement | 0.11 [0.10, 0.13] | 0.10 [0.09, 0.12] | 0.10 [0.09, 0.12] | `P/explain_b2_test.csv` |
 
-### C3.2  The probe's edge over text on the task effect is concentrated in the persistent part.
+### C3.2  The probe's advantage over text on the task-instruction effect is concentrated disproportionately in the context-averaged component.
 
-- **Strongest defensible wording:** On both training and held-out pools, the majority of the probe's advantage over the text baseline on the task-by-instruction effect (about three-fifths to four-fifths) comes from the part that is the same in every list.
+- **Strongest defensible wording:** The real task-instruction effect is about half context-averaged, but about three-fifths to four-fifths of the probe's advantage over the text baseline sits in the context-averaged component, on both training and held-out pools. The remainder is spread over the count, slot, companion and arrangement modulation.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Five-part joint decomposition of the task effect and of the probe's edge (`joint_decomposition`) · code `P/explain_b2.py` · spec: P/PRESPEC_task_explanation.md (frozen 2026-12-04T03:27:24Z)
-- **Limits and assumptions:** Exploratory; PRIMARY statement P1 of the frozen spec, replicated on held-out pools in all three models (Holm-adjusted p <= 0.002; share 0.59 / 0.79 / 0.81, rule: at least 0.50). Shares are of the PROBE'S EDGE, a different denominator from C3.1.
+- **Limits and assumptions:** Exploratory; PRIMARY statement P1 of the frozen spec, replicated on held-out pools in all three models (Holm-adjusted p <= 0.002; share 0.59 / 0.79 / 0.81, rule: at least 0.50). Shares are of the PROBE'S EDGE, a different denominator from C3.1. Rows use the table-augmented pair (B2+T, H2+T; post hoc, primary since 2026-12-04); rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| total edge x1e3 | 3.00 [2.16, 3.77] | 2.57 [1.16, 3.70] | 3.51 [2.38, 4.58] | `P/explain_b2_train.csv` |
-| HELD-OUT: total edge x1e3 | 2.68 [1.85, 3.61] | 2.42 [1.37, 3.56] | 3.73 [1.80, 5.90] | `P/explain_b2_test.csv` |
-| persistent | 0.64 [0.53, 0.72] | 0.80 [0.70, 0.87] | 0.74 [0.67, 0.79] | `P/explain_b2_train.csv` |
-| HELD-OUT: persistent | 0.59 [0.47, 0.69] | 0.79 [0.68, 0.89] | 0.81 [0.75, 0.87] | `P/explain_b2_test.csv` |
-| count | 0.11 [0.07, 0.15] | 0.04 [-0.01, 0.08] | 0.10 [0.08, 0.13] | `P/explain_b2_train.csv` |
-| HELD-OUT: count | 0.06 [0.03, 0.10] | 0.01 [-0.05, 0.07] | 0.04 [-0.02, 0.09] | `P/explain_b2_test.csv` |
-| target slot | 0.07 [0.05, 0.09] | 0.04 [0.02, 0.08] | 0.04 [0.03, 0.06] | `P/explain_b2_train.csv` |
-| HELD-OUT: target slot | 0.07 [0.05, 0.11] | 0.05 [0.03, 0.08] | 0.03 [0.01, 0.05] | `P/explain_b2_test.csv` |
-| which companions | 0.12 [0.09, 0.16] | 0.06 [-0.00, 0.10] | 0.08 [0.05, 0.11] | `P/explain_b2_train.csv` |
-| HELD-OUT: which companions | 0.22 [0.15, 0.29] | 0.07 [-0.05, 0.13] | 0.10 [0.04, 0.15] | `P/explain_b2_test.csv` |
-| arrangement | 0.06 [0.04, 0.09] | 0.06 [0.04, 0.13] | 0.04 [0.02, 0.06] | `P/explain_b2_train.csv` |
-| HELD-OUT: arrangement | 0.06 [0.04, 0.08] | 0.08 [0.05, 0.14] | 0.02 [0.01, 0.04] | `P/explain_b2_test.csv` |
+| context-averaged share of the probe's advantage | 0.65 [0.55, 0.73] | 0.81 [0.73, 0.88] | 0.74 [0.67, 0.79] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: context-averaged share of the probe's advantage | 0.60 [0.48, 0.69] | 0.80 [0.69, 0.91] | 0.79 [0.73, 0.85] | `P/explain_b2_test_tbl.csv` |
+| context-dependent share of the probe's advantage | 0.35 [0.27, 0.45] | 0.19 [0.12, 0.27] | 0.26 [0.21, 0.33] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: context-dependent share of the probe's advantage | 0.40 [0.31, 0.52] | 0.20 [0.09, 0.31] | 0.21 [0.15, 0.27] | `P/explain_b2_test_tbl.csv` |
+| total edge x1e3 | 2.98 [2.16, 3.74] | 2.60 [1.21, 3.72] | 3.49 [2.38, 4.59] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: total edge x1e3 | 2.65 [1.82, 3.60] | 2.43 [1.35, 3.60] | 3.73 [1.83, 5.87] | `P/explain_b2_test_tbl.csv` |
+| context-averaged | 0.65 [0.55, 0.73] | 0.81 [0.73, 0.88] | 0.74 [0.67, 0.79] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: context-averaged | 0.60 [0.48, 0.69] | 0.80 [0.69, 0.91] | 0.79 [0.73, 0.85] | `P/explain_b2_test_tbl.csv` |
+| count | 0.10 [0.07, 0.15] | 0.04 [-0.02, 0.07] | 0.10 [0.08, 0.13] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: count | 0.06 [0.03, 0.10] | 0.00 [-0.05, 0.07] | 0.05 [-0.01, 0.09] | `P/explain_b2_test_tbl.csv` |
+| target slot | 0.07 [0.05, 0.09] | 0.04 [0.02, 0.07] | 0.04 [0.02, 0.06] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: target slot | 0.07 [0.05, 0.11] | 0.05 [0.03, 0.07] | 0.03 [0.01, 0.05] | `P/explain_b2_test_tbl.csv` |
+| which companions | 0.12 [0.09, 0.16] | 0.06 [-0.01, 0.10] | 0.08 [0.06, 0.11] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: which companions | 0.22 [0.15, 0.29] | 0.07 [-0.05, 0.14] | 0.11 [0.05, 0.16] | `P/explain_b2_test_tbl.csv` |
+| arrangement | 0.05 [0.04, 0.07] | 0.06 [0.04, 0.12] | 0.03 [0.02, 0.05] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: arrangement | 0.05 [0.03, 0.07] | 0.08 [0.05, 0.14] | 0.03 [0.01, 0.05] | `P/explain_b2_test_tbl.csv` |
+| registered pair: total edge x1e3 | 3.00 [2.16, 3.77] | 2.57 [1.16, 3.70] | 3.51 [2.38, 4.58] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: total edge x1e3 | 2.68 [1.85, 3.61] | 2.42 [1.37, 3.56] | 3.73 [1.80, 5.90] | `P/explain_b2_test.csv` |
+| registered pair: context-averaged | 0.64 [0.53, 0.72] | 0.80 [0.70, 0.87] | 0.74 [0.67, 0.79] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: context-averaged | 0.59 [0.47, 0.69] | 0.79 [0.68, 0.89] | 0.81 [0.75, 0.87] | `P/explain_b2_test.csv` |
+| registered pair: count | 0.11 [0.07, 0.15] | 0.04 [-0.01, 0.08] | 0.10 [0.08, 0.13] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: count | 0.06 [0.03, 0.10] | 0.01 [-0.05, 0.07] | 0.04 [-0.02, 0.09] | `P/explain_b2_test.csv` |
+| registered pair: target slot | 0.07 [0.05, 0.09] | 0.04 [0.02, 0.08] | 0.04 [0.03, 0.06] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: target slot | 0.07 [0.05, 0.11] | 0.05 [0.03, 0.08] | 0.03 [0.01, 0.05] | `P/explain_b2_test.csv` |
+| registered pair: which companions | 0.12 [0.09, 0.16] | 0.06 [-0.00, 0.10] | 0.08 [0.05, 0.11] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: which companions | 0.22 [0.15, 0.29] | 0.07 [-0.05, 0.13] | 0.10 [0.04, 0.15] | `P/explain_b2_test.csv` |
+| registered pair: arrangement | 0.06 [0.04, 0.09] | 0.06 [0.04, 0.13] | 0.04 [0.02, 0.06] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: arrangement | 0.06 [0.04, 0.08] | 0.08 [0.05, 0.14] | 0.02 [0.01, 0.04] | `P/explain_b2_test.csv` |
 
 ### C3.3  Text sees almost none of the context-dependent task effect; the probe sees some of it; most is predicted by neither.
 
 - **Strongest defensible wording:** Of the whole real task-by-instruction effect the probe captures roughly a fifth to a quarter and the text baseline roughly a tenth; about three quarters is captured by neither. The probe's advantage on the list-specific parts is positive in every model on held-out pools.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Five-part joint decomposition of the task effect and of the probe's edge (`joint_decomposition`) · code `P/explain_b2.py` · spec: P/PRESPEC_task_explanation.md (frozen 2026-12-04T03:27:24Z)
-- **Limits and assumptions:** Exploratory; the list-specific edge is PRIMARY statement P2, replicated on held-out pools in all three models (Holm-adjusted p 0.002 / 0.003 / 0.009). On held-out pools the text baseline captures more of the whole effect than on training pools (10-14% vs 6-8%), the probe 20-28%. Gemma-2B's count and companion edges are not distinguishable from zero on either split.
+- **Limits and assumptions:** Exploratory; the list-specific edge is PRIMARY statement P2, replicated on held-out pools in all three models (Holm-adjusted p 0.002 / 0.003 / 0.009). On held-out pools the text baseline captures more of the whole effect than on training pools (10-14% vs 6-8%), the probe 20-28%. Gemma-2B's count and companion edges are not distinguishable from zero on either split. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| ALL PARTS: share of the whole real effect captured by text | 0.075 [0.027, 0.116] | 0.062 [0.023, 0.098] | 0.075 [0.017, 0.126] | `P/explain_b2_train.csv` |
-| HELD-OUT: ALL PARTS: share of the whole real effect captured by text | 0.139 [0.073, 0.201] | 0.103 [0.040, 0.153] | 0.114 [0.035, 0.181] | `P/explain_b2_test.csv` |
-| ALL PARTS: share of the whole real effect captured by the probe | 0.232 [0.163, 0.291] | 0.164 [0.092, 0.222] | 0.239 [0.176, 0.299] | `P/explain_b2_train.csv` |
-| HELD-OUT: ALL PARTS: share of the whole real effect captured by the probe | 0.281 [0.200, 0.357] | 0.197 [0.117, 0.263] | 0.275 [0.178, 0.351] | `P/explain_b2_test.csv` |
-| persistent: text | 0.12 [0.04, 0.19] | 0.12 [0.05, 0.18] | 0.12 [0.03, 0.20] | `P/explain_b2_train.csv` |
-| HELD-OUT: persistent: text | 0.24 [0.14, 0.34] | 0.19 [0.09, 0.27] | 0.18 [0.06, 0.28] | `P/explain_b2_test.csv` |
-| persistent: probe | 0.32 [0.20, 0.42] | 0.28 [0.16, 0.37] | 0.34 [0.25, 0.43] | `P/explain_b2_train.csv` |
-| HELD-OUT: persistent: probe | 0.41 [0.28, 0.53] | 0.35 [0.23, 0.45] | 0.42 [0.29, 0.51] | `P/explain_b2_test.csv` |
-| count: text | 0.05 [-0.00, 0.09] | 0.01 [-0.02, 0.03] | 0.06 [0.01, 0.11] | `P/explain_b2_train.csv` |
-| HELD-OUT: count: text | 0.05 [-0.04, 0.13] | 0.06 [0.03, 0.10] | 0.16 [0.05, 0.24] | `P/explain_b2_test.csv` |
-| count: probe | 0.19 [0.13, 0.25] | 0.05 [-0.00, 0.09] | 0.21 [0.16, 0.26] | `P/explain_b2_train.csv` |
-| HELD-OUT: count: probe | 0.17 [0.09, 0.24] | 0.07 [0.01, 0.13] | 0.24 [0.16, 0.31] | `P/explain_b2_test.csv` |
-| slot: text | 0.04 [0.02, 0.07] | 0.00 [-0.01, 0.01] | 0.02 [0.01, 0.04] | `P/explain_b2_train.csv` |
-| HELD-OUT: slot: text | 0.04 [-0.01, 0.10] | 0.01 [-0.00, 0.02] | 0.02 [0.00, 0.04] | `P/explain_b2_test.csv` |
-| slot: probe | 0.19 [0.16, 0.23] | 0.06 [0.04, 0.07] | 0.15 [0.10, 0.19] | `P/explain_b2_train.csv` |
-| HELD-OUT: slot: probe | 0.18 [0.12, 0.24] | 0.08 [0.05, 0.10] | 0.10 [0.03, 0.16] | `P/explain_b2_test.csv` |
-| companions: text | 0.05 [0.02, 0.08] | -0.00 [-0.03, 0.02] | 0.01 [-0.02, 0.04] | `P/explain_b2_train.csv` |
-| HELD-OUT: companions: text | 0.05 [0.00, 0.09] | 0.01 [-0.02, 0.03] | 0.01 [-0.02, 0.04] | `P/explain_b2_test.csv` |
-| companions: probe | 0.15 [0.10, 0.20] | 0.03 [-0.01, 0.07] | 0.09 [0.05, 0.12] | `P/explain_b2_train.csv` |
-| HELD-OUT: companions: probe | 0.17 [0.11, 0.24] | 0.03 [-0.02, 0.08] | 0.09 [0.02, 0.15] | `P/explain_b2_test.csv` |
-| arrangement: text | 0.00 [-0.00, 0.00] | -0.00 [-0.00, -0.00] | 0.00 [-0.00, 0.00] | `P/explain_b2_train.csv` |
-| HELD-OUT: arrangement: text | 0.00 [-0.00, 0.01] | 0.00 [-0.00, 0.00] | -0.00 [-0.00, 0.00] | `P/explain_b2_test.csv` |
-| arrangement: probe | 0.07 [0.06, 0.09] | 0.05 [0.04, 0.06] | 0.05 [0.03, 0.06] | `P/explain_b2_train.csv` |
-| HELD-OUT: arrangement: probe | 0.07 [0.04, 0.10] | 0.08 [0.06, 0.10] | 0.04 [0.01, 0.07] | `P/explain_b2_test.csv` |
+| ALL PARTS: share of the whole real effect captured by text | 0.077 [0.029, 0.118] | 0.063 [0.023, 0.099] | 0.080 [0.022, 0.132] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: ALL PARTS: share of the whole real effect captured by text | 0.140 [0.072, 0.205] | 0.106 [0.043, 0.156] | 0.119 [0.038, 0.186] | `P/explain_b2_test_tbl.csv` |
+| ALL PARTS: share of the whole real effect captured by the probe | 0.232 [0.164, 0.291] | 0.166 [0.095, 0.223] | 0.244 [0.182, 0.302] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: ALL PARTS: share of the whole real effect captured by the probe | 0.280 [0.199, 0.356] | 0.201 [0.119, 0.266] | 0.280 [0.184, 0.355] | `P/explain_b2_test_tbl.csv` |
+| context-averaged: text | 0.12 [0.03, 0.19] | 0.12 [0.06, 0.18] | 0.12 [0.03, 0.20] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: context-averaged: text | 0.24 [0.13, 0.34] | 0.20 [0.09, 0.28] | 0.18 [0.06, 0.29] | `P/explain_b2_test_tbl.csv` |
+| context-averaged: probe | 0.32 [0.21, 0.42] | 0.28 [0.17, 0.37] | 0.35 [0.25, 0.43] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: context-averaged: probe | 0.41 [0.28, 0.53] | 0.35 [0.23, 0.45] | 0.42 [0.30, 0.51] | `P/explain_b2_test_tbl.csv` |
+| count: text | 0.04 [-0.00, 0.09] | 0.01 [-0.01, 0.03] | 0.07 [0.02, 0.12] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: count: text | 0.05 [-0.03, 0.12] | 0.07 [0.03, 0.11] | 0.17 [0.05, 0.25] | `P/explain_b2_test_tbl.csv` |
+| count: probe | 0.18 [0.13, 0.24] | 0.05 [-0.00, 0.09] | 0.22 [0.17, 0.27] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: count: probe | 0.17 [0.09, 0.24] | 0.07 [0.01, 0.13] | 0.25 [0.17, 0.33] | `P/explain_b2_test_tbl.csv` |
+| slot: text | 0.04 [0.01, 0.07] | 0.00 [-0.01, 0.01] | 0.03 [0.01, 0.06] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: slot: text | 0.04 [-0.02, 0.11] | 0.02 [0.00, 0.03] | 0.02 [-0.01, 0.06] | `P/explain_b2_test_tbl.csv` |
+| slot: probe | 0.19 [0.15, 0.22] | 0.06 [0.04, 0.08] | 0.15 [0.11, 0.20] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: slot: probe | 0.18 [0.12, 0.25] | 0.08 [0.05, 0.10] | 0.10 [0.03, 0.17] | `P/explain_b2_test_tbl.csv` |
+| companions: text | 0.05 [0.02, 0.08] | -0.00 [-0.02, 0.02] | 0.01 [-0.02, 0.04] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: companions: text | 0.05 [0.00, 0.10] | 0.01 [-0.02, 0.03] | 0.01 [-0.03, 0.05] | `P/explain_b2_test_tbl.csv` |
+| companions: probe | 0.15 [0.10, 0.20] | 0.03 [-0.01, 0.07] | 0.09 [0.06, 0.13] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: companions: probe | 0.17 [0.11, 0.23] | 0.03 [-0.02, 0.08] | 0.09 [0.03, 0.15] | `P/explain_b2_test_tbl.csv` |
+| arrangement: text | 0.02 [0.01, 0.04] | -0.00 [-0.01, 0.01] | 0.02 [0.01, 0.03] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: arrangement: text | 0.01 [-0.00, 0.03] | 0.01 [-0.00, 0.01] | 0.02 [-0.00, 0.04] | `P/explain_b2_test_tbl.csv` |
+| arrangement: probe | 0.08 [0.06, 0.10] | 0.05 [0.04, 0.06] | 0.06 [0.04, 0.08] | `P/explain_b2_train_tbl.csv` |
+| HELD-OUT: arrangement: probe | 0.07 [0.04, 0.11] | 0.08 [0.06, 0.10] | 0.06 [0.03, 0.09] | `P/explain_b2_test_tbl.csv` |
+| registered pair: ALL PARTS: share of the whole real effect captured by text | 0.075 [0.027, 0.116] | 0.062 [0.023, 0.098] | 0.075 [0.017, 0.126] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: ALL PARTS: share of the whole real effect captured by text | 0.139 [0.073, 0.201] | 0.103 [0.040, 0.153] | 0.114 [0.035, 0.181] | `P/explain_b2_test.csv` |
+| registered pair: ALL PARTS: share of the whole real effect captured by the probe | 0.232 [0.163, 0.291] | 0.164 [0.092, 0.222] | 0.239 [0.176, 0.299] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: ALL PARTS: share of the whole real effect captured by the probe | 0.281 [0.200, 0.357] | 0.197 [0.117, 0.263] | 0.275 [0.178, 0.351] | `P/explain_b2_test.csv` |
+| registered pair: context-averaged: text | 0.12 [0.04, 0.19] | 0.12 [0.05, 0.18] | 0.12 [0.03, 0.20] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: context-averaged: text | 0.24 [0.14, 0.34] | 0.19 [0.09, 0.27] | 0.18 [0.06, 0.28] | `P/explain_b2_test.csv` |
+| registered pair: context-averaged: probe | 0.32 [0.20, 0.42] | 0.28 [0.16, 0.37] | 0.34 [0.25, 0.43] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: context-averaged: probe | 0.41 [0.28, 0.53] | 0.35 [0.23, 0.45] | 0.42 [0.29, 0.51] | `P/explain_b2_test.csv` |
+| registered pair: count: text | 0.05 [-0.00, 0.09] | 0.01 [-0.02, 0.03] | 0.06 [0.01, 0.11] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: count: text | 0.05 [-0.04, 0.13] | 0.06 [0.03, 0.10] | 0.16 [0.05, 0.24] | `P/explain_b2_test.csv` |
+| registered pair: count: probe | 0.19 [0.13, 0.25] | 0.05 [-0.00, 0.09] | 0.21 [0.16, 0.26] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: count: probe | 0.17 [0.09, 0.24] | 0.07 [0.01, 0.13] | 0.24 [0.16, 0.31] | `P/explain_b2_test.csv` |
+| registered pair: slot: text | 0.04 [0.02, 0.07] | 0.00 [-0.01, 0.01] | 0.02 [0.01, 0.04] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: slot: text | 0.04 [-0.01, 0.10] | 0.01 [-0.00, 0.02] | 0.02 [0.00, 0.04] | `P/explain_b2_test.csv` |
+| registered pair: slot: probe | 0.19 [0.16, 0.23] | 0.06 [0.04, 0.07] | 0.15 [0.10, 0.19] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: slot: probe | 0.18 [0.12, 0.24] | 0.08 [0.05, 0.10] | 0.10 [0.03, 0.16] | `P/explain_b2_test.csv` |
+| registered pair: companions: text | 0.05 [0.02, 0.08] | -0.00 [-0.03, 0.02] | 0.01 [-0.02, 0.04] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: companions: text | 0.05 [0.00, 0.09] | 0.01 [-0.02, 0.03] | 0.01 [-0.02, 0.04] | `P/explain_b2_test.csv` |
+| registered pair: companions: probe | 0.15 [0.10, 0.20] | 0.03 [-0.01, 0.07] | 0.09 [0.05, 0.12] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: companions: probe | 0.17 [0.11, 0.24] | 0.03 [-0.02, 0.08] | 0.09 [0.02, 0.15] | `P/explain_b2_test.csv` |
+| registered pair: arrangement: text | 0.00 [-0.00, 0.00] | -0.00 [-0.00, -0.00] | 0.00 [-0.00, 0.00] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: arrangement: text | 0.00 [-0.00, 0.01] | 0.00 [-0.00, 0.00] | -0.00 [-0.00, 0.00] | `P/explain_b2_test.csv` |
+| registered pair: arrangement: probe | 0.07 [0.06, 0.09] | 0.05 [0.04, 0.06] | 0.05 [0.03, 0.06] | `P/explain_b2_train.csv` |
+| HELD-OUT: registered pair: arrangement: probe | 0.07 [0.04, 0.10] | 0.08 [0.06, 0.10] | 0.04 [0.01, 0.07] | `P/explain_b2_test.csv` |
 
-### C3.4  Of four properties tested one at a time on the persistent edge, natural propensity (two models) and single-instruction compliance overlap with a substantial part; natural length does not; natural organisation overlaps with a small part on Llama only.
+### C3.4  Of four properties tested one at a time on the context-averaged edge, natural propensity (two models) and single-instruction compliance overlap with a substantial part; natural length does not; natural organisation overlaps with a small part on Llama only.
 
-- **Strongest defensible wording:** Alone, natural response length removes little or none of the persistent edge on either split. Natural propensity removes a detectable share in most model-split combinations (0.07-0.43). Natural organisation is small and inconsistent. Single-instruction compliance removes roughly two-fifths to two-thirds: on both splits for the two Gemma models, and for Llama on training pools and, after a post-hoc correction of a scaling fault, on held-out pools (0.46); as originally frozen its held-out value on Llama was unstable.
+- **Strongest defensible wording:** Alone, natural response length removes little or none of the context-averaged edge on either split. Natural propensity removes a detectable share in most model-split combinations (0.07-0.43). Natural organisation is small and inconsistent. Single-instruction compliance removes roughly two-fifths to two-thirds: on both splits for the two Gemma models, and for Llama on training pools and, after a post-hoc correction of a scaling fault, on held-out pools (0.46); as originally frozen its held-out value on Llama was unstable.
 - **Evidence:** partial · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Three-part ledger (persistent, load-dependent, list-specific) with four explanatory properties: length, organisation, propensity, single-instruction compliance (`ledger_three`) · code `P/explain_g.py` · spec: P/PRESPEC_task_explanation.md (frozen)
-- **Limits and assumptions:** Exploratory. Held-out values are secondary (pointwise). Predictive overlap, not causal attribution; shares are not additive. Single-instruction compliance is generation-assisted. The corrected rows use the post-hoc scaling correction (reliability gate, clipping to the training range); the natural-response rows are unchanged by it. Propensity is undefined for word count (where it equals length), title and quotation.
+- **Limits and assumptions:** Exploratory. Held-out values are secondary (pointwise). Predictive overlap, not causal attribution; shares are not additive. Single-instruction compliance is generation-assisted. The corrected rows use the post-hoc scaling correction (reliability gate, clipping to the training range); the natural-response rows are unchanged by it. Propensity is undefined for word count (where it equals length), title and quotation. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| length alone: share of persistent edge removed | 0.05 [-0.05, 0.16] | 0.12 [-0.05, 0.32] | 0.05 [-0.12, 0.18] | `P/explain_g_train.csv` |
-| HELD-OUT: length alone: share of persistent edge removed | 0.02 [-0.08, 0.11] | -0.04 [-0.20, 0.06] | 0.13 [0.01, 0.22] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: length alone: share of persistent edge removed | 0.02 [-0.08, 0.11] | -0.04 [-0.20, 0.06] | 0.13 [0.01, 0.22] | `P/explain_g_test_corrected.csv` |
-| organisation alone | 0.16 [0.05, 0.32] | 0.10 [-0.31, 0.33] | 0.06 [-0.08, 0.20] | `P/explain_g_train.csv` |
-| HELD-OUT: organisation alone | 0.12 [-0.11, 0.36] | 0.25 [0.05, 0.44] | 0.17 [-0.03, 0.35] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: organisation alone | 0.12 [-0.11, 0.36] | 0.25 [0.05, 0.44] | 0.17 [-0.03, 0.35] | `P/explain_g_test_corrected.csv` |
-| natural propensity alone | 0.07 [-0.07, 0.19] | 0.43 [0.25, 0.66] | 0.32 [0.20, 0.47] | `P/explain_g_train.csv` |
-| HELD-OUT: natural propensity alone | 0.23 [0.06, 0.40] | 0.34 [-0.00, 0.62] | 0.19 [0.03, 0.42] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: natural propensity alone | 0.23 [0.06, 0.40] | 0.34 [-0.00, 0.62] | 0.19 [0.03, 0.42] | `P/explain_g_test_corrected.csv` |
-| single-instruction compliance alone (generation-assisted) | 0.42 [0.22, 0.59] | 0.38 [-0.15, 0.59] | 0.47 [0.28, 0.64] | `P/explain_g_train.csv` |
-| HELD-OUT: single-instruction compliance alone (generation-assisted) | -0.39 [-2.06, 0.43] | 0.54 [0.30, 0.72] | 0.89 [0.59, 1.50] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: single-instruction compliance alone (generation-assisted) | 0.46 [0.34, 0.59] | 0.47 [0.20, 0.64] | 0.65 [0.49, 0.85] | `P/explain_g_test_corrected.csv` |
-| all four jointly | 0.62 [0.44, 0.78] | 0.57 [0.16, 0.78] | 0.56 [0.34, 0.80] | `P/explain_g_train.csv` |
-| HELD-OUT: all four jointly | -0.24 [-1.91, 0.57] | 0.76 [0.54, 1.03] | 1.04 [0.68, 1.81] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: all four jointly | 0.56 [0.43, 0.71] | 0.69 [0.45, 0.93] | 0.74 [0.54, 0.98] | `P/explain_g_test_corrected.csv` |
+| length alone: share of context-averaged edge removed (corrected scaling) | 0.05 [-0.05, 0.16] | 0.12 [-0.05, 0.32] | 0.05 [-0.11, 0.18] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: length alone: share of context-averaged edge removed | 0.02 [-0.08, 0.11] | -0.04 [-0.20, 0.06] | 0.13 [0.01, 0.22] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: length alone: share of context-averaged edge removed | 0.01 [-0.08, 0.11] | -0.04 [-0.21, 0.07] | 0.13 [-0.00, 0.22] | `P/explain_g_test_corrected_tbl.csv` |
+| organisation alone (corrected scaling) | 0.16 [0.05, 0.31] | 0.08 [-0.33, 0.31] | 0.06 [-0.08, 0.20] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: organisation alone | 0.12 [-0.11, 0.36] | 0.25 [0.05, 0.44] | 0.17 [-0.03, 0.35] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: organisation alone | 0.11 [-0.12, 0.35] | 0.25 [0.05, 0.45] | 0.14 [-0.08, 0.31] | `P/explain_g_test_corrected_tbl.csv` |
+| natural propensity alone (corrected scaling) | 0.07 [-0.07, 0.19] | 0.42 [0.23, 0.64] | 0.33 [0.20, 0.49] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: natural propensity alone | 0.23 [0.06, 0.40] | 0.34 [-0.00, 0.62] | 0.19 [0.03, 0.42] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: natural propensity alone | 0.23 [0.05, 0.40] | 0.34 [-0.01, 0.62] | 0.20 [0.04, 0.46] | `P/explain_g_test_corrected_tbl.csv` |
+| single-instruction compliance alone (generation-assisted) (corrected scaling) | 0.40 [0.20, 0.55] | 0.34 [-0.21, 0.56] | 0.48 [0.32, 0.63] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: single-instruction compliance alone (generation-assisted) | -0.39 [-2.06, 0.43] | 0.54 [0.30, 0.72] | 0.89 [0.59, 1.50] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: single-instruction compliance alone (generation-assisted) | 0.46 [0.34, 0.60] | 0.46 [0.19, 0.65] | 0.67 [0.51, 0.91] | `P/explain_g_test_corrected_tbl.csv` |
+| all four jointly (corrected scaling) | 0.58 [0.41, 0.74] | 0.53 [0.09, 0.76] | 0.59 [0.38, 0.81] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: all four jointly | -0.24 [-1.91, 0.57] | 0.76 [0.54, 1.03] | 1.04 [0.68, 1.81] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: all four jointly | 0.56 [0.43, 0.72] | 0.68 [0.45, 0.92] | 0.74 [0.53, 0.98] | `P/explain_g_test_corrected_tbl.csv` |
+| registered pair, uncorrected scaling: length alone: share of context-averaged edge removed | 0.05 [-0.05, 0.16] | 0.12 [-0.05, 0.32] | 0.05 [-0.12, 0.18] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: length alone: share of context-averaged edge removed | 0.02 [-0.08, 0.11] | -0.04 [-0.20, 0.06] | 0.13 [0.01, 0.22] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: organisation alone | 0.16 [0.05, 0.32] | 0.10 [-0.31, 0.33] | 0.06 [-0.08, 0.20] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: organisation alone | 0.12 [-0.11, 0.36] | 0.25 [0.05, 0.44] | 0.17 [-0.03, 0.35] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: natural propensity alone | 0.07 [-0.07, 0.19] | 0.43 [0.25, 0.66] | 0.32 [0.20, 0.47] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: natural propensity alone | 0.23 [0.06, 0.40] | 0.34 [-0.00, 0.62] | 0.19 [0.03, 0.42] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: single-instruction compliance alone (generation-assisted) | 0.42 [0.22, 0.59] | 0.38 [-0.15, 0.59] | 0.47 [0.28, 0.64] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: single-instruction compliance alone (generation-assisted) | 0.46 [0.34, 0.59] | 0.47 [0.20, 0.64] | 0.65 [0.49, 0.85] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: all four jointly | 0.62 [0.44, 0.78] | 0.57 [0.16, 0.78] | 0.56 [0.34, 0.80] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: all four jointly | 0.56 [0.43, 0.71] | 0.69 [0.45, 0.93] | 0.74 [0.54, 0.98] | `P/explain_g_test_corrected.csv` |
 
-### C3.5  All four properties jointly overlap with over half of the persistent edge on training pools. On held-out pools this replicated as frozen for the two Gemma models only; with a post-hoc correction of a feature-scaling fault it holds in all three.
+### C3.5  All four properties jointly overlap with over half of the context-averaged edge on training pools. On held-out pools this replicated as frozen for the two Gemma models only; with a post-hoc correction of a feature-scaling fault it holds in all three.
 
-- **Strongest defensible wording:** Jointly the four properties overlap with over half of the persistent edge on training pools in all three models. On held-out pools, as frozen, this replicates for Gemma-2B and Gemma-9B and not for Llama. The Llama failure was traced to a scaling fault in one feature; with a correction specified after the fact (post hoc), the held-out joint overlap is 0.56 / 0.69 / 0.74 with all intervals above zero. The three natural-response properties without the generation-assisted block overlap with a third to a half of the edge on held-out pools in all three models, with or without the correction.
+- **Strongest defensible wording:** Jointly the four properties overlap with over half of the context-averaged edge on training pools in all three models. On held-out pools, as frozen, this replicates for Gemma-2B and Gemma-9B and not for Llama. The Llama failure was traced to a scaling fault in one feature; with a correction specified after the fact (post hoc), the held-out joint overlap is 0.56 / 0.69 / 0.74 with all intervals above zero. The three natural-response properties without the generation-assisted block overlap with a third to a half of the edge on held-out pools in all three models, with or without the correction.
 - **Evidence:** partial · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Three-part ledger (persistent, load-dependent, list-specific) with four explanatory properties: length, organisation, propensity, single-instruction compliance (`ledger_three`) · code `P/explain_g.py` · spec: P/PRESPEC_task_explanation.md (frozen)
-- **Limits and assumptions:** PRIMARY statement P3 of the frozen spec: replicates in two of three models as frozen (Holm-adjusted p 0.0015 for both Gemma models; Llama p = 0.62). Cause on Llama: for the all-capitals instruction the single-instruction distance feature is almost constant on training pools (SD 0.005), so two held-out cells received standardised values near 86. The correction (reliability gate at the existing 0.70 threshold; clipping to the training range; applied to all models, types and blocks; no type removed) was written and hashed after the frozen run and before the corrected run. It is a post-hoc result: it was designed after the held-out pools had been seen for this analysis. It also removes Gemma-9B's held-out share above 1. Leave-one-out increments are secondary.
+- **Limits and assumptions:** PRIMARY statement P3 of the frozen spec: replicates in two of three models as frozen (Holm-adjusted p 0.0015 for both Gemma models; Llama p = 0.62). Cause on Llama: for the all-capitals instruction the single-instruction distance feature is almost constant on training pools (SD 0.005), so two held-out cells received standardised values near 86. The correction (reliability gate at the existing 0.70 threshold; clipping to the training range; applied to all models, types and blocks; no type removed) was written and hashed after the frozen run and before the corrected run. It is a post-hoc result: it was designed after the held-out pools had been seen for this analysis. It also removes Gemma-9B's held-out share above 1. Leave-one-out increments are secondary. Rows use the table-augmented pair (B2+T, H2+T; post hoc, primary since 2026-12-04); rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| length beyond the other three | 0.08 [0.02, 0.15] | 0.02 [-0.07, 0.11] | 0.01 [-0.07, 0.09] | `P/explain_g_train.csv` |
-| HELD-OUT: length beyond the other three | 0.08 [0.01, 0.22] | 0.05 [-0.02, 0.13] | -0.01 [-0.19, 0.09] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: length beyond the other three | 0.03 [-0.02, 0.08] | 0.04 [-0.04, 0.12] | 0.04 [0.00, 0.10] | `P/explain_g_test_corrected.csv` |
-| organisation beyond the other three | 0.07 [0.00, 0.16] | -0.01 [-0.16, 0.11] | -0.04 [-0.15, 0.06] | `P/explain_g_train.csv` |
-| HELD-OUT: organisation beyond the other three | 0.25 [0.01, 0.68] | 0.19 [0.09, 0.39] | 0.19 [0.05, 0.51] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: organisation beyond the other three | 0.03 [-0.07, 0.13] | 0.23 [0.11, 0.46] | 0.09 [0.03, 0.17] | `P/explain_g_test_corrected.csv` |
-| propensity beyond the other three | 0.08 [0.01, 0.16] | 0.07 [-0.04, 0.23] | 0.00 [-0.07, 0.07] | `P/explain_g_train.csv` |
-| HELD-OUT: propensity beyond the other three | -0.17 [-0.64, 0.06] | 0.07 [-0.08, 0.31] | -0.07 [-0.21, 0.00] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: propensity beyond the other three | 0.03 [-0.04, 0.11] | 0.07 [-0.08, 0.32] | -0.01 [-0.08, 0.04] | `P/explain_g_test_corrected.csv` |
-| single-instruction beyond the other three | 0.38 [0.21, 0.53] | 0.13 [-0.10, 0.35] | 0.23 [0.08, 0.38] | `P/explain_g_train.csv` |
-| HELD-OUT: single-instruction beyond the other three | -0.57 [-2.22, 0.22] | 0.22 [0.11, 0.40] | 0.56 [0.18, 1.37] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: single-instruction beyond the other three | 0.22 [0.04, 0.40] | 0.14 [0.04, 0.30] | 0.27 [0.13, 0.43] | `P/explain_g_test_corrected.csv` |
-| three natural-response properties jointly (no generation-assisted block) | 0.24 [0.06, 0.42] | 0.44 [-0.02, 0.73] | 0.34 [0.11, 0.56] | `P/explain_g_train.csv` |
-| HELD-OUT: three natural-response properties jointly (no generation-assisted block) | 0.33 [0.14, 0.58] | 0.54 [0.30, 0.76] | 0.47 [0.22, 0.71] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: three natural-response properties jointly (no generation-assisted block) | 0.34 [0.14, 0.59] | 0.54 [0.30, 0.76] | 0.47 [0.22, 0.71] | `P/explain_g_test_corrected.csv` |
-| propensity + single-instruction | 0.50 [0.31, 0.66] | 0.49 [0.01, 0.68] | 0.54 [0.35, 0.71] | `P/explain_g_train.csv` |
-| HELD-OUT: propensity + single-instruction | -0.54 [-2.65, 0.50] | 0.58 [0.32, 0.79] | 0.82 [0.52, 1.39] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: propensity + single-instruction | 0.51 [0.38, 0.67] | 0.50 [0.23, 0.69] | 0.60 [0.42, 0.78] | `P/explain_g_test_corrected.csv` |
-| probe's own gain from all four jointly (x1e3) | 1.41 [0.44, 2.55] | 0.96 [-0.81, 2.93] | 0.22 [-1.21, 1.60] | `P/explain_g_train.csv` |
-| HELD-OUT: probe's own gain from all four jointly (x1e3) | 0.95 [-0.28, 2.17] | 2.31 [1.17, 3.51] | 1.29 [-1.72, 3.40] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: probe's own gain from all four jointly (x1e3) | 1.28 [0.41, 2.30] | 2.01 [0.85, 3.25] | 2.33 [1.49, 3.21] | `P/explain_g_test_corrected.csv` |
-| probe's own gain from single-instruction alone (x1e3) | 1.57 [0.76, 2.57] | 1.47 [-0.01, 3.11] | 1.13 [0.17, 2.10] | `P/explain_g_train.csv` |
-| HELD-OUT: probe's own gain from single-instruction alone (x1e3) | 1.04 [-0.53, 2.36] | 1.85 [0.99, 2.83] | 1.67 [-0.44, 3.34] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: probe's own gain from single-instruction alone (x1e3) | 1.56 [0.82, 2.48] | 1.64 [0.71, 2.66] | 2.14 [1.36, 2.95] | `P/explain_g_test_corrected.csv` |
+| length beyond the other three (corrected scaling) | 0.06 [0.01, 0.13] | 0.04 [-0.05, 0.13] | 0.02 [-0.07, 0.10] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: length beyond the other three | 0.08 [0.01, 0.22] | 0.05 [-0.02, 0.13] | -0.01 [-0.19, 0.09] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: length beyond the other three | 0.02 [-0.02, 0.08] | 0.04 [-0.04, 0.12] | 0.04 [-0.00, 0.10] | `P/explain_g_test_corrected_tbl.csv` |
+| organisation beyond the other three (corrected scaling) | 0.07 [0.01, 0.17] | -0.01 [-0.15, 0.11] | -0.05 [-0.15, 0.04] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: organisation beyond the other three | 0.25 [0.01, 0.68] | 0.19 [0.09, 0.39] | 0.19 [0.05, 0.51] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: organisation beyond the other three | 0.03 [-0.08, 0.13] | 0.23 [0.11, 0.47] | 0.06 [0.00, 0.13] | `P/explain_g_test_corrected_tbl.csv` |
+| propensity beyond the other three (corrected scaling) | 0.07 [0.01, 0.15] | 0.08 [-0.04, 0.23] | 0.01 [-0.04, 0.07] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: propensity beyond the other three | -0.17 [-0.64, 0.06] | 0.07 [-0.08, 0.31] | -0.07 [-0.21, 0.00] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: propensity beyond the other three | 0.03 [-0.04, 0.11] | 0.07 [-0.08, 0.34] | -0.01 [-0.08, 0.04] | `P/explain_g_test_corrected_tbl.csv` |
+| single-instruction beyond the other three (corrected scaling) | 0.34 [0.18, 0.48] | 0.10 [-0.12, 0.32] | 0.24 [0.10, 0.40] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: single-instruction beyond the other three | -0.57 [-2.22, 0.22] | 0.22 [0.11, 0.40] | 0.56 [0.18, 1.37] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: single-instruction beyond the other three | 0.23 [0.05, 0.41] | 0.14 [0.04, 0.30] | 0.28 [0.14, 0.45] | `P/explain_g_test_corrected_tbl.csv` |
+| three natural-response properties jointly (no generation-assisted block) (corrected scaling) | 0.24 [0.06, 0.42] | 0.43 [-0.06, 0.72] | 0.34 [0.13, 0.57] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: three natural-response properties jointly (no generation-assisted block) | 0.33 [0.14, 0.58] | 0.54 [0.30, 0.76] | 0.47 [0.22, 0.71] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: three natural-response properties jointly (no generation-assisted block) | 0.33 [0.13, 0.58] | 0.54 [0.28, 0.75] | 0.46 [0.21, 0.71] | `P/explain_g_test_corrected_tbl.csv` |
+| propensity + single-instruction (corrected scaling) | 0.46 [0.28, 0.61] | 0.45 [-0.06, 0.66] | 0.56 [0.39, 0.73] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: propensity + single-instruction | -0.54 [-2.65, 0.50] | 0.58 [0.32, 0.79] | 0.82 [0.52, 1.39] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: propensity + single-instruction | 0.51 [0.38, 0.67] | 0.49 [0.21, 0.69] | 0.63 [0.43, 0.83] | `P/explain_g_test_corrected_tbl.csv` |
+| probe's own gain from all four jointly (x1e3) (corrected scaling) | 1.42 [0.46, 2.55] | 0.88 [-0.84, 2.81] | 0.33 [-0.92, 1.53] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: probe's own gain from all four jointly (x1e3) | 0.95 [-0.28, 2.17] | 2.31 [1.17, 3.51] | 1.29 [-1.72, 3.40] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: probe's own gain from all four jointly (x1e3) | 1.30 [0.42, 2.32] | 1.99 [0.86, 3.20] | 2.32 [1.49, 3.20] | `P/explain_g_test_corrected_tbl.csv` |
+| probe's own gain from single-instruction alone (x1e3) (corrected scaling) | 1.57 [0.77, 2.58] | 1.44 [0.03, 3.04] | 1.04 [0.16, 1.93] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: probe's own gain from single-instruction alone (x1e3) | 1.04 [-0.53, 2.36] | 1.85 [0.99, 2.83] | 1.67 [-0.44, 3.34] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: probe's own gain from single-instruction alone (x1e3) | 1.56 [0.82, 2.48] | 1.62 [0.70, 2.64] | 2.13 [1.36, 2.95] | `P/explain_g_test_corrected_tbl.csv` |
+| registered pair, uncorrected scaling: length beyond the other three | 0.08 [0.02, 0.15] | 0.02 [-0.07, 0.11] | 0.01 [-0.07, 0.09] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: length beyond the other three | 0.03 [-0.02, 0.08] | 0.04 [-0.04, 0.12] | 0.04 [0.00, 0.10] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: organisation beyond the other three | 0.07 [0.00, 0.16] | -0.01 [-0.16, 0.11] | -0.04 [-0.15, 0.06] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: organisation beyond the other three | 0.03 [-0.07, 0.13] | 0.23 [0.11, 0.46] | 0.09 [0.03, 0.17] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: propensity beyond the other three | 0.08 [0.01, 0.16] | 0.07 [-0.04, 0.23] | 0.00 [-0.07, 0.07] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: propensity beyond the other three | 0.03 [-0.04, 0.11] | 0.07 [-0.08, 0.32] | -0.01 [-0.08, 0.04] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: single-instruction beyond the other three | 0.38 [0.21, 0.53] | 0.13 [-0.10, 0.35] | 0.23 [0.08, 0.38] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: single-instruction beyond the other three | 0.22 [0.04, 0.40] | 0.14 [0.04, 0.30] | 0.27 [0.13, 0.43] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: three natural-response properties jointly (no generation-assisted block) | 0.24 [0.06, 0.42] | 0.44 [-0.02, 0.73] | 0.34 [0.11, 0.56] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: three natural-response properties jointly (no generation-assisted block) | 0.34 [0.14, 0.59] | 0.54 [0.30, 0.76] | 0.47 [0.22, 0.71] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: propensity + single-instruction | 0.50 [0.31, 0.66] | 0.49 [0.01, 0.68] | 0.54 [0.35, 0.71] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: propensity + single-instruction | 0.51 [0.38, 0.67] | 0.50 [0.23, 0.69] | 0.60 [0.42, 0.78] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: probe's own gain from all four jointly (x1e3) | 1.41 [0.44, 2.55] | 0.96 [-0.81, 2.93] | 0.22 [-1.21, 1.60] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: probe's own gain from all four jointly (x1e3) | 1.28 [0.41, 2.30] | 2.01 [0.85, 3.25] | 2.33 [1.49, 3.21] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: probe's own gain from single-instruction alone (x1e3) | 1.57 [0.76, 2.57] | 1.47 [-0.01, 3.11] | 1.13 [0.17, 2.10] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: probe's own gain from single-instruction alone (x1e3) | 1.56 [0.82, 2.48] | 1.64 [0.71, 2.66] | 2.14 [1.36, 2.95] | `P/explain_g_test_corrected.csv` |
 
-### C3.6  How the model handles an instruction alone is about as informative about the persistent task effect as the probe is.
+### C3.6  How the model handles an instruction alone is about as informative about the context-averaged task effect as the probe is.
 
-- **Strongest defensible wording:** A behavioural reference built from the five single-instruction responses per task and instruction captures about as much of the persistent task-by-instruction effect as the hidden-state probe: on both splits for the two Gemma models, and for Llama on training pools and, with the post-hoc scaling correction, on held-out pools; as originally frozen, Llama's held-out interval included zero.
+- **Strongest defensible wording:** A behavioural reference built from the five single-instruction responses per task and instruction captures about as much of the context-averaged task-by-instruction effect as the hidden-state probe: on both splits for the two Gemma models, and for Llama on training pools and, with the post-hoc scaling correction, on held-out pools; as originally frozen, Llama's held-out interval included zero.
 - **Evidence:** partial · tier D (Generation-assisted reference, TRAIN only) · placement: main
 - **Experiment:** Single-instruction compliance as a behavioural reference (`single_instruction`) · code `P/explain_g2_features.py, P/explain_g.py` · spec: P/PRESPEC_task_explanation.md (frozen)
-- **Limits and assumptions:** Generation-assisted: it uses verified outcomes of other responses, so it is a yardstick, not a pre-generation predictor and not a mechanism. Five responses per cell. Held-out values are secondary.
+- **Limits and assumptions:** Generation-assisted: it uses verified outcomes of other responses, so it is a yardstick, not a pre-generation predictor and not a mechanism. Five responses per cell. Held-out values are secondary. Rows use the table-augmented pair (B2+T, H2+T; post hoc, primary since 2026-12-04); rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| persistent effect captured: single-instruction alone | 0.34 [0.26, 0.41] | 0.27 [0.15, 0.36] | 0.29 [0.18, 0.38] | `P/explain_g_train.csv` |
-| HELD-OUT: persistent effect captured: single-instruction alone | 0.19 [-0.26, 0.46] | 0.39 [0.29, 0.47] | 0.47 [0.32, 0.58] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: single-instruction alone | 0.44 [0.39, 0.50] | 0.37 [0.25, 0.46] | 0.48 [0.39, 0.56] | `P/explain_g_test_corrected.csv` |
-| persistent effect captured: natural propensity alone | 0.09 [0.00, 0.17] | 0.20 [0.13, 0.27] | 0.18 [0.12, 0.23] | `P/explain_g_train.csv` |
-| HELD-OUT: persistent effect captured: natural propensity alone | 0.15 [0.03, 0.24] | 0.22 [0.09, 0.31] | 0.17 [0.07, 0.26] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: natural propensity alone | 0.15 [0.03, 0.24] | 0.22 [0.09, 0.31] | 0.17 [0.07, 0.26] | `P/explain_g_test_corrected.csv` |
-| persistent effect captured: length alone | 0.01 [-0.07, 0.07] | 0.04 [-0.07, 0.11] | 0.00 [-0.07, 0.07] | `P/explain_g_train.csv` |
-| HELD-OUT: persistent effect captured: length alone | 0.01 [-0.02, 0.03] | 0.03 [-0.02, 0.09] | 0.03 [-0.01, 0.08] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: length alone | 0.01 [-0.02, 0.03] | 0.03 [-0.02, 0.09] | 0.03 [-0.01, 0.08] | `P/explain_g_test_corrected.csv` |
-| persistent effect captured: organisation alone | 0.07 [-0.00, 0.13] | 0.04 [-0.06, 0.12] | 0.00 [-0.08, 0.08] | `P/explain_g_train.csv` |
-| HELD-OUT: persistent effect captured: organisation alone | 0.11 [0.03, 0.18] | 0.15 [0.04, 0.25] | 0.09 [-0.01, 0.18] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: organisation alone | 0.11 [0.03, 0.18] | 0.15 [0.04, 0.25] | 0.09 [-0.01, 0.18] | `P/explain_g_test_corrected.csv` |
-| persistent effect captured: probe | 0.32 [0.20, 0.42] | 0.28 [0.16, 0.37] | 0.35 [0.26, 0.43] | `P/explain_g_train.csv` |
-| HELD-OUT: persistent effect captured: probe | 0.42 [0.29, 0.54] | 0.35 [0.23, 0.44] | 0.42 [0.30, 0.51] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: probe | 0.42 [0.29, 0.54] | 0.35 [0.23, 0.44] | 0.42 [0.30, 0.51] | `P/explain_g_test_corrected.csv` |
-| persistent effect captured: text | 0.12 [0.03, 0.19] | 0.12 [0.05, 0.18] | 0.12 [0.03, 0.20] | `P/explain_g_train.csv` |
-| HELD-OUT: persistent effect captured: text | 0.24 [0.13, 0.35] | 0.20 [0.09, 0.28] | 0.18 [0.06, 0.28] | `P/explain_g_test.csv` |
-| HELD-OUT, POST-HOC CORRECTED scaling: persistent effect captured: text | 0.24 [0.13, 0.35] | 0.20 [0.09, 0.28] | 0.18 [0.06, 0.28] | `P/explain_g_test_corrected.csv` |
+| context-averaged effect captured: single-instruction alone (corrected scaling) | 0.34 [0.26, 0.41] | 0.26 [0.14, 0.35] | 0.27 [0.17, 0.36] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: context-averaged effect captured: single-instruction alone | 0.19 [-0.26, 0.46] | 0.39 [0.29, 0.47] | 0.47 [0.32, 0.58] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: single-instruction alone | 0.44 [0.39, 0.50] | 0.37 [0.25, 0.46] | 0.48 [0.39, 0.56] | `P/explain_g_test_corrected.csv` |
+| context-averaged effect captured: natural propensity alone | 0.09 [0.00, 0.17] | 0.20 [0.13, 0.27] | 0.18 [0.12, 0.23] | `P/explain_g_train.csv` |
+| HELD-OUT: registered pair, as frozen: context-averaged effect captured: natural propensity alone | 0.15 [0.03, 0.24] | 0.22 [0.09, 0.31] | 0.17 [0.07, 0.26] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: natural propensity alone | 0.15 [0.03, 0.24] | 0.22 [0.09, 0.31] | 0.17 [0.07, 0.26] | `P/explain_g_test_corrected.csv` |
+| context-averaged effect captured: length alone | 0.01 [-0.07, 0.07] | 0.04 [-0.07, 0.11] | 0.00 [-0.07, 0.07] | `P/explain_g_train.csv` |
+| HELD-OUT: registered pair, as frozen: context-averaged effect captured: length alone | 0.01 [-0.02, 0.03] | 0.03 [-0.02, 0.09] | 0.03 [-0.01, 0.08] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: length alone | 0.01 [-0.02, 0.03] | 0.03 [-0.02, 0.09] | 0.03 [-0.01, 0.08] | `P/explain_g_test_corrected.csv` |
+| context-averaged effect captured: organisation alone | 0.07 [-0.00, 0.13] | 0.04 [-0.06, 0.12] | 0.00 [-0.08, 0.08] | `P/explain_g_train.csv` |
+| HELD-OUT: registered pair, as frozen: context-averaged effect captured: organisation alone | 0.11 [0.03, 0.18] | 0.15 [0.04, 0.25] | 0.09 [-0.01, 0.18] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: organisation alone | 0.11 [0.03, 0.18] | 0.15 [0.04, 0.25] | 0.09 [-0.01, 0.18] | `P/explain_g_test_corrected.csv` |
+| context-averaged effect captured: probe (corrected scaling) | 0.32 [0.20, 0.42] | 0.28 [0.17, 0.37] | 0.35 [0.26, 0.43] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: context-averaged effect captured: probe | 0.42 [0.29, 0.54] | 0.35 [0.23, 0.44] | 0.42 [0.30, 0.51] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: probe | 0.42 [0.29, 0.54] | 0.35 [0.23, 0.45] | 0.42 [0.30, 0.51] | `P/explain_g_test_corrected_tbl.csv` |
+| context-averaged effect captured: text (corrected scaling) | 0.12 [0.03, 0.19] | 0.12 [0.05, 0.18] | 0.12 [0.03, 0.20] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: registered pair, as frozen: context-averaged effect captured: text | 0.24 [0.13, 0.35] | 0.20 [0.09, 0.28] | 0.18 [0.06, 0.28] | `P/explain_g_test.csv` |
+| HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: text | 0.24 [0.13, 0.35] | 0.20 [0.09, 0.28] | 0.18 [0.06, 0.28] | `P/explain_g_test_corrected_tbl.csv` |
+| registered pair, uncorrected scaling: context-averaged effect captured: single-instruction alone | 0.34 [0.26, 0.41] | 0.27 [0.15, 0.36] | 0.29 [0.18, 0.38] | `P/explain_g_train.csv` |
+| registered pair, uncorrected scaling: context-averaged effect captured: probe | 0.32 [0.20, 0.42] | 0.28 [0.16, 0.37] | 0.35 [0.26, 0.43] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: probe | 0.42 [0.29, 0.54] | 0.35 [0.23, 0.44] | 0.42 [0.30, 0.51] | `P/explain_g_test_corrected.csv` |
+| registered pair, uncorrected scaling: context-averaged effect captured: text | 0.12 [0.03, 0.19] | 0.12 [0.05, 0.18] | 0.12 [0.03, 0.20] | `P/explain_g_train.csv` |
+| registered pair: HELD-OUT, POST-HOC CORRECTED scaling: context-averaged effect captured: text | 0.24 [0.13, 0.35] | 0.20 [0.09, 0.28] | 0.18 [0.06, 0.28] | `P/explain_g_test_corrected.csv` |
 
 ### C3.7  The probe predicts how task sensitivity changes with the number of instructions; the text baseline barely does.
 
 - **Strongest defensible wording:** For the part of the task effect that changes with instruction count alone, the probe captures about a fifth on Llama and Gemma-9B and the text baseline about a twentieth; on Gemma-2B neither captures a measurable share.
 - **Evidence:** partial · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Three-part ledger (persistent, load-dependent, list-specific) with four explanatory properties: length, organisation, propensity, single-instruction compliance (`ledger_three`) · code `P/explain_g.py` · spec: P/PRESPEC_task_explanation.md (frozen)
-- **Limits and assumptions:** Exploratory; held-out values secondary. This part is 7-12% of the behavioural variation and 1-11% of the edge. On the probability scale, a rising base rate can make visible a task difference that a floor was hiding. Not detectable on Gemma-2B on either split.
+- **Limits and assumptions:** Exploratory; held-out values secondary. This part is 7-12% of the behavioural variation and 1-11% of the edge. On the probability scale, a rising base rate can make visible a task difference that a floor was hiding. Not detectable on Gemma-2B on either split. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| captured by text | 0.04 [-0.00, 0.09] | 0.01 [-0.02, 0.03] | 0.06 [0.02, 0.11] | `P/explain_g_train.csv` |
-| HELD-OUT: captured by text | 0.05 [-0.04, 0.12] | 0.06 [0.03, 0.09] | 0.15 [0.05, 0.23] | `P/explain_g_test.csv` |
-| captured by probe | 0.19 [0.13, 0.24] | 0.05 [0.00, 0.10] | 0.21 [0.16, 0.26] | `P/explain_g_train.csv` |
-| HELD-OUT: captured by probe | 0.18 [0.09, 0.24] | 0.08 [0.02, 0.14] | 0.23 [0.15, 0.30] | `P/explain_g_test.csv` |
-| edge x1e3 | 0.32 [0.21, 0.45] | 0.12 [-0.00, 0.24] | 0.35 [0.25, 0.45] | `P/explain_g_train.csv` |
-| HELD-OUT: edge x1e3 | 0.18 [0.07, 0.29] | 0.03 [-0.10, 0.16] | 0.15 [-0.04, 0.34] | `P/explain_g_test.csv` |
-| share of this edge removed by propensity and single-instruction blocks scaled by count | 0.30 [0.12, 0.45] | 0.66 [-0.17, 2.03] | 0.43 [0.26, 0.61] | `P/explain_g_train.csv` |
-| HELD-OUT: share of this edge removed by propensity and single-instruction blocks scaled by count | -3.65 [-15.57, 0.30] | -1.08 [-11.52, 11.70] | -0.07 [-3.68, 3.37] | `P/explain_g_test.csv` |
+| captured by text (corrected scaling) | 0.04 [-0.00, 0.08] | 0.01 [-0.02, 0.03] | 0.07 [0.02, 0.12] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: captured by text (corrected scaling) | 0.05 [-0.03, 0.11] | 0.06 [0.03, 0.10] | 0.16 [0.05, 0.25] | `P/explain_g_test_corrected_tbl.csv` |
+| captured by probe (corrected scaling) | 0.18 [0.13, 0.23] | 0.05 [-0.00, 0.09] | 0.22 [0.17, 0.27] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: captured by probe (corrected scaling) | 0.17 [0.09, 0.24] | 0.08 [0.02, 0.14] | 0.25 [0.17, 0.32] | `P/explain_g_test_corrected_tbl.csv` |
+| edge x1e3 (corrected scaling) | 0.31 [0.19, 0.43] | 0.11 [-0.02, 0.23] | 0.35 [0.25, 0.45] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: edge x1e3 (corrected scaling) | 0.18 [0.07, 0.28] | 0.03 [-0.12, 0.15] | 0.16 [-0.04, 0.36] | `P/explain_g_test_corrected_tbl.csv` |
+| share of this edge removed by propensity and single-instruction blocks scaled by count (corrected scaling) | 0.26 [0.08, 0.41] | 0.52 [-0.84, 1.80] | 0.39 [0.21, 0.57] | `P/explain_g_train_corrected_tbl.csv` |
+| HELD-OUT: share of this edge removed by propensity and single-instruction blocks scaled by count (corrected scaling) | 0.31 [0.10, 0.60] | -1.58 [-11.79, 12.88] | 0.61 [-0.39, 2.42] | `P/explain_g_test_corrected_tbl.csv` |
+| registered pair, uncorrected scaling: captured by text | 0.04 [-0.00, 0.09] | 0.01 [-0.02, 0.03] | 0.06 [0.02, 0.11] | `P/explain_g_train.csv` |
+| HELD-OUT: registered pair, uncorrected scaling: captured by text | 0.05 [-0.04, 0.12] | 0.06 [0.03, 0.09] | 0.15 [0.05, 0.23] | `P/explain_g_test.csv` |
+| registered pair, uncorrected scaling: captured by probe | 0.19 [0.13, 0.24] | 0.05 [0.00, 0.10] | 0.21 [0.16, 0.26] | `P/explain_g_train.csv` |
+| HELD-OUT: registered pair, uncorrected scaling: captured by probe | 0.18 [0.09, 0.24] | 0.08 [0.02, 0.14] | 0.23 [0.15, 0.30] | `P/explain_g_test.csv` |
+| registered pair, uncorrected scaling: edge x1e3 | 0.32 [0.21, 0.45] | 0.12 [-0.00, 0.24] | 0.35 [0.25, 0.45] | `P/explain_g_train.csv` |
+| HELD-OUT: registered pair, uncorrected scaling: edge x1e3 | 0.18 [0.07, 0.29] | 0.03 [-0.10, 0.16] | 0.15 [-0.04, 0.34] | `P/explain_g_test.csv` |
+| registered pair, uncorrected scaling: share of this edge removed by propensity and single-instruction blocks scaled by count | 0.30 [0.12, 0.45] | 0.66 [-0.17, 2.03] | 0.43 [0.26, 0.61] | `P/explain_g_train.csv` |
+| HELD-OUT: registered pair, uncorrected scaling: share of this edge removed by propensity and single-instruction blocks scaled by count | -3.65 [-15.57, 0.30] | -1.08 [-11.52, 11.70] | -0.07 [-3.68, 3.37] | `P/explain_g_test.csv` |
 
 ### C3.8  Which tasks hurt which instruction changes as instructions are added.
 
@@ -457,49 +565,65 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 - **Strongest defensible wording:** Depending on whether list-independence is defined over the lists in the design or over held-out lists, and on whether the count is allowed to vary, the list-independent share of the effect ranges from about one half to about two thirds.
 - **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: appendix
 - **Experiment:** Reconciliation of the ceiling test with the joint decomposition (`reconciliation`) · code `P/explain_reconcile.py` · spec: none
-- **Limits and assumptions:** TRAIN only.
+- **Limits and assumptions:** TRAIN only. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| effect: design lists, equal weight per count (= persistent) | 0.49 [0.45, 0.53] | 0.52 [0.49, 0.55] | 0.54 [0.51, 0.57] | `P/explain_reconcile_train.csv` |
+| effect: design lists, equal weight per count (= context-averaged) | 0.49 [0.45, 0.53] | 0.52 [0.49, 0.55] | 0.54 [0.51, 0.57] | `P/explain_reconcile_train.csv` |
 | effect: design lists, long lists dominate | 0.65 [0.59, 0.71] | 0.62 [0.57, 0.66] | 0.75 [0.70, 0.79] | `P/explain_reconcile_train.csv` |
 | effect: held-out half of lists, long lists dominate | 0.55 [0.50, 0.59] | 0.55 [0.51, 0.58] | 0.62 [0.59, 0.66] | `P/explain_reconcile_train.csv` |
 | effect: held-out half, equal weight per count | 0.49 [0.45, 0.53] | 0.52 [0.49, 0.55] | 0.54 [0.51, 0.57] | `P/explain_reconcile_train.csv` |
-| effect: per count, design lists (= persistent + count) | 0.61 [0.57, 0.64] | 0.63 [0.60, 0.65] | 0.66 [0.63, 0.68] | `P/explain_reconcile_train.csv` |
+| effect: per count, design lists (= context-averaged + count) | 0.61 [0.57, 0.64] | 0.63 [0.60, 0.65] | 0.66 [0.63, 0.68] | `P/explain_reconcile_train.csv` |
 | effect: per count, held-out half | 0.59 [0.55, 0.62] | 0.60 [0.57, 0.62] | 0.64 [0.61, 0.66] | `P/explain_reconcile_train.csv` |
 | effect: ceiling test as first run (k = 1 included) | 0.55 [0.50, 0.59] | 0.55 [0.51, 0.58] | 0.62 [0.59, 0.66] | `P/explain_reconcile_train.csv` |
-| edge: equal weight per count (= persistent) | 0.64 [0.53, 0.72] | 0.80 [0.70, 0.87] | 0.74 [0.67, 0.79] | `P/explain_reconcile_train.csv` |
-| edge: long lists dominate | 0.62 [0.48, 0.71] | 0.88 [0.76, 1.19] | 0.75 [0.64, 0.84] | `P/explain_reconcile_train.csv` |
-| edge: per count (= persistent + count) | 0.75 [0.66, 0.80] | 0.85 [0.76, 0.89] | 0.84 [0.79, 0.88] | `P/explain_reconcile_train.csv` |
-| edge: ceiling test as first run (refitted slope) | 0.50 [0.30, 0.63] | 0.68 [0.40, 0.82] | 0.66 [0.49, 0.80] | `P/explain_reconcile_train.csv` |
+| edge: equal weight per count (= context-averaged) | 0.65 [0.55, 0.73] | 0.81 [0.73, 0.88] | 0.74 [0.67, 0.79] | `P/explain_reconcile_train_tbl.csv` |
+| edge: long lists dominate | 0.63 [0.50, 0.73] | 0.88 [0.76, 1.17] | 0.75 [0.63, 0.83] | `P/explain_reconcile_train_tbl.csv` |
+| edge: per count (= context-averaged + count) | 0.76 [0.68, 0.81] | 0.85 [0.77, 0.90] | 0.84 [0.79, 0.88] | `P/explain_reconcile_train_tbl.csv` |
+| edge: ceiling test as first run (refitted slope) | 0.51 [0.32, 0.64] | 0.68 [0.39, 0.82] | 0.66 [0.49, 0.80] | `P/explain_reconcile_train_tbl.csv` |
+| registered pair: edge: equal weight per count (= context-averaged) | 0.64 [0.53, 0.72] | 0.80 [0.70, 0.87] | 0.74 [0.67, 0.79] | `P/explain_reconcile_train.csv` |
+| registered pair: edge: long lists dominate | 0.62 [0.48, 0.71] | 0.88 [0.76, 1.19] | 0.75 [0.64, 0.84] | `P/explain_reconcile_train.csv` |
+| registered pair: edge: per count (= context-averaged + count) | 0.75 [0.66, 0.80] | 0.85 [0.76, 0.89] | 0.84 [0.79, 0.88] | `P/explain_reconcile_train.csv` |
+| registered pair: edge: ceiling test as first run (refitted slope) | 0.50 [0.30, 0.63] | 0.68 [0.40, 0.82] | 0.66 [0.49, 0.80] | `P/explain_reconcile_train.csv` |
 
 ### C3.10  The effect of moving, appending or swapping an instruction differs by task, and the probe predicts part of that difference where the text predicts almost none.
 
 - **Strongest defensible wording:** Between a third and two-fifths of each context shift's noise-free variance is task-dependent, on both splits. The probe predicts the task-dependent part of position shifts better than the text in all three models on held-out pools. For appending and companion swaps it does so on Llama only; on the Gemma models neither predictor captures a measurable part.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
 - **Experiment:** Task-by-factor interactions (position, append, companions) within matched triplets (`task_by_factor`) · code `P/explain_b1.py` · spec: P/PRESPEC_task_explanation.md (frozen)
-- **Limits and assumptions:** Exploratory; the position statement is PRIMARY statement P4, replicated in all three models (Holm-adjusted p <= 0.002). Appending and companions are secondary. Shares are of shift variance within matched triplets; not on the same scale as the edge shares in C3.2. No risk-level sensitivity check yet.
+- **Limits and assumptions:** Exploratory; the position statement is PRIMARY statement P4, replicated in all three models (Holm-adjusted p <= 0.002). Appending and companions are secondary. Shares are of shift variance within matched triplets; not on the same scale as the edge shares in C3.2. No risk-level sensitivity check yet. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
 | position: task-dependent share of shift variance | 0.36 [0.33, 0.40] | 0.34 [0.32, 0.36] | 0.31 [0.29, 0.34] | `P/explain_b1_train.csv` |
 | HELD-OUT: position: task-dependent share of shift variance | 0.39 [0.35, 0.43] | 0.34 [0.32, 0.37] | 0.33 [0.28, 0.37] | `P/explain_b1_test.csv` |
-| position: text | 0.032 [0.018, 0.046] | 0.003 [0.001, 0.006] | 0.020 [0.011, 0.029] | `P/explain_b1_train.csv` |
-| HELD-OUT: position: text | 0.028 [-0.001, 0.061] | 0.006 [0.002, 0.009] | 0.009 [-0.004, 0.023] | `P/explain_b1_test.csv` |
-| position: probe | 0.165 [0.135, 0.196] | 0.053 [0.039, 0.067] | 0.128 [0.088, 0.164] | `P/explain_b1_train.csv` |
-| HELD-OUT: position: probe | 0.147 [0.096, 0.195] | 0.066 [0.049, 0.081] | 0.080 [0.029, 0.131] | `P/explain_b1_test.csv` |
+| position: text | 0.030 [0.015, 0.045] | 0.008 [0.004, 0.013] | 0.035 [0.019, 0.052] | `P/explain_b1_train_tbl.csv` |
+| HELD-OUT: position: text | 0.029 [-0.005, 0.067] | 0.012 [0.005, 0.018] | 0.023 [-0.002, 0.050] | `P/explain_b1_test_tbl.csv` |
+| position: probe | 0.157 [0.125, 0.188] | 0.060 [0.043, 0.077] | 0.130 [0.085, 0.169] | `P/explain_b1_train_tbl.csv` |
+| HELD-OUT: position: probe | 0.149 [0.098, 0.198] | 0.069 [0.051, 0.086] | 0.087 [0.036, 0.140] | `P/explain_b1_test_tbl.csv` |
 | append: task-dependent share | 0.38 [0.35, 0.42] | 0.35 [0.33, 0.38] | 0.33 [0.31, 0.36] | `P/explain_b1_train.csv` |
 | HELD-OUT: append: task-dependent share | 0.38 [0.34, 0.41] | 0.33 [0.31, 0.36] | 0.34 [0.30, 0.38] | `P/explain_b1_test.csv` |
-| append: text | 0.039 [0.022, 0.056] | -0.001 [-0.004, 0.001] | 0.011 [0.001, 0.021] | `P/explain_b1_train.csv` |
-| HELD-OUT: append: text | 0.035 [0.005, 0.071] | 0.001 [-0.002, 0.003] | 0.014 [-0.000, 0.028] | `P/explain_b1_test.csv` |
-| append: probe | 0.113 [0.081, 0.148] | 0.001 [-0.022, 0.023] | 0.031 [0.003, 0.058] | `P/explain_b1_train.csv` |
-| HELD-OUT: append: probe | 0.111 [0.060, 0.165] | -0.009 [-0.030, 0.011] | 0.012 [-0.013, 0.037] | `P/explain_b1_test.csv` |
+| append: text | 0.042 [0.025, 0.060] | 0.000 [-0.003, 0.003] | 0.013 [0.001, 0.025] | `P/explain_b1_train_tbl.csv` |
+| HELD-OUT: append: text | 0.038 [0.007, 0.076] | 0.002 [-0.001, 0.004] | 0.018 [-0.001, 0.036] | `P/explain_b1_test_tbl.csv` |
+| append: probe | 0.117 [0.086, 0.151] | 0.003 [-0.020, 0.023] | 0.037 [0.007, 0.066] | `P/explain_b1_train_tbl.csv` |
+| HELD-OUT: append: probe | 0.111 [0.060, 0.166] | -0.008 [-0.028, 0.011] | 0.022 [-0.001, 0.044] | `P/explain_b1_test_tbl.csv` |
 | companions: task-dependent share | 0.38 [0.35, 0.42] | 0.37 [0.35, 0.40] | 0.41 [0.39, 0.44] | `P/explain_b1_train.csv` |
 | HELD-OUT: companions: task-dependent share | 0.37 [0.34, 0.41] | 0.37 [0.34, 0.40] | 0.43 [0.39, 0.46] | `P/explain_b1_test.csv` |
-| companions: text | 0.023 [0.007, 0.040] | 0.000 [-0.003, 0.003] | 0.004 [-0.009, 0.017] | `P/explain_b1_train.csv` |
-| HELD-OUT: companions: text | 0.028 [0.002, 0.060] | 0.000 [-0.002, 0.003] | 0.006 [-0.003, 0.015] | `P/explain_b1_test.csv` |
-| companions: probe | 0.087 [0.058, 0.116] | 0.002 [-0.015, 0.017] | 0.028 [0.004, 0.052] | `P/explain_b1_train.csv` |
-| HELD-OUT: companions: probe | 0.073 [0.024, 0.126] | -0.010 [-0.029, 0.011] | 0.024 [-0.003, 0.053] | `P/explain_b1_test.csv` |
+| companions: text | 0.025 [0.009, 0.042] | 0.002 [-0.001, 0.005] | 0.011 [-0.003, 0.025] | `P/explain_b1_train_tbl.csv` |
+| HELD-OUT: companions: text | 0.030 [0.003, 0.061] | 0.002 [-0.001, 0.004] | 0.013 [0.001, 0.024] | `P/explain_b1_test_tbl.csv` |
+| companions: probe | 0.091 [0.062, 0.120] | 0.007 [-0.008, 0.022] | 0.032 [0.008, 0.055] | `P/explain_b1_train_tbl.csv` |
+| HELD-OUT: companions: probe | 0.074 [0.026, 0.125] | -0.009 [-0.027, 0.011] | 0.030 [0.005, 0.057] | `P/explain_b1_test_tbl.csv` |
+| registered pair: position: text | 0.032 [0.018, 0.046] | 0.003 [0.001, 0.006] | 0.020 [0.011, 0.029] | `P/explain_b1_train.csv` |
+| HELD-OUT: registered pair: position: text | 0.028 [-0.001, 0.061] | 0.006 [0.002, 0.009] | 0.009 [-0.004, 0.023] | `P/explain_b1_test.csv` |
+| registered pair: position: probe | 0.165 [0.135, 0.196] | 0.053 [0.039, 0.067] | 0.128 [0.088, 0.164] | `P/explain_b1_train.csv` |
+| HELD-OUT: registered pair: position: probe | 0.147 [0.096, 0.195] | 0.066 [0.049, 0.081] | 0.080 [0.029, 0.131] | `P/explain_b1_test.csv` |
+| registered pair: append: text | 0.039 [0.022, 0.056] | -0.001 [-0.004, 0.001] | 0.011 [0.001, 0.021] | `P/explain_b1_train.csv` |
+| HELD-OUT: registered pair: append: text | 0.035 [0.005, 0.071] | 0.001 [-0.002, 0.003] | 0.014 [-0.000, 0.028] | `P/explain_b1_test.csv` |
+| registered pair: append: probe | 0.113 [0.081, 0.148] | 0.001 [-0.022, 0.023] | 0.031 [0.003, 0.058] | `P/explain_b1_train.csv` |
+| HELD-OUT: registered pair: append: probe | 0.111 [0.060, 0.165] | -0.009 [-0.030, 0.011] | 0.012 [-0.013, 0.037] | `P/explain_b1_test.csv` |
+| registered pair: companions: text | 0.023 [0.007, 0.040] | 0.000 [-0.003, 0.003] | 0.004 [-0.009, 0.017] | `P/explain_b1_train.csv` |
+| HELD-OUT: registered pair: companions: text | 0.028 [0.002, 0.060] | 0.000 [-0.002, 0.003] | 0.006 [-0.003, 0.015] | `P/explain_b1_test.csv` |
+| registered pair: companions: probe | 0.087 [0.058, 0.116] | 0.002 [-0.015, 0.017] | 0.028 [0.004, 0.052] | `P/explain_b1_train.csv` |
+| HELD-OUT: registered pair: companions: probe | 0.073 [0.024, 0.126] | -0.010 [-0.029, 0.011] | 0.024 [-0.003, 0.053] | `P/explain_b1_test.csv` |
 
 ### C3.11  Awkwardness accounts for a modest part of the probe's task edge on held-out pools.
 
@@ -512,23 +636,29 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 |---|---|---|---|---|
 | share of edge removed (TEST) | 0.16 [0.06, 0.27] | 0.25 [-0.02, 0.45] | 0.16 [-0.03, 0.34] | `P/awk_overlap_test.csv` |
 | share of edge removed (TRAIN) | 0.01 [-0.14, 0.13] | 0.27 [-0.01, 0.46] | 0.15 [0.00, 0.30] | `P/awk_overlap_train.csv` |
-| on the persistent edge, same method as the four properties (TRAIN) | 0.09 [-0.06, 0.22] | 0.40 [0.11, 0.59] | 0.26 [0.08, 0.43] | `P/explain_g_train.csv` |
+| on the context-averaged edge, same method as the four properties (TRAIN) | 0.09 [-0.06, 0.22] | 0.40 [0.11, 0.59] | 0.26 [0.08, 0.43] | `P/explain_g_train.csv` |
 
-### C3.12  The four properties cover the persistent edge very unevenly across instruction types; quotation on Llama is not covered at all.
+### C3.12  The four properties cover the context-averaged edge very unevenly across instruction types; quotation on Llama is not covered at all.
 
-- **Strongest defensible wording:** After all four properties, most of the persistent edge on bullets (Llama) and placeholders is gone, while the edge on quotation is essentially unchanged on Llama and roughly halved on the Gemma models.
+- **Strongest defensible wording:** After all four properties, most of the context-averaged edge on bullets (Llama) and placeholders is gone, while the edge on quotation is essentially unchanged on Llama and roughly halved on the Gemma models.
 - **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: appendix
 - **Experiment:** Three-part ledger (persistent, load-dependent, list-specific) with four explanatory properties: length, organisation, propensity, single-instruction compliance (`ledger_three`) · code `P/explain_g.py` · spec: P/PRESPEC_task_explanation.md (frozen)
-- **Limits and assumptions:** TRAIN only; about 33 instructions per type, so per-type intervals are wide. Propensity is undefined for these types because the form never occurs naturally.
+- **Limits and assumptions:** TRAIN only; about 33 instructions per type, so per-type intervals are wide. Propensity is undefined for these types because the form never occurs naturally. Rows use the table-augmented pair (B2+T, H2+T, post hoc, primary since 2026-12-04), rows marked registered pair give the original B2 and H2.
 
 | Quantity | Llama | Gemma-2B | Gemma-9B | Source |
 |---|---|---|---|---|
-| quotation: persistent edge x1e3 | 2.49 [1.46, 3.67] | 1.81 [0.77, 2.92] | 1.43 [0.55, 2.51] | `P/explain_g_by_type_train.csv` |
-| quotation: edge left after all four properties | 2.23 [1.38, 3.26] | 0.97 [0.28, 1.68] | 0.81 [0.21, 1.50] | `P/explain_g_by_type_train.csv` |
-| bullets: persistent edge x1e3 | 7.56 [3.85, 11.49] | 1.33 [-0.33, 2.96] | 5.05 [2.58, 7.71] | `P/explain_g_by_type_train.csv` |
-| bullets: edge left after all four properties | 1.67 [-0.08, 3.46] | 0.71 [-0.41, 1.90] | 3.46 [0.87, 6.41] | `P/explain_g_by_type_train.csv` |
-| placeholders: persistent edge x1e3 | 4.96 [2.18, 8.07] | 9.99 [4.66, 15.53] | 8.00 [3.26, 13.28] | `P/explain_g_by_type_train.csv` |
-| placeholders: edge left after all four properties | 0.88 [-0.21, 1.99] | 2.77 [0.23, 5.74] | 2.28 [-0.10, 4.70] | `P/explain_g_by_type_train.csv` |
+| quotation: context-averaged edge x1e3 | 2.47 [1.45, 3.66] | 1.72 [0.70, 2.84] | 1.26 [0.58, 2.08] | `P/explain_g_by_type_train_corrected_tbl.csv` |
+| quotation: edge left after all four properties | 2.28 [1.43, 3.31] | 1.03 [0.33, 1.81] | 0.73 [0.18, 1.36] | `P/explain_g_by_type_train_corrected_tbl.csv` |
+| bullets: context-averaged edge x1e3 | 7.68 [3.94, 11.61] | 1.28 [-0.41, 2.95] | 5.18 [2.67, 7.88] | `P/explain_g_by_type_train_corrected_tbl.csv` |
+| bullets: edge left after all four properties | 1.72 [-0.05, 3.48] | 0.75 [-0.41, 1.95] | 3.43 [0.91, 6.29] | `P/explain_g_by_type_train_corrected_tbl.csv` |
+| placeholders: context-averaged edge x1e3 | 4.97 [2.15, 8.10] | 10.31 [4.94, 15.91] | 7.77 [3.11, 13.00] | `P/explain_g_by_type_train_corrected_tbl.csv` |
+| placeholders: edge left after all four properties | 0.94 [-0.19, 2.06] | 2.94 [0.33, 5.97] | 1.60 [-0.54, 3.81] | `P/explain_g_by_type_train_corrected_tbl.csv` |
+| registered pair, uncorrected scaling: quotation: context-averaged edge x1e3 | 2.49 [1.46, 3.67] | 1.81 [0.77, 2.92] | 1.43 [0.55, 2.51] | `P/explain_g_by_type_train.csv` |
+| registered pair, uncorrected scaling: quotation: edge left after all four properties | 2.23 [1.38, 3.26] | 0.97 [0.28, 1.68] | 0.81 [0.21, 1.50] | `P/explain_g_by_type_train.csv` |
+| registered pair, uncorrected scaling: bullets: context-averaged edge x1e3 | 7.56 [3.85, 11.49] | 1.33 [-0.33, 2.96] | 5.05 [2.58, 7.71] | `P/explain_g_by_type_train.csv` |
+| registered pair, uncorrected scaling: bullets: edge left after all four properties | 1.67 [-0.08, 3.46] | 0.71 [-0.41, 1.90] | 3.46 [0.87, 6.41] | `P/explain_g_by_type_train.csv` |
+| registered pair, uncorrected scaling: placeholders: context-averaged edge x1e3 | 4.96 [2.18, 8.07] | 9.99 [4.66, 15.53] | 8.00 [3.26, 13.28] | `P/explain_g_by_type_train.csv` |
+| registered pair, uncorrected scaling: placeholders: edge left after all four properties | 0.88 [-0.21, 1.99] | 2.77 [0.23, 5.74] | 2.28 [-0.10, 4.70] | `P/explain_g_by_type_train.csv` |
 
 ### C3.13  Quotation fails far more often when a title instruction is in the same list.
 

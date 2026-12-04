@@ -205,3 +205,8 @@
   B2 -> H2 comparison are unchanged and reported beside it. `explain_b2.py`, `explain_g_corrected.py` and
   `explain_b1.py` gained a baseline switch (`explain_base.py`); with the switch unset their TRAIN tables and
   coefficient files were regenerated and are byte-identical to the originals (checked before hashing).
+
+- 2026-12-04 (2026-12-04T17:31:37Z). POST-HOC extension of the table-throughout addendum:
+  `pilots/results_page_v2/PRESPEC_table_throughout_EXTENSION.md` (sha256 5e957566…), hashed before its held-out runs.
+  Supporting analyses (within-type AUROC, error cuts; ceiling test and reconciliation on TRAIN only) rerun unchanged
+  on the table-augmented pair through `run_tbl.py`, outputs `*_tbl.csv`. Nothing frozen changes.

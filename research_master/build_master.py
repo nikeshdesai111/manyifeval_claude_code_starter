@@ -98,12 +98,24 @@ def forest(rows, series, xlab, label, dp=2, pct=False):
         x += 30 + 7 * len(sn)
     return svg(W, H, b, label)
 
-COMPS5 = [("persistent", "Persistent"), ("count", "Count"), ("slot", "Target slot"), ("companions", "Which companions"), ("arrangement", "Arrangement")]
+COMPS5 = [("persistent", "Context-averaged"), ("count", "Count"), ("slot", "Target slot"), ("companions", "Which companions"), ("arrangement", "Arrangement")]
 
 SP = "train"
+REG = False  # False: table-augmented pair (primary since 2026-12-04); True: registered pair (chart name suffix "_reg")
+def PN(kind, short=False):
+    if REG:
+        return {"text": "Text (B2)", "probe": "Probe (H2)"}[kind] if short else {"text": "Text baseline (B2), registered", "probe": "Hidden-state probe (H2), registered"}[kind]
+    return {"text": "Text + table", "probe": "Probe + table"}[kind] if short else {"text": "Text baseline + table (B2+T)", "probe": "Hidden-state probe + table (H2+T)"}[kind]
+def b2file():
+    sp = SP.replace("_corrected", "")
+    return f"P/explain_b2_{sp}.csv" if REG else f"P/explain_b2_{sp}_tbl.csv"
+def gfile():
+    if REG:
+        return f"P/explain_g_{SP}.csv"
+    return f"P/explain_g_{SP.replace('_corrected', '')}_corrected_tbl.csv"
 
 def _b2(g, comp, q):
-    d = L.table(f"P/explain_b2_{SP}.csv")
+    d = L.table(b2file())
     d = d[d.support == "all_types"] if "support" in d else d
     return float(d[(d.generator == g) & (d.component == comp) & (d.quantity == q)].est.iloc[0])
 
@@ -123,7 +135,7 @@ def stacked(label):
     left, pw, top, rh, blk = 178, 500, 44, 22, 92
     W, H = left + pw + 64, top + 3 * blk + 26
     b = _legend(left, 16, [("#e9ecef", "Not captured")])
-    rows = (("share_of_signal", "Actual task effect"), ("captured_H2_of_total", "Probe (H2) captures"), ("captured_B2_of_total", "Text (B2) captures"))
+    rows = (("share_of_signal", "Actual task effect"), ("captured_H2_of_total", PN("probe", 1) + " captures"), ("captured_B2_of_total", PN("text", 1) + " captures"))
     for i, g in enumerate(G):
         y0 = top + i * blk
         b += f'<text x="8" y="{y0 + 10}" font-size="12.5" font-weight="600" fill="{COL["ink"]}">{SHORT[g]}</text>'
@@ -150,7 +162,7 @@ def percomp(label):
     """Per part: actual size, amount the probe captures, amount the text captures; all in % of the total real task effect."""
     left, pw, gap, top, rh, grp = 118, 196, 44, 48, 11, 46
     W, H = left + 3 * (pw + gap), top + 5 * grp + 26
-    ser = (("share_of_signal", "Actual", "#3b4656"), ("captured_H2_of_total", "Probe (H2) captures", COL["probe"]), ("captured_B2_of_total", "Text (B2) captures", COL["text"]))
+    ser = (("share_of_signal", "Actual", "#3b4656"), ("captured_H2_of_total", PN("probe", 1) + " captures", COL["probe"]), ("captured_B2_of_total", PN("text", 1) + " captures", COL["text"]))
     mx = 0.6
     b, x = "", left
     for _, nm, c in ser:
@@ -191,6 +203,79 @@ def edgebars(label):
             x += w
     for t in (0, .25, .5, .75, 1):
         b += f'<text x="{left + t * pw}" y="{H - 8}" text-anchor="middle" font-size="10" fill="{COL["mute"]}">{int(100 * t)}%</text>'
+    return svg(W, H, b, label)
+
+CA_COL, CD_COL = COL["persistent"], "#b9812c"
+DEP4 = COMPS5[1:]
+
+def _seg(x, y, w, h, c, title, txt=None, light=True):
+    b = f'<rect x="{x:.1f}" y="{y}" width="{max(w, 0):.1f}" height="{h}" fill="{c}"><title>{esc(title)}</title></rect>'
+    if txt and w > 30:
+        b += f'<text x="{x + w / 2:.1f}" y="{y + h / 2 + 4:.1f}" text-anchor="middle" font-size="10.5" fill="{"#fff" if light else COL["ink"]}">{txt}</text>'
+    return b
+
+def coarse(label):
+    """Stage 1. Per model, on ONE denominator (the total real task-instruction effect): the effect, what the probe captures
+    and what the text captures, each split into context-averaged and context-dependent (= count + slot + companions +
+    arrangement); the rest of a predictor bar is not captured. A fourth bar, on its own 100% scale, splits the probe's
+    advantage (probe captured minus text captured) the same way."""
+    left, pw, top, rh, blk = 196, 480, 44, 22, 118
+    W, H = left + pw + 64, top + 3 * blk + 22
+    b, x = "", left
+    for c, nm in ((CA_COL, "Context-averaged"), (CD_COL, "Context-dependent"), ("#e9ecef", "Not captured")):
+        b += f'<rect x="{x}" y="6" width="11" height="11" fill="{c}" stroke="{COL["grid"]}"/><text x="{x + 15}" y="16" font-size="11" fill="{COL["ink"]}">{nm}</text>'
+        x += 28 + 6.6 * len(nm)
+    rows = (("share_of_signal", "Actual task effect"), ("captured_H2_of_total", PN("probe", 1) + " captures"), ("captured_B2_of_total", PN("text", 1) + " captures"))
+    for i, g in enumerate(G):
+        y0 = top + i * blk
+        b += f'<text x="8" y="{y0 + 12}" font-size="12.5" font-weight="600" fill="{COL["ink"]}">{SHORT[g]}</text>'
+        for j, (q, nm) in enumerate(rows):
+            y = y0 + j * rh
+            ca = _b2(g, "persistent", q)
+            cd = sum(_b2(g, k, q) for k, _ in DEP4)
+            b += f'<text x="{left - 8}" y="{y + 13}" text-anchor="end" font-size="11" fill="{COL["mute"]}">{nm}</text>'
+            b += f'<rect x="{left}" y="{y}" width="{pw}" height="{rh - 5}" fill="#e9ecef"/>'
+            b += _seg(left, y, ca * pw, rh - 5, CA_COL, f"{SHORT[g]} · {nm} · context-averaged: {100 * ca:.1f}% of the real task effect", f"{100 * ca:.0f}%")
+            b += _seg(left + max(ca, 0) * pw, y, cd * pw, rh - 5, CD_COL, f"{SHORT[g]} · {nm} · context-dependent: {100 * cd:.1f}% of the real task effect", f"{100 * cd:.0f}%")
+            if j:
+                xx = left + (max(ca, 0) + max(cd, 0)) * pw
+                b += f'<text x="{(xx + left + pw) / 2:.1f}" y="{y + 12.5}" text-anchor="middle" font-size="10.5" fill="{COL["mute"]}">{100 * (1 - ca - cd):.0f}% not captured</text>'
+                b += f'<text x="{left + pw + 8}" y="{y + 13}" font-size="11.5" font-weight="600" fill="{COL["ink"]}">{100 * (ca + cd):.1f}%</text>'
+        y = y0 + 3 * rh + 6
+        ea = _b2(g, "persistent", "share_of_edge")
+        b += f'<text x="{left - 8}" y="{y + 13}" text-anchor="end" font-size="11" fill="{COL["ink"]}">Probe\'s advantage (own 100%)</text>'
+        b += _seg(left, y, ea * pw, rh - 5, CA_COL, f"{SHORT[g]} · context-averaged share of the probe's advantage: {100 * ea:.0f}%", f"{100 * ea:.0f}%")
+        b += _seg(left + ea * pw, y, (1 - ea) * pw, rh - 5, CD_COL, f"{SHORT[g]} · context-dependent share of the probe's advantage: {100 * (1 - ea):.0f}%", f"{100 * (1 - ea):.0f}%")
+        b += f'<line x1="{left}" x2="{left + pw}" y1="{y - 4}" y2="{y - 4}" stroke="{COL["grid"]}" stroke-dasharray="3 3"/>'
+    for t in (0, .25, .5, .75, 1):
+        b += f'<text x="{left + t * pw}" y="{H - 6}" text-anchor="middle" font-size="10" fill="{COL["mute"]}">{int(100 * t)}%</text>'
+    return svg(W, H, b, label)
+
+def drill(label):
+    """Stage 2. Within the context-dependent modulation only: which contextual dimension it comes from. Two bars per model,
+    each rescaled to 100% of its own context-dependent part: the real effect, and the probe's advantage."""
+    left, pw, top, rh, blk = 196, 480, 52, 22, 78
+    W, H = left + pw + 110, top + 3 * blk + 10
+    b, x = "", left
+    for k, nm in DEP4:
+        b += f'<rect x="{x}" y="6" width="11" height="11" fill="{COL[k]}"/><text x="{x + 15}" y="16" font-size="11" fill="{COL["ink"]}">{nm}</text>'
+        x += 28 + 6.6 * len(nm)
+    for i, g in enumerate(G):
+        y0 = top + i * blk
+        b += f'<text x="8" y="{y0 - 6}" font-size="12.5" font-weight="600" fill="{COL["ink"]}">{SHORT[g]}</text>'
+        for j, (q, nm) in enumerate((("share_of_signal", "Actual effect"), ("share_of_edge", "Probe's advantage"))):
+            y = y0 + j * rh
+            v = {k: max(_b2(g, k, q), 0) for k, _ in DEP4}
+            tot = sum(v.values())
+            b += f'<text x="{left - 8}" y="{y + 13}" text-anchor="end" font-size="11" fill="{COL["mute"]}">{nm}</text>'
+            xx = left
+            for k, cn in DEP4:
+                w = v[k] / tot * pw
+                b += _seg(xx, y, w, rh - 5, COL[k], f"{SHORT[g]} · {nm} · {cn}: {100 * v[k] / tot:.0f}% of the context-dependent part ({100 * _b2(g, k, q):.1f}% of the whole)", f"{100 * v[k] / tot:.0f}%", light=k in ("count", "arrangement"))
+                xx += w
+            b += f'<text x="{left + pw + 8}" y="{y + 13}" font-size="10.5" fill="{COL["mute"]}">{100 * sum(_b2(g, k, q) for k, _ in DEP4):.0f}% of the whole</text>'
+    for t in (0, .25, .5, .75, 1):
+        b += f'<text x="{left + t * pw}" y="{H - 6}" text-anchor="middle" font-size="10" fill="{COL["mute"]}">{int(100 * t)}%</text>'
     return svg(W, H, b, label)
 
 def lines(series, xs, ylab, xlab, label, ymin=None, ymax=None, band=None):
@@ -235,7 +320,13 @@ def clip(r, lo=-0.6, hi=1.6):
     return {g: tuple(None if x is None else min(max(x, lo), hi) for x in t) for g, t in r.items()}
 
 def chart(name):
-    global SP
+    global SP, REG
+    if name.endswith("_reg"):
+        REG = True
+        try:
+            return chart(name[:-4])
+        finally:
+            REG = False
     if name.endswith("_corrected"):
         SP = "test_corrected"
         try:
@@ -248,18 +339,24 @@ def chart(name):
             return chart(name[:-5]).replace("(TRAIN)", "(held-out pools; coefficients from TRAIN)")
         finally:
             SP = "train"
-    B2, GT, B1 = f"P/explain_b2_{SP}.csv", f"P/explain_g_{SP}.csv", f"P/explain_b1_{SP}.csv"
-    TP = [("Text baseline (B2)", COL["text"]), ("Hidden-state probe (H2)", COL["probe"])]
+    sp_ = SP.replace("_corrected", "")
+    B2, GT, B1 = b2file(), gfile(), (f"P/explain_b1_{sp_}.csv" if REG else f"P/explain_b1_{sp_}_tbl.csv")
+    TP = [(PN("text"), COL["text"]), (PN("probe"), COL["probe"])]
+    ENC = ("P/encompassing_test.csv", "r2true_within_B2", "r2true_within_H2") if REG else ("P/explain_e1_test.csv", "r2true_within_B2+T", "r2true_within_H2+T")
     if name == "allfollowed":
         d = L.table("RT/failure_by_k.csv")
         d = d[d.quantity == "all_rules_followed"]
         return lines({g: list(d[d.generator == g].sort_values("k").pct) for g in G}, list(range(1, 11)), "responses following every instruction (%)",
                      "instructions in the prompt", "All-followed rate by instruction count", ymin=0, ymax=100)
     if name == "encompassing":
-        rows = [(nm, {TP[0][0]: R("P/encompassing_test.csv", factor=f, control="type_risk", quantity="r2true_within_B2"),
-                      TP[1][0]: R("P/encompassing_test.csv", factor=f, control="type_risk", quantity="r2true_within_H2")})
+        rows = [(nm, {TP[0][0]: R(ENC[0], factor=f, control="type_risk", quantity=ENC[1]),
+                      TP[1][0]: R(ENC[0], factor=f, control="type_risk", quantity=ENC[2])})
                 for f, nm in (("position", "Position"), ("append", "Appending"), ("companion", "Companions"), ("task", "Task"))]
         return forest(rows, TP, "share of the noise-free shift explained, same type and same text-predicted risk (TEST)", "Encompassing shares by factor", pct=True)
+    if name == "coarse":
+        return coarse("Stage 1: context-averaged and context-dependent parts of the task effect, and how much of each the predictors capture")
+    if name == "drill":
+        return drill("Stage 2: what the context-dependent modulation consists of")
     if name == "split":
         return stacked("What the task effect consists of and how much of each part each predictor captures")
     if name == "percomp":
@@ -268,20 +365,20 @@ def chart(name):
         return edgebars("Where the probe's additional captured effect sits")
     if name == "captured":
         rows = [(nm, {TP[0][0]: R(B2, support="all_types", component=k, quantity="captured_B2"), TP[1][0]: R(B2, support="all_types", component=k, quantity="captured_H2")})
-                for k, nm in (("persistent", "Persistent"), ("count", "Count"), ("slot", "Target slot"), ("companions", "Which companions"), ("arrangement", "Arrangement"))]
+                for k, nm in (("persistent", "Context-averaged"), ("count", "Count"), ("slot", "Target slot"), ("companions", "Which companions"), ("arrangement", "Arrangement"))]
         return forest(rows, TP, "share of each part of the real task effect that the predictor captures (TRAIN)", "Captured share by component", pct=True)
     if name == "blocks":
         A, Bq, J = ("Natural-response property (pre-generation)", COL["persistent"]), ("Generation-assisted reference", COL["ref"]), ("All four jointly", COL["ink"])
         g = lambda b: clip(R(GT, component="persistent", block=b, quantity="share_of_edge"))
         rows = [("Natural response length", {A[0]: g("L")}), ("Natural response organisation", {A[0]: g("F")}),
                 ("Natural propensity", {A[0]: g("N")}), ("Single-instruction compliance", {Bq[0]: g("S")}), ("All four jointly", {J[0]: g("L+F+N+S")})]
-        return forest(rows, [A, Bq, J], "share of the persistent edge that disappears when both predictors are given the property (TRAIN)", "Four properties and their joint overlap with the persistent edge", pct=True)
+        return forest(rows, [A, Bq, J], "share of the context-averaged edge that disappears when both predictors are given the property (TRAIN)", "Four properties and their joint overlap with the context-averaged edge", pct=True)
     if name == "increments":
         A, Bq = ("Natural-response property (pre-generation)", COL["persistent"]), ("Generation-assisted reference", COL["ref"])
         g = lambda b: clip(R(GT, component="persistent", block=b, quantity="share_of_edge_increment"))
         rows = [("Length", {A[0]: g("L_beyond_other_three")}), ("Organisation", {A[0]: g("F_beyond_other_three")}),
                 ("Natural propensity", {A[0]: g("N_beyond_other_three")}), ("Single-instruction compliance", {Bq[0]: g("S_beyond_other_three")})]
-        return forest(rows, [A, Bq], "additional share of the persistent edge removed when the property is added to the other three (TRAIN)", "Incremental overlap of each property beyond the other three", pct=True)
+        return forest(rows, [A, Bq], "additional share of the context-averaged edge removed when the property is added to the other three (TRAIN)", "Incremental overlap of each property beyond the other three", pct=True)
     if name == "interactions":
         rows = [(nm, {TP[0][0]: R(B1, factor=f, quantity="r2true_within_B2"), TP[1][0]: R(B1, factor=f, quantity="r2true_within_H2")})
                 for f, nm in (("position", "Position x task"), ("append", "Appending x task"), ("companion", "Companions x task"))]
@@ -308,7 +405,7 @@ def fig(arg):
     stem, _, cap = arg.partition("|")
     p = L.ROOT / "pilots/results_page_v2/page/figures/v36" / f"{stem}.png"
     b = base64.b64encode(p.read_bytes()).decode()
-    return f'<figure class="pfig"><img alt="{esc(cap)}" src="data:image/png;base64,{b}"><figcaption>{esc(cap)} <span class="src">Existing paper figure <code>{stem}.png</code>, TEST pools; uses the paper wording "rule" for "instruction".</span></figcaption></figure>'
+    return f'<figure class="pfig"><img alt="{esc(cap)}" src="data:image/png;base64,{b}"><figcaption>{esc(cap)} <span class="src">Existing paper figure <code>{stem}.png</code>, TEST pools; any predictor shown is the registered pair (B2, H2), not the table-augmented pair; uses the paper wording "rule" for "instruction".</span></figcaption></figure>'
 
 def inventory():
     names = {0: "The failure", 1: "RQ1 Prediction", 2: "RQ2 Four factors", 3: "RQ3 Task", 4: "RQ4 Representation", 5: "RQ5 Difficulty dataset"}

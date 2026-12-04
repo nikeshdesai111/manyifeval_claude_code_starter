@@ -32,6 +32,9 @@ def resolve(v):
             raise LookupError(f"{v['file']} {v.get('where')} {g}: {len(r)} rows")
         r = r.iloc[0]
         out[g] = tuple(float(r[c]) * sc if i < len(cols) else None for i, c in enumerate(cols + [None] * (3 - len(cols)))) if len(cols) == 3 else (float(r[cols[0]]) * sc, None, None)
+        if v.get("one_minus"):  # complement of a share: 1 - x, interval ends swapped (exact for a two-part split)
+            e, lo, hi = out[g]
+            out[g] = (1 - e, None if hi is None else 1 - hi, None if lo is None else 1 - lo)
     return out
 
 def fmt(v, res, ci=True):

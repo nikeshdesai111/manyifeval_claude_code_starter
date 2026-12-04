@@ -13,6 +13,11 @@ for c in C:
             L.resolve(v)
         except Exception as ex:
             print("UNRESOLVED", c["id"], "|", v["label"], "|", ex); bad += 1
+import collections
+for name, items in (("CLAIM", [c["id"] for c in C]), ("EXPERIMENT", [e["id"] for e in E["experiments"]])):
+    for k, n in collections.Counter(items).items():
+        if n > 1:
+            print("DUPLICATE", name, "ID", k); bad += 1
 for e in E["experiments"]:
     for t in e.get("tables", []):
         if e["status"] in ("completed",) and not glob.glob(str(L.path(t))):

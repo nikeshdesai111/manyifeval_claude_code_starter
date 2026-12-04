@@ -93,7 +93,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
   <a class="sub" href="#rq3-rep">Held-out replication</a>
   <a class="sub" href="#rq3-split">Five-part split</a>
   <a class="sub" href="#rq3-recon">Reconciling the definitions</a>
-  <a class="sub" href="#rq3-persistent">Persistent part: four properties</a>
+  <a class="sub" href="#rq3-persistent">Context-averaged component: four properties</a>
   <a class="sub" href="#rq3-load">Load-dependent part</a>
   <a class="sub" href="#rq3-list">List-specific part</a>
   <a class="sub" href="#rq3-modes">How three instructions fail</a>
@@ -123,10 +123,10 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <div>
       <h4>Where the probe's task advantage sits (exploratory; replicated on held-out pools under a frozen specification)</h4>
       <ul>
-        <li>About half of the task-by-instruction effect is the same in every list. The majority of the probe's advantage sits in that half. Replicated in all three models.</li>
+        <li>About half of the task-instruction effect is context-averaged (it holds on average across list contexts) and half is context-dependent modulation. The majority of the probe's advantage sits in the context-averaged half. Replicated in all three models.</li>
         <li>The probe captures roughly a fifth to a quarter of the real effect and the text baseline about a tenth. Most is captured by neither.</li>
         <li>On the context-dependent half the probe's advantage is smaller but positive in all three models on held-out pools.</li>
-        <li>Four properties were tested on the persistent advantage. Natural length overlaps with little or none of it; natural propensity with a part; single-instruction behaviour (a generation-assisted yardstick) with a large part on the two Gemma models. Jointly they overlap with over half on training pools; on held-out pools that replicated for the Gemma models and not for Llama as frozen, and holds in all three after a post-hoc correction of a scaling fault.</li>
+        <li>Four properties were tested on the probe's advantage in the context-averaged component. Natural length overlaps with little or none of it; natural propensity with a part; single-instruction behaviour (a generation-assisted yardstick) with a large part on the two Gemma models. Jointly they overlap with over half on training pools; on held-out pools that replicated for the Gemma models and not for Llama as frozen, and holds in all three after a post-hoc correction of a scaling fault.</li>
       </ul>
     </div>
   </div>
@@ -139,11 +139,12 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <h4>What changed and why</h4>
     <p>The registered text baseline receives the target's position as a single number and no explicit facts about the list's structure. From 4 December the comparison treated as primary gives <b>both</b> predictors an explicit table of those facts (slot, first and last flags, the types of the target's neighbours, which companions come before or after). This removes a handicap of the text baseline, so the remaining gap cannot be attributed to it.</p>
     <p><b>Post hoc.</b> The stronger baseline was chosen after held-out results under both baselines had been seen. It makes the comparison harder for the probe. The registered results are unchanged and are shown in the row above each table-augmented row.</p>
-    {{t:C0.1}}
+    <p><b>How the rest of this page uses it.</b> In every table and chart below, "text baseline" and "probe" mean the table-augmented versions unless the row or legend says "registered pair". Where both exist, the registered row follows in the same table. Rows that describe the model's behaviour only (sizes of effects, shares of the real effect) do not involve either predictor and are unchanged.</p>
+    {{t:C1.0}}
     <h4>What it establishes</h4>
-    <p>{{w:C0.1}}</p>
+    <p>{{w:C1.0}}</p>
     <h4>What it does not</h4>
-    <p>It is not a pre-specified result. The figures in the sections below still show the registered pair; for the task analyses the two pairs differ only in the third decimal. The factor-by-factor closing shares are in the <a href="#rq2-table">structure table check</a>.</p>
+    <p>It is not a pre-specified result. The static paper figures (images) further down were drawn for the registered pair and are labelled so; the interactive charts and the tables use the table-augmented pair. The factor-by-factor closing shares are in the <a href="#rq2-table">structure table check</a>. Still on the registered pair: the archived awkwardness analyses, the task-only-state comparison in Question 4, and analyses that appear only on the older results page.</p>
   </div>
 </section>
 
@@ -168,7 +169,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
   <h3>Conventions</h3>
   <ul>
     <li>Brackets are 95% intervals from resampling pools (a pool is three tasks that share one set of instructions; it is the independent unit).</li>
-    <li>"Text" or B2 is the text-embedding baseline; "probe" or H2 is the hidden-state probe. In charts text is grey and the probe is teal.</li>
+    <li>"Text" is the text-embedding baseline and "probe" the hidden-state probe, both with the structure table added (B2+T, H2+T) unless a row says "registered pair" (B2, H2 without the table). In charts text is grey and the probe is teal.</li>
     <li>Squared errors are on the probability scale and shown ×10⁻³.</li>
     <li>Older figures say "rule" where the text says "instruction". They mean the same.</li>
   </ul>
@@ -190,6 +191,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
       <ul>
         <li><b>Text baseline (B2):</b> one logistic head per instruction type on prompt structure, a frozen text embedding of the prompt and one of the instruction.</li>
         <li><b>Probe (H2):</b> the same heads with the prompt embedding replaced by the model's hidden state at the last prompt token, one layer per model chosen on training pools.</li>
+        <li><b>Structure table (added to both, primary since 4 December):</b> slot indicators, first and last flags, the type of the instruction in the last slot, the types of the target's neighbours, and whether each companion type comes before or after the target. "Text baseline" and "probe" on this page mean B2 and H2 with this table added (B2+T, H2+T); the versions without it are the "registered pair".</li>
         <li>Both see the prompt only. Nothing from the response is used, except where a table is labelled as a behavioural reference.</li>
       </ul>
     </div>
@@ -320,9 +322,9 @@ tr.ho td, tr.ho th{background:#f3f7f7}
   <div class="card">
     <p>Four statements were fixed in advance, each with its rule. A statement replicates in a model if its one-sided bootstrap p-value, Holm-adjusted across the four, is below 0.05 (and, for the first, if the share is at least 0.50).</p>
     <div class="tw"><table><thead><tr><th>Statement</th><th>Llama</th><th>Gemma-2B</th><th>Gemma-9B</th><th>Outcome</th></tr></thead><tbody>
-      <tr><th scope="row">P1. The persistent part carries a positive edge and the majority of the probe's advantage</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
-      <tr><th scope="row">P2. The probe's advantage on the list-specific parts is positive</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
-      <tr><th scope="row">P3. The four properties jointly overlap with part of the persistent edge</th><td>no</td><td>yes</td><td>yes</td><td>Replicates in two of three</td></tr>
+      <tr><th scope="row">P1. The context-averaged component carries a positive edge and the majority of the probe's advantage</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
+      <tr><th scope="row">P2. The probe's advantage on the slot, companion and arrangement modulation is positive</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
+      <tr><th scope="row">P3. The four properties jointly overlap with part of the context-averaged edge</th><td>no</td><td>yes</td><td>yes</td><td>Replicates in two of three</td></tr>
       <tr><th scope="row">P3 with a post-hoc correction of a feature-scaling fault (not part of the frozen specification)</th><td>yes</td><td>yes</td><td>yes</td><td>Holds in all three, post hoc</td></tr>
       <tr><th scope="row">P4. The probe predicts the task-dependent part of position shifts better than the text</th><td>yes</td><td>yes</td><td>yes</td><td>Replicates</td></tr>
     </tbody></table></div>
@@ -339,52 +341,74 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <p>The held-out pools use a richer design than the training pools: every subset of the ten instructions at each count, not only consecutive runs. So the companion share of the effect is larger there and the count share smaller. The rules were written about sign and majority for that reason.</p>
   </div>
 
-  <h3 id="rq3-split">The five-part split</h3>
+  <h3 id="rq3-split">Two stages: a context-averaged effect and its context-dependent modulation</h3>
   <div class="card">
     <h4>Question and reason</h4>
-    <p>"This task hurts this instruction" could be a fixed fact about the pair, or it could depend on what else is in the list. The two call for different explanations. A property of the task (its natural style, say) can only explain the fixed part.</p>
-    <div class="ex">
-      <p><b>An illustration.</b> Suppose "wrap the whole answer in quotation marks" fails 30 points more often for a recipe than for a poem.</p>
-      <p><b>Persistent:</b> the gap is 30 points whatever else is in the list.</p>
-      <p><b>Count:</b> the gap is 10 points in short lists and 40 in long ones, whichever instructions fill them.</p>
-      <p><b>Target slot:</b> the gap is larger when the quotation instruction comes last.</p>
-      <p><b>Which companions:</b> the gap appears only when a title instruction is also present.</p>
-      <p><b>Arrangement:</b> with the same instructions and the same slot, the gap depends on the order of the others.</p>
-    </div>
-    <h4>Design</h4>
-    <p>For each task-instruction pair there are about 1,800 lists. The effect is averaged at nested levels (over everything; per count; per count and slot; per instruction set; per set and slot; per list). Differences between levels give the five parts, which add up exactly to the total. Slot and companions overlap, so each receives the average of its contribution when entered first and when entered second; the two orders differ by about one point. The same averaging is applied to each predictor's predictions, which splits the probe's edge the same way.</p>
-    <h4>A. What the effect consists of, and how much of it each predictor captures</h4>
-    <p>All three bars for a model use the same denominator: the total real task-by-instruction effect. The top bar shows what the effect is made of. The next two show how much of each part the probe and the text baseline capture; the grey remainder is real variation that the predictor misses.</p>
-    {{chart:split}}
-    <p>The same on the held-out pools:</p>
-    {{chart:split_test}}
-    {{t:C3.1}}
-    <h4>B. Each part on its own: actual size against captured amount</h4>
-    {{chart:percomp}}
-    <p>"Captured" is measured by noise-corrected prediction error, not by how much the predictions vary. A predictor could vary exactly as much as the real effect while assigning it to the wrong task-instruction pairs; it would then capture nothing here.</p>
-    <p>The same comparison as a share of each part, with intervals:</p>
-    {{chart:captured}}
-    {{t:C3.3}}
-    <h4>C. Where the probe's additional captured effect sits (a different denominator)</h4>
-    <p>The probe's advantage is what it captures minus what the text captures. This bar divides that advantage among the five parts. Across the three models the probe captures {{v:C3.3:1}} of the effect and the text {{v:C3.3:0}} (as proportions); the bar shows which parts that difference comes from. This is a conclusion drawn from panels A and B, not a separate measurement.</p>
-    {{chart:edge}}
-    <p>Held-out pools:</p>
-    {{chart:edge_test}}
-    {{t:C3.2}}
-    <h4>What it establishes</h4>
+    <p>"This task hurts this instruction" could hold on average over every list the pair appears in, or it could change with what else is in the list. The two call for different explanations. A property of the task (its natural style, say) can only explain the part that holds on average.</p>
+    <h4>Stage 1: split the task-instruction effect in two</h4>
     <ul>
-      <li>Behaviour is about half persistent and half context-dependent.</li>
-      <li>In absolute terms both predictors miss most of it: the probe captures roughly a fifth of the real effect and the text baseline well under a tenth.</li>
-      <li>The probe's edge is more concentrated than the behaviour: about three-fifths to four-fifths is persistent, on both splits.</li>
-      <li>Text sees almost none of the context-dependent task effect. The probe sees some. Most is predicted by neither.</li>
+      <li><b>Context-averaged task-instruction effect.</b> The average task-instruction relationship across the designed list contexts: how much more often this instruction is violated under this task, averaged over all the lists the pair appears in (each count weighted equally).</li>
+      <li><b>Context-dependent modulation.</b> Departures from that average that go with the list context: the task-instruction relationship changes with the count, the target's slot, the companions and their arrangement.</li>
     </ul>
+    <div class="ex">
+      <p><b>An illustration.</b> Suppose "wrap the whole answer in quotation marks" fails more often for a recipe than for a poem.</p>
+      <p><b>Context-averaged:</b> the gap averaged over every list, 30 points say.</p>
+      <p><b>Context-dependent:</b> how far the gap in a particular list is from those 30 points, for instance 10 points in short lists and 40 in long ones, or larger when a title instruction is also present.</p>
+    </div>
+    <p>All bars for a model below use one denominator, the total real task-instruction effect, except the last bar, which rescales the probe's advantage (what the probe captures minus what the text captures) to 100%. Grey is real variation the predictor misses.</p>
+    {{chart:coarse}}
+    <p>The same on the held-out pools:</p>
+    {{chart:coarse_test}}
+    {{t:C3.1}}
+    {{t:C3.2}}
+    <h4>What stage 1 establishes</h4>
+    <ul>
+      <li>The real task-instruction effect is about half context-averaged and half context-dependent, on both splits.</li>
+      <li>The probe's advantage is concentrated disproportionately in the context-averaged component: about three-fifths to four-fifths of it, against about half of the behaviour.</li>
+      <li>In absolute terms both predictors miss most of the effect. The text baseline captures almost none of the context-dependent modulation; the probe captures some.</li>
+    </ul>
+    <h4>Stage 2: what the context-dependent modulation consists of</h4>
+    <p>When the task-instruction relationship varies with list context, which contextual dimension is responsible? The context-dependent part is divided into four:</p>
+    <ul>
+      <li><b>Count-dependent modulation:</b> the relationship changes with how many instructions are in the list, whichever they are.</li>
+      <li><b>Target-slot-dependent modulation:</b> it changes with where the target instruction sits.</li>
+      <li><b>Companion-dependent modulation:</b> it changes with which other instructions are present.</li>
+      <li><b>Arrangement-dependent modulation:</b> with the same instructions and the same slot, it changes with the order of the others.</li>
+    </ul>
+    <p>Each bar below is rescaled to 100% of its own context-dependent part (the figure at the right gives that part as a share of the whole). The top bar of each pair is the real effect; the bottom bar is the probe's advantage inside the context-dependent part.</p>
+    {{chart:drill}}
+    <p>Held-out pools:</p>
+    {{chart:drill_test}}
+    <h4>What stage 2 establishes</h4>
+    <ul>
+      <li>Which companions are present is the largest source of context-dependent modulation; the target's slot is the smallest.</li>
+      <li>The mix differs between the two designs: the held-out design contains every subset of instructions and the training design only consecutive runs, so the companion share is larger and the count share smaller on held-out pools.</li>
+      <li>Gemma-2B's count and companion edges are not distinguishable from zero on either split.</li>
+    </ul>
+    <h4>Design</h4>
+    <p>For each task-instruction pair there are about 1,800 lists. The effect is averaged at nested levels (over everything; per count; per count and slot; per instruction set; per set and slot; per list). The first level is the context-averaged effect. Differences between the further levels give the four kinds of modulation, and all five parts add up exactly to the total. Slot and companions overlap, so each receives the average of its contribution when entered first and when entered second; the two orders differ by about one point. The same averaging is applied to each predictor's predictions, which splits the probe's advantage the same way. The decomposition and its numbers are unchanged from the earlier five-part presentation; only the order of presentation and the names are new.</p>
+    <p>"Captured" is measured by noise-corrected prediction error, not by how much the predictions vary. A predictor could vary exactly as much as the real effect while assigning it to the wrong task-instruction pairs; it would then capture nothing here.</p>
     <h4>What it does not</h4>
-    <p>The shares describe each design's lists. "Persistent" means the average over the lists that were built, and a different way of defining it moves the numbers (next block). The context-dependent shares differ between the training and held-out designs for the reason given above. Gemma-2B's count and companion edges are not distinguishable from zero on either split.</p>
+    <p>This is a description of variance, not of mechanism: "context-averaged" and "context-dependent" do not mean a direct and a mediated pathway. The shares describe each design's lists. The context-averaged effect is the average over the lists that were built, and a different way of defining it moves the numbers (next block).</p>
+    <details>
+      <summary>Supplementary: all five parts in one figure (the earlier presentation)</summary>
+      <p>Context-averaged, count, target slot, which companions and arrangement side by side, on the denominator of the total real effect; then each part's actual size against the captured amount; then the probe's advantage divided among the five.</p>
+      {{chart:split}}
+      <p>Held-out pools:</p>
+      {{chart:split_test}}
+      {{chart:percomp}}
+      {{chart:captured}}
+      {{t:C3.3}}
+      <p>Across the three models the probe captures {{v:C3.3:1}} of the effect and the text {{v:C3.3:0}} (as proportions, training pools).</p>
+      {{chart:edge}}
+      <p>Held-out pools:</p>
+      {{chart:edge_test}}
+    </details>
   </div>
 
   <h3 id="rq3-recon">Reconciling the earlier ceiling test with the split</h3>
   <div class="card support">
-    <p>An earlier analysis (the "ceiling test") reported that 55 / 55 / 62% of the effect and 50 / 68 / 66% of the edge were list-independent. The split above gives different numbers. Both were recomputed on the same lists, moving from one definition to the other one step at a time.</p>
+    <p>An earlier analysis (the "ceiling test") reported larger list-independent shares of the effect and smaller ones of the edge than the split above (first and last rows of each group in the table). Both were recomputed on the same lists, moving from one definition to the other one step at a time.</p>
     {{t:C3.9}}
     <h4>Reading</h4>
     <ul>
@@ -392,10 +416,10 @@ tr.ho td, tr.ho th{background:#f3f7f7}
       <li><b>For the edge, the difference is a refitted slope.</b> The ceiling test fitted a new coefficient for each predictor's list-independent part; with each predictor used as it is, the list-independent share of the edge is 12 to 14 points higher. Weighting matters little for the edge.</li>
       <li><b>Allowing the count to vary</b> adds about ten points to the list-independent share under either definition. That increment is the "count" part.</li>
     </ul>
-    <p><b>Primary:</b> the five-part split, because it decomposes the predictors actually evaluated, adds up exactly, and gives each count equal weight as every other K10 analysis does. The ceiling-test numbers stay as a stated alternative.</p>
+    <p><b>Primary:</b> the two-stage split (the context-averaged effect plus four kinds of context-dependent modulation), because it decomposes the predictors actually evaluated, adds up exactly, and gives each count equal weight as every other K10 analysis does. The ceiling-test numbers stay as a stated alternative.</p>
   </div>
 
-  <h3 id="rq3-persistent">The persistent part: four properties that might account for the probe's edge</h3>
+  <h3 id="rq3-persistent">The context-averaged component: four properties that might account for the probe's edge</h3>
   <div class="card">
     <h4>The four properties</h4>
     <div class="tw"><table><thead><tr><th>Property</th><th>What it measures</th><th>From</th><th>Kind</th></tr></thead><tbody>
@@ -413,30 +437,31 @@ tr.ho td, tr.ho th{background:#f3f7f7}
       <li>The three can still be correlated across tasks (a list-heavy answer tends to have more bullet lines). The leave-one-out results below show how much each adds beyond the others.</li>
     </ul>
     <h4>Design in plain terms</h4>
-    <p>Give the property to both predictors and see how much of the persistent edge is left. If the probe was ahead because it already carried that information, the text baseline catches up and the edge shrinks. Every row uses the same lists, weighting, per-type recalibration of each predictor and pool bootstrap.</p>
+    <p>Give the property to both predictors and see how much of the context-averaged edge is left. If the probe was ahead because it already carried that information, the text baseline catches up and the edge shrinks. Every row uses the same lists, weighting, per-type recalibration of each predictor and pool bootstrap.</p>
     <h4>Primary result: each property alone, then all four together</h4>
+    <p>Training pools (corrected scaling):</p>
     {{chart:blocks}}
-    <p>Held-out pools, as frozen (intervals are clipped to the plotted range; exact values are in the table):</p>
-    {{chart:blocks_test}}
-    <p>Held-out pools with the post-hoc scaling correction:</p>
+    <p>Held-out pools (corrected scaling, post hoc):</p>
     {{chart:blocks_corrected}}
+    <p>For the record, the registered pair on held-out pools exactly as frozen, before the scaling correction (intervals are clipped to the plotted range; exact values are in the table). This is the run in which Llama failed:</p>
+    {{chart:blocks_test_reg}}
     {{t:C3.4}}
     <p class="note">The rows are not additive. Each is a separate fit. The individual shares sum to more than the joint share because the properties overlap, most of all propensity and single-instruction compliance on the Gemma models.</p>
     <h4>Supporting: what each adds beyond the other three</h4>
     {{chart:increments}}
     {{t:C3.5}}
-    <h4>How informative is each property about the persistent effect itself?</h4>
-    <p>This is a different question from overlap with the edge: how much of the real persistent effect does the property predict on its own, next to the two predictors?</p>
+    <h4>How informative is each property about the context-averaged effect itself?</h4>
+    <p>This is a different question from overlap with the edge: how much of the real context-averaged effect does the property predict on its own, next to the two predictors?</p>
     {{t:C3.6}}
     <h4>By instruction type</h4>
     {{t:C3.12}}
     <h4>What it establishes</h4>
     <ul>
-      <li>Natural length overlaps with little or none of the persistent edge on either split.</li>
+      <li>Natural length overlaps with little or none of the context-averaged edge on either split.</li>
       <li>Natural propensity overlaps with a part of it in most model and split combinations.</li>
       <li>Natural organisation is small and not consistent between splits.</li>
-      <li>Single-instruction compliance overlaps with two-fifths or more on the two Gemma models on both splits. On Llama it does so on training pools; on held-out pools it failed as frozen and holds (0.46) with the post-hoc scaling correction.</li>
-      <li>Jointly, the four overlap with over half of the persistent edge on training pools. On held-out pools this held for the Gemma models and failed for Llama as frozen; with the post-hoc correction it holds in all three.</li>
+      <li>Single-instruction compliance overlaps with two-fifths or more on the two Gemma models on both splits. On Llama it does so on training pools; on held-out pools it failed for the registered pair as frozen and holds with the post-hoc scaling correction.</li>
+      <li>Jointly, the four overlap with over half of the context-averaged edge on training pools. On held-out pools this held for the Gemma models and failed for Llama as frozen; with the post-hoc correction it holds in all three.</li>
       <li>The three natural-response properties together, without the generation-assisted one, overlap with a third to a half of the edge on held-out pools in all three models.</li>
       <li>By type (training pools), most of the bullets edge on Llama and of the placeholders edge is covered; the quotation edge on Llama is essentially untouched.</li>
     </ul>
@@ -447,11 +472,11 @@ tr.ho td, tr.ho th{background:#f3f7f7}
       <li>With five responses per cell the single-instruction feature is noisy, which weakens it by an unknown amount. The measured overlap is reported without correction.</li>
       <li>On Gemma-9B the joint fit lowers both predictors' own gains compared with single-instruction compliance alone, a sign that the larger set of features overfits with 50 pools. Its joint share is less reliable than its individual shares.</li>
     </ul>
-    <h4>Relation to the five-part split</h4>
-    <p>The persistent part here is the same quantity as in the split. The persistent edge differs from the split's in the second decimal because this analysis recalibrates each predictor's per-type slope at the level of task-instruction pairs, identically in every row, whereas the split uses the row-level slope throughout.</p>
+    <h4>Relation to the two-stage split</h4>
+    <p>The context-averaged component here is the same quantity as in the split. Its edge differs from the split's in the second decimal because this analysis recalibrates each predictor's per-type slope at the level of task-instruction pairs, identically in every row, whereas the split uses the row-level slope throughout.</p>
   </div>
 
-  <h3 id="rq3-load">The load-dependent part: task sensitivity that changes with the count</h3>
+  <h3 id="rq3-load">Count-dependent modulation: task sensitivity that changes with the count</h3>
   <div class="card">
     <h4>Question and reason</h4>
     <p>Title is rarely violated when it is the only instruction, yet under ten instructions it fails for some tasks much more than others. That task sensitivity cannot be read from single-instruction behaviour. How general is this?</p>
@@ -469,7 +494,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <p>On the probability scale a rising failure rate can reveal a task difference that a floor was hiding. "Becomes visible under load" is the defensible wording, not "emerges". This part is about a tenth of the behaviour and of the edge, and is not detectable on Gemma-2B.</p>
   </div>
 
-  <h3 id="rq3-list">The list-specific part: task-by-factor interactions</h3>
+  <h3 id="rq3-list">Slot, companion and arrangement modulation: task-by-factor interactions</h3>
   <div class="card">
     <h4>Question and reason</h4>
     <p>The split shows how much of the task effect depends on slot, companions and arrangement. This analysis asks the same thing with the original controlled contrasts: does moving, appending or swapping an instruction hurt more under one task than another?</p>
@@ -544,7 +569,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
   <p>Listed so they are not lost. Each has an entry in the claims ledger.</p>
   {{open}}
   <ul>
-    <li><b>Sentence-count instruction.</b> On the persistent part the probe is worse than text on Llama and Gemma-2B and better on Gemma-9B. Not understood.</li>
+    <li><b>Sentence-count instruction.</b> On the context-averaged component the probe is worse than text on Llama and Gemma-2B and better on Gemma-9B. Not understood.</li>
     <li><b>Gemma-2B.</b> The probe's edge is smallest and several intervals include zero (count, companions, single-instruction increments, appending and companion interactions).</li>
     <li><b>Weak companion pairs.</b> On held-out pools the probe is slightly worse than the baseline on companion pairs with little interaction.</li>
     <li><b>A few per-type heads did not converge</b> in the table-augmented refits (number-placeholders, keyword-frequency); kept as fitted, not yet investigated by type.</li>
