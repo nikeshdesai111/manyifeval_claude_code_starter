@@ -77,6 +77,8 @@ def smoke():
         report(code == 0, "smoke: source checks pass" + ("" if code == 0 else f"\n{out[-600:]}"))
         code, out = run([s / "check_acl_format.py", "ws/latex/main.pdf"], tmp)
         report(code == 0, "smoke: PDF format checks pass" + ("" if code == 0 else f"\n{out[-600:]}"))
+        code, out = run([s / "run_pubcheck.py", "ws/latex"], tmp)
+        report(code == 0 and "nothing was uploaded" in out, "smoke: official ACL pubcheck passes (name check disabled)" + ("" if code == 0 else f"\n{out[-600:]}"))
         code, out = run([s / "render_pages.py", "ws/latex/main.pdf", "--out", "ws/build/pages", "--gray"], tmp)
         report(code == 0 and (tmp / "ws/build/pages/contact_sheet.png").exists(), "smoke: pages rendered")
 
@@ -86,7 +88,7 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     report(sys.version_info >= (3, 11), f"Python {sys.version.split()[0]} (>= 3.11 needed; use .venv-paper/bin/python)")
-    for mod in ("pymupdf", "matplotlib", "numpy", "yaml", "PIL", "requests"):
+    for mod in ("pymupdf", "matplotlib", "numpy", "yaml", "PIL", "requests", "aclpubcheck"):
         try:
             importlib.import_module(mod)
             report(True, f"package {mod}")
@@ -94,7 +96,6 @@ def main():
             report(False, f"package {mod} missing: sh {SKILL / 'scripts/setup_env.sh'}")
     report(bool(shutil.which("tectonic")), "tectonic (LaTeX engine)")
     report(bool(shutil.which("pandoc")), "pandoc (optional; only for converting author notes)", warn=True)
-    report(bool(shutil.which("aclpubcheck")), "aclpubcheck (optional official format checker; not installed)", warn=True)
     need = {"research-writing": ["SKILL.md", "WRITING_STYLE.md", "references/sections.md", "references/statistical_reporting.md", "scripts/draft_check.py"],
             "scientific-figures": ["SKILL.md", "FIGURE_DESIGN.md", "FIGURE_STATISTICS.md", "assets/figkit.py", "scripts/palette_audit.py"],
             "peer-review": ["SKILL.md", "UPSTREAM.md", "scripts/validate_claim_evidence.py", "assets/claim_evidence_matrix_template.csv"],
@@ -116,6 +117,10 @@ def main():
     for md in (SKILL / "references").glob("*.md"):
         for ref in re.findall(r"`(references/[\w.-]+\.md|scripts/[\w.-]+\.(?:py|sh))`", md.read_text()):
             report((SKILL / ref).exists(), f"{md.name} points to {ref}") if not (SKILL / ref).exists() else None
+    sk = text
+    report("pre-authorized" in sk and "never ask the" in sk, "SKILL.md authorizes supporting skills and review subagents")
+    rp = (SKILL / "scripts/run_pubcheck.py").read_text()
+    report('"--disable_name_check"' in rp, "run_pubcheck.py always disables the PDF-uploading name check")
     m = re.search(r"snapshot: (\d{4})-(\d{2})-(\d{2})", (SKILL / "references/venue_requirements.md").read_text())
     age = (date.today() - date(*map(int, m.groups()))).days
     report(age <= 30, f"venue snapshot is {age} days old" + ("" if age <= 30 else ": re-verify before relying on it"), warn=True)

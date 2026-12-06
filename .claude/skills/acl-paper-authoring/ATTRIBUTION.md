@@ -31,6 +31,19 @@ Each installed skill carries an `UPSTREAM.md` with its commit, local changes and
   NLP checklist, the ACLPUB formatting guidelines, and the ACL Policy on Publication Ethics, all read 2026-12-06.
   Requirements are paraphrased, not copied; the live pages are the authority.
 
+- **ACL pubcheck**: https://github.com/acl-org/aclpubcheck, commit `fb584f3de4b0c1d68b6e02f961e896c12440644b`
+  (2026-11-04), MIT, installed into `.venv-paper` (not vendored) with its pinned dependency `rebiber`. Vetted
+  2026-12-06 by reading its source. Finding: its default reference-name check (`name_check.py`) uploads the
+  whole PDF to a third-party service (ref.scholarcy.com) through `curl`. `scripts/run_pubcheck.py` therefore
+  always passes `--disable_name_check`, and the skill forbids calling `aclpubcheck` directly. Its README says
+  it targets camera-ready layout and gives false margin errors on the review ruler, so the wrapper checks a
+  temporary copy compiled with the `final` option. `metadatachecker.py` and `googletools.py` (Google Sheets,
+  for publication chairs) are not used. Tested: clean on the synthetic paper; reports a margin error when
+  text is pushed into the right margin.
+- `references/anonymity_citation_ethics.md` paraphrases the ACL Policies for Review and Citation, the ACL
+  Anonymity Policy, the ACL Author Guidelines, ACLPUB "Submitting your paper for review", the ARR anonymity
+  FAQ, the ACL Policy on Publication Ethics and the ACL Code of Ethics (ACM Code, 2018), read 2026-12-06.
+
 ## 3. Papers studied
 
 The eight papers in `references/exemplars.md`, read from arXiv HTML versions (abstract, introduction,
@@ -53,7 +66,14 @@ procedure and geometry; the three-part independent review mapped to the ARR revi
 ACL template workspace; the build, source, PDF, render, citation and upstream checkers; the AI-use log tied to
 the ACL policy.
 
-## 6. Maintenance
+## 6. Author authorizations recorded in this skill (2026-12-06)
+
+- Invoking `/acl-paper-authoring` authorizes use of all four supporting skills without separate invocation.
+- Fresh, independent subagents are authorized for scientific review, editorial review, citation verification
+  and figure evaluation inside the authoring workflow (`references/subagent_reviews.md`). Nothing else.
+- The main skill stays manual-only.
+
+## 7. Maintenance
 
 - Venue rules: re-verify at the start of manuscript work and again in the week before submission
   (`references/venue_requirements.md`, "Re-verification"). `scripts/verify_setup.py` warns when the snapshot is

@@ -29,9 +29,15 @@ missing in the paper workspace.
 | `references/figures_and_tables.md` | any exhibit decision, figure, table or caption |
 | `references/review_protocol.md` | every review round |
 | `references/responsible_nlp_and_ai_use.md` | Limitations, ethics, checklist answers, AI-assistance disclosure |
+| `references/anonymity_citation_ethics.md` | related work, any citation, anonymization, the ethics section, the preprint decision |
+| `references/subagent_reviews.md` | starting any review, citation-verification or figure-evaluation subagent |
 | `ATTRIBUTION.md` | updating the skill; what was vetted, installed or declined, and why |
 
-Supporting skills (read their files by path; the two K-Dense skills are manual-only by design):
+**Supporting skills. Invoking this skill is the author's instruction to use all four as needed; never ask the
+author to invoke one separately.** Load `research-writing` and `scientific-figures` with the Skill tool or by
+reading their `SKILL.md`. `peer-review` and `citation-management` are manual-only so that they stay quiet
+outside paper work: use them by reading their `SKILL.md` and `UPSTREAM.md` and running their scripts by path with
+`.venv-paper/bin/python`. For peer-review's intake step the authorization basis is "author's own manuscript".
 
 | Skill | Owns | Used for |
 |---|---|---|
@@ -52,10 +58,14 @@ pages > this skill > the supporting skills. Say so when you resolve a conflict.
 4. **exhibit strategy** - one integrated plan for text, figures and tables; main text versus appendix.
 5. **exhibits** - figures and tables generated from saved data by script.
 6. **draft** - write in the ACL template; numbers enter only through generated macros.
-7. **review** - independent scientific, editorial and visual reviews.
+7. **review** - independent scientific, editorial and visual reviews, by fresh subagents.
 8. **revise** - fix substance first; repeat 7 and 8 until a round finds nothing major.
 9. **finalize** - compile, format checks, page-by-page visual inspection.
 10. **hand-off** - author decision list, unresolved issues, checklist draft, AI-use record.
+
+**Independent subagents are pre-authorized** (author, 2026-12-06) for scientific review, editorial review,
+citation verification and figure evaluation. Start them without asking, with the briefs and rules in
+`references/subagent_reviews.md`: fresh context, adversarial brief, read-only, findings checked before acting.
 
 Pause for the author only where `workflow.md` marks a gate. Between gates, make writing, layout and formatting
 decisions yourself and record the non-obvious ones in `AUTHOR_DECISIONS.md` under "decided without asking".
@@ -73,6 +83,7 @@ decisions yourself and record the non-obvious ones in `AUTHOR_DECISIONS.md` unde
 | `build_paper.py` | compiles with tectonic; reports errors, undefined references, overfull boxes, page count |
 | `check_tex.py` | source checks: layout hacks, anonymity, citation form, typed numbers, missing references to exhibits |
 | `check_acl_format.py` | PDF checks: A4, fonts, margins, content pages, Limitations, small or hidden text |
+| `run_pubcheck.py` | runs the official ACL pubcheck on a ruler-free copy, with its PDF-uploading name check disabled |
 | `render_pages.py` | renders pages to PNG (colour and greyscale) plus a contact sheet for visual inspection |
 | `check_citations.py` | verifies each BibTeX entry against Crossref, the ACL Anthology or arXiv |
 
@@ -90,6 +101,8 @@ decisions yourself and record the non-obvious ones in `AUTHOR_DECISIONS.md` unde
   scripts that read saved tables.
 - **Official template, untouched.** No edits to `acl.sty`, no spacing or font tricks, review mode on.
 - **Every citation verified** to exist and to say what it is cited for, by reading the source.
+- **The manuscript never leaves the machine.** No unpublished text, results or PDF to external services. Never
+  call `aclpubcheck` directly (its default name check uploads the PDF); use `run_pubcheck.py`.
 - **AI assistance is recorded and disclosed** as ACL policy requires; the authors remain responsible for every
   sentence (`references/responsible_nlp_and_ai_use.md`).
 - **Do not touch `paper/`** (the earlier NeurIPS-format draft and its plans) unless the author says to. New work

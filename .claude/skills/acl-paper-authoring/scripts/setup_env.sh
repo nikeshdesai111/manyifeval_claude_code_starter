@@ -13,4 +13,4 @@ done
 "$ENV/bin/python" -m pip install --quiet --upgrade pip
 "$ENV/bin/python" -m pip install --quiet -r "$ROOT/.claude/skills/acl-paper-authoring/scripts/requirements.txt"
 command -v tectonic >/dev/null 2>&1 || echo "WARNING: tectonic not found (brew install tectonic); needed to compile the manuscript"
-"$ENV/bin/python" -c "import fitz, matplotlib, yaml, numpy, requests, PIL; print('paper tools ready:', fitz.__doc__.split(':')[0].strip())"
+"$ENV/bin/python" -c "import pymupdf, matplotlib, yaml, numpy, requests, PIL, aclpubcheck; print('paper tools ready: pymupdf', pymupdf.__version__, '+ aclpubcheck')"

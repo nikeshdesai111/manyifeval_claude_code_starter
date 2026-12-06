@@ -4,4 +4,5 @@ matplotlib>=3.9    # figures (same major version as the research environment)
 numpy>=1.26
 pyyaml>=6.0        # scientific-figures/figkit reads its design tokens with it
 pillow>=10.0       # contact sheets and greyscale previews
+aclpubcheck @ git+https://github.com/acl-org/aclpubcheck@fb584f3de4b0c1d68b6e02f961e896c12440644b   # official ACL format checker, pinned; run only through run_pubcheck.py
 requests>=2.31     # citation-management scripts and check_citations.py (public bibliographic APIs only)

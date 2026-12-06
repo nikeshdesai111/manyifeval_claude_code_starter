@@ -35,7 +35,7 @@ change, it is scientific.
   latex/                  main.tex, acl.sty, acl_natbib.bst, sections/, tables/, figures/, numbers.tex, refs.bib
   figures_src/            one script per figure; reads saved tables only
   tables_src/             one script or command per table
-  reviews/                one file per review round
+  reviews/                one file per reviewer per round (scientific, editorial, figures, citations, visual) and a summary
   build/                  rendered pages, contact sheets, logs
 ```
 
@@ -100,7 +100,8 @@ options. Continue on approval. Editorial choices inside the approved plan need n
 ## Stage 5 - exhibits
 
 Figures: `scientific-figures/SKILL.md` workflow with `scripts/acl_figure.py` for sizes. One script per figure in
-`figures_src/`, reading saved tables, asserting the takeaway, exporting vector PDF. Tables: `scripts/table_from_csv.py`
+`figures_src/`, reading saved tables, asserting the takeaway, exporting vector PDF. Give each main-text exhibit
+to a figure-evaluator subagent (`subagent_reviews.md`) for a cold reading before it is accepted. Tables: `scripts/table_from_csv.py`
 or a small script in `tables_src/`; output goes to `latex/tables/` and is `\input`. Inspect every exhibit at
 printed size before moving on (`render_pages.py` on a test page, or the figure skill's check).
 
@@ -111,18 +112,30 @@ printed size before moving on (`render_pages.py` on a test page, or the figure s
    results need), then introduction, then related work, then abstract and title, then Limitations and ethics.
 3. For each section write the brief first (`research-writing/SKILL.md`, section brief template), then the prose
    under `writing_principles.md`.
-4. Add references only through `citation-management` or `check_citations.py`; never from memory.
+4. Add references only through `citation-management` or `check_citations.py`; never from memory. When related
+   work is drafted, run the citation-verifier subagent (`subagent_reviews.md`) so that every citing sentence is
+   checked against the cited paper.
 5. Compile early and often (`build_paper.py`). Keep the draft within budget as you go; do not write long and cut
    later, because late cuts remove caveats first.
 6. Log what you did in `AI_USE_LOG.md` as you go.
 
 ## Stage 7 - independent reviews
 
-Run the three reviews in `review_protocol.md`: scientific, editorial, visual. "Independent" means the reviewer
-does not start from the drafting context: when subagents are available and the author has asked for them or
-approved their use, give each review to a fresh agent with only the PDF, the ledger and the protocol; otherwise
-run each review in a separate pass that begins by re-reading the compiled PDF from page one, not the source.
-Write each to `reviews/roundN_<kind>.md`.
+The author has authorized fresh, independent subagents for this stage (`subagent_reviews.md`); use them by
+default and do not ask again. Each round:
+
+1. Build, render pages, run the automated checks, so reviewers see the current PDF and its reports.
+2. Start, in parallel and blind to each other: a **scientific reviewer** (Part A of `review_protocol.md`) and an
+   **editorial reviewer** (Part B). On the first complete draft and on the final draft also start a **figure
+   evaluator** and a **citation verifier**.
+3. Do the visual and formatting review yourself from the rendered pages (Part C); it needs the tool reports.
+4. When the reports arrive, verify each finding against the PDF, the ledger and the sources. Record accepted and
+   rejected findings, with reasons, in `reviews/roundN_summary.md`. A finding is not dismissed because it is
+   inconvenient, and not accepted without checking.
+
+Reviewers get the PDF, the ledger, the specifications and the protocol. They do not get the drafting
+conversation, the intended message, or earlier reviews of the same kind. If subagents are unavailable, use the
+separate-pass fallback in `review_protocol.md` and state in the summary that the round was not independent.
 
 ## Stage 8 - revise
 
@@ -137,13 +150,24 @@ python scripts/make_numbers.py --check
 python scripts/build_paper.py <workspace>/latex
 python scripts/check_tex.py <workspace>/latex
 python scripts/check_acl_format.py <workspace>/latex/main.pdf --type long
-python scripts/check_citations.py <workspace>/latex/refs.bib
+python scripts/run_pubcheck.py <workspace>/latex --type long
+python scripts/check_citations.py <workspace>/latex/refs.bib --used <workspace>/latex
 python scripts/render_pages.py <workspace>/latex/main.pdf --out <workspace>/build/pages --gray
 ```
 
 Then look at every rendered page (`review_protocol.md` Part C). Automated checks do not see a caption that
-contradicts its figure, a table that is unreadable in print, or a float three pages from its reference. If the
-ACL pubcheck tool is available, run it too and report its output; it is the community's own format checker.
+contradicts its figure, a table that is unreadable in print, or a float three pages from its reference.
+
+Final quality gate, all required before hand-off:
+- `check_tex.py` and `check_acl_format.py`: no failures.
+- `run_pubcheck.py`: no errors; every warning read and either fixed or explained in `AUTHOR_DECISIONS.md`.
+  This is ACL's own checker. It is run on a temporary ruler-free copy because it reports false margin errors
+  on the review ruler, and always with its name check off, because that check uploads the PDF to a third party.
+  Never run `aclpubcheck` directly on the manuscript.
+- `check_citations.py`: no failures, and the citation-verifier report shows every citing sentence supported.
+- Anonymity audit by hand (`anonymity_citation_ethics.md` §1).
+- Final-round scientific, editorial and figure reports: no blocker, no major the assistant can fix.
+- Venue rules re-verified within the last week (`VENUE_CHECK.md`).
 
 ## Stage 10 - hand-off
 

@@ -3,6 +3,9 @@
 Paraphrased from the ARR Responsible NLP Research page, the ARR call, and the ACL Policy on Publication Ethics
 (read 2026-12-06). Re-read the live pages at stage 0; the checklist is revised between cycles.
 
+Anonymity, citation policy, the code of ethics and further points on AI-assisted writing are in
+`anonymity_citation_ethics.md`. Review subagents (`subagent_reviews.md`) count as AI assistance and are logged.
+
 ## 1. The Responsible NLP checklist
 
 It is a form submitted with the paper (due within 48 hours of the deadline), used by reviewers, and published

@@ -19,9 +19,11 @@ submission decision, run the re-verification below and record it in the workspac
 | Official style files | https://github.com/acl-org/acl-style-files (commit `d5adc82`, 2026-06-29) | 2026-12-06 |
 | ACL Policy on Publication Ethics | https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics (approved through 2025-09-26) | 2026-12-06 |
 
-Not read in this pass (read them at re-verification): ACL Policies for Review and Citation, the ACL Anonymity
-Policy, the ACL Code of Ethics, the sustainable reviewing announcement, the ACLPUB pages "Submitting your paper
-for review" and "Submitting the final version", the ARR submission form fields.
+Anonymity, citation and ethics policies (ACL Policies for Review and Citation, Anonymity Policy, Author
+Guidelines, Code of Ethics, ACLPUB "Submitting your paper for review") are covered in
+`anonymity_citation_ethics.md`, with their own source table. Still not read (read them at re-verification):
+the sustainable reviewing announcement, the 2023 anonymity working-group report, ACLPUB "Submitting the final
+version", the ARR submission form fields.
 
 ## Re-verification (stage 0, and again in the week before submission)
 
@@ -79,7 +81,7 @@ for review" and "Submitting the final version", the ARR submission form fields.
 - The style files and the standard vertical spacing may not be modified. No `\vspace` hacks, font changes,
   margin changes, or templates from other venues.
 
-## Anonymity, originality, citation
+## Anonymity, originality, citation (summary; detail in `anonymity_citation_ethics.md`)
 
 - Two-way anonymized. No author names, affiliations, identifying URLs or self-references of the form "we
   previously showed". Cite own work in the third person. Do not point reviewers to material they cannot access.

@@ -3,11 +3,13 @@
 Three reviews per round, each written to `reviews/roundN_<kind>.md` before any revision. A review held only in
 mind approves the draft.
 
-**Independence.** The reviewer must not inherit the drafter's sense of what the text means. Preferred: a fresh
-agent per review (when the author has asked for or approved subagents), given only the compiled PDF, the claim
-ledger, the frozen specifications it needs, and this protocol, with the instruction to find problems, not to
-confirm. Otherwise: a separate pass that begins from the rendered PDF pages, read in order, before opening any
-source file. In both cases the reviewer writes findings first and proposed fixes second.
+**Independence.** The reviewer must not inherit the drafter's sense of what the text means. The author has
+authorized fresh subagents for scientific review, editorial review, citation verification and figure evaluation;
+that is the default, with the briefs and rules in `subagent_reviews.md`. Each reviewer gets only the compiled
+PDF, the claim ledger, the specifications it needs and this protocol, and is told to find problems. Fallback
+when subagents are unavailable: a separate pass that begins from the rendered PDF pages, read in order, before
+any source file is opened; say in the round summary that the review was not independent. In both cases findings
+are written first and fixes second, and the authoring session checks every finding before acting on it.
 
 **Severity.**
 - *Blocker*: a false or unsupported statement; a number that does not match its source; an unverified or
@@ -79,7 +81,8 @@ Read as the ACL reviewer of `writing_principles.md` §1, first page first.
 7. **Consistency.** Terms, symbols, model names and order, units, decimals; the same number the same everywhere
    (guaranteed by macros, so check typed numbers); cross-references; abstract, introduction, results, captions and
    conclusion telling the same story at the same strength.
-8. **Citations.** `scripts/check_citations.py` clean. For every citation that supports a factual statement, the
+8. **Citations.** `scripts/check_citations.py` clean, and the citation-verifier report (`subagent_reviews.md`)
+   read. For every citation that supports a factual statement, the
    source was opened and says what it is cited for. Refereed versions cited where they exist. Closest work
    described fairly. No self-identifying citations.
 9. **Space.** Where is the paper spending pages relative to the budget and to what the argument needs? What is
@@ -87,8 +90,8 @@ Read as the ACL reviewer of `writing_principles.md` §1, first page first.
 
 ## Part C - Visual and formatting review
 
-Inputs: `render_pages.py` output (colour and greyscale pages, contact sheet), `check_acl_format.py`,
-`check_tex.py` and `build_paper.py` reports. Look at every page image at full size.
+Inputs: `render_pages.py` output (colour and greyscale pages, contact sheet), and the `check_acl_format.py`,
+`run_pubcheck.py`, `check_tex.py` and `build_paper.py` reports. Look at every page image at full size.
 
 1. **Compliance** (`venue_requirements.md`): A4; content within 8 pages (or 4) up to the end of the conclusion;
    Limitations present, titled exactly, after the conclusion, with no results or exhibits; references then
