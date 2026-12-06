@@ -1,0 +1,55 @@
+split,generator,instruction,group_id,task,F2,first,interior,last,last_excess
+train,llama,bullet list,g57,Write a story from a perspective of a man.,0.0,0.2006349206349206,0.0942609126984127,0.09104166666666666,-0.0032192460317460453
+train,llama,bullet list,g57,A filmmaker is trying to get financing for a film about the history of the Internet. Write an essay to be used,0.40204830019144533,0.07945436507936507,0.11390873015873017,0.1240079365079365,0.01009920634920633
+train,llama,bullet list,g57,I want to write a reflective essay on how my life has changed since I started college. Do you have any recomme,0.8170868825197573,0.050109126984126985,0.16378968253968254,0.2083928571428571,0.04460317460317456
+train,llama,bullet list,g05,Write a tweet storm about a time when you found out that the earth is indeed not flat.,0.0,0.5579563492063493,0.7491815476190476,0.7504960317460319,0.0013144841269842056
+train,llama,bullet list,g05,Give me a startup pitch for a company that provides a service that creates trusts for people online.,0.47670580609607105,0.36316468253968254,0.6029265873015872,0.6396527777777778,0.036726190476190634
+train,llama,bullet list,g05,Hey! I need a rubric for evaluating the performance and price of a laptop.,0.8981426227939717,0.6032837301587302,0.6362648809523809,0.6901686507936509,0.05390376984126999
+train,llama,bullet list,g09,Write a story about the importance of understanding the truths that are not obvious.,0.0,0.05776785714285715,0.11561011904761906,0.16025793650793652,0.04464781746031746
+train,llama,bullet list,g09,What's the best way to get to the train station?,0.7625366300366301,0.09679563492063492,0.0723859126984127,0.15347222222222223,0.08108630952380953
+train,llama,bullet list,g09,Give me a pitch deck for a startup that lets me send letters to people in my territory that I don't know perso,0.7965426923663527,0.3035019841269841,0.56922123015873,0.6538392857142858,0.0846180555555558
+train,llama,paragraphs,g09,Write a story about the importance of understanding the truths that are not obvious.,0.0,0.4989186507936508,0.5793204365079365,0.7508829365079365,0.17156249999999995
+train,llama,paragraphs,g09,What's the best way to get to the train station?,0.7625366300366301,0.6595734126984126,0.5890575396825396,0.28498015873015875,-0.30407738095238085
+train,llama,paragraphs,g09,Give me a pitch deck for a startup that lets me send letters to people in my territory that I don't know perso,0.7965426923663527,0.6684821428571429,0.7033184523809525,0.7162996031746032,0.012981150793650698
+train,llama,paragraphs,g45,Write a song about choking on a piece of chicken in the Potomac River.,0.0,0.4402678571428572,0.37538194444444445,0.4760317460317461,0.10064980158730163
+train,llama,paragraphs,g45,Students are travelling to UCI for 3 days. Create a hilarious itinerary for them.,0.6754179586622377,0.8440178571428573,0.8433730158730159,0.46271825396825395,-0.380654761904762
+train,llama,paragraphs,g45,"Can you elaborate on the following text: ""Increased axle weight increased the damage to the road""?",0.6771482683982685,0.8117757936507937,0.609970238095238,0.5536210317460318,-0.05634920634920615
+train,llama,paragraphs,g01,Compose a poem about my friend Barnet.,0.0,0.457718253968254,0.39868055555555554,0.4222420634920635,0.023561507936507964
+train,llama,paragraphs,g01,Write paragraphs that lists the average length of various animal specimens from smallest to largest.,0.0,0.5336507936507936,0.6451041666666666,0.21744047619047618,-0.4276636904761904
+train,llama,paragraphs,g01,Write a resume for a fresh high school graduate who is seeking their first job.,0.692081899907714,0.5649305555555555,0.5676636904761905,0.37256944444444445,-0.19509424603174602
+train,gemma2b,bullet list,g32,"Write a song about a man who rents a room in a house with a bunch of other people, and he absolutely hated it.",0.0,0.5051686507936508,0.1568551587301587,0.06268849206349207,-0.09416666666666663
+train,gemma2b,bullet list,g32,Write a brief about limping in ASEAN countries.,0.6733899725830672,0.5539980158730159,0.22154761904761908,0.06712301587301588,-0.15442460317460321
+train,gemma2b,bullet list,g32,What are the steps to be followed for the documentation of a GM in SAP?,0.82399057706551,0.10168650793650792,0.11956845238095237,0.095625,-0.02394345238095237
+train,gemma2b,bullet list,g45,Write a song about choking on a piece of chicken in the Potomac River.,0.0,0.7756249999999999,0.3954216269841269,0.22952380952380952,-0.1658978174603174
+train,gemma2b,bullet list,g45,"Can you elaborate on the following text: ""Increased axle weight increased the damage to the road""?",0.6387589475828808,0.35895833333333327,0.24967261904761906,0.14834325396825399,-0.10132936507936507
+train,gemma2b,bullet list,g45,Students are travelling to UCI for 3 days. Create a hilarious itinerary for them.,0.782674882252922,0.5143055555555556,0.3005257936507937,0.22388888888888892,-0.07663690476190477
+train,gemma2b,bullet list,g61,Write an essay about the reasons why slavery was abolished in the United States as if you are the president of,0.0,0.25196428571428575,0.10449404761904763,0.03989087301587302,-0.0646031746031746
+train,gemma2b,bullet list,g61,Do you think Kareena Kapoor is a good actor?,0.5762898212898213,0.07924603174603174,0.0884920634920635,0.07061507936507937,-0.01787698412698413
+train,gemma2b,bullet list,g61,"What are the best things to do in Rochester, New York?",0.72777071687585,0.09296626984126984,0.2478769841269841,0.27445436507936505,0.026577380952380936
+train,gemma2b,paragraphs,g72,Write a story about commandos who are in the middle of the night in a sector.,0.0,0.9866269841269841,0.9655753968253968,0.9476388888888889,-0.017936507936507917
+train,gemma2b,paragraphs,g72,A nucleus is a cluster of protons and neutrons. Elaborate on this.,0.6217952396256172,0.9837797619047619,0.8383680555555555,0.804672619047619,-0.033695436507936494
+train,gemma2b,paragraphs,g72,What are the pros and cons of kotlin vs java?,0.700849979986132,0.8320337301587302,0.6415079365079366,0.5939285714285714,-0.04757936507936522
+train,gemma2b,paragraphs,g05,Write a tweet storm about a time when you found out that the earth is indeed not flat.,0.05639430014430015,0.8946130952380952,0.8817460317460317,0.8923511904761905,0.01060515873015877
+train,gemma2b,paragraphs,g05,Hey! I need a rubric for evaluating the performance and price of a laptop.,0.587604286679079,0.7866765873015873,0.6818551587301588,0.5578968253968254,-0.12395833333333339
+train,gemma2b,paragraphs,g05,Give me a startup pitch for a company that provides a service that creates trusts for people online.,0.5962191166321601,0.8353373015873017,0.8945634920634921,0.8931448412698413,-0.0014186507936507775
+train,gemma2b,paragraphs,g01,Compose a poem about my friend Barnet.,0.03697802197802198,0.9579861111111111,0.9684424603174603,0.9639583333333334,-0.004484126984126924
+train,gemma2b,paragraphs,g01,Write paragraphs that lists the average length of various animal specimens from smallest to largest.,0.21620540767767849,0.6746329365079364,0.5841765873015874,0.5628075396825397,-0.021369047619047676
+train,gemma2b,paragraphs,g01,Write a resume for a fresh high school graduate who is seeking their first job.,0.6593377731734484,0.818422619047619,0.8050000000000002,0.7533134920634921,-0.051686507936508086
+train,gemma9b,bullet list,g22,Write a song about Layton.,0.0,0.0898313492063492,0.016473214285714285,0.037073412698412696,0.02060019841269841
+train,gemma9b,bullet list,g22,Write a funny advertisement for a hair salon that is offering a 25% discount on all services.,0.2247485276161747,0.004077380952380953,0.02705357142857143,0.09655753968253969,0.06950396825396826
+train,gemma9b,bullet list,g22,Write an itinerary for a trip to a grocery store in Lima to buy some local goods.,0.7137015761500934,0.09758928571428571,0.1507390873015873,0.2463293650793651,0.09559027777777779
+train,gemma9b,bullet list,g09,Write a story about the importance of understanding the truths that are not obvious.,0.0,0.007847222222222222,0.008561507936507937,0.020972222222222222,0.012410714285714285
+train,gemma9b,bullet list,g09,What's the best way to get to the train station?,0.45,0.01669642857142857,0.021984126984126984,0.03881944444444445,0.016835317460317464
+train,gemma9b,bullet list,g09,Give me a pitch deck for a startup that lets me send letters to people in my territory that I don't know perso,0.7679675388665451,0.027003968253968256,0.41707837301587297,0.49534722222222227,0.0782688492063493
+train,gemma9b,bullet list,g32,"Write a song about a man who rents a room in a house with a bunch of other people, and he absolutely hated it.",0.0,0.2905456349206349,0.09087797619047619,0.015386904761904763,-0.07549107142857142
+train,gemma9b,bullet list,g32,Write a brief about limping in ASEAN countries.,0.6479096878992721,0.11884920634920634,0.08111607142857143,0.026954365079365078,-0.05416170634920635
+train,gemma9b,bullet list,g32,What are the steps to be followed for the documentation of a GM in SAP?,0.8401828862291165,0.0241468253968254,0.06406746031746031,0.050307539682539676,-0.013759920634920639
+train,gemma9b,paragraphs,g26,Write a story about a man who wakes up one day and realizes that he's inside a video game.,0.0,0.5346130952380953,0.508249007936508,0.7303869047619047,0.22213789682539675
+train,gemma9b,paragraphs,g26,Write a cover letter for a job application to a company which perhaps has a bad reputation.,0.3788550179797319,0.9693154761904762,0.972827380952381,1.0,0.02717261904761903
+train,gemma9b,paragraphs,g26,Write a description for the Pixel 3A smartphone.,0.6463927045177045,0.5270535714285715,0.5211011904761904,0.6997420634920635,0.17864087301587306
+train,gemma9b,paragraphs,g22,Write a song about Layton.,0.0,0.5170238095238096,0.5639087301587301,0.3730456349206349,-0.1908630952380952
+train,gemma9b,paragraphs,g22,Write a funny advertisement for a hair salon that is offering a 25% discount on all services.,0.2247485276161747,0.3469642857142857,0.5754712301587301,0.43781746031746027,-0.13765376984126987
+train,gemma9b,paragraphs,g22,Write an itinerary for a trip to a grocery store in Lima to buy some local goods.,0.7137015761500934,0.6176388888888888,0.661999007936508,0.4711309523809524,-0.19086805555555564
+train,gemma9b,paragraphs,g09,Write a story about the importance of understanding the truths that are not obvious.,0.0,0.791140873015873,0.8538392857142857,0.9596031746031747,0.10576388888888899
+train,gemma9b,paragraphs,g09,What's the best way to get to the train station?,0.45,0.8196527777777778,0.6974801587301587,0.8087896825396825,0.11130952380952386
+train,gemma9b,paragraphs,g09,Give me a pitch deck for a startup that lets me send letters to people in my territory that I don't know perso,0.7679675388665451,0.8405357142857143,0.7606299603174602,0.8675198412698413,0.10688988095238106

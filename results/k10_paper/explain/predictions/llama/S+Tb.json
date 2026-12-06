@@ -1,0 +1,1 @@
+{"model": "llama", "spec": "S+Tb", "blocks": [["S", "S"], ["Tb", "S"]], "setting": {}, "oof_loss": 0.460088361226974, "wall_s": 15.0, "prespec": "PRESPEC_explain_gain_DRAFT.md (TRAIN development)"}

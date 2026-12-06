@@ -25,7 +25,7 @@ Both results are in the ledger; the corrected one is labelled post hoc.
 |---|---|---|---|
 | B1 | Risk-level sensitivity for the task-by-factor interactions (triplets binned by mean baseline-predicted risk, or logit-scale shifts) | A pure change in overall risk creates probability-scale interactions | 2-3 hours |
 | B2 | Sentence-count instruction: why the probe is worse than text on two models | An unexplained sign in the per-type table | 1-2 hours, one diagnostic table |
-| B3 | The few non-converged per-type heads in the table-augmented refits (number-placeholders, keyword-frequency; `tables/explain_fit_test_convergence.csv`); Llama's negative shared shares in the cross-model analysis | Unresolved anomalies; neither supports a claim today | 1-2 hours each; may end as "dropped" |
+| B3 | The few non-converged per-type heads in the table-augmented refits (number-placeholders, keyword-frequency; `tables/explain_fit_test_convergence.csv`). Training-pool fits checked 2026-12-05: excluding the affected contrasts changes no conclusion (METHODOLOGY 2.8); the held-out fits are still unchecked; Llama's negative shared shares in the cross-model analysis | Unresolved anomalies; neither supports a claim today | 1-2 hours each; may end as "dropped" |
 | B4 | Seed and split sensitivity of the five-part split (a second random response split; leave-one-fold-out slopes) | The split rests on one 2-vs-3 response split | 1 hour |
 
 ## C. Useful supporting work
@@ -47,6 +47,18 @@ predictor's own gain (C3.4, C3.5, C3.15).
 | C4 | Held-out run of the adaptation-required subset (C3.17) under a hashed post-hoc specification | Optional. Needed only if the subset result is stated beyond "on training pools". Scoring only; one run. |
 | C5 | More single-instruction responses for quotation, title, keyword existence | Would need new generation, which is out of scope. Without it adaptability cannot be tested for these types. |
 | C6 | Further adaptability modelling (residualised feature, change score) | Not recommended: natural tendencies predict about a tenth or less of single-instruction compliance (C3.16). |
+
+## C''. Position, appending, companions: status on 2026-12-04
+
+E0-E4 of `PLAN_factor_explanations_2026-12-04.md` are run on training pools (C2.9-C2.12).
+
+| # | Work | Status |
+|---|---|---|
+| C7 | E5: one exploratory held-out run of the exact-pair analysis (companion compatibility cannot be tested on training pools; held-out pools have nine partners per instruction) | Owner's decision. Low prior after the training-pool null; scoring only; needs a hashed specification. |
+| C9 | Targeted explanations for position and companions: `PLAN_position_companions_2026-12-05.md`. Step 1 (L1, L2) done 2026-12-05 (C2.14, C2.15). Gates: P1 and P2 pass in all three models; the companion exact-swap level is not established in any model after adjustment, and C2' is mis-targeted (advantage sits on quotation, title, bullet and no-comma targets) | Owner's decision on P2 / P1, and on how to pursue companions (by-target account; C1 held-out has low expected yield). |
+| C11 | DONE 2026-12-05: held-out run of the positional findings under `PRESPEC_position_explanations.md` (C2.19): S1, S2 general (three models); S3 general (Llama, Gemma-2B); S5 general (Gemma-2B, Gemma-9B); S4 model-specific (Llama). Open: owner's decision on which of these go in the paper and where | (was:) Needed before either is stated beyond "on training pools". Coefficients fitted on all training pools, applied once. Specification: `pilots/results_page_v2/PRESPEC_position_explanations.md` (FROZEN 2026-12-05T22:02:14Z, sha256 12a16c8f…; five primary statements S1-S5; apply mode, full-design mode and convergence sensitivity verified on training pools; decision rules in `explain_pos_spec_summary.py`). NOT RUN: the held-out run needs the owner's explicit go. |
+| C10 | Held-out run of the task split with the three-task correction (C2.13, C2.14) | Needed before the corrected split is stated beyond "on training pools". Scoring only; needs a hashed specification. |
+| C8 | Held-out run of C2.9 and C2.10 (structure blocks, type-level transfer) | Needed only if these are stated beyond "on training pools". Block refits on all training pools would be required for C2.9. |
 
 ## D. Optional; omit if time is short
 

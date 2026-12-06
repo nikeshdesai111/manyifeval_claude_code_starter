@@ -246,6 +246,427 @@ Evidence tiers: **A** = Pre-specified, TEST; **B** = Exploratory, frozen spec, T
 | heads not converged in the all-training fit (of 15 types), probe + table | 1 | 0 | 1 | `P/explain_fit_test_convergence.csv` |
 | heads not converged in the all-training fit (of 15 types), table only | 0 | 0 | 0 | `P/explain_fit_test_convergence.csv` |
 
+### C2.9  Which structural facts carry the table's benefit differs by model. On Llama it is whether the target is first or last; on the Gemma models it is which instructions sit next to the target and which come before or after it.
+
+- **Strongest defensible wording:** Adding the structure table in nested steps, boundary information (first and last slot) carries almost all of the table's benefit for position on Llama, and the order of the companions adds nothing there. On the two Gemma models boundary information adds little, and the types of the neighbouring instructions and of the companions before and after the target carry the benefit. For appending on Gemma-9B most of the gain comes with the neighbours block, which includes the type of the instruction in the last slot.
+- **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: appendix
+- **Experiment:** Which part of the structure table matters (nested blocks) (`factor_structure_blocks`) · code `P/explain_fit_blocks.py, P/explain_blocks_eval.py` · spec: research_master/PLAN_factor_explanations_2026-12-04.md (E1; TRAIN only)
+- **Limits and assumptions:** TRAIN out of fold only, exploratory; no held-out run. Structure-only predictors (no text, no hidden state), registered contrasts at all counts, cells = type. Increments are nested in ONE fixed order (boundary, all slots, neighbours, companions before/after) and would differ in another order; first/last is derivable from slot and count, so its increment is about accessibility of the information. Token distance to the end of the prompt is already in the structure baseline and is not a separate block. Probe not refitted per block. The same nested steps on the text baseline give the same pattern in all three models (rows marked text baseline). A few per-type heads did not converge in the block refits; kept as fitted. Excluding every contrast served by a non-converged head leaves every increment inside its original interval (T/explain_convcheck_summary_train.csv).
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| position: + first / last indicators | 0.035 [0.022, 0.047] | 0.009 [0.003, 0.014] | -0.012 [-0.014, -0.009] | `P/explain_blocks_eval_train.csv` |
+| position: + all slot indicators | 0.010 [-0.008, 0.027] | -0.000 [-0.004, 0.004] | 0.022 [0.012, 0.033] | `P/explain_blocks_eval_train.csv` |
+| position: + neighbours' types and last-slot type | 0.007 [0.004, 0.010] | 0.069 [0.055, 0.082] | 0.034 [0.021, 0.047] | `P/explain_blocks_eval_train.csv` |
+| position: + each companion type before / after | -0.017 [-0.026, -0.008] | 0.045 [0.034, 0.055] | 0.030 [0.019, 0.042] | `P/explain_blocks_eval_train.csv` |
+| position: + whole table | 0.036 [0.003, 0.066] | 0.122 [0.102, 0.143] | 0.074 [0.049, 0.099] | `P/explain_blocks_eval_train.csv` |
+| appending: + first / last indicators | 0.012 [0.007, 0.017] | 0.002 [0.000, 0.003] | -0.004 [-0.005, -0.002] | `P/explain_blocks_eval_train.csv` |
+| appending: + all slot indicators | 0.007 [0.000, 0.015] | -0.004 [-0.006, -0.001] | -0.007 [-0.009, -0.004] | `P/explain_blocks_eval_train.csv` |
+| appending: + neighbours' types and last-slot type | 0.016 [0.001, 0.031] | 0.010 [0.001, 0.018] | 0.080 [0.048, 0.113] | `P/explain_blocks_eval_train.csv` |
+| appending: + each companion type before / after | 0.007 [0.002, 0.011] | 0.019 [0.015, 0.023] | 0.024 [0.010, 0.037] | `P/explain_blocks_eval_train.csv` |
+| appending: + whole table | 0.041 [0.019, 0.064] | 0.027 [0.018, 0.036] | 0.093 [0.069, 0.117] | `P/explain_blocks_eval_train.csv` |
+| companions: + first / last indicators | 0.012 [0.007, 0.016] | 0.003 [0.001, 0.005] | -0.002 [-0.003, -0.001] | `P/explain_blocks_eval_train.csv` |
+| companions: + all slot indicators | 0.007 [-0.001, 0.014] | 0.004 [0.002, 0.006] | 0.007 [0.004, 0.010] | `P/explain_blocks_eval_train.csv` |
+| companions: + neighbours' types and last-slot type | 0.007 [0.004, 0.010] | 0.024 [0.017, 0.031] | 0.042 [0.032, 0.053] | `P/explain_blocks_eval_train.csv` |
+| companions: + each companion type before / after | -0.002 [-0.004, 0.001] | 0.014 [0.011, 0.016] | 0.019 [0.012, 0.026] | `P/explain_blocks_eval_train.csv` |
+| companions: + whole table | 0.024 [0.010, 0.037] | 0.045 [0.036, 0.052] | 0.066 [0.057, 0.075] | `P/explain_blocks_eval_train.csv` |
+| text baseline, position: + first / last indicators | 0.028 [0.017, 0.038] | 0.010 [0.005, 0.015] | -0.010 [-0.014, -0.006] | `P/explain_blocks_eval_train.csv` |
+| text baseline, position: + all slot indicators | 0.012 [-0.005, 0.027] | 0.000 [-0.003, 0.005] | 0.010 [0.004, 0.016] | `P/explain_blocks_eval_train.csv` |
+| text baseline, position: + neighbours' types and last-slot type | 0.004 [0.001, 0.008] | 0.069 [0.055, 0.082] | 0.042 [0.026, 0.057] | `P/explain_blocks_eval_train.csv` |
+| text baseline, position: + each companion type before / after | -0.003 [-0.009, 0.002] | 0.044 [0.032, 0.056] | 0.032 [0.020, 0.044] | `P/explain_blocks_eval_train.csv` |
+| text baseline, appending: + first / last indicators | 0.009 [0.005, 0.013] | 0.002 [0.001, 0.004] | -0.002 [-0.003, -0.001] | `P/explain_blocks_eval_train.csv` |
+| text baseline, appending: + all slot indicators | 0.007 [0.001, 0.015] | -0.004 [-0.006, -0.001] | -0.008 [-0.011, -0.005] | `P/explain_blocks_eval_train.csv` |
+| text baseline, appending: + neighbours' types and last-slot type | 0.022 [0.008, 0.037] | 0.011 [0.002, 0.019] | 0.092 [0.057, 0.127] | `P/explain_blocks_eval_train.csv` |
+| text baseline, appending: + each companion type before / after | 0.011 [0.007, 0.015] | 0.020 [0.016, 0.023] | 0.021 [0.009, 0.032] | `P/explain_blocks_eval_train.csv` |
+| text baseline, companions: + first / last indicators | 0.009 [0.005, 0.012] | 0.003 [0.001, 0.005] | -0.002 [-0.003, -0.001] | `P/explain_blocks_eval_train.csv` |
+| text baseline, companions: + all slot indicators | 0.006 [-0.002, 0.013] | 0.004 [0.002, 0.006] | 0.002 [0.000, 0.004] | `P/explain_blocks_eval_train.csv` |
+| text baseline, companions: + neighbours' types and last-slot type | 0.007 [0.004, 0.011] | 0.024 [0.017, 0.030] | 0.046 [0.033, 0.060] | `P/explain_blocks_eval_train.csv` |
+| text baseline, companions: + each companion type before / after | 0.001 [-0.001, 0.002] | 0.013 [0.011, 0.016] | 0.016 [0.012, 0.020] | `P/explain_blocks_eval_train.csv` |
+
+### C2.10  Behaviour in one- and two-instruction lists, summarised by instruction type, predicts the controlled shifts in lists of three to ten about as well as the structure table does; it adds nothing on top of the table.
+
+- **Strongest defensible wording:** A reference built only from one- and two-instruction lists in other pools (how each instruction type behaves alone, first, last, and beside each other type) explains about as much of the real shift under a position move, an appended instruction or a swapped companion in lists of three or more as the structure table trained on all lists. Given to a predictor that already has the table it adds nothing. The table's knowledge is therefore type-level behavioural knowledge that is already visible with two instructions.
+- **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: main
+- **Experiment:** Behavioural references from one- and two-instruction lists: reliability, transfer to longer lists, gap closure (`factor_reference_transfer`) · code `P/explain_ref_coverage.py, P/explain_ref_build.py, P/explain_ref_eval.py` · spec: research_master/PLAN_factor_explanations_2026-12-04.md (E0, E2, E3; TRAIN only)
+- **Limits and assumptions:** TRAIN only, exploratory; no held-out run. Restricted support - scored contrasts come from lists of three or more, references from lists of one and two, so reference responses and scored outcomes are disjoint; the probe's gap is reported on the same support in C2.11. Type tables cross-fitted by pool; the reference enters on the shift, within cells, out of fold. Intervals are conditional on the reference tables (not re-estimated per bootstrap draw). Share of the noise-free shift within instruction type.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| position: two-instruction type-level reference alone | 0.105 [0.076, 0.133] | 0.115 [0.094, 0.136] | 0.154 [0.127, 0.182] | `P/explain_ref_eval_train.csv` |
+| position: structure table alone (no text, no state) | 0.108 [0.075, 0.142] | 0.159 [0.134, 0.186] | 0.154 [0.116, 0.193] | `P/explain_ref_eval_train.csv` |
+| position: reference added to the table | -0.003 [-0.005, -0.001] | 0.001 [-0.003, 0.005] | -0.002 [-0.004, 0.001] | `P/explain_ref_eval_train.csv` |
+| appending: two-instruction type-level reference alone | 0.198 [0.166, 0.228] | 0.256 [0.218, 0.292] | 0.279 [0.227, 0.332] | `P/explain_ref_eval_train.csv` |
+| appending: structure table alone (no text, no state) | 0.229 [0.195, 0.266] | 0.280 [0.243, 0.317] | 0.254 [0.198, 0.309] | `P/explain_ref_eval_train.csv` |
+| appending: reference added to the table | -0.008 [-0.012, -0.005] | -0.014 [-0.019, -0.010] | -0.012 [-0.019, -0.004] | `P/explain_ref_eval_train.csv` |
+| companions: two-instruction type-level reference alone | 0.229 [0.197, 0.260] | 0.217 [0.192, 0.242] | 0.148 [0.122, 0.173] | `P/explain_ref_eval_train.csv` |
+| companions: structure table alone (no text, no state) | 0.246 [0.204, 0.284] | 0.227 [0.193, 0.258] | 0.118 [0.080, 0.155] | `P/explain_ref_eval_train.csv` |
+| companions: reference added to the table | -0.008 [-0.012, -0.005] | -0.010 [-0.015, -0.004] | -0.009 [-0.016, -0.003] | `P/explain_ref_eval_train.csv` |
+
+### C2.11  Instruction-specific behavioural references from simpler lists account for almost none of the probe's remaining advantage on position, appending or companions.
+
+- **Strongest defensible wording:** Six candidate properties were measured for each exact instruction from its one- and two-instruction lists, beyond what its type predicts - placement and order sensitivity (position), load sensitivity and the added instruction's interference (appending), general disruptiveness and pair-specific compatibility (companions). Only placement sensitivity transfers to longer lists, predicting a few percent of the real positional shift, and text and probe gain about equally from it. None of the six closes a meaningful part of the probe's advantage over the table-augmented text baseline.
+- **Evidence:** negative · tier C (Exploratory, TRAIN only) · placement: appendix
+- **Experiment:** Behavioural references from one- and two-instruction lists: reliability, transfer to longer lists, gap closure (`factor_reference_transfer`) · code `P/explain_ref_coverage.py, P/explain_ref_build.py, P/explain_ref_eval.py` · spec: research_master/PLAN_factor_explanations_2026-12-04.md (E0, E2, E3; TRAIN only)
+- **Limits and assumptions:** TRAIN only, exploratory; no held-out run. The references are generation-assisted and only moderately reliable (pooled split-half reliability about 0.5 to 0.7 from five responses per prompt; each training instruction has two two-instruction partners), so a real effect would be weakened, not erased; pair-specific order (about 0.4 to 0.5) is not estimable. Features failing the 0.70 gate for their instruction type are set to zero (primary); the ungated version gives the same picture. Exact-pair compatibility for companion swaps cannot be tested on training pools - no swap has both pair references there. Same restricted support as C2.10. Not evidence about what the hidden state encodes.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| position: probe's gap over text, both with the table (lists of 3+) | 0.109 [0.094, 0.125] | 0.055 [0.046, 0.064] | 0.080 [0.054, 0.103] | `P/explain_ref_eval_train.csv` |
+| appending: probe's gap over text, both with the table (lists of 3+) | 0.059 [0.046, 0.073] | 0.017 [0.005, 0.028] | 0.038 [0.020, 0.052] | `P/explain_ref_eval_train.csv` |
+| companions: probe's gap over text, both with the table (lists of 3+) | 0.062 [0.049, 0.078] | 0.036 [0.025, 0.046] | 0.047 [0.026, 0.067] | `P/explain_ref_eval_train.csv` |
+| position - placement sensitivity: reference alone | 0.036 [0.010, 0.061] | 0.010 [-0.000, 0.019] | 0.029 [0.009, 0.049] | `P/explain_ref_eval_train.csv` |
+| position - placement sensitivity: gap closed | 0.000 [-0.005, 0.007] | 0.000 [-0.000, 0.000] | 0.008 [0.001, 0.014] | `P/explain_ref_eval_train.csv` |
+| position - order sensitivity: reference alone | 0.014 [0.001, 0.027] | -0.000 [-0.000, -0.000] | 0.007 [-0.002, 0.017] | `P/explain_ref_eval_train.csv` |
+| position - order sensitivity: gap closed | 0.001 [-0.000, 0.003] | 0.000 [-0.000, 0.000] | 0.000 [-0.000, 0.001] | `P/explain_ref_eval_train.csv` |
+| appending - load sensitivity: reference alone | -0.000 [-0.003, 0.002] | 0.001 [-0.000, 0.002] | -0.001 [-0.003, 0.001] | `P/explain_ref_eval_train.csv` |
+| appending - load sensitivity: gap closed | 0.001 [-0.001, 0.002] | -0.000 [-0.000, 0.000] | 0.000 [-0.002, 0.002] | `P/explain_ref_eval_train.csv` |
+| appending - added instruction's disruptiveness: reference alone | -0.002 [-0.006, 0.002] | -0.003 [-0.005, -0.000] | -0.007 [-0.013, -0.003] | `P/explain_ref_eval_train.csv` |
+| appending - added instruction's disruptiveness: gap closed | -0.000 [-0.001, 0.000] | 0.000 [-0.001, 0.000] | -0.002 [-0.005, 0.001] | `P/explain_ref_eval_train.csv` |
+| appending - pair-specific interference: reference alone | 0.000 [0.000, 0.000] | -0.002 [-0.002, -0.001] | 0.005 [-0.001, 0.011] | `P/explain_ref_eval_train.csv` |
+| appending - pair-specific interference: gap closed | 0.000 [0.000, 0.000] | 0.000 [-0.000, 0.000] | 0.001 [-0.000, 0.002] | `P/explain_ref_eval_train.csv` |
+| companions - general disruptiveness: reference alone | -0.005 [-0.011, -0.000] | -0.002 [-0.008, 0.004] | -0.014 [-0.023, -0.006] | `P/explain_ref_eval_train.csv` |
+| companions - general disruptiveness: gap closed | -0.000 [-0.002, 0.001] | -0.001 [-0.002, 0.000] | -0.003 [-0.009, 0.001] | `P/explain_ref_eval_train.csv` |
+| companions - pair-specific compatibility: reference alone | 0.000 [0.000, 0.000] | -0.002 [-0.005, 0.000] | -0.002 [-0.005, 0.001] | `P/explain_ref_eval_train.csv` |
+| companions - pair-specific compatibility: gap closed | 0.000 [0.000, 0.000] | 0.001 [0.000, 0.002] | 0.001 [0.000, 0.002] | `P/explain_ref_eval_train.csv` |
+| placement sensitivity: text baseline's own gain | 0.015 [-0.004, 0.037] | 0.006 [-0.002, 0.014] | 0.024 [0.006, 0.042] | `P/explain_ref_eval_train.csv` |
+| placement sensitivity: probe's own gain | 0.014 [-0.004, 0.039] | 0.006 [-0.002, 0.014] | 0.017 [0.001, 0.033] | `P/explain_ref_eval_train.csv` |
+| position: all instruction-specific references together, gap closed | 0.002 [-0.005, 0.008] | 0.000 [-0.000, 0.001] | 0.008 [0.001, 0.014] | `P/explain_ref_eval_train.csv` |
+| position: same, without the reliability gate | 0.002 [-0.005, 0.010] | -0.000 [-0.003, 0.002] | 0.008 [0.001, 0.016] | `P/explain_ref_eval_train_ungated.csv` |
+| position: same, registered pair | 0.011 [-0.001, 0.024] | 0.001 [-0.000, 0.001] | 0.008 [-0.001, 0.019] | `P/explain_ref_eval_train.csv` |
+| appending: all instruction-specific references together, gap closed | 0.001 [-0.001, 0.003] | -0.000 [-0.001, 0.001] | -0.002 [-0.006, 0.003] | `P/explain_ref_eval_train.csv` |
+| appending: same, without the reliability gate | 0.001 [-0.001, 0.004] | 0.000 [-0.001, 0.001] | -0.002 [-0.005, 0.002] | `P/explain_ref_eval_train_ungated.csv` |
+| appending: same, registered pair | 0.005 [-0.000, 0.010] | -0.000 [-0.001, 0.000] | 0.004 [-0.003, 0.011] | `P/explain_ref_eval_train.csv` |
+| companions: all instruction-specific references together, gap closed | 0.000 [-0.002, 0.001] | -0.000 [-0.001, 0.001] | -0.002 [-0.008, 0.002] | `P/explain_ref_eval_train.csv` |
+| companions: same, without the reliability gate | -0.000 [-0.002, 0.001] | 0.001 [-0.001, 0.003] | 0.001 [-0.001, 0.004] | `P/explain_ref_eval_train_ungated.csv` |
+| companions: same, registered pair | 0.002 [-0.001, 0.004] | -0.000 [-0.001, 0.001] | -0.001 [-0.006, 0.004] | `P/explain_ref_eval_train.csv` |
+| reliability of placement sensitivity (beyond type) | 0.57 | 0.62 | 0.65 | `P/explain_ref_reliability_train.csv` |
+| reliability of load sensitivity (beyond type) | 0.54 | 0.60 | 0.57 | `P/explain_ref_reliability_train.csv` |
+| reliability of disruptiveness (beyond type) | 0.66 | 0.65 | 0.63 | `P/explain_ref_reliability_train.csv` |
+| reliability of pair-specific compatibility | 0.58 | 0.67 | 0.67 | `P/explain_ref_reliability_train.csv` |
+| reliability of pair-specific order | 0.49 | 0.41 | 0.44 | `P/explain_ref_reliability_train.csv` |
+
+### C2.12  Against the table-augmented text baseline, the probe is not clearly better at predicting what happens with two instructions; its advantage shows in longer lists.
+
+- **Strongest defensible wording:** On held-out pools the probe's gain over the table-augmented text baseline at two instructions is not distinguishable from zero for the one-to-two append transition in any model and for position on two of three models; companions on Llama is the clear exception. At five instructions the position gain is positive in all three models.
+- **Evidence:** supported · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: appendix
+- **Experiment:** Probe vs table-augmented text at two instructions (`factor_two_instruction`) · code `P/explain_registered_tbl.py (existing tables)` · spec: P/PRESPEC_table_throughout_ADDENDUM.md (post hoc)
+- **Limits and assumptions:** Read from the saved registered evaluation rerun on the table-augmented pair (post hoc; PRESPEC_table_throughout_ADDENDUM). Pointwise by stratum; strata at two instructions are small. Squared-error reduction x1e3.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| HELD-OUT: position, two instructions | 0.81 [-0.01, 1.67] | 1.27 [0.23, 2.25] | 0.55 [-0.29, 1.38] | `RB/eval2_position_skill.csv` |
+| HELD-OUT: position, five instructions | 1.56 [1.16, 1.98] | 1.19 [0.79, 1.54] | 1.14 [0.72, 1.61] | `RB/eval2_position_skill.csv` |
+| HELD-OUT: appending, one to two | 0.34 [-0.78, 1.45] | 0.57 [-0.74, 1.84] | 0.57 [-0.37, 1.45] | `RB/eval2_append_skill.csv` |
+| HELD-OUT: appending, three to four | 1.01 [0.69, 1.33] | 0.67 [0.21, 1.18] | 0.31 [-0.10, 0.78] | `RB/eval2_append_skill.csv` |
+| HELD-OUT: companions, two instructions | 2.37 [1.54, 3.24] | 1.79 [0.02, 3.74] | 0.93 [-0.48, 2.62] | `RB/eval2_companion_skill.csv` |
+| HELD-OUT: companions, five instructions | 1.39 [0.89, 1.91] | 1.12 [0.45, 1.77] | 1.34 [0.74, 2.05] | `RB/eval2_companion_skill.csv` |
+
+### C2.13  The structure table closes only the task-averaged part of the probe's advantage on position, appending and companions. What remains is mostly task-dependent for position, about half task-dependent on Llama for appending and companions, and mostly task-averaged for those two factors on the Gemma models.
+
+- **Strongest defensible wording:** Splitting each matched contrast into its average over the pool's three tasks and each task's deviation from that average, the structure table removes advantage only from the task-averaged part and none from the task-dependent part. After the table, about two-thirds of the remaining positional advantage is task-dependent on Llama and Gemma-9B and about two-fifths on Gemma-2B. For appending and companions the remaining advantage is about half task-dependent on Llama and mostly task-averaged on the Gemma models, where the task-dependent advantage is not distinguishable from zero. Both predictors capture over half of the task-averaged variation and very little of the task-dependent variation, which is about a third of the real shift.
+- **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: main
+- **Experiment:** Probe's advantage on each factor split into task-averaged and task-dependent parts (`factor_task_split`) · code `P/explain_b3.py` · spec: none (TRAIN only; existing predictions, no fitting)
+- **Limits and assumptions:** TRAIN out of fold only, exploratory; no held-out run. Existing predictions, no fitting. Registered contrasts at all counts, registered weights; cells are triplets (the same contrast under the three tasks). The split of squared error is exact (checked against a direct computation, P/explain_b3_reconciliation_train.csv - largest discrepancy below 1e-15). Advantages are error(text) - error(probe) x1e3 on the probability-shift scale; shares are reported with intervals and are unstable where the total is small. Says where the advantage sits, not what explains it. The task-dependent advantage is the same quantity as the edge in C3.10. Excluding every contrast served by a non-converged per-type head leaves every value inside its original interval (T/explain_convcheck_summary_train.csv). With three tasks per pool the three-task average still contains a third of the task-specific variation; the corrected (task-general / task-specific) values are the last rows and claim C2.14.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| position: total advantage, table-augmented pair (x1e3) | 1.22 [1.01, 1.45] | 0.95 [0.78, 1.13] | 0.70 [0.35, 1.05] | `P/explain_b3_train.csv` |
+| position: task-averaged advantage, table-augmented pair (x1e3) | 0.44 [0.31, 0.59] | 0.55 [0.41, 0.68] | 0.23 [0.02, 0.45] | `P/explain_b3_train.csv` |
+| position: task-dependent advantage, table-augmented pair (x1e3) | 0.78 [0.59, 0.98] | 0.40 [0.28, 0.55] | 0.48 [0.27, 0.69] | `P/explain_b3_train.csv` |
+| position: task-dependent share of the advantage, table-augmented pair | 0.64 [0.54, 0.73] | 0.42 [0.31, 0.54] | 0.68 [0.50, 0.96] | `P/explain_b3_train.csv` |
+| registered pair: position: total advantage (x1e3) | 2.20 [1.69, 2.74] | 3.73 [3.19, 4.29] | 1.71 [1.35, 2.09] | `P/explain_b3_train.csv` |
+| registered pair: position: task-averaged advantage (x1e3) | 1.38 [0.94, 1.85] | 3.34 [2.82, 3.89] | 1.16 [0.92, 1.43] | `P/explain_b3_train.csv` |
+| registered pair: position: task-dependent advantage (x1e3) | 0.82 [0.64, 1.01] | 0.39 [0.28, 0.51] | 0.54 [0.33, 0.76] | `P/explain_b3_train.csv` |
+| registered pair: position: task-dependent share of the advantage | 0.37 [0.29, 0.46] | 0.10 [0.07, 0.14] | 0.32 [0.22, 0.40] | `P/explain_b3_train.csv` |
+| position: task-averaged advantage closed by the table (x1e3) | 0.94 [0.52, 1.39] | 2.79 [2.34, 3.28] | 0.94 [0.73, 1.17] | `P/explain_b3_train.csv` |
+| position: task-dependent advantage closed by the table (x1e3) | 0.04 [-0.01, 0.09] | -0.02 [-0.06, 0.03] | 0.07 [0.00, 0.13] | `P/explain_b3_train.csv` |
+| position: task-dependent share of the real shift | 0.36 [0.33, 0.40] | 0.34 [0.32, 0.36] | 0.31 [0.29, 0.34] | `P/explain_b3_train.csv` |
+| position: task-averaged variation captured by text + table | 0.574 [0.512, 0.629] | 0.580 [0.549, 0.610] | 0.607 [0.543, 0.660] | `P/explain_b3_train.csv` |
+| position: task-averaged variation captured by probe + table | 0.615 [0.555, 0.668] | 0.616 [0.583, 0.647] | 0.628 [0.572, 0.676] | `P/explain_b3_train.csv` |
+| position: task-dependent variation captured by text + table | 0.030 [0.015, 0.045] | 0.008 [0.004, 0.013] | 0.035 [0.019, 0.052] | `P/explain_b3_train.csv` |
+| position: task-dependent variation captured by probe + table | 0.157 [0.125, 0.188] | 0.060 [0.043, 0.077] | 0.130 [0.085, 0.169] | `P/explain_b3_train.csv` |
+| appending: total advantage, table-augmented pair (x1e3) | 1.06 [0.85, 1.27] | 0.53 [0.24, 0.81] | 0.70 [0.27, 1.15] | `P/explain_b3_train.csv` |
+| appending: task-averaged advantage, table-augmented pair (x1e3) | 0.54 [0.41, 0.67] | 0.50 [0.31, 0.69] | 0.55 [0.17, 0.95] | `P/explain_b3_train.csv` |
+| appending: task-dependent advantage, table-augmented pair (x1e3) | 0.52 [0.36, 0.69] | 0.03 [-0.18, 0.22] | 0.15 [-0.00, 0.32] | `P/explain_b3_train.csv` |
+| appending: task-dependent share of the advantage, table-augmented pair | 0.49 [0.39, 0.59] | 0.05 [-0.63, 0.31] | 0.22 [-0.00, 0.48] | `P/explain_b3_train.csv` |
+| registered pair: appending: total advantage (x1e3) | 1.73 [1.44, 2.03] | 1.33 [1.00, 1.65] | 2.30 [1.85, 2.76] | `P/explain_b3_train.csv` |
+| registered pair: appending: task-averaged advantage (x1e3) | 1.21 [0.93, 1.52] | 1.30 [1.03, 1.58] | 2.18 [1.76, 2.60] | `P/explain_b3_train.csv` |
+| registered pair: appending: task-dependent advantage (x1e3) | 0.52 [0.36, 0.69] | 0.02 [-0.20, 0.24] | 0.13 [-0.02, 0.29] | `P/explain_b3_train.csv` |
+| registered pair: appending: task-dependent share of the advantage | 0.30 [0.21, 0.40] | 0.02 [-0.18, 0.16] | 0.06 [-0.01, 0.12] | `P/explain_b3_train.csv` |
+| appending: task-averaged advantage closed by the table (x1e3) | 0.68 [0.43, 0.93] | 0.80 [0.55, 1.05] | 1.63 [1.12, 2.11] | `P/explain_b3_train.csv` |
+| appending: task-dependent advantage closed by the table (x1e3) | -0.00 [-0.04, 0.04] | -0.00 [-0.05, 0.05] | -0.03 [-0.08, 0.03] | `P/explain_b3_train.csv` |
+| appending: task-dependent share of the real shift | 0.38 [0.35, 0.41] | 0.34 [0.32, 0.37] | 0.33 [0.30, 0.36] | `P/explain_b3_train.csv` |
+| appending: task-averaged variation captured by text + table | 0.510 [0.463, 0.553] | 0.490 [0.436, 0.535] | 0.452 [0.372, 0.519] | `P/explain_b3_train.csv` |
+| appending: task-averaged variation captured by probe + table | 0.557 [0.513, 0.598] | 0.517 [0.466, 0.559] | 0.493 [0.426, 0.547] | `P/explain_b3_train.csv` |
+| appending: task-dependent variation captured by text + table | 0.042 [0.025, 0.060] | 0.000 [-0.003, 0.003] | 0.013 [0.001, 0.025] | `P/explain_b3_train.csv` |
+| appending: task-dependent variation captured by probe + table | 0.117 [0.086, 0.151] | 0.003 [-0.020, 0.023] | 0.037 [0.007, 0.066] | `P/explain_b3_train.csv` |
+| companions: total advantage, table-augmented pair (x1e3) | 1.93 [1.44, 2.43] | 1.45 [0.92, 1.97] | 1.18 [0.39, 2.01] | `P/explain_b3_train.csv` |
+| companions: task-averaged advantage, table-augmented pair (x1e3) | 1.10 [0.77, 1.42] | 1.36 [0.90, 1.81] | 0.95 [0.28, 1.71] | `P/explain_b3_train.csv` |
+| companions: task-dependent advantage, table-augmented pair (x1e3) | 0.84 [0.49, 1.20] | 0.09 [-0.16, 0.34] | 0.23 [-0.00, 0.45] | `P/explain_b3_train.csv` |
+| companions: task-dependent share of the advantage, table-augmented pair | 0.43 [0.30, 0.56] | 0.06 [-0.15, 0.22] | 0.19 [-0.01, 0.42] | `P/explain_b3_train.csv` |
+| registered pair: companions: total advantage (x1e3) | 2.41 [1.86, 3.02] | 3.00 [2.27, 3.73] | 2.69 [1.80, 3.68] | `P/explain_b3_train.csv` |
+| registered pair: companions: task-averaged advantage (x1e3) | 1.60 [1.18, 2.06] | 2.97 [2.31, 3.67] | 2.42 [1.62, 3.33] | `P/explain_b3_train.csv` |
+| registered pair: companions: task-dependent advantage (x1e3) | 0.81 [0.47, 1.17] | 0.03 [-0.25, 0.30] | 0.27 [0.05, 0.49] | `P/explain_b3_train.csv` |
+| registered pair: companions: task-dependent share of the advantage | 0.34 [0.22, 0.45] | 0.01 [-0.10, 0.09] | 0.10 [0.02, 0.17] | `P/explain_b3_train.csv` |
+| companions: task-averaged advantage closed by the table (x1e3) | 0.51 [0.21, 0.84] | 1.62 [1.23, 2.02] | 1.47 [1.14, 1.83] | `P/explain_b3_train.csv` |
+| companions: task-dependent advantage closed by the table (x1e3) | -0.03 [-0.09, 0.03] | -0.07 [-0.15, 0.02] | 0.04 [-0.02, 0.12] | `P/explain_b3_train.csv` |
+| companions: task-dependent share of the real shift | 0.38 [0.35, 0.42] | 0.37 [0.35, 0.40] | 0.41 [0.39, 0.44] | `P/explain_b3_train.csv` |
+| companions: task-averaged variation captured by text + table | 0.489 [0.429, 0.543] | 0.385 [0.329, 0.438] | 0.237 [0.166, 0.305] | `P/explain_b3_train.csv` |
+| companions: task-averaged variation captured by probe + table | 0.542 [0.491, 0.589] | 0.430 [0.374, 0.484] | 0.297 [0.230, 0.363] | `P/explain_b3_train.csv` |
+| companions: task-dependent variation captured by text + table | 0.025 [0.009, 0.042] | 0.002 [-0.001, 0.005] | 0.011 [-0.003, 0.025] | `P/explain_b3_train.csv` |
+| companions: task-dependent variation captured by probe + table | 0.091 [0.062, 0.120] | 0.007 [-0.008, 0.022] | 0.032 [0.008, 0.055] | `P/explain_b3_train.csv` |
+| corrected for three tasks: position: task-general advantage (x1e3) | 0.05 [-0.12, 0.24] | 0.35 [0.18, 0.51] | -0.01 [-0.21, 0.20] | `P/explain_l1_train.csv` |
+| corrected for three tasks: position: task-specific advantage (x1e3) | 1.17 [0.88, 1.46] | 0.61 [0.41, 0.82] | 0.71 [0.40, 1.04] | `P/explain_l1_train.csv` |
+| corrected for three tasks: appending: task-general advantage (x1e3) | 0.27 [0.12, 0.43] | 0.49 [0.28, 0.69] | 0.47 [0.11, 0.88] | `P/explain_l1_train.csv` |
+| corrected for three tasks: appending: task-specific advantage (x1e3) | 0.78 [0.55, 1.04] | 0.04 [-0.27, 0.33] | 0.23 [-0.00, 0.48] | `P/explain_l1_train.csv` |
+| corrected for three tasks: companions: task-general advantage (x1e3) | 0.68 [0.29, 1.04] | 1.31 [0.84, 1.78] | 0.84 [0.20, 1.58] | `P/explain_l1_train.csv` |
+| corrected for three tasks: companions: task-specific advantage (x1e3) | 1.25 [0.73, 1.80] | 0.14 [-0.25, 0.51] | 0.34 [-0.01, 0.67] | `P/explain_l1_train.csv` |
+
+### C2.14  After the structure table, the probe's remaining positional advantage is task-specific. About half of it follows from the probe knowing each task-instruction pair's risk level better; the other half is task-specific sensitivity to placement, present in all three models. About three-quarters of it recurs across lists.
+
+- **Strongest defensible wording:** With three tasks per pool, a third of the task-specific variation sits in every three-task average. After correcting for this, the positional advantage that remains once both predictors have the structure table is task-specific on Llama and Gemma-9B and about two-thirds task-specific on Gemma-2B. Exchanging the two predictors' risk levels on the log-odds scale shows that roughly half of the task-specific advantage is inherited from the probe's better knowledge of how risky each task-instruction pair is; the remainder is how strongly placement matters for that pair, and its interval excludes zero in every model. About three-quarters of the task-specific advantage is the same in every list that contains the instruction at that count.
+- **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: main
+- **Experiment:** Position: is the remaining task-dependent advantage risk level or sensitivity, and does it recur across lists? (L1) (`factor_locator_position`) · code `P/explain_l1.py, P/explain_nested.py` · spec: PLAN_position_companions_2026-12-05.md (proposal; TRAIN only, existing predictions, no fitting)
+- **Limits and assumptions:** TRAIN out of fold only, exploratory; no held-out run. Existing predictions, no fitting; registered contrasts and weights; reconciles exactly with C2.13 (P/explain_l1_reconciliation_train.csv). The correction assumes the task-specific parts of the three tasks of a pool are independent draws; the uncorrected three-task split is C2.13. Level and sensitivity are defined on the log-odds scale and their contributions are the average over the two orders of exchanging them; two level definitions are reported (the task-instruction mean over all lists, and the mean over the orderings of one list). At k = 10 a pool has one list, so the recurring share is also given for k up to 9. The level part is the advantage already studied in Question 3; this analysis does not say what information the sensitivity part uses. Held-out replication of the two primary quantities under a frozen specification: C2.19 (both replicate in all three models).
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| position: task-general advantage, corrected (x1e3) | 0.05 [-0.12, 0.24] | 0.35 [0.18, 0.51] | -0.01 [-0.21, 0.20] | `P/explain_l1_train.csv` |
+| position: task-specific advantage, corrected (x1e3) | 1.17 [0.88, 1.46] | 0.61 [0.41, 0.82] | 0.71 [0.40, 1.04] | `P/explain_l1_train.csv` |
+| task-specific advantage that follows from the risk level (x1e3) | 0.69 [0.48, 0.91] | 0.26 [0.15, 0.37] | 0.30 [0.18, 0.43] | `P/explain_l1_train.csv` |
+| task-specific advantage from sensitivity to placement (x1e3) | 0.48 [0.27, 0.71] | 0.34 [0.18, 0.52] | 0.41 [0.16, 0.68] | `P/explain_l1_train.csv` |
+| share from the risk level, task-instruction level | 0.59 [0.45, 0.73] | 0.43 [0.28, 0.61] | 0.42 [0.29, 0.65] | `P/explain_l1_train.csv` |
+| share from the risk level, list level | 0.50 [0.39, 0.61] | 0.57 [0.42, 0.75] | 0.48 [0.32, 0.74] | `P/explain_l1_train.csv` |
+| sensitivity part, list-level definition (x1e3) | 0.59 [0.40, 0.79] | 0.26 [0.12, 0.40] | 0.37 [0.12, 0.63] | `P/explain_l1_train.csv` |
+| task-specific advantage recurring across lists (x1e3) | 0.86 [0.63, 1.09] | 0.45 [0.28, 0.63] | 0.62 [0.31, 0.94] | `P/explain_l1_train.csv` |
+| task-specific advantage, list-specific (x1e3) | 0.31 [0.23, 0.40] | 0.16 [0.10, 0.21] | 0.10 [0.03, 0.16] | `P/explain_l1_train.csv` |
+| share of the task-specific advantage recurring across lists | 0.73 [0.69, 0.78] | 0.74 [0.64, 0.81] | 0.86 [0.74, 0.95] | `P/explain_l1_train.csv` |
+| same share, counts 2 to 9 only | 0.68 [0.61, 0.74] | 0.71 [0.59, 0.79] | 0.85 [0.70, 0.94] | `P/explain_l1_train.csv` |
+| share of task-specific variation recurring across lists | 0.63 [0.60, 0.66] | 0.62 [0.59, 0.65] | 0.63 [0.61, 0.66] | `P/explain_l1_train.csv` |
+| sensitivity part recurring across lists (x1e3) | 0.34 [0.17, 0.52] | 0.25 [0.12, 0.39] | 0.39 [0.14, 0.66] | `P/explain_l1_train.csv` |
+| task-specific variation captured by text + table | 0.030 [0.015, 0.045] | 0.008 [0.004, 0.013] | 0.035 [0.019, 0.052] | `P/explain_l1_train.csv` |
+| task-specific variation captured by probe + table | 0.157 [0.125, 0.188] | 0.060 [0.043, 0.077] | 0.130 [0.085, 0.169] | `P/explain_l1_train.csv` |
+| task-general variation captured by text + table | 0.789 [0.715, 0.856] | 0.775 [0.733, 0.817] | 0.777 [0.702, 0.838] | `P/explain_l1_train.csv` |
+| task-general variation captured by probe + table | 0.796 [0.727, 0.856] | 0.805 [0.763, 0.846] | 0.776 [0.710, 0.830] | `P/explain_l1_train.csv` |
+| registered pair: position: task-general advantage, corrected (x1e3) | 0.97 [0.55, 1.44] | 3.15 [2.62, 3.70] | 0.89 [0.65, 1.17] | `P/explain_l1_train.csv` |
+| registered pair: position: task-specific advantage, corrected (x1e3) | 1.23 [0.96, 1.52] | 0.58 [0.41, 0.76] | 0.81 [0.50, 1.15] | `P/explain_l1_train.csv` |
+| appending: task-general advantage, corrected (x1e3) | 0.27 [0.12, 0.43] | 0.49 [0.28, 0.69] | 0.47 [0.11, 0.88] | `P/explain_l1_train.csv` |
+| appending: task-specific advantage, corrected (x1e3) | 0.78 [0.55, 1.04] | 0.04 [-0.27, 0.33] | 0.23 [-0.00, 0.48] | `P/explain_l1_train.csv` |
+| appending: task-specific advantage that follows from the risk level (x1e3) | 0.64 [0.48, 0.81] | 0.15 [0.07, 0.25] | 0.34 [0.20, 0.51] | `P/explain_l1_train.csv` |
+| appending: task-specific advantage from sensitivity (x1e3) | 0.14 [-0.05, 0.33] | -0.12 [-0.43, 0.18] | -0.11 [-0.26, 0.04] | `P/explain_l1_train.csv` |
+| companions: task-general advantage, corrected (x1e3) | 0.68 [0.29, 1.04] | 1.31 [0.84, 1.78] | 0.84 [0.20, 1.58] | `P/explain_l1_train.csv` |
+| companions: task-specific advantage, corrected (x1e3) | 1.25 [0.73, 1.80] | 0.14 [-0.25, 0.51] | 0.34 [-0.01, 0.67] | `P/explain_l1_train.csv` |
+| companions: task-specific advantage that follows from the risk level (x1e3) | 0.88 [0.55, 1.25] | 0.28 [0.15, 0.40] | 0.43 [0.26, 0.61] | `P/explain_l1_train.csv` |
+| companions: task-specific advantage from sensitivity (x1e3) | 0.37 [0.03, 0.70] | -0.14 [-0.55, 0.25] | -0.09 [-0.41, 0.21] | `P/explain_l1_train.csv` |
+| companions: task-general advantage that follows from the risk level (x1e3) | 0.21 [-0.08, 0.48] | 0.12 [-0.02, 0.27] | 0.18 [-0.04, 0.41] | `P/explain_l1_train.csv` |
+| companions: task-general advantage from sensitivity (x1e3) | 0.47 [0.15, 0.80] | 1.19 [0.71, 1.68] | 0.66 [0.03, 1.38] | `P/explain_l1_train.csv` |
+
+### C2.15  For companions, both predictors already capture about nine-tenths of what instruction types do to each other, and the probe has no measurable advantage there. Its task-general advantage sits mainly in exact swaps, positive in every model but individually uncertain. The advantage is concentrated on quotation, title, bullet and no-comma targets, not on targets with rich parameters.
+
+- **Strongest defensible wording:** Splitting the companion advantage into the mean of each instruction-type combination, the exact swap's deviation from it and the ordering-specific remainder, with the task-specific part separated, the probe has no measurable advantage at the level of type combinations, where both predictors capture about nine-tenths of the variation. The task-general advantage is mostly at the level of exact swaps; its point estimate is positive in all three models, but no single model's estimate survives adjustment for three models. On Llama most of the total advantage is task-specific and the same in every ordering. By target, the advantage comes from quotation, title, bullet-list and no-comma instructions; for letter-frequency targets the text predictor is ahead. Targets without parameters account for it, so parameter-specific compatibility is not where it sits.
+- **Evidence:** mixed · tier C (Exploratory, TRAIN only) · placement: appendix
+- **Experiment:** Companions: is the task-averaged advantage in type relations, exact swaps or orderings? (L2) (`factor_locator_companions`) · code `P/explain_l2.py, P/explain_nested.py` · spec: PLAN_position_companions_2026-12-05.md (proposal; TRAIN only, existing predictions, no fitting)
+- **Limits and assumptions:** TRAIN out of fold only, exploratory; no held-out run. Existing predictions, no fitting; swaps oriented by instruction type; reconciles exactly with C2.13 (P/explain_l2_reconciliation_train.csv). Each exact swap exists at one count inside one fixed remainder of the list, and each pool has one instance of a type, so the exact-swap level cannot separate exact instructions and parameters from the pool and the rest of the list. The type level uses products across different pools only; type combinations seen in one pool count as exact-swap level (weight share in the table). Bootstrap replicates have fewer distinct pools per type combination than the data, which moves them from the type level towards the exact-swap level; the table also carries delete-one-pool jackknife standard errors (jk_se) and one-sided bootstrap p-values (p_le0). Three-task correction as in C2.14. Subset rows use 2,000 draws.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| companions: total advantage (x1e3) | 1.93 [1.44, 2.43] | 1.45 [0.92, 1.97] | 1.18 [0.39, 2.01] | `P/explain_l2_train.csv` |
+| task-general: instruction-type combination (x1e3) | 0.22 [-0.29, 0.60] | 0.26 [-0.81, 1.10] | 0.19 [-0.60, 0.49] | `P/explain_l2_train.csv` |
+| task-general: exact swap (x1e3) | 0.35 [-0.09, 0.96] | 0.89 [0.06, 1.87] | 0.62 [-0.07, 1.81] | `P/explain_l2_train.csv` |
+| task-general: ordering (x1e3) | 0.11 [0.06, 0.16] | 0.16 [0.11, 0.22] | 0.03 [-0.03, 0.09] | `P/explain_l2_train.csv` |
+| task-specific, same in every ordering (x1e3) | 1.13 [0.62, 1.68] | 0.00 [-0.37, 0.36] | 0.34 [0.00, 0.67] | `P/explain_l2_train.csv` |
+| task-specific, ordering-dependent (x1e3) | 0.12 [0.08, 0.17] | 0.14 [0.07, 0.21] | -0.00 [-0.05, 0.05] | `P/explain_l2_train.csv` |
+| task-general advantage, sum of the three levels (x1e3) | 0.68 [0.29, 1.04] | 1.31 [0.84, 1.78] | 0.84 [0.20, 1.58] | `P/explain_l2_train.csv` |
+| type-combination variation captured by text + table | 0.92 [0.86, 1.00] | 0.93 [0.82, 1.01] | 0.89 [0.73, 1.11] | `P/explain_l2_train.csv` |
+| type-combination variation captured by probe + table | 0.95 [0.89, 1.02] | 0.95 [0.86, 1.02] | 0.93 [0.70, 1.10] | `P/explain_l2_train.csv` |
+| exact-swap variation (task-general) captured by text + table | 0.31 [0.23, 0.60] | 0.06 [0.06, 0.35] | -0.11 [-0.28, 0.20] | `P/explain_l2_train.csv` |
+| exact-swap variation (task-general) captured by probe + table | 0.40 [0.33, 0.66] | 0.17 [0.17, 0.44] | 0.02 [-0.09, 0.34] | `P/explain_l2_train.csv` |
+| share of task-general variation at the type level | 0.63 [0.44, 0.63] | 0.56 [0.40, 0.55] | 0.43 [0.24, 0.48] | `P/explain_l2_train.csv` |
+| share of task-general variation at the exact-swap level | 0.30 [0.30, 0.49] | 0.38 [0.39, 0.54] | 0.45 [0.40, 0.65] | `P/explain_l2_train.csv` |
+| weight in type combinations seen in one pool | 0.24 [0.27, 0.35] | 0.24 [0.27, 0.35] | 0.24 [0.27, 0.35] | `P/explain_l2_train.csv` |
+| uncorrected three-task split: exact-swap level (x1e3) | 0.73 [0.31, 1.31] | 0.89 [0.09, 1.88] | 0.73 [0.01, 1.95] | `P/explain_l2_train.csv` |
+| core types only: task-general advantage (x1e3) | 0.33 [-0.16, 0.82] | 0.84 [0.24, 1.45] | -0.29 [-0.70, 0.10] | `P/explain_l2_train.csv` |
+| core types only: task-general, exact swap (x1e3) | 0.05 [-0.48, 0.67] | 0.69 [-0.19, 1.41] | -0.46 [-1.05, 0.13] | `P/explain_l2_train.csv` |
+| target = quotation: total advantage (x1e3) | 8.56 [5.97, 11.33] | 10.29 [7.67, 13.01] | 7.25 [4.10, 10.82] | `P/explain_l2_train.csv` |
+| target = title: total advantage (x1e3) | 5.91 [4.05, 8.20] | 1.98 [0.44, 3.33] | 0.00 [0.00, 0.00] | `P/explain_l2_train.csv` |
+| target = bullet list: total advantage (x1e3) | 3.97 [2.30, 5.74] | 4.85 [2.81, 7.10] | 2.93 [1.53, 4.62] | `P/explain_l2_train.csv` |
+| target = no comma: total advantage (x1e3) | 3.35 [1.76, 4.97] | 4.79 [2.69, 7.10] | 1.53 [0.34, 2.61] | `P/explain_l2_train.csv` |
+| target = letter frequency: total advantage (x1e3) | -1.85 [-3.07, -0.74] | -5.83 [-7.12, -4.59] | -6.20 [-9.90, -2.91] | `P/explain_l2_train.csv` |
+| target has no parameter, both companions have one: total advantage (x1e3) | 2.48 [1.65, 3.28] | 3.89 [2.68, 5.28] | 1.49 [0.56, 2.45] | `P/explain_l2_train.csv` |
+| target has a parameter, both companions have one: total advantage (x1e3) | 0.95 [0.25, 1.66] | 0.22 [-0.60, 1.05] | 1.46 [-0.93, 4.06] | `P/explain_l2_train.csv` |
+| type combinations in 20 or more pools: task-general advantage (x1e3) | 0.15 [-0.40, 0.70] | 0.80 [0.15, 1.49] | -0.20 [-0.65, 0.20] | `P/explain_l2_train.csv` |
+| type combinations in 5 to 9 pools: task-general advantage (x1e3) | 0.88 [0.33, 1.44] | 1.62 [0.56, 2.64] | 1.32 [0.26, 2.46] | `P/explain_l2_train.csv` |
+
+### C2.16  How strongly placement affects an instruction for a given task, measured in lists of two to four instructions, carries over to lists of five or more. Given to both predictors it closes part of the probe's task-specific positional advantage in every model, while both predictors gain from it.
+
+- **Strongest defensible wording:** A task-specific placement reference built only from lists of two to four instructions predicts task-specific positional shifts in lists of five or more, and on its own captures more of that variation than the text predictor with the structure table. Added to both predictors it closes part of the probe's task-specific positional advantage in all three models. Both predictors improve, the text predictor more; most of what the reference knows is in neither predictor. Once both predictors are also given the observed risk level, the reference closes little more on Llama and clearly more on Gemma-9B.
+- **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: appendix
+- **Experiment:** Position: does task-specific placement sensitivity transfer from short to long lists, and does it account for the probe's advantage? (P2) (`factor_p2_transfer`) · code `P/explain_p12.py` · spec: PLAN_position_companions_2026-12-05.md (proposal; TRAIN only)
+- **Limits and assumptions:** TRAIN out of fold only, exploratory; no held-out run. Generation-assisted reference (measured from responses to lists of two to four instructions; scored outcomes are lists of five or more, disjoint). Scored on the task-specific component of C2.14 (1.5 x task-dependent), restricted to five or more instructions; the advantage before is given on the same support. Features are centred over the three tasks of a triplet and fitted per instruction type out of fold by pool; intervals are conditional on the fitted coefficients. The 0.70 reliability gate keeps 8 / 10 / 11 of 15 types for the slope reference (P/explain_p12_reliability_train.csv); results without the gate are the same. The leave-one-chain-out reference uses lists of every count and is an upper bound, not a transfer test. Held-out replication under a frozen specification: C2.19 (replicates on Llama only).
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| task-specific positional advantage, five or more instructions (x1e3) | 1.43 [1.17, 1.68] | 0.51 [0.36, 0.65] | 0.74 [0.51, 0.98] | `P/explain_p12_train.csv` |
+| task-specific variation captured by the low-count reference alone | 0.12 [0.08, 0.16] | 0.13 [0.08, 0.17] | 0.11 [0.06, 0.15] | `P/explain_p12_train.csv` |
+| task-specific variation captured by text + table | 0.04 [0.02, 0.06] | 0.01 [0.00, 0.01] | 0.03 [0.02, 0.05] | `P/explain_p12_train.csv` |
+| task-specific variation captured by probe + table | 0.20 [0.17, 0.24] | 0.06 [0.04, 0.08] | 0.14 [0.11, 0.17] | `P/explain_p12_train.csv` |
+| advantage closed by the low-count reference (x1e3) | 0.40 [0.26, 0.55] | 0.07 [0.03, 0.11] | 0.34 [0.17, 0.51] | `P/explain_p12_train.csv` |
+| share of the task-specific advantage closed | 0.28 [0.20, 0.36] | 0.14 [0.07, 0.22] | 0.45 [0.29, 0.59] | `P/explain_p12_train.csv` |
+| share of the total positional advantage closed | 0.26 [0.18, 0.36] | 0.08 [0.04, 0.13] | 0.40 [0.24, 0.56] | `P/explain_p12_train.csv` |
+| text predictor own gain from the reference (x1e3) | 0.96 [0.60, 1.35] | 1.13 [0.67, 1.62] | 0.62 [0.33, 0.93] | `P/explain_p12_train.csv` |
+| probe own gain from the reference (x1e3) | 0.56 [0.29, 0.86] | 1.06 [0.62, 1.53] | 0.29 [0.08, 0.49] | `P/explain_p12_train.csv` |
+| closed by the reference beyond the risk level (x1e3) | 0.07 [-0.08, 0.22] | 0.05 [0.02, 0.08] | 0.23 [0.10, 0.38] | `P/explain_p12_train.csv` |
+| without the reliability gate: advantage closed (x1e3) | 0.40 [0.27, 0.55] | 0.07 [0.03, 0.11] | 0.35 [0.19, 0.51] | `P/explain_p12_train.csv` |
+| upper bound, reference from all other lists: captured alone | 0.37 [0.34, 0.40] | 0.33 [0.29, 0.38] | 0.34 [0.30, 0.37] | `P/explain_p12_train.csv` |
+| upper bound: advantage closed (x1e3) | 0.95 [0.77, 1.13] | 0.24 [0.16, 0.31] | 0.70 [0.50, 0.92] | `P/explain_p12_train.csv` |
+| upper bound: share of the task-specific advantage closed | 0.66 [0.61, 0.72] | 0.47 [0.38, 0.57] | 0.95 [0.83, 1.09] | `P/explain_p12_train.csv` |
+| upper bound: closed beyond the risk level (x1e3) | 0.43 [0.24, 0.62] | 0.17 [0.11, 0.23] | 0.50 [0.32, 0.68] | `P/explain_p12_train.csv` |
+| target = bullet list: closed by the reference (x1e3) | 0.77 [0.24, 1.28] | 0.65 [0.37, 0.98] | 2.66 [1.22, 4.04] | `P/explain_p12_by_type_train.csv` |
+| target = title: closed by the reference (x1e3) | 2.64 [1.40, 4.03] | -0.03 [-0.09, 0.01] | 0.00 [-0.00, 0.00] | `P/explain_p12_by_type_train.csv` |
+
+### C2.17  How the task's natural response is organised moderates how much placement matters for an instruction, beyond the risk level. Given to both predictors it closes part of the probe's task-specific positional advantage in every model, mainly for bullet-list and paragraph instructions. Length, natural propensity and single-instruction compliance add nothing.
+
+- **Strongest defensible wording:** Giving both predictors the observed risk level of each task-instruction pair closes about half of the probe's task-specific positional advantage on Llama and less on the Gemma models. Beyond that level, one of the four task-instruction properties matters for placement, the organisation of the task's natural response; multiplied by the move, it closes a further part of the advantage in all three models and survives adjustment for four properties. The text predictor gains more from it than the probe. The effect is concentrated on bullet-list and paragraph instructions. Natural length, natural propensity and single-instruction compliance do not moderate positional sensitivity. The task-specific positional advantage itself sits on a few format instructions (title, quotation, bullet lists, paragraphs).
+- **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: main
+- **Experiment:** Position: do the four task-instruction properties moderate positional sensitivity, beyond the risk level? (P1) (`factor_p1_moderators`) · code `P/explain_p12.py` · spec: PLAN_position_companions_2026-12-05.md (proposal; TRAIN only)
+- **Limits and assumptions:** TRAIN out of fold only, exploratory; no held-out run. Scored on the task-specific component of C2.14, five or more instructions (all counts in the table as support "all k"; there the closure on Gemma-9B comes partly from the probe getting worse, so the five-or-more support is the cleaner reading). The level control is generation-assisted: each predictor keeps its own log-odds profile and is moved to the observed risk level measured in other chains of lists. Organisation is three natural-response features (heading-like opening, share of list / heading / table lines, log words per sentence), standardised, gated and clipped as in the four-property ledger; single-instruction compliance is generation-assisted. Each property enters as property x the type average shift of that move (cross-fitted by pool) and property x change in relative slot, centred over the three tasks, per instruction type, out of fold by pool; intervals are conditional on the fitted coefficients. Holm across the four properties per model in P/explain_p12_holm_train.csv. Standalone closures of level, reference and organisation overlap and are not additive. Held-out replication under a frozen specification: C2.19 (organisation replicates on Llama and Gemma-2B; positive on Gemma-9B, missing after adjustment).
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| task-specific positional advantage, five or more instructions (x1e3) | 1.43 [1.17, 1.68] | 0.51 [0.36, 0.65] | 0.74 [0.51, 0.98] | `P/explain_p12_train.csv` |
+| closed by the observed risk level (x1e3) | 0.70 [0.35, 1.06] | 0.06 [-0.08, 0.17] | 0.17 [0.04, 0.30] | `P/explain_p12_train.csv` |
+| share of the task-specific advantage closed by the risk level | 0.49 [0.27, 0.68] | 0.11 [-0.17, 0.31] | 0.23 [0.06, 0.37] | `P/explain_p12_train.csv` |
+| text predictor own gain from the risk level (x1e3) | 0.72 [0.36, 1.08] | 0.49 [0.27, 0.69] | 0.41 [0.24, 0.57] | `P/explain_p12_train.csv` |
+| probe own gain from the risk level (x1e3) | 0.02 [-0.06, 0.09] | 0.43 [0.28, 0.59] | 0.24 [0.14, 0.33] | `P/explain_p12_train.csv` |
+| organisation, beyond the risk level: advantage closed (x1e3) | 0.22 [0.12, 0.31] | 0.09 [0.04, 0.13] | 0.16 [0.08, 0.24] | `P/explain_p12_train.csv` |
+| organisation, beyond the risk level: text predictor own gain (x1e3) | 0.34 [0.13, 0.56] | 0.36 [0.11, 0.65] | 0.15 [-0.01, 0.31] | `P/explain_p12_train.csv` |
+| organisation, beyond the risk level: probe own gain (x1e3) | 0.13 [-0.02, 0.27] | 0.27 [0.03, 0.55] | -0.01 [-0.11, 0.08] | `P/explain_p12_train.csv` |
+| organisation without the level control: share of the task-specific advantage closed | 0.14 [0.07, 0.21] | 0.15 [0.07, 0.25] | 0.25 [0.15, 0.35] | `P/explain_p12_train.csv` |
+| organisation alone: task-specific variation captured | 0.05 [0.02, 0.07] | 0.04 [0.01, 0.06] | 0.04 [0.01, 0.06] | `P/explain_p12_train.csv` |
+| length, beyond the risk level: advantage closed (x1e3) | 0.01 [-0.04, 0.06] | -0.00 [-0.01, 0.01] | 0.02 [-0.02, 0.05] | `P/explain_p12_train.csv` |
+| natural propensity, beyond the risk level: advantage closed (x1e3) | -0.02 [-0.03, -0.01] | -0.02 [-0.04, -0.00] | -0.02 [-0.05, -0.00] | `P/explain_p12_train.csv` |
+| single-instruction compliance, beyond the risk level: advantage closed (x1e3) | 0.01 [-0.04, 0.06] | -0.00 [-0.03, 0.02] | 0.01 [-0.04, 0.07] | `P/explain_p12_train.csv` |
+| all four properties, beyond the risk level: advantage closed (x1e3) | 0.23 [0.10, 0.37] | 0.06 [0.01, 0.10] | 0.12 [0.02, 0.23] | `P/explain_p12_train.csv` |
+| risk level + four properties: share of the task-specific advantage closed | 0.65 [0.46, 0.82] | 0.23 [-0.04, 0.42] | 0.40 [0.20, 0.55] | `P/explain_p12_train.csv` |
+| risk level + low-count reference + four properties: share closed | 0.65 [0.48, 0.79] | 0.24 [-0.01, 0.42] | 0.55 [0.36, 0.67] | `P/explain_p12_train.csv` |
+| risk level + low-count reference + four properties: share of the total positional advantage closed | 0.61 [0.43, 0.79] | 0.14 [-0.00, 0.26] | 0.49 [0.29, 0.64] | `P/explain_p12_train.csv` |
+| all counts: organisation, beyond the risk level: advantage closed (x1e3) | 0.17 [0.09, 0.25] | 0.06 [0.01, 0.11] | 0.18 [0.08, 0.27] | `P/explain_p12_train.csv` |
+| all counts: organisation, beyond the risk level: probe own gain (x1e3) | -0.04 [-0.23, 0.14] | 0.24 [-0.02, 0.53] | -0.13 [-0.25, -0.02] | `P/explain_p12_train.csv` |
+| target = title: task-specific positional advantage (x1e3) | 10.12 [7.84, 12.78] | 0.74 [0.52, 0.95] | 0.00 [-0.00, 0.00] | `P/explain_p12_by_type_train.csv` |
+| target = quotation: task-specific positional advantage (x1e3) | 3.25 [2.37, 4.17] | 2.93 [1.91, 3.96] | 2.34 [1.33, 3.42] | `P/explain_p12_by_type_train.csv` |
+| target = bullet list: task-specific positional advantage (x1e3) | 1.05 [-0.04, 2.26] | 0.93 [0.57, 1.36] | 4.15 [2.30, 6.16] | `P/explain_p12_by_type_train.csv` |
+| target = paragraphs: task-specific positional advantage (x1e3) | 1.31 [0.38, 2.23] | 0.32 [0.06, 0.59] | 2.36 [0.48, 4.45] | `P/explain_p12_by_type_train.csv` |
+| target = letter frequency: task-specific positional advantage (x1e3) | -0.23 [-0.33, -0.13] | -0.10 [-0.13, -0.08] | -0.24 [-0.33, -0.16] | `P/explain_p12_by_type_train.csv` |
+| target = title: closed by the risk level (x1e3) | 7.58 [4.50, 10.96] | 0.16 [0.01, 0.33] | 0.00 [-0.00, 0.00] | `P/explain_p12_by_type_train.csv` |
+| target = bullet list: natural tendencies beyond the risk level, closed (x1e3) | 0.94 [0.36, 1.55] | 0.57 [0.30, 0.85] | 1.20 [0.39, 2.06] | `P/explain_p12_by_type_train.csv` |
+| target = paragraphs: natural tendencies beyond the risk level, closed (x1e3) | 1.52 [0.51, 2.57] | 0.32 [0.01, 0.66] | 0.47 [-0.33, 1.20] | `P/explain_p12_by_type_train.csv` |
+
+### C2.18  For the bullet-list instruction, how list-like a task's natural answer is reverses the effect of placement. Tasks that naturally answer in prose fail when the instruction comes first, by producing no bullets; tasks that naturally answer in lists fail more the later the instruction comes, by producing too many bullets. The pattern holds in all three models and after controlling for starting risk.
+
+- **Strongest defensible wording:** Within a pool, where three tasks receive the same exact bullet-list instruction in the same lists, the violation rate of the least list-like task falls as the instruction moves from the first slot to the last, and that of the most list-like task rises. The difference in slope is positive in all three models, is present among interior slots as well as at the two ends, and remains on the log-odds scale and after adjusting for the task's starting risk. The two directions are two different failures. Where the natural answer is prose, the model omits the bullets when the instruction comes early. Where the natural answer is a list, the model writes more bullets than the exact number asked for, increasingly so the later the instruction comes. A naturally compatible format therefore does not make the instruction more robust to late placement; it supplies a competing default. For the paragraph instruction the relationship has the opposite sign and is clear on Llama only.
+- **Evidence:** supported · tier C (Exploratory, TRAIN only) · placement: main
+- **Experiment:** Natural organisation and positional sensitivity: the behavioural relationship for bullet-list and paragraph instructions (`factor_org_behaviour`) · code `P/explain_org.py, P/explain_org_text.py` · spec: PLAN_position_companions_2026-12-05.md (TRAIN only; observed rates and stored responses)
+- **Limits and assumptions:** TRAIN only, exploratory; no held-out run. Observed violation rates, no predictor involved. Lists of three or more instructions; 50 pools have the bullet-list instruction, 17 the paragraph instruction. List-likeness = mean share of lines of the natural response that are list items, headings or table rows (feature F2). Comparisons are within pool (same exact instruction and parameters, same lists); tasks ranked within pool, and a within-pool regression with and without the interior violation rate m and m(1 - m) as covariates. Pool bootstrap, two-sided p; several measures are reported and are not adjusted for multiplicity. What a violation is comes from the released checker count on stored responses (bullet lines counted line by line; agreement with the stored verifier labels in P/explain_org_text_check_train.csv). Associations, not causal effects: list-likeness is a property of the task and may stand for other task properties. Held-out replication of the bullet-list direction under a frozen specification: C2.19 (replicates on Gemma-2B and Gemma-9B; positive on Llama with an interval including zero).
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| bullet list, least list-like task: violation in the first slot (%) | 20.9 [16.0, 26.2] | 36.1 [30.5, 41.6] | 11.9 [8.2, 16.1] | `P/explain_org_train.csv` |
+| bullet list, least list-like task: violation in interior slots (%) | 18.9 [14.4, 23.8] | 21.3 [17.3, 25.5] | 7.3 [5.2, 9.8] | `P/explain_org_train.csv` |
+| bullet list, least list-like task: violation in the last slot (%) | 17.2 [13.2, 21.7] | 17.8 [13.5, 22.8] | 6.9 [4.7, 9.6] | `P/explain_org_train.csv` |
+| bullet list, most list-like task: violation in the first slot (%) | 23.9 [18.0, 30.4] | 20.9 [17.0, 25.0] | 11.7 [7.6, 16.9] | `P/explain_org_train.csv` |
+| bullet list, most list-like task: violation in interior slots (%) | 33.5 [25.9, 41.8] | 20.9 [16.9, 25.5] | 18.2 [12.8, 24.5] | `P/explain_org_train.csv` |
+| bullet list, most list-like task: violation in the last slot (%) | 36.8 [28.3, 46.0] | 24.6 [19.3, 30.5] | 25.4 [18.3, 33.4] | `P/explain_org_train.csv` |
+| bullet list, most minus least list-like: slope of violation on relative slot | 0.159 [0.094, 0.226] | 0.212 [0.128, 0.293] | 0.174 [0.116, 0.234] | `P/explain_org_train.csv` |
+| same, interior slots only | 0.149 [0.080, 0.217] | 0.201 [0.114, 0.290] | 0.158 [0.105, 0.214] | `P/explain_org_train.csv` |
+| same: last-slot excess over interior slots | 0.050 [0.029, 0.071] | 0.072 [0.039, 0.107] | 0.077 [0.048, 0.106] | `P/explain_org_train.csv` |
+| same: first-slot excess over interior slots | -0.117 [-0.173, -0.062] | -0.148 [-0.208, -0.089] | -0.111 [-0.160, -0.066] | `P/explain_org_train.csv` |
+| same: last-slot excess, log-odds | 0.444 [0.251, 0.629] | 0.548 [0.263, 0.830] | 0.478 [0.192, 0.791] | `P/explain_org_train.csv` |
+| same: first-slot excess, log-odds | -0.644 [-1.049, -0.228] | -0.804 [-1.171, -0.433] | -1.005 [-1.553, -0.462] | `P/explain_org_train.csv` |
+| same: last-slot excess, lists of 3 to 5 | 0.045 [0.020, 0.073] | 0.069 [0.035, 0.105] | 0.067 [0.032, 0.104] | `P/explain_org_train.csv` |
+| same: last-slot excess, lists of 6 to 9 | 0.053 [0.028, 0.077] | 0.072 [0.037, 0.108] | 0.083 [0.054, 0.115] | `P/explain_org_train.csv` |
+| bullet list, per unit of list-likeness, adjusted for starting risk: slope on relative slot | 0.216 [0.123, 0.319] | 0.404 [0.289, 0.534] | 0.199 [0.106, 0.289] | `P/explain_org_train.csv` |
+| same, adjusted: interior slope | 0.218 [0.110, 0.333] | 0.378 [0.255, 0.522] | 0.190 [0.103, 0.281] | `P/explain_org_train.csv` |
+| same, adjusted: last-slot excess | 0.092 [0.062, 0.124] | 0.138 [0.086, 0.196] | 0.102 [0.058, 0.150] | `P/explain_org_train.csv` |
+| same, adjusted: first-slot excess | -0.126 [-0.206, -0.048] | -0.286 [-0.376, -0.200] | -0.115 [-0.189, -0.043] | `P/explain_org_train.csv` |
+| least list-like task, instruction first: responses with no bullets (%) | 4.7 [2.5, 7.5] | 27.8 [21.7, 33.9] | 5.7 [3.2, 8.8] | `P/explain_org_text_train.csv` |
+| least list-like task, instruction last: responses with no bullets (%) | 3.4 [1.7, 5.8] | 7.7 [5.3, 10.4] | 0.9 [0.3, 2.0] | `P/explain_org_text_train.csv` |
+| most list-like task, instruction first: responses with too many bullets (%) | 18.3 [13.5, 24.0] | 5.2 [2.9, 7.9] | 6.4 [2.8, 11.1] | `P/explain_org_text_train.csv` |
+| most list-like task, instruction last: responses with too many bullets (%) | 32.4 [24.1, 41.2] | 13.7 [8.9, 19.4] | 22.7 [15.6, 30.9] | `P/explain_org_text_train.csv` |
+| most list-like task, instruction last: responses with no bullets (%) | 2.4 [1.3, 3.7] | 7.1 [4.9, 10.0] | 1.3 [0.4, 2.5] | `P/explain_org_text_train.csv` |
+| paragraphs, most minus least list-like: slope of violation on relative slot | -0.162 [-0.232, -0.096] | -0.060 [-0.102, -0.020] | -0.104 [-0.213, 0.009] | `P/explain_org_train.csv` |
+| paragraphs: last-slot excess over interior slots | -0.177 [-0.255, -0.100] | -0.026 [-0.041, -0.011] | -0.028 [-0.083, 0.025] | `P/explain_org_train.csv` |
+| paragraphs, per unit of list-likeness, adjusted for starting risk: slope on relative slot | -0.261 [-0.421, -0.133] | -0.071 [-0.173, 0.003] | -0.126 [-0.256, 0.015] | `P/explain_org_train.csv` |
+| paragraphs, most list-like task, instruction first: too many paragraphs (%) | 58.6 [46.3, 70.6] | 1.5 [0.5, 2.8] | 19.2 [6.9, 34.1] | `P/explain_org_text_train.csv` |
+| paragraphs, most list-like task, instruction last: too many paragraphs (%) | 28.2 [13.7, 45.2] | 2.5 [1.0, 3.9] | 11.6 [2.2, 22.7] | `P/explain_org_text_train.csv` |
+
+### C2.19  On the 22 held-out pools the probe keeps a task-specific positional advantage after the structure table, and part of it is sensitivity to placement, in all three models. Natural-response organisation closes part of it beyond the risk level in two models, and the bullet-list direction holds in two models. The short-list placement reference closes part of it on Llama only.
+
+- **Strongest defensible wording:** Under a specification frozen before the run, with every coefficient fitted on the training pools, five statements were tested per model with adjustment across the five. The task-specific positional advantage after the structure table and its sensitivity part replicate in all three models. Organisation of the natural response closes part of the advantage beyond the observed risk level on Llama and Gemma-2B; on Gemma-9B the estimate is positive and misses after adjustment. For the bullet-list instruction, violation rises with later placement the more list-like the task's natural answer is, on Gemma-2B and Gemma-9B; on Llama the estimate is positive and its interval includes zero. The placement reference from lists of two to four instructions closes part of the advantage on Llama only.
+- **Evidence:** mixed · tier B (Exploratory, frozen spec, TEST + TRAIN) · placement: main
+- **Experiment:** Held-out replication of the task-specific positional findings (five statements) (`position_heldout`) · code `P/explain_l1.py, P/explain_p12.py (apply mode), P/explain_org.py, P/explain_pos_spec_summary.py` · spec: P/PRESPEC_position_explanations.md (frozen 2026-12-05T22:02:14Z, sha256 12a16c8f)
+- **Limits and assumptions:** Exploratory with a frozen specification (pilots/results_page_v2/PRESPEC_position_explanations.md, sha256 12a16c8f, hashed 2026-12-05T22:02:14Z, before any held-out outcome was read for it). The held-out pools had been opened for other analyses, the five statements were chosen on the training pools, and the table-augmented pair is itself post hoc. Original chain lists only (the construction of the training pools); 22 pools, pool bootstrap 10,000 draws, one-sided p, Holm across the five statements within a model; a statement is general if it replicates in at least two models and model-specific if in one. The risk level and the placement reference are generation-assisted. With 22 pools S3 and S4 were stated in advance to be weakly powered on Gemma-2B. Secondary rows are read pointwise. Secondary runs under the same specification: the full held-out design (every list; the short-list reference is then built from many more lists than on the training pools) and the run with the instruction types whose held-out heads did not converge dropped (number-placeholders on Llama; number-placeholders and keyword-frequency on Gemma-9B; none on Gemma-2B). They do not change the labels above.
+
+| Quantity | Llama | Gemma-2B | Gemma-9B | Source |
+|---|---|---|---|---|
+| HELD-OUT: S1 task-specific positional advantage after the table (x1e3, all counts) | 1.36 [0.89, 1.84] | 0.60 [0.34, 0.87] | 0.38 [0.12, 0.69] | `P/explain_pos_spec_summary_test.csv` |
+| HELD-OUT: S1 Holm-adjusted one-sided p (five statements) | 0.0005 | 0.0005 | 0.0036 | `P/explain_pos_spec_summary_test.csv` |
+| training pools: S1 task-specific positional advantage after the table (x1e3, all counts) | 1.17 [0.88, 1.46] | 0.61 [0.41, 0.82] | 0.71 [0.40, 1.04] | `P/explain_pos_spec_summary_train.csv` |
+| HELD-OUT: S2 of which sensitivity to placement (x1e3) | 0.46 [0.10, 0.83] | 0.32 [0.18, 0.46] | 0.29 [0.13, 0.45] | `P/explain_pos_spec_summary_test.csv` |
+| HELD-OUT: S2 Holm-adjusted one-sided p (five statements) | 0.0074 | 0.0005 | 0.0015 | `P/explain_pos_spec_summary_test.csv` |
+| training pools: S2 of which sensitivity to placement (x1e3) | 0.48 [0.27, 0.71] | 0.34 [0.18, 0.52] | 0.41 [0.16, 0.68] | `P/explain_pos_spec_summary_train.csv` |
+| HELD-OUT: S3 organisation closes part beyond the risk level (x1e3, five or more) | 0.21 [0.08, 0.35] | 0.13 [0.08, 0.19] | 0.12 [-0.01, 0.26] | `P/explain_pos_spec_summary_test.csv` |
+| HELD-OUT: S3 Holm-adjusted one-sided p (five statements) | 0.0016 | 0.0005 | 0.0680 | `P/explain_pos_spec_summary_test.csv` |
+| training pools: S3 organisation closes part beyond the risk level (x1e3, five or more) | 0.22 [0.12, 0.31] | 0.09 [0.04, 0.13] | 0.16 [0.08, 0.24] | `P/explain_pos_spec_summary_train.csv` |
+| HELD-OUT: S4 short-list placement reference closes part (x1e3, five or more) | 0.23 [0.07, 0.42] | 0.04 [-0.03, 0.10] | 0.13 [-0.02, 0.29] | `P/explain_pos_spec_summary_test.csv` |
+| HELD-OUT: S4 Holm-adjusted one-sided p (five statements) | 0.0039 | 0.1358 | 0.0680 | `P/explain_pos_spec_summary_test.csv` |
+| training pools: S4 short-list placement reference closes part (x1e3, five or more) | 0.40 [0.26, 0.55] | 0.07 [0.03, 0.11] | 0.34 [0.17, 0.51] | `P/explain_pos_spec_summary_train.csv` |
+| HELD-OUT: S5 bullet list: placement slope per unit of list-likeness, risk-adjusted | 0.092 [-0.041, 0.191] | 0.363 [0.196, 0.575] | 0.173 [0.070, 0.283] | `P/explain_pos_spec_summary_test.csv` |
+| HELD-OUT: S5 Holm-adjusted one-sided p (five statements) | 0.0769 | 0.0005 | 0.0020 | `P/explain_pos_spec_summary_test.csv` |
+| training pools: S5 bullet list: placement slope per unit of list-likeness, risk-adjusted | 0.216 [0.123, 0.319] | 0.404 [0.289, 0.534] | 0.199 [0.106, 0.289] | `P/explain_pos_spec_summary_train.csv` |
+| HELD-OUT: total positional advantage after the table (x1e3) | 1.40 [1.01, 1.80] | 1.04 [0.82, 1.26] | 0.57 [0.22, 0.99] | `P/explain_l1_test.csv` |
+| HELD-OUT: task-general positional advantage, corrected (x1e3) | 0.05 [-0.20, 0.29] | 0.44 [0.17, 0.68] | 0.19 [0.03, 0.35] | `P/explain_l1_test.csv` |
+| HELD-OUT: task-specific advantage that follows from the risk level (x1e3) | 0.90 [0.47, 1.32] | 0.28 [0.07, 0.49] | 0.09 [-0.09, 0.31] | `P/explain_l1_test.csv` |
+| HELD-OUT: share of the task-specific advantage recurring across lists | 0.89 [0.84, 0.93] | 0.85 [0.73, 0.92] | 0.89 [0.79, 1.07] | `P/explain_l1_test.csv` |
+| HELD-OUT: task-specific variation captured by text + table | 0.049 [0.000, 0.101] | 0.014 [0.004, 0.023] | 0.019 [-0.010, 0.053] | `P/explain_l1_test.csv` |
+| HELD-OUT: task-specific variation captured by probe + table | 0.206 [0.144, 0.259] | 0.074 [0.047, 0.098] | 0.072 [0.014, 0.142] | `P/explain_l1_test.csv` |
+| HELD-OUT: task-specific positional advantage, five or more instructions (x1e3) | 1.50 [0.98, 2.04] | 0.61 [0.40, 0.82] | 0.40 [0.17, 0.65] | `P/explain_p12_test.csv` |
+| HELD-OUT: closed by the observed risk level (x1e3) | 0.63 [-0.07, 1.22] | 0.17 [0.04, 0.32] | 0.02 [-0.15, 0.20] | `P/explain_p12_test.csv` |
+| HELD-OUT: organisation beyond the level: text predictor own gain (x1e3) | 0.15 [-0.14, 0.47] | 0.88 [0.30, 1.60] | 0.31 [-0.00, 0.67] | `P/explain_p12_test.csv` |
+| HELD-OUT: organisation beyond the level: probe own gain (x1e3) | -0.06 [-0.27, 0.16] | 0.75 [0.21, 1.42] | 0.19 [-0.04, 0.45] | `P/explain_p12_test.csv` |
+| HELD-OUT: length beyond the level: closed (x1e3) | 0.05 [-0.01, 0.13] | 0.02 [0.00, 0.05] | 0.01 [-0.02, 0.05] | `P/explain_p12_test.csv` |
+| HELD-OUT: natural propensity beyond the level: closed (x1e3) | -0.00 [-0.02, 0.01] | -0.03 [-0.06, -0.01] | 0.00 [-0.02, 0.02] | `P/explain_p12_test.csv` |
+| HELD-OUT: single-instruction compliance beyond the level: closed (x1e3) | -0.03 [-0.10, 0.03] | 0.02 [-0.03, 0.07] | 0.12 [0.04, 0.21] | `P/explain_p12_test.csv` |
+| HELD-OUT: placement reference alone: task-specific variation captured | 0.06 [0.01, 0.12] | 0.12 [0.03, 0.20] | 0.03 [-0.03, 0.10] | `P/explain_p12_test.csv` |
+| HELD-OUT: placement reference: text predictor own gain (x1e3) | 0.37 [-0.03, 0.81] | 1.07 [0.23, 2.00] | 0.16 [-0.19, 0.53] | `P/explain_p12_test.csv` |
+| HELD-OUT: placement reference: probe own gain (x1e3) | 0.13 [-0.13, 0.41] | 1.03 [0.24, 1.92] | 0.03 [-0.22, 0.30] | `P/explain_p12_test.csv` |
+| HELD-OUT: placement reference beyond the level: closed (x1e3) | 0.01 [-0.17, 0.16] | 0.02 [-0.05, 0.08] | 0.11 [-0.04, 0.26] | `P/explain_p12_test.csv` |
+| HELD-OUT: level + reference + four properties: share of the task-specific advantage closed | 0.54 [0.15, 0.80] | 0.40 [0.22, 0.54] | 0.69 [0.19, 1.13] | `P/explain_p12_test.csv` |
+| HELD-OUT: bullet list, least list-like task: violation in the first slot (%) | 16.1 [10.7, 22.1] | 39.1 [31.9, 46.8] | 13.0 [7.3, 19.5] | `P/explain_org_test.csv` |
+| HELD-OUT: bullet list, least list-like task: violation in the last slot (%) | 16.5 [12.3, 21.1] | 17.8 [14.1, 21.5] | 6.1 [3.3, 9.6] | `P/explain_org_test.csv` |
+| HELD-OUT: bullet list, most list-like task: violation in the first slot (%) | 34.7 [22.0, 48.3] | 23.9 [16.8, 31.5] | 15.5 [7.3, 25.5] | `P/explain_org_test.csv` |
+| HELD-OUT: bullet list, most list-like task: violation in the last slot (%) | 39.4 [26.3, 52.9] | 27.0 [18.2, 37.1] | 28.0 [15.5, 42.1] | `P/explain_org_test.csv` |
+| HELD-OUT: bullet list, most minus least list-like: slope of violation on relative slot | 0.045 [-0.025, 0.117] | 0.240 [0.139, 0.351] | 0.163 [0.078, 0.250] | `P/explain_org_test.csv` |
+| HELD-OUT: bullet list, most minus least list-like: first-slot excess | -0.031 [-0.094, 0.029] | -0.155 [-0.237, -0.076] | -0.141 [-0.232, -0.056] | `P/explain_org_test.csv` |
+| HELD-OUT: paragraphs (8 pools), most minus least list-like: last-slot excess | -0.165 [-0.328, -0.000] | -0.001 [-0.029, 0.028] | 0.016 [-0.039, 0.076] | `P/explain_org_test.csv` |
+| SECONDARY, full held-out design: S1 estimate | 1.28 [0.82, 1.77] | 0.83 [0.56, 1.12] | 0.67 [0.28, 1.09] | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S1 Holm-adjusted p | 0.0005 | 0.0005 | 0.0009 | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S2 estimate | 0.50 [0.18, 0.88] | 0.51 [0.35, 0.70] | 0.52 [0.23, 0.83] | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S2 Holm-adjusted p | 0.0009 | 0.0005 | 0.0005 | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S3 estimate | 0.15 [0.02, 0.31] | 0.10 [0.06, 0.14] | 0.17 [0.02, 0.35] | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S3 Holm-adjusted p | 0.0268 | 0.0005 | 0.0154 | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S4 estimate | 0.57 [0.42, 0.74] | 0.08 [0.03, 0.15] | 0.41 [0.19, 0.65] | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S4 Holm-adjusted p | 0.0005 | 0.0028 | 0.0005 | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S5 estimate | 0.103 [-0.038, 0.202] | 0.405 [0.206, 0.613] | 0.157 [0.056, 0.265] | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, full held-out design: S5 Holm-adjusted p | 0.0699 | 0.0005 | 0.0020 | `P/explain_pos_spec_summary_test_alllists.csv` |
+| SECONDARY, non-converged heads dropped: S1 estimate | 1.51 [0.98, 2.05] | 0.60 [0.34, 0.87] | 0.41 [0.10, 0.78] | `P/explain_pos_spec_summary_test_convcheck.csv` |
+| SECONDARY, non-converged heads dropped: S1 Holm-adjusted p | 0.0005 | 0.0005 | 0.0075 | `P/explain_pos_spec_summary_test_convcheck.csv` |
+| SECONDARY, non-converged heads dropped: S2 estimate | 0.52 [0.14, 0.93] | 0.32 [0.18, 0.46] | 0.34 [0.16, 0.54] | `P/explain_pos_spec_summary_test_convcheck.csv` |
+| SECONDARY, non-converged heads dropped: S2 Holm-adjusted p | 0.0046 | 0.0005 | 0.0025 | `P/explain_pos_spec_summary_test_convcheck.csv` |
+| SECONDARY, non-converged heads dropped: S3 estimate | 0.23 [0.09, 0.39] | 0.13 [0.08, 0.19] | 0.13 [-0.02, 0.29] | `P/explain_pos_spec_summary_test_convcheck.csv` |
+| SECONDARY, non-converged heads dropped: S3 Holm-adjusted p | 0.0016 | 0.0005 | 0.0468 | `P/explain_pos_spec_summary_test_convcheck.csv` |
+| SECONDARY, non-converged heads dropped: S4 estimate | 0.26 [0.08, 0.47] | 0.04 [-0.03, 0.10] | 0.18 [0.01, 0.36] | `P/explain_pos_spec_summary_test_convcheck.csv` |
+| SECONDARY, non-converged heads dropped: S4 Holm-adjusted p | 0.0039 | 0.1358 | 0.0444 | `P/explain_pos_spec_summary_test_convcheck.csv` |
+
 ### C2.7  Whether the probe's gain sits on the part of a shift shared by all models or on the model-specific part.
 
 - **Strongest defensible wording:** Not to be stated. Llama's shared shares come out negative and the cause is not understood.

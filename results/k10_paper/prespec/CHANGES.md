@@ -210,3 +210,18 @@
   `pilots/results_page_v2/PRESPEC_table_throughout_EXTENSION.md` (sha256 5e957566…), hashed before its held-out runs.
   Supporting analyses (within-type AUROC, error cuts; ceiling test and reconciliation on TRAIN only) rerun unchanged
   on the table-augmented pair through `run_tbl.py`, outputs `*_tbl.csv`. Nothing frozen changes.
+
+- 2026-12-05 (2026-12-05T22:02:14Z). New specification for a held-out replication of training-pool findings on POSITION:
+  `pilots/results_page_v2/PRESPEC_position_explanations.md` (sha256 12a16c8f…), frozen at the owner's instruction
+  before any held-out outcome was read for it. Five primary statements per model (task-specific positional
+  advantage after the structure table; its sensitivity part; natural-response organisation beyond the observed risk
+  level; a placement reference from lists of two to four instructions; the direction of the bullet-list placement
+  effect with natural list-likeness), Holm across the five; original chain lists primary, full design secondary.
+  Scoring only: saved held-out predictions, coefficients fitted on all 50 TRAIN pools
+  (`results/k10_paper/explain/coefs/p12_*`, hashes in the .sha256 file), no predictor refitted, no generation.
+  Scripts `explain_l1.py`, `explain_p12.py`, `explain_org.py` refuse TEST unless the hash matches; with the changes
+  in place every saved TRAIN table is byte-identical to its previous version. Nothing frozen earlier changes.
+  NOT YET RUN: the run needs the owner's explicit go.
+  Update: RUN on 2026-12-05 at the owner's go (primary 22:39Z; secondary runs, non-converged heads dropped 23:09Z and
+  full design 23:38Z). Outcome in `pilots/results_page_v2/tables/explain_pos_spec_summary_test*.csv` (claim C2.19).
+  The specification, scripts and coefficient files matched their frozen hashes after the runs.

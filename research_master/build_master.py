@@ -278,6 +278,131 @@ def drill(label):
         b += f'<text x="{left + t * pw}" y="{H - 6}" text-anchor="middle" font-size="10" fill="{COL["mute"]}">{int(100 * t)}%</text>'
     return svg(W, H, b, label)
 
+def taskdep(label):
+    """Per model: the probe's advantage on each factor, registered pair and table-augmented pair, split into the
+    task-averaged and the task-dependent part (absolute, x1e3). Negative parts are drawn to the left of zero."""
+    f = "P/explain_b3_train.csv"
+    d = L.table(f)
+    val = lambda g, fac, q: float(d[(d.generator == g) & (d.factor == fac) & (d.quantity == q)].est.iloc[0])
+    facs = (("position", "Position"), ("append", "Appending"), ("companion", "Companions"))
+    left, pw, gap, top, rh, grp = 110, 190, 96, 74, 17, 50
+    W, H = left + 3 * (pw + gap), top + 3 * grp + 30
+    mx = 4.0
+    b, x = "", left
+    for c_, nm in ((CA_COL, "Task-averaged"), (CD_COL, "Task-dependent")):
+        b += f'<rect x="{x}" y="6" width="11" height="11" fill="{c_}"/><text x="{x + 15}" y="16" font-size="11" fill="{COL["ink"]}">{nm}</text>'
+        x += 28 + 6.6 * len(nm)
+    b += f'<text x="{left}" y="34" font-size="11" fill="{COL["mute"]}">Upper, lighter bar: registered pair. Lower bar: both predictors given the structure table. Label: total, and its task-dependent share.</text>'
+    for p, g in enumerate(G):
+        x0 = left + p * (pw + gap)
+        b += f'<text x="{x0}" y="58" font-size="12" font-weight="600" fill="{COL["ink"]}">{SHORT[g]}</text>'
+        for t in (0, 1, 2, 3, 4):
+            xx = x0 + t / mx * pw
+            b += f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{top - 6}" y2="{top + 3 * grp - 10}" stroke="{COL["grid"]}"/><text x="{xx:.1f}" y="{H - 16}" text-anchor="middle" font-size="10" fill="{COL["mute"]}">{t}</text>'
+        for i, (fac, fn_) in enumerate(facs):
+            y0 = top + i * grp
+            if p == 0:
+                b += f'<text x="{left - 10}" y="{y0 + 20}" text-anchor="end" font-size="11.5" fill="{COL["ink"]}">{fn_}</text>'
+            for j, pair in enumerate(("reg", "tbl")):
+                y = y0 + j * (rh + 2)
+                av, dp_ = val(g, fac, f"advantage_avg_x1e3|{pair}"), val(g, fac, f"advantage_dep_x1e3|{pair}")
+                xa = x0
+                for vv, col, nm in ((av, CA_COL, "task-averaged"), (dp_, CD_COL, "task-dependent")):
+                    w = abs(vv) / mx * pw
+                    xs = xa if vv >= 0 else x0 - w
+                    b += f'<rect x="{xs:.1f}" y="{y}" width="{max(w, 0.6):.1f}" height="{rh - 3}" fill="{col}" opacity="{1 if pair == "tbl" else 0.55}"><title>{SHORT[g]} · {fn_} · {"table-augmented" if pair == "tbl" else "registered"} pair · {nm}: {vv:.2f}</title></rect>'
+                    if vv >= 0:
+                        xa += w
+                tot = av + dp_
+                b += f'<text x="{xa + 4:.1f}" y="{y + 11}" font-size="9.5" fill="{COL["mute"]}">{tot:.2f} ({100 * dp_ / tot:.0f}% dep.)</text>'
+    b += f'<text x="{left + (3 * pw + 2 * gap) / 2}" y="{H - 2}" text-anchor="middle" font-size="11" fill="{COL["mute"]}">probe\'s advantage over text: reduction in noise-corrected squared error x1e3 (training pools)</text>'
+    return svg(W, H, b, label)
+
+def stackparts(f, rows, legend, mx, note, xlab, label, ticks, left=96):
+    """Per model: one stacked bar per row. rows: [(row label, where-dict, [(legend key, quantity)])]; legend:
+    [(key, name, colour)]. Values x1e3; a negative part is drawn to the left of zero. Label: the bar's total."""
+    d = L.table(f)
+    def val(g, where, q):
+        r = d[(d.generator == g) & (d.quantity == q)]
+        for c, v in where.items():
+            r = r[r[c] == v]
+        assert len(r) == 1, (f, g, where, q, len(r))
+        return float(r.est.iloc[0])
+    colour = {k: c for k, _, c in legend}
+    name = {k: n for k, n, _ in legend}
+    pw, gap, top, rh = 200, 86, 78, 22
+    W, H = left + 3 * (pw + gap), top + len(rows) * (rh + 12) + 34
+    neg = min(ticks) < 0
+    zero = (-min(ticks)) / (mx - min(ticks)) * pw if neg else 0
+    sc = (pw - zero) / mx
+    b, x, yl = "", left, 6
+    for k, nm, c_ in legend:
+        wd = 30 + 6.3 * len(nm)
+        if x + wd > W - 10:
+            x, yl = left, yl + 16
+        b += f'<rect x="{x}" y="{yl}" width="11" height="11" fill="{c_}"/><text x="{x + 15}" y="{yl + 10}" font-size="11" fill="{COL["ink"]}">{nm}</text>'
+        x += wd
+    b += f'<text x="{left}" y="{yl + 30}" font-size="11" fill="{COL["mute"]}">{note}</text>'
+    for p, g in enumerate(G):
+        x0 = left + p * (pw + gap)
+        b += f'<text x="{x0}" y="{top - 10}" font-size="12" font-weight="600" fill="{COL["ink"]}">{SHORT[g]}</text>'
+        for t in ticks:
+            xx = x0 + zero + t * sc
+            b += f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{top - 4}" y2="{H - 30}" stroke="{COL["ink"] if t == 0 else COL["grid"]}" stroke-width="{1 if t == 0 else 1}"/><text x="{xx:.1f}" y="{H - 18}" text-anchor="middle" font-size="10" fill="{COL["mute"]}">{t:g}</text>'
+        for i, (rl, where, parts) in enumerate(rows):
+            y = top + i * (rh + 12)
+            if p == 0:
+                b += f'<text x="{left - 10}" y="{y + 15}" text-anchor="end" font-size="11.5" fill="{COL["ink"]}">{rl}</text>'
+            xp, xn, tot = x0 + zero, x0 + zero, 0.0
+            for k, q in parts:
+                vv = val(g, where, q); tot += vv
+                w = abs(vv) * sc
+                if vv >= 0:
+                    xs, xp = xp, xp + w
+                else:
+                    xn -= w; xs = xn
+                b += f'<rect x="{xs:.1f}" y="{y}" width="{max(w, 0.6):.1f}" height="{rh - 4}" fill="{colour[k]}"><title>{SHORT[g]} · {rl} · {name[k]}: {vv:.2f}</title></rect>'
+            b += f'<text x="{xp + 4:.1f}" y="{y + 13}" font-size="9.5" fill="{COL["mute"]}">{tot:.2f}</text>'
+    b += f'<text x="{left + (3 * pw + 2 * gap) / 2}" y="{H - 3}" text-anchor="middle" font-size="11" fill="{COL["mute"]}">{xlab}</text>'
+    return svg(W, H, b, label)
+
+RANKCOL = {1: "#9db7d5", 2: "#4f7cac", 3: "#1f3a5f"}
+
+def orgprofile(instruction, label, ymax, split="train"):
+    """Per model: violation rate of the instruction in the first slot, interior slots and the last slot, for the least,
+    middle and most list-like task of each pool (same exact instruction, same lists). Pool-bootstrap intervals."""
+    d = L.table(f"P/explain_org_{split}.csv")
+    d = d[(d.instruction == instruction) & (d.analysis == "profile") & (d.feature == "F2")]
+    get = lambda g, me, r: d[(d.generator == g) & (d.measure == me) & (d.level == f"rank {r}")].iloc[0]
+    left, pw, gap, top, ph = 60, 200, 56, 62, 190
+    W, H = left + 3 * pw + 2 * gap + 20, top + ph + 52
+    X = lambda p, i, r: left + p * (pw + gap) + (0.14 + 0.36 * i) * pw + (r - 2) * 7
+    Y = lambda v: top + ph - v / ymax * ph
+    b, x = "", left
+    for r, nm in ((1, "Least list-like task in the pool"), (2, "Middle"), (3, "Most list-like task in the pool")):
+        b += f'<circle cx="{x + 5}" cy="14" r="4.5" fill="{RANKCOL[r]}"/><text x="{x + 14}" y="18" font-size="11" fill="{COL["ink"]}">{nm}</text>'
+        x += 34 + 6.2 * len(nm)
+    b += f'<text x="{left}" y="36" font-size="11" fill="{COL["mute"]}">Tasks ranked by how list-like their natural answer is; the three tasks of a pool get the same instruction in the same lists.</text>'
+    for p, g in enumerate(G):
+        x0 = left + p * (pw + gap)
+        b += f'<text x="{x0 + pw / 2}" y="{top - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="{COL["ink"]}">{SHORT[g]}</text>'
+        b += f'<rect x="{x0}" y="{top}" width="{pw}" height="{ph}" fill="#f7f8fa"/>'
+        for t in range(0, int(round(ymax * 100)) + 1, 10):
+            yy = Y(t / 100)
+            b += f'<line x1="{x0}" x2="{x0 + pw}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="{COL["grid"]}"/>'
+            if p == 0:
+                b += f'<text x="{x0 - 6}" y="{yy + 3:.1f}" text-anchor="end" font-size="10" fill="{COL["mute"]}">{t}%</text>'
+        for i, nm in enumerate(("first slot", "interior", "last slot")):
+            b += f'<text x="{x0 + (0.14 + 0.36 * i) * pw:.1f}" y="{top + ph + 14}" text-anchor="middle" font-size="10.5" fill="{COL["mute"]}">{nm}</text>'
+        for r in (1, 2, 3):
+            pts = [(X(p, i, r), get(g, me, r)) for i, me in enumerate(("first", "interior", "last"))]
+            b += f'<polyline points="{" ".join(f"{xx:.1f},{Y(q.est):.1f}" for xx, q in pts)}" fill="none" stroke="{RANKCOL[r]}" stroke-width="2"/>'
+            for xx, q in pts:
+                b += f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{Y(min(q.hi, ymax)):.1f}" y2="{Y(q.lo):.1f}" stroke="{RANKCOL[r]}" stroke-width="1.5"/>'
+                b += f'<circle cx="{xx:.1f}" cy="{Y(q.est):.1f}" r="3.5" fill="{RANKCOL[r]}"><title>{SHORT[g]} · rank {r}: {100 * q.est:.1f}% [{100 * q.lo:.1f}, {100 * q.hi:.1f}]</title></circle>'
+    b += f'<text x="{left + (3 * pw + 2 * gap) / 2}" y="{H - 8}" text-anchor="middle" font-size="11" fill="{COL["mute"]}">where the {instruction} instruction sits in the list (lists of three or more; {"training" if split == "train" else "held-out"} pools); y: violation rate</text>'
+    return svg(W, H, b, label)
+
 def lines(series, xs, ylab, xlab, label, ymin=None, ymax=None, band=None):
     """series: {gen: [values]}; band: {gen: ([lo], [hi])}."""
     vals = [v for s in series.values() for v in s] + ([x for lo, hi in band.values() for x in lo + hi] if band else [])
@@ -411,6 +536,58 @@ def chart(name):
         rows = [(nm, {S1[0]: clip(R(f, by="level", bin=b, quantity="edge_per_signal"), -0.2, 0.8)}) for nm, b in
                 (("Adapts fully", "adapts fully"), ("Adapts mostly", "adapts mostly"), ("Partial", "partial"), ("Mostly fails", "mostly fails"))]
         return forest(rows, [S1], "probe's advantage divided by the size of the task effect, by single-instruction adaptation level (training pools)", "Advantage per unit of task effect by adaptation level")
+    if name.startswith("structblocks_"):
+        f = name.split("_", 1)[1]
+        S1 = ("Added share of the real shift explained", COL["persistent"])
+        r = lambda q: R("P/explain_blocks_eval_train.csv", factor=f, quantity="r2true_within_gain_" + q)
+        rows = [("+ first / last", {S1[0]: r("#S:REF_structure->S+Tb")}), ("+ all slot indicators", {S1[0]: r("#S:S+Tb->S+Tp")}),
+                ("+ neighbours' types", {S1[0]: r("#S:S+Tp->S+Tpn")}), ("+ companions before / after", {S1[0]: r("#S:S+Tpn->T")})]
+        return forest(rows, [S1], "nested steps of the structure table, structure-only predictor (training pools, out of fold)", f"Structure table in nested steps: {f}", pct=True)
+    if name == "transfer":
+        A, Bq = ("Two-instruction reference alone (type level)", COL["ref"]), ("Structure table alone", COL["text"])
+        f = "P/explain_ref_eval_train.csv"
+        rows = [(nm, {A[0]: R(f, factor=k, quantity="r2true_within_0+tALL"), Bq[0]: R(f, factor=k, quantity="r2true_within_T")})
+                for k, nm in (("position", "Position"), ("append", "Appending"), ("companion", "Companions"))]
+        return forest(rows, [A, Bq], "share of the real shift explained in lists of three or more (training pools)", "Transfer of two-instruction behaviour to longer lists", pct=True)
+    if name == "refprops":
+        A, Bq, C_ = ("Reference alone", COL["ref"]), ("Probe's gap closed", COL["ink"]), ("Probe's gap over text (for scale)", COL["probe"])
+        f = "P/explain_ref_eval_train.csv"
+        rows = [(nm, {A[0]: R(f, factor=k, quantity=f"r2true_within_0+{b}"), Bq[0]: R(f, factor=k, quantity=f"gap_closed_abs|{b}"), C_[0]: R(f, factor=k, quantity="r2true_within_gain_#gap")})
+                for k, b, nm in (("position", "P", "Position: placement"), ("position", "O", "Position: order"), ("append", "L", "Appending: load"),
+                                 ("append", "D", "Appending: added instr."), ("companion", "D", "Companions: disruptiveness"), ("companion", "G", "Companions: compatibility"))]
+        return forest(rows, [A, Bq, C_], "share of the real shift in lists of three or more (training pools; instruction-specific references)", "Six instruction-specific properties: transfer and gap closure", pct=True)
+    if name == "taskdep":
+        return taskdep("Probe's advantage split into task-averaged and task-dependent parts")
+    if name == "orgbullets":       # '_test' suffix: the dispatcher sets SP = "test"
+        return orgprofile("bullet list", "Bullet-list instruction: violation by slot and natural list-likeness" + ("" if SP == "train" else " (held-out pools)"), 0.5, "test" if SP == "test" else "train")
+    if name == "orgparagraphs":
+        return orgprofile("paragraphs", "Paragraph instruction: violation by slot and natural list-likeness", 0.9)
+    if name == "p12":              # '_test' suffix: the dispatcher sets SP = "test"
+        sp = "test" if SP == "test" else "train"
+        A, Bq, C_ = ("Probe's advantage closed", COL["ink"]), ("Text predictor's own gain", COL["text"]), ("Probe's own gain", COL["probe"])
+        f = f"P/explain_p12_{sp}.csv"
+        def row(nm, c, t, p):
+            return (nm, {A[0]: R(f, support="k>=5", quantity=c), Bq[0]: R(f, support="k>=5", quantity=t), C_[0]: R(f, support="k>=5", quantity=p)})
+        one = lambda nm, x: row(nm, f"closed_specific_x1e3|{x}", f"text_gain_specific_x1e3|{x}", f"probe_gain_specific_x1e3|{x}")
+        bey = lambda nm, x: row(nm, f"closed_beyond_level_specific_x1e3|V+{x}", f"text_gain_beyond_level_specific_x1e3|V+{x}", f"probe_gain_beyond_level_specific_x1e3|V+{x}")
+        rows = [one("Observed risk level", "V"), one("Placement reference (2-4)", "R"), bey("Organisation, beyond level", "F"), bey("Length, beyond level", "L"),
+                bey("Propensity, beyond level", "N"), bey("Single-instr., beyond level", "S"), one("All together", "V+R+LFNS")]
+        return forest(rows, [A, Bq, C_], f"task-specific positional component, 5+ instructions: error reduction x1e3 ({'training' if sp == 'train' else 'held-out'} pools)",
+                      "Explanations of the task-specific positional advantage" + ("" if sp == "train" else " (held-out pools)"))
+    if name == "locpos":
+        lg = [("gen", "Task-general", CA_COL), ("lev", "Task-specific: follows from the risk level", "#d9b77a"), ("sen", "Task-specific: sensitivity to the change", CD_COL)]
+        parts = [("gen", "advantage_general_x1e3|tbl"), ("lev", "level_avgpath_specific_x1e3|ti"), ("sen", "sens_avgpath_specific_x1e3|ti")]
+        rows = [(nm, {"factor": fc, "subset": "all"}, parts) for fc, nm in (("position", "Position"), ("append", "Appending"), ("companion", "Companions"))]
+        return stackparts("P/explain_l1_train.csv", rows, lg, 2.2, "Both predictors given the structure table. Corrected for three tasks per pool. Label: total advantage.",
+                          "probe's advantage over text: reduction in noise-corrected squared error x1e3 (training pools)", "What the remaining advantage consists of", (-0.5, 0, 0.5, 1, 1.5, 2))
+    if name == "loccomp":
+        lg = [("ty", "Type combination", CA_COL), ("ex", "Exact swap", COL["count"]), ("or", "Ordering", COL["slot"]),
+              ("ss", "Task-specific, every ordering", CD_COL), ("so", "Task-specific, ordering-dependent", "#d9b77a")]
+        parts = [("ty", "advantage_type_x1e3|tbl"), ("ex", "advantage_exact_general_x1e3|tbl"), ("or", "advantage_ordering_general_x1e3|tbl"),
+                 ("ss", "advantage_specific_stable_x1e3|tbl"), ("so", "advantage_specific_ordering_x1e3|tbl")]
+        rows = [("All swaps", {"subset": "all"}, parts), ("Core types only", {"subset": "core types only"}, parts)]
+        return stackparts("P/explain_l2_train.csv", rows, lg, 3.0, "Companions, both predictors given the structure table. First three parts are task-general. Label: total advantage.",
+                          "probe's advantage over text: reduction in noise-corrected squared error x1e3 (training pools)", "Companion advantage by level", (-1, 0, 1, 2, 3), left=124)
     if name == "rho":
         d = L.table("P/explain_g6_support_train.csv")
         d = d[(d.scope == "ALL") & (d.k.astype(str) != "1")]

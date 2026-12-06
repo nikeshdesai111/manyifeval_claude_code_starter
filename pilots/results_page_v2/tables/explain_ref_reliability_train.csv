@@ -1,0 +1,625 @@
+split,generator,level,quantity,label,type_id,n,reliability,noise_free_var,sd
+train,llama,instruction,a,alone,ALL,500,0.9218852520710304,0.03328987170176713,0.2378909408848216
+train,llama,instruction,a,alone,change_case:capital_word_frequency,17,0.9280687566897744,0.0661284121491734,0.27534885774967777
+train,llama,instruction,a,alone,change_case:english_capital,18,0.8252004297480972,0.019947416552354817,0.1567646752259348
+train,llama,instruction,a,alone,change_case:english_lowercase,15,0.7326705470232652,0.008230452674897118,0.107496769977314
+train,llama,instruction,a,alone,detectable_content:number_placeholders,50,0.7831060276485058,0.01746666666666666,0.14816182854447268
+train,llama,instruction,a,alone,detectable_format:number_bullet_lists,50,0.8747619849423558,0.04054814814814815,0.21757684283876016
+train,llama,instruction,a,alone,detectable_format:title,50,0.8234285119171595,0.00035555555555555557,0.02090904609533347
+train,llama,instruction,a,alone,keywords:existence,25,0.5736364485701191,0.00562962962962963,0.10270417785147862
+train,llama,instruction,a,alone,keywords:forbidden_words,50,0.6807963605298387,0.0009777777777777777,0.03970412111557302
+train,llama,instruction,a,alone,keywords:frequency,25,0.6793337163037775,0.0017481481481481478,0.05773502691896257
+train,llama,instruction,a,alone,keywords:letter_frequency,50,0.9981465362038374,0.19868148148148151,0.4506060418909872
+train,llama,instruction,a,alone,length_constraints:number_paragraphs,17,0.7894524603397886,0.04184288094322696,0.23556357120410482
+train,llama,instruction,a,alone,length_constraints:number_sentences,15,0.982226146494183,0.04362139917695473,0.2145007739160444
+train,llama,instruction,a,alone,length_constraints:number_words,18,,0.0,0.0
+train,llama,instruction,a,alone,punctuation:no_comma,50,0.718347500464776,0.009066666666666666,0.1128561382314136
+train,llama,instruction,a,alone,startend:quotation,50,0.7552744283125459,0.002666666666666666,0.05907833302579361
+train,llama,instruction,pi,placement (raw),ALL,500,0.6254623751356401,0.00538737714839022,0.10397068939345525
+train,llama,instruction,pi,placement (raw),change_case:capital_word_frequency,17,0.7974945427670449,0.010813148788927337,0.11778178560205242
+train,llama,instruction,pi,placement (raw),change_case:english_capital,18,0.0831636883701381,0.0007430269775948762,0.0963381842865745
+train,llama,instruction,pi,placement (raw),change_case:english_lowercase,15,0.06874015223917279,0.00012345679012345666,0.04623382027873252
+train,llama,instruction,pi,placement (raw),detectable_content:number_placeholders,50,0.13679763337083123,0.000729629629629629,0.07229631643185228
+train,llama,instruction,pi,placement (raw),detectable_format:number_bullet_lists,50,0.6505208610567474,0.008905555555555554,0.11605769149479941
+train,llama,instruction,pi,placement (raw),detectable_format:title,50,0.978613880692073,0.020629629629629623,0.1465877957382893
+train,llama,instruction,pi,placement (raw),keywords:existence,25,0.45168608277239963,0.0027407407407407398,0.08171767114754176
+train,llama,instruction,pi,placement (raw),keywords:forbidden_words,50,0.46266823228933973,0.00019259259259259262,0.021728065802952064
+train,llama,instruction,pi,placement (raw),keywords:frequency,25,0.1252612515434597,0.0001851851851851851,0.03849001794597505
+train,llama,instruction,pi,placement (raw),keywords:letter_frequency,50,0.7818006278318373,0.003907407407407408,0.07102744511232031
+train,llama,instruction,pi,placement (raw),length_constraints:number_paragraphs,17,0.63515069928637,0.01667627835447905,0.1699673171197595
+train,llama,instruction,pi,placement (raw),length_constraints:number_sentences,15,0.06631247230971811,0.0002674897119341562,0.06570738404061083
+train,llama,instruction,pi,placement (raw),length_constraints:number_words,18,0.3843808085167397,0.00025720164609053495,0.026745526098836764
+train,llama,instruction,pi,placement (raw),punctuation:no_comma,50,0.46459125005952795,0.002303703703703703,0.07276838664721169
+train,llama,instruction,pi,placement (raw),startend:quotation,50,0.48275553384544984,0.00591851851851852,0.11189766948142466
+train,llama,instruction,v,load (raw),ALL,500,0.586109815681558,0.005502936032437667,0.10698944982397171
+train,llama,instruction,v,load (raw),change_case:capital_word_frequency,17,0.3095929870981486,0.002503043701140585,0.09464847243000458
+train,llama,instruction,v,load (raw),change_case:english_capital,18,0.35678916081954953,0.004015203475080018,0.10904950139518681
+train,llama,instruction,v,load (raw),change_case:english_lowercase,15,0.031741599495258656,0.00011316872427983547,0.06068393265551996
+train,llama,instruction,v,load (raw),detectable_content:number_placeholders,50,-0.01789925106988012,-0.00011944444444444463,0.08180849824735525
+train,llama,instruction,v,load (raw),detectable_format:number_bullet_lists,50,0.15355203658951522,0.0018162037037037046,0.10824093390784574
+train,llama,instruction,v,load (raw),detectable_format:title,50,0.9718468484099452,0.00724537037037037,0.0876274581884664
+train,llama,instruction,v,load (raw),keywords:existence,25,0.08870506861901784,0.0004259259259259259,0.06996692340220749
+train,llama,instruction,v,load (raw),keywords:forbidden_words,50,0.06834964797474448,4.074074074074073e-05,0.02693950559032677
+train,llama,instruction,v,load (raw),keywords:frequency,25,-0.41269841269841256,-0.00036111111111111093,0.033166247903554
+train,llama,instruction,v,load (raw),keywords:letter_frequency,50,0.8701904595434827,0.006643518518518518,0.08669805815577337
+train,llama,instruction,v,load (raw),length_constraints:number_paragraphs,17,0.7509046079445892,0.03933182750224273,0.23647223441042461
+train,llama,instruction,v,load (raw),length_constraints:number_sentences,15,0.7038417134257731,0.0056635802469135795,0.09458905828419027
+train,llama,instruction,v,load (raw),length_constraints:number_words,18,0.9522276710597841,0.0009430727023319616,0.03172881185634818
+train,llama,instruction,v,load (raw),punctuation:no_comma,50,0.6504922804716927,0.006605555555555555,0.0997707121921953
+train,llama,instruction,v,load (raw),startend:quotation,50,0.876308267849537,0.015023148148148148,0.13033403796110654
+train,llama,instruction,d,disruptiveness (raw),ALL,500,0.7282962967098038,0.005898827160493827,0.09578900400776605
+train,llama,instruction,d,disruptiveness (raw),change_case:capital_word_frequency,17,0.22950668275697672,0.0015058310906061767,0.08301409440137889
+train,llama,instruction,d,disruptiveness (raw),change_case:english_capital,18,0.6818286701856853,0.002829218106995884,0.06524213322472233
+train,llama,instruction,d,disruptiveness (raw),change_case:english_lowercase,15,0.5304741598533588,0.0013888888888888887,0.05202258361855172
+train,llama,instruction,d,disruptiveness (raw),detectable_content:number_placeholders,50,0.6360983367768922,0.005568518518518517,0.09417321330563372
+train,llama,instruction,d,disruptiveness (raw),detectable_format:number_bullet_lists,50,0.7795083304592059,0.006555555555555554,0.09241285654291706
+train,llama,instruction,d,disruptiveness (raw),detectable_format:title,50,0.9112622804135523,0.01964351851851852,0.14974808778718468
+train,llama,instruction,d,disruptiveness (raw),keywords:existence,25,0.6456645905775023,0.0028537037037037042,0.06757711644237764
+train,llama,instruction,d,disruptiveness (raw),keywords:forbidden_words,50,0.5456064975012703,0.002269907407407407,0.06393732759046496
+train,llama,instruction,d,disruptiveness (raw),keywords:frequency,25,0.4437140338303281,0.0016740740740740746,0.06490734136415512
+train,llama,instruction,d,disruptiveness (raw),keywords:letter_frequency,50,0.6395668024260777,0.004038888888888888,0.08053111678708459
+train,llama,instruction,d,disruptiveness (raw),length_constraints:number_paragraphs,17,0.8154627425170506,0.005642861719851338,0.08427167784181415
+train,llama,instruction,d,disruptiveness (raw),length_constraints:number_sentences,15,0.7922296259475674,0.005262345679012346,0.08495252331114843
+train,llama,instruction,d,disruptiveness (raw),length_constraints:number_words,18,0.32406045703681846,0.0010502400548696846,0.057395985932484385
+train,llama,instruction,d,disruptiveness (raw),punctuation:no_comma,50,0.5602919975669978,0.0030675925925925922,0.07448157939339255
+train,llama,instruction,d,disruptiveness (raw),startend:quotation,50,0.8434360159739559,0.009757870370370372,0.11041254324222144
+train,llama,instruction,pi_dev,"placement, beyond type",ALL,500,0.5697685464568135,0.004282186563553178,0.08652267783746344
+train,llama,instruction,pi_dev,"placement, beyond type",change_case:capital_word_frequency,17,0.837577167335475,0.014870580838121598,0.13526958188347551
+train,llama,instruction,pi_dev,"placement, beyond type",change_case:english_capital,18,0.2602133524082338,0.0028881080816567125,0.10750280642927987
+train,llama,instruction,pi_dev,"placement, beyond type",change_case:english_lowercase,15,0.3855027201731833,0.0009851593103856783,0.0570440541273773
+train,llama,instruction,pi_dev,"placement, beyond type",detectable_content:number_placeholders,50,0.20702781814537202,0.0011849559230829685,0.07487896518559822
+train,llama,instruction,pi_dev,"placement, beyond type",detectable_format:number_bullet_lists,50,0.6224457966719075,0.00779937515676451,0.1109262987947319
+train,llama,instruction,pi_dev,"placement, beyond type",detectable_format:title,50,0.9202307846731733,0.005185115455183755,0.07567443193000406
+train,llama,instruction,pi_dev,"placement, beyond type",keywords:existence,25,0.6007404663083882,0.005005531941273602,0.09518649506382293
+train,llama,instruction,pi_dev,"placement, beyond type",keywords:forbidden_words,50,0.5777242759228851,0.00037043371630383947,0.02564075058889608
+train,llama,instruction,pi_dev,"placement, beyond type",keywords:frequency,25,0.06322700227135628,8.694085891712796e-05,0.03714462881289992
+train,llama,instruction,pi_dev,"placement, beyond type",keywords:letter_frequency,50,0.8047687463112856,0.0044853605645044535,0.07495654958347917
+train,llama,instruction,pi_dev,"placement, beyond type",length_constraints:number_paragraphs,17,0.753520522388232,0.028604433134417608,0.20625594297307673
+train,llama,instruction,pi_dev,"placement, beyond type",length_constraints:number_sentences,15,0.27154996986480695,0.0013879802462199978,0.07332301258197699
+train,llama,instruction,pi_dev,"placement, beyond type",length_constraints:number_words,18,0.6379397175874516,0.0006818573283213122,0.03307283311844653
+train,llama,instruction,pi_dev,"placement, beyond type",punctuation:no_comma,50,0.5149212190627973,0.0027882641107155053,0.07682591563353555
+train,llama,instruction,pi_dev,"placement, beyond type",startend:quotation,50,0.20968164600602288,0.0016834901436442642,0.09084758391563268
+train,llama,instruction,v_dev,"load, beyond type",ALL,500,0.5425922598902895,0.004613905129080468,0.09129115266442055
+train,llama,instruction,v_dev,"load, beyond type",change_case:capital_word_frequency,17,0.44501279220963114,0.004479639989850646,0.10487399999765915
+train,llama,instruction,v_dev,"load, beyond type",change_case:english_capital,18,0.4037324690027468,0.004835093329433163,0.11245970837448015
+train,llama,instruction,v_dev,"load, beyond type",change_case:english_lowercase,15,0.04999778122164187,0.00018770033999276382,0.06291146083510499
+train,llama,instruction,v_dev,"load, beyond type",detectable_content:number_placeholders,50,0.02721172732012466,0.00018953782867116992,0.08346629570569422
+train,llama,instruction,v_dev,"load, beyond type",detectable_format:number_bullet_lists,50,0.07061864297610625,0.0007673854121719294,0.10402555588625692
+train,llama,instruction,v_dev,"load, beyond type",detectable_format:title,50,0.92036478478476,0.00245200202319285,0.05237755511032649
+train,llama,instruction,v_dev,"load, beyond type",keywords:existence,25,0.1571313332382881,0.0008223238050807849,0.07336267980133962
+train,llama,instruction,v_dev,"load, beyond type",keywords:forbidden_words,50,0.3726774148553504,0.00033384704743477574,0.031964632459315336
+train,llama,instruction,v_dev,"load, beyond type",keywords:frequency,25,0.1045797733643577,0.00014570112680652826,0.04018385586857248
+train,llama,instruction,v_dev,"load, beyond type",keywords:letter_frequency,50,0.8804369760305064,0.007332389466924757,0.09059887448539147
+train,llama,instruction,v_dev,"load, beyond type",length_constraints:number_paragraphs,17,0.7935331587791632,0.04984703112873849,0.2575008499705724
+train,llama,instruction,v_dev,"load, beyond type",length_constraints:number_sentences,15,0.7860661952706204,0.008435151368714719,0.11057804729903511
+train,llama,instruction,v_dev,"load, beyond type",length_constraints:number_words,18,0.9751662369669027,0.0015837173675207746,0.040644869123840834
+train,llama,instruction,v_dev,"load, beyond type",punctuation:no_comma,50,0.6125923630983652,0.005792611642035792,0.09636911735120361
+train,llama,instruction,v_dev,"load, beyond type",startend:quotation,50,0.7237550298774106,0.005418569860593776,0.08572994168291699
+train,llama,instruction,d_dev,"disruptiveness, beyond type",ALL,500,0.6554067833257413,0.004169892474653603,0.0796936829123392
+train,llama,instruction,d_dev,"disruptiveness, beyond type",change_case:capital_word_frequency,17,0.45163777086234463,0.004213000377458012,0.10022073156912359
+train,llama,instruction,d_dev,"disruptiveness, beyond type",change_case:english_capital,18,0.7078103237372372,0.003184236416269535,0.06792192045945901
+train,llama,instruction,d_dev,"disruptiveness, beyond type",change_case:english_lowercase,15,0.6917825033700503,0.003075682608606903,0.06776182835600368
+train,llama,instruction,d_dev,"disruptiveness, beyond type",detectable_content:number_placeholders,50,0.5735424241225184,0.0042677456461125635,0.08663854329399175
+train,llama,instruction,d_dev,"disruptiveness, beyond type",detectable_format:number_bullet_lists,50,0.7825559109317783,0.006663739765474933,0.09291286993667935
+train,llama,instruction,d_dev,"disruptiveness, beyond type",detectable_format:title,50,0.7328796738460299,0.005200443784085394,0.08730234649915797
+train,llama,instruction,d_dev,"disruptiveness, beyond type",keywords:existence,25,0.7445185751044945,0.004482208660419195,0.07840201040235086
+train,llama,instruction,d_dev,"disruptiveness, beyond type",keywords:forbidden_words,50,0.5397119097872609,0.002225788843375667,0.06367478469119468
+train,llama,instruction,d_dev,"disruptiveness, beyond type",keywords:frequency,25,0.3206624124181791,0.0009967245947393756,0.05681298831714962
+train,llama,instruction,d_dev,"disruptiveness, beyond type",keywords:letter_frequency,50,0.6323179856645202,0.0039017843803097626,0.07927406973722172
+train,llama,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_paragraphs,17,0.8493150811690107,0.0067857491696418646,0.09053834924711049
+train,llama,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_sentences,15,0.8476675845482503,0.007685631062090002,0.09887814757806095
+train,llama,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_words,18,0.3863128926660816,0.001410507460469431,0.06095815502859389
+train,llama,instruction,d_dev,"disruptiveness, beyond type",punctuation:no_comma,50,0.5624349518387622,0.003099277574247475,0.07480809200413105
+train,llama,instruction,d_dev,"disruptiveness, beyond type",startend:quotation,50,0.7323801096817617,0.004978601382501891,0.08504273865239144
+train,llama,pair,I,interference (raw),ALL,1000,0.6903140914192206,0.01032238047688211,0.13049388997952607
+train,llama,pair,I,interference (raw),change_case:capital_word_frequency,34,0.4632618319823491,0.006247597078046904,0.12095300587265133
+train,llama,pair,I,interference (raw),change_case:english_capital,36,0.45703027862067436,0.007101623228166435,0.12470777128429038
+train,llama,pair,I,interference (raw),change_case:english_lowercase,30,0.08720309081763795,0.0004218106995884766,0.06956349947903796
+train,llama,pair,I,interference (raw),detectable_content:number_placeholders,100,0.22084389760778225,0.002195370370370371,0.1000443223886282
+train,llama,pair,I,interference (raw),detectable_format:number_bullet_lists,100,0.3245717171482443,0.005288425925925928,0.12696756746283616
+train,llama,pair,I,interference (raw),detectable_format:title,100,0.9785305954087157,0.015578703703703707,0.12742595393943001
+train,llama,pair,I,interference (raw),keywords:existence,50,0.1510512832041641,0.0008888888888888886,0.07692797821468823
+train,llama,pair,I,interference (raw),keywords:forbidden_words,100,0.22037421138416702,0.00022592592592592597,0.03647024216278111
+train,llama,pair,I,interference (raw),keywords:frequency,50,-0.020773465224696523,-3.7037037037037037e-05,0.045180414354782546
+train,llama,pair,I,interference (raw),keywords:letter_frequency,100,0.8398758937710209,0.007222222222222222,0.09198887357693247
+train,llama,pair,I,interference (raw),length_constraints:number_paragraphs,34,0.7749112833919559,0.053561130334486735,0.26836395384830297
+train,llama,pair,I,interference (raw),length_constraints:number_sentences,30,0.7768439878518156,0.010679012345679008,0.11929978766069792
+train,llama,pair,I,interference (raw),length_constraints:number_words,36,0.8641145461877807,0.0010073731138545954,0.03394933459177051
+train,llama,pair,I,interference (raw),punctuation:no_comma,100,0.6881127147006897,0.009244444444444442,0.11444297341410188
+train,llama,pair,I,interference (raw),startend:quotation,100,0.9197070857225677,0.036458333333333336,0.19850026927527553
+train,llama,pair,O,order (raw),ALL,1000,0.634447860709038,0.011035525296538368,0.13972602965576372
+train,llama,pair,O,order (raw),change_case:capital_word_frequency,34,0.4826957778342873,0.010540817634243242,0.14697046265979619
+train,llama,pair,O,order (raw),change_case:english_capital,36,-0.09952380255931909,-0.0013145861911294022,0.11547005383792516
+train,llama,pair,O,order (raw),change_case:english_lowercase,30,0.4627675387137465,0.003209876543209876,0.08301471657064932
+train,llama,pair,O,order (raw),detectable_content:number_placeholders,100,0.1772562586780716,0.0018407407407407394,0.10044793057327475
+train,llama,pair,O,order (raw),detectable_format:number_bullet_lists,100,0.5607501309187322,0.011683333333333334,0.14276411914387682
+train,llama,pair,O,order (raw),detectable_format:title,100,0.9811404423856065,0.04692592592592593,0.2197141291336659
+train,llama,pair,O,order (raw),keywords:existence,50,0.4637043262669454,0.0045925925925925926,0.10328833780066163
+train,llama,pair,O,order (raw),keywords:forbidden_words,100,0.3937396099885974,0.0005629629629629629,0.03725123247608936
+train,llama,pair,O,order (raw),keywords:frequency,50,-0.11688544511483073,-0.0003703703703703702,0.05593971487843206
+train,llama,pair,O,order (raw),keywords:letter_frequency,100,0.6604225597806674,0.004185185185185183,0.07934637586250573
+train,llama,pair,O,order (raw),length_constraints:number_paragraphs,34,0.7895640301907794,0.04908368576188646,0.26118094918176593
+train,llama,pair,O,order (raw),length_constraints:number_sentences,30,-0.08948578012086543,-0.0006584362139917699,0.08683449709106093
+train,llama,pair,O,order (raw),length_constraints:number_words,36,0.8791376395401723,0.004629629629629629,0.0721305890000112
+train,llama,pair,O,order (raw),punctuation:no_comma,100,0.34438673208585163,0.0028592592592592584,0.09278337247995574
+train,llama,pair,O,order (raw),startend:quotation,100,0.5866119791687984,0.017955555555555554,0.17709337959223218
+train,llama,pair,gI,"interference, beyond type pair",ALL,1000,0.6011482119348611,0.00696429935754604,0.10693048842706575
+train,llama,pair,gI,"interference, beyond type pair",change_case:capital_word_frequency,34,0.5233694453538567,0.007984075606280916,0.12739734268344088
+train,llama,pair,gI,"interference, beyond type pair",change_case:english_capital,36,0.4757298433303945,0.00739527955389151,0.12511991089385358
+train,llama,pair,gI,"interference, beyond type pair",change_case:english_lowercase,30,0.1804957996082068,0.0009911745505471403,0.07456053732530919
+train,llama,pair,gI,"interference, beyond type pair",detectable_content:number_placeholders,100,0.2610938419186677,0.0027274544866206355,0.1022409146929945
+train,llama,pair,gI,"interference, beyond type pair",detectable_format:number_bullet_lists,100,0.1918611666590553,0.0026209261843300174,0.11640956085884735
+train,llama,pair,gI,"interference, beyond type pair",detectable_format:title,100,0.9277035979683638,0.00445607479252454,0.07001241418118623
+train,llama,pair,gI,"interference, beyond type pair",keywords:existence,50,0.18462800017210756,0.0011375597251286412,0.07902479171859202
+train,llama,pair,gI,"interference, beyond type pair",keywords:forbidden_words,100,0.43982718351886024,0.0006392051225055525,0.041825296992084364
+train,llama,pair,gI,"interference, beyond type pair",keywords:frequency,50,0.31476743094770493,0.000844918435730506,0.053680198762914355
+train,llama,pair,gI,"interference, beyond type pair",keywords:letter_frequency,100,0.8591451229152802,0.008407562038910068,0.0981929047540396
+train,llama,pair,gI,"interference, beyond type pair",length_constraints:number_paragraphs,34,0.7974892658259853,0.0612403758937082,0.2817803724062728
+train,llama,pair,gI,"interference, beyond type pair",length_constraints:number_sentences,30,0.8188280047076689,0.013839144413759536,0.13346656381380204
+train,llama,pair,gI,"interference, beyond type pair",length_constraints:number_words,36,0.9292338305066083,0.0020972148673804552,0.04736526597745411
+train,llama,pair,gI,"interference, beyond type pair",punctuation:no_comma,100,0.6341079071617561,0.007445598358269808,0.10719249044048375
+train,llama,pair,gI,"interference, beyond type pair",startend:quotation,100,0.7786120757557324,0.010952226320924002,0.11750958964161227
+train,llama,pair,gO,"order, beyond type pair",ALL,1000,0.5330862315605723,0.007241443549080215,0.1160227257557657
+train,llama,pair,gO,"order, beyond type pair",change_case:capital_word_frequency,34,0.5777557419727122,0.015720987361174797,0.16411272410693067
+train,llama,pair,gO,"order, beyond type pair",change_case:english_capital,36,0.1228607066113018,0.0020355040281925933,0.1293503800501707
+train,llama,pair,gO,"order, beyond type pair",change_case:english_lowercase,30,0.5310941066966565,0.00441700480699858,0.09126091906397851
+train,llama,pair,gO,"order, beyond type pair",detectable_content:number_placeholders,100,0.22516295223259952,0.0024286601099746345,0.10250478164571922
+train,llama,pair,gO,"order, beyond type pair",detectable_format:number_bullet_lists,100,0.5311778980496287,0.010412636444178227,0.13853481317296626
+train,llama,pair,gO,"order, beyond type pair",detectable_format:title,100,0.9227296054717601,0.010711008906856738,0.1079774753558601
+train,llama,pair,gO,"order, beyond type pair",keywords:existence,50,0.5960002954620364,0.007812399694460189,0.11853570531857531
+train,llama,pair,gO,"order, beyond type pair",keywords:forbidden_words,100,0.4905262146133493,0.0008303729117299782,0.04052301599658672
+train,llama,pair,gO,"order, beyond type pair",keywords:frequency,50,-0.0935507089527152,-0.0003095824152743433,0.05771619583247598
+train,llama,pair,gO,"order, beyond type pair",keywords:letter_frequency,100,0.6961650952918229,0.004948246632049802,0.08415164305999878
+train,llama,pair,gO,"order, beyond type pair",length_constraints:number_paragraphs,34,0.8271717479183329,0.06104983208548278,0.28540562804533504
+train,llama,pair,gO,"order, beyond type pair",length_constraints:number_sentences,30,0.1259153977994247,0.0011471230614663644,0.09617370019728878
+train,llama,pair,gO,"order, beyond type pair",length_constraints:number_words,36,0.9036740614362061,0.00564943464264444,0.07858803269141239
+train,llama,pair,gO,"order, beyond type pair",punctuation:no_comma,100,0.38499841103358495,0.0034016046159894447,0.09644911998737697
+train,llama,pair,gO,"order, beyond type pair",startend:quotation,100,0.30000496223945045,0.005392602336525991,0.1346920877999552
+train,llama,pair,rI,pair-specific compatibility,ALL,1000,0.5786989206401482,0.0027195593719086517,0.06866949596229549
+train,llama,pair,rI,pair-specific compatibility,change_case:capital_word_frequency,34,0.6817210356380197,0.004846394831022765,0.08645205327153813
+train,llama,pair,rI,pair-specific compatibility,change_case:english_capital,36,0.29831566745409926,0.0013013730959746089,0.06631678444658384
+train,llama,pair,rI,pair-specific compatibility,change_case:english_lowercase,30,0.5579476875576659,0.0012462689987056384,0.049248920198879075
+train,llama,pair,rI,pair-specific compatibility,detectable_content:number_placeholders,100,0.4646069837270366,0.001982333186428693,0.06661175602094911
+train,llama,pair,rI,pair-specific compatibility,detectable_format:number_bullet_lists,100,0.5173396455786831,0.0031571773037455,0.07863971362368458
+train,llama,pair,rI,pair-specific compatibility,detectable_format:title,100,0.6602288778547885,0.0023927056631953395,0.061356173463103396
+train,llama,pair,rI,pair-specific compatibility,keywords:existence,50,0.6390553376221185,0.003545322018744836,0.07437370877885095
+train,llama,pair,rI,pair-specific compatibility,keywords:forbidden_words,100,0.46479829151184887,0.0011809971270619957,0.050586973346487554
+train,llama,pair,rI,pair-specific compatibility,keywords:frequency,50,0.4373893660032733,0.0012765982504374604,0.05504946825117104
+train,llama,pair,rI,pair-specific compatibility,keywords:letter_frequency,100,0.577539703760757,0.002148730054385248,0.06154365327585232
+train,llama,pair,rI,pair-specific compatibility,length_constraints:number_paragraphs,34,0.644906523665361,0.008048136166119664,0.11308645029854927
+train,llama,pair,rI,pair-specific compatibility,length_constraints:number_sentences,30,0.5790514422697801,0.003675037418139133,0.08212850143812386
+train,llama,pair,rI,pair-specific compatibility,length_constraints:number_words,36,0.5266293862811493,0.0011090086711025076,0.04610280641550906
+train,llama,pair,rI,pair-specific compatibility,punctuation:no_comma,100,0.6911938334790579,0.003755747756737782,0.07370203372253695
+train,llama,pair,rI,pair-specific compatibility,startend:quotation,100,0.6464147209111282,0.0034386725927111933,0.07192127285600855
+train,llama,pair,rO,pair-specific order,ALL,1000,0.4877518601728685,0.002959256985527035,0.07734722218075929
+train,llama,pair,rO,pair-specific order,change_case:capital_word_frequency,34,0.09219848238568813,0.0008504065230531993,0.09586243805761457
+train,llama,pair,rO,pair-specific order,change_case:english_capital,36,-0.15600810977507928,-0.0008526040534641178,0.07419476558423868
+train,llama,pair,rO,pair-specific order,change_case:english_lowercase,30,0.6681009082562173,0.003431845496612904,0.07201901807918729
+train,llama,pair,rO,pair-specific order,detectable_content:number_placeholders,100,0.24861410918560564,0.0012437041868916658,0.07040600668039834
+train,llama,pair,rO,pair-specific order,detectable_format:number_bullet_lists,100,0.37290108367436015,0.0026132612874137195,0.08373493910861245
+train,llama,pair,rO,pair-specific order,detectable_format:title,100,0.925116410984613,0.005525893451672983,0.07739741713523085
+train,llama,pair,rO,pair-specific order,keywords:existence,50,0.5880398415522282,0.0028068677531865897,0.07193853015064743
+train,llama,pair,rO,pair-specific order,keywords:forbidden_words,100,0.45457435069261,0.00045993919542613906,0.03148503810547677
+train,llama,pair,rO,pair-specific order,keywords:frequency,50,-0.21730857070099321,-0.00039652327419147137,0.04449262223274767
+train,llama,pair,rO,pair-specific order,keywords:letter_frequency,100,0.3022218987738366,0.00046288606754534917,0.03898419001545008
+train,llama,pair,rO,pair-specific order,length_constraints:number_paragraphs,34,0.907806513663206,0.032445398951065185,0.2005093396739234
+train,llama,pair,rO,pair-specific order,length_constraints:number_sentences,30,-0.06023773494424234,-0.00024085718475363343,0.06370639571768026
+train,llama,pair,rO,pair-specific order,length_constraints:number_words,36,0.9593088695101284,0.004967577314323127,0.07150886918105967
+train,llama,pair,rO,pair-specific order,punctuation:no_comma,100,0.18118798652331808,0.0006133405052739379,0.058820318177553496
+train,llama,pair,rO,pair-specific order,startend:quotation,100,0.3730379017443065,0.0037091121928817285,0.09986010971672493
+train,gemma2b,instruction,a,alone,ALL,500,0.8935980283040134,0.03739345436940208,0.2567368320580507
+train,gemma2b,instruction,a,alone,change_case:capital_word_frequency,17,0.9124818526212483,0.054530308855568366,0.2516611478423583
+train,gemma2b,instruction,a,alone,change_case:english_capital,18,0.6385477523157884,0.012517146776406038,0.14136999565590352
+train,gemma2b,instruction,a,alone,change_case:english_lowercase,15,0.8518203456503691,0.041234567901234566,0.2249044476705843
+train,gemma2b,instruction,a,alone,detectable_content:number_placeholders,50,0.8698473194440647,0.04128888888888889,0.22100574068328177
+train,gemma2b,instruction,a,alone,detectable_format:number_bullet_lists,50,0.649725460812909,0.012162962962962964,0.13648652471424214
+train,gemma2b,instruction,a,alone,detectable_format:title,50,0.6687374820668125,0.004637037037037035,0.08334285659870164
+train,gemma2b,instruction,a,alone,keywords:existence,25,0.5353907189243068,0.006162962962962964,0.10873004286866729
+train,gemma2b,instruction,a,alone,keywords:forbidden_words,50,0.8418722310322666,0.008074074074074072,0.09827537782487186
+train,gemma2b,instruction,a,alone,keywords:frequency,25,0.9767648368925754,0.031111111111111107,0.1846718811939265
+train,gemma2b,instruction,a,alone,keywords:letter_frequency,50,0.990050815925969,0.19031111111111113,0.4422350982070146
+train,gemma2b,instruction,a,alone,length_constraints:number_paragraphs,17,0.9491950727126572,0.09477124183006536,0.32839478871459266
+train,gemma2b,instruction,a,alone,length_constraints:number_sentences,15,0.9647937550914055,0.019341563786008226,0.14649340415294285
+train,gemma2b,instruction,a,alone,length_constraints:number_words,18,0.7545454545454545,0.004743941472336533,0.07994188157605571
+train,gemma2b,instruction,a,alone,punctuation:no_comma,50,0.6754565955006894,0.012696296296296294,0.13866875979581939
+train,gemma2b,instruction,a,alone,startend:quotation,50,0.6056236007971076,0.010977777777777776,0.1365861717485528
+train,gemma2b,instruction,pi,placement (raw),ALL,500,0.672610977042738,0.009375626966836116,0.1362126482705462
+train,gemma2b,instruction,pi,placement (raw),change_case:capital_word_frequency,17,0.6073757931534969,0.010572856593617841,0.13431014736897026
+train,gemma2b,instruction,pi,placement (raw),change_case:english_capital,18,0.10290107673706089,0.001343164151806125,0.13767442887483888
+train,gemma2b,instruction,pi,placement (raw),change_case:english_lowercase,15,0.6225450876379586,0.00765432098765432,0.11782868022513823
+train,gemma2b,instruction,pi,placement (raw),detectable_content:number_placeholders,50,0.5945815256272019,0.00853333333333333,0.12013031472949198
+train,gemma2b,instruction,pi,placement (raw),detectable_format:number_bullet_lists,50,0.6056451964119478,0.008948148148148148,0.12175772382340924
+train,gemma2b,instruction,pi,placement (raw),detectable_format:title,50,0.7706586503882565,0.012744444444444442,0.12732909491824093
+train,gemma2b,instruction,pi,placement (raw),keywords:existence,25,0.5003811143916475,0.005148148148148149,0.10351238966816878
+train,gemma2b,instruction,pi,placement (raw),keywords:forbidden_words,50,-0.1988977886538259,-0.0002777777777777779,0.03868589716493315
+train,gemma2b,instruction,pi,placement (raw),keywords:frequency,25,0.8167399100928229,0.007666666666666667,0.09826268648655782
+train,gemma2b,instruction,pi,placement (raw),keywords:letter_frequency,50,0.8233100115289319,0.004051851851851853,0.06945201772763632
+train,gemma2b,instruction,pi,placement (raw),length_constraints:number_paragraphs,17,0.3172608606183517,0.00469370754837883,0.12304019216861166
+train,gemma2b,instruction,pi,placement (raw),length_constraints:number_sentences,15,0.7097800318369876,0.005329218106995884,0.09759000729485333
+train,gemma2b,instruction,pi,placement (raw),length_constraints:number_words,18,0.6625786904458049,0.0014146090534979425,0.04714045207910317
+train,gemma2b,instruction,pi,placement (raw),punctuation:no_comma,50,0.7549753172167278,0.014511111111111112,0.14068829830128576
+train,gemma2b,instruction,pi,placement (raw),startend:quotation,50,0.8524105561443155,0.028759259259259252,0.18484656872188343
+train,gemma2b,instruction,v,load (raw),ALL,500,0.6435363067180351,0.009745106209150327,0.13095920299054228
+train,gemma2b,instruction,v,load (raw),change_case:capital_word_frequency,17,0.5153787306507648,0.005694925028835063,0.11771240015532264
+train,gemma2b,instruction,v,load (raw),change_case:english_capital,18,0.6754686135194673,0.0164394718792867,0.15737728790395045
+train,gemma2b,instruction,v,load (raw),change_case:english_lowercase,15,0.4802674860523452,0.00815843621399177,0.1376484287854022
+train,gemma2b,instruction,v,load (raw),detectable_content:number_placeholders,50,0.7183176060149024,0.019134259259259257,0.16484342877127464
+train,gemma2b,instruction,v,load (raw),detectable_format:number_bullet_lists,50,0.2734721826358738,0.0033750000000000004,0.11153484960198297
+train,gemma2b,instruction,v,load (raw),detectable_format:title,50,0.4182212723715247,0.00207962962962963,0.07036429340829106
+train,gemma2b,instruction,v,load (raw),keywords:existence,25,-0.10727857235972885,-0.0007240740740740748,0.08329443536613332
+train,gemma2b,instruction,v,load (raw),keywords:forbidden_words,50,0.7541081697158059,0.0044453703703703695,0.07721337165222589
+train,gemma2b,instruction,v,load (raw),keywords:frequency,25,0.7528765180730519,0.0050203703703703695,0.08219781920149392
+train,gemma2b,instruction,v,load (raw),keywords:letter_frequency,50,0.8574043174264869,0.01022222222222222,0.10825140805984361
+train,gemma2b,instruction,v,load (raw),length_constraints:number_paragraphs,17,0.8898413935498236,0.029688100730488273,0.18775309715207386
+train,gemma2b,instruction,v,load (raw),length_constraints:number_sentences,15,0.9484467880621213,0.017175925925925928,0.13753306480749972
+train,gemma2b,instruction,v,load (raw),length_constraints:number_words,18,0.520009646876463,0.0023469650205761305,0.07022114667828604
+train,gemma2b,instruction,v,load (raw),punctuation:no_comma,50,0.5973136246730315,0.011525925925925922,0.14008581755902033
+train,gemma2b,instruction,v,load (raw),startend:quotation,50,0.6797080241122041,0.018126851851851852,0.16369493500420756
+train,gemma2b,instruction,d,disruptiveness (raw),ALL,500,0.6958282449936601,0.008050892035826675,0.11136893878229888
+train,gemma2b,instruction,d,disruptiveness (raw),change_case:capital_word_frequency,17,0.7823329006252295,0.006816288606946047,0.09780056738277215
+train,gemma2b,instruction,d,disruptiveness (raw),change_case:english_capital,18,0.7560879186332916,0.0081983024691358,0.10725328887197916
+train,gemma2b,instruction,d,disruptiveness (raw),change_case:english_lowercase,15,0.5211421059992695,0.003868312757201646,0.08941313658914442
+train,gemma2b,instruction,d,disruptiveness (raw),detectable_content:number_placeholders,50,0.4147007992690208,0.0027027777777777783,0.07998086505852638
+train,gemma2b,instruction,d,disruptiveness (raw),detectable_format:number_bullet_lists,50,0.833401009573013,0.011385648148148148,0.11929308027822726
+train,gemma2b,instruction,d,disruptiveness (raw),detectable_format:title,50,0.7508051383943755,0.012891666666666664,0.13452907701444425
+train,gemma2b,instruction,d,disruptiveness (raw),keywords:existence,25,-0.23311088416024356,-0.0008333333333333333,0.06125236201038987
+train,gemma2b,instruction,d,disruptiveness (raw),keywords:forbidden_words,50,0.6539575899839427,0.005367592592592591,0.09035141772439022
+train,gemma2b,instruction,d,disruptiveness (raw),keywords:frequency,25,0.5900184266069788,0.00349074074074074,0.0786636063434862
+train,gemma2b,instruction,d,disruptiveness (raw),keywords:letter_frequency,50,0.2917180476915394,0.001856481481481481,0.07985886075898752
+train,gemma2b,instruction,d,disruptiveness (raw),length_constraints:number_paragraphs,17,0.5439973728793192,0.0060633730616429585,0.10737700061669589
+train,gemma2b,instruction,d,disruptiveness (raw),length_constraints:number_sentences,15,0.937056114324743,0.021759259259259256,0.15871507864874146
+train,gemma2b,instruction,d,disruptiveness (raw),length_constraints:number_words,18,0.7574931752338421,0.014824817101051673,0.1434005770218379
+train,gemma2b,instruction,d,disruptiveness (raw),punctuation:no_comma,50,0.8329459228717802,0.01640277777777778,0.14149389224256329
+train,gemma2b,instruction,d,disruptiveness (raw),startend:quotation,50,0.6896127537480281,0.008217592592592592,0.10950517439808334
+train,gemma2b,instruction,pi_dev,"placement, beyond type",ALL,500,0.6215965036954583,0.007505833812933048,0.10963298499721397
+train,gemma2b,instruction,pi_dev,"placement, beyond type",change_case:capital_word_frequency,17,0.6347139827346805,0.011690798643419889,0.13779949524085144
+train,gemma2b,instruction,pi_dev,"placement, beyond type",change_case:english_capital,18,0.11803798321961584,0.0014788473906632471,0.13991304587622186
+train,gemma2b,instruction,pi_dev,"placement, beyond type",change_case:english_lowercase,15,0.6720017513068026,0.0096106085977034,0.12548666369640693
+train,gemma2b,instruction,pi_dev,"placement, beyond type",detectable_content:number_placeholders,50,0.661067089713535,0.01136956438579284,0.1316252102476218
+train,gemma2b,instruction,pi_dev,"placement, beyond type",detectable_format:number_bullet_lists,50,0.6108241067056316,0.009102567648636784,0.1220964741590676
+train,gemma2b,instruction,pi_dev,"placement, beyond type",detectable_format:title,50,0.7138944112736474,0.009487540234192961,0.11410840517909587
+train,gemma2b,instruction,pi_dev,"placement, beyond type",keywords:existence,25,0.6355354529479551,0.00891454601715751,0.12029960040546096
+train,gemma2b,instruction,pi_dev,"placement, beyond type",keywords:forbidden_words,50,0.14664950446877084,0.0002784245957521904,0.04467680498781495
+train,gemma2b,instruction,pi_dev,"placement, beyond type",keywords:frequency,25,0.820796852746572,0.007960634294625527,0.10030061177897136
+train,gemma2b,instruction,pi_dev,"placement, beyond type",keywords:letter_frequency,50,0.8270769290954849,0.004240843142727441,0.07091685796687824
+train,gemma2b,instruction,pi_dev,"placement, beyond type",length_constraints:number_paragraphs,17,0.38511053065362955,0.0065297409548557605,0.13249788426648987
+train,gemma2b,instruction,pi_dev,"placement, beyond type",length_constraints:number_sentences,15,0.8172491827384828,0.009546788750094294,0.11943695154235742
+train,gemma2b,instruction,pi_dev,"placement, beyond type",length_constraints:number_words,18,0.717783929422174,0.0018607066101307735,0.051692432991625244
+train,gemma2b,instruction,pi_dev,"placement, beyond type",punctuation:no_comma,50,0.6934507112016607,0.010605333092256966,0.12683189579956491
+train,gemma2b,instruction,pi_dev,"placement, beyond type",startend:quotation,50,0.6305527299172132,0.008392032766040902,0.1154631599320653
+train,gemma2b,instruction,v_dev,"load, beyond type",ALL,500,0.6039424862785503,0.008231021923886592,0.11625933067731437
+train,gemma2b,instruction,v_dev,"load, beyond type",change_case:capital_word_frequency,17,0.6489814328534931,0.00951442827897285,0.13526336887527318
+train,gemma2b,instruction,v_dev,"load, beyond type",change_case:english_capital,18,0.5484523477971492,0.009604283781946369,0.13373957347560633
+train,gemma2b,instruction,v_dev,"load, beyond type",change_case:english_lowercase,15,0.5682867193382111,0.011549483255863188,0.15130132526250054
+train,gemma2b,instruction,v_dev,"load, beyond type",detectable_content:number_placeholders,50,0.6884336311905973,0.016591233106251685,0.15696731972695477
+train,gemma2b,instruction,v_dev,"load, beyond type",detectable_format:number_bullet_lists,50,0.3200090004194495,0.004207940817172434,0.11493974982908066
+train,gemma2b,instruction,v_dev,"load, beyond type",detectable_format:title,50,0.22737280189921497,0.0008623667847038768,0.061767253752628794
+train,gemma2b,instruction,v_dev,"load, beyond type",keywords:existence,25,-0.016763448517764006,-0.0001243837027532696,0.08812492203565007
+train,gemma2b,instruction,v_dev,"load, beyond type",keywords:forbidden_words,50,0.7772212843000891,0.0050891092737732155,0.08169424216036893
+train,gemma2b,instruction,v_dev,"load, beyond type",keywords:frequency,25,0.7829037063615135,0.006063809554374435,0.08891542585125094
+train,gemma2b,instruction,v_dev,"load, beyond type",keywords:letter_frequency,50,0.8716821079677533,0.0116244069669155,0.1145601373599569
+train,gemma2b,instruction,v_dev,"load, beyond type",length_constraints:number_paragraphs,17,0.8984194227153929,0.03231492474873418,0.1945908878903825
+train,gemma2b,instruction,v_dev,"load, beyond type",length_constraints:number_sentences,15,0.9589585884433974,0.02270612963125946,0.1577137480744505
+train,gemma2b,instruction,v_dev,"load, beyond type",length_constraints:number_words,18,0.5859717261023148,0.0030688019924614528,0.07530024638038475
+train,gemma2b,instruction,v_dev,"load, beyond type",punctuation:no_comma,50,0.44387965904374416,0.006144983564248394,0.11800154366417175
+train,gemma2b,instruction,v_dev,"load, beyond type",startend:quotation,50,0.40700516459298586,0.005759491025646243,0.11847915168587043
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",ALL,500,0.6511186135166724,0.006558490430629265,0.10044053369282246
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",change_case:capital_word_frequency,17,0.7849401011234333,0.00690516617845777,0.09839155433521828
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",change_case:english_capital,18,0.8061855599934769,0.01097227836797813,0.11982795238870422
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",change_case:english_lowercase,15,0.6516038020486373,0.006658007665203653,0.10565945342621313
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",detectable_content:number_placeholders,50,0.39134436784086174,0.002504240030455018,0.07939919992377235
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",detectable_format:number_bullet_lists,50,0.7705301169411527,0.007619795970081488,0.10199598780427675
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",detectable_format:title,50,0.5027072939083025,0.0043520936461215205,0.09576644424317578
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",keywords:existence,25,0.009630494966343068,4.21006999323991e-05,0.06670510196304152
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",keywords:forbidden_words,50,0.5024275473978216,0.002801900854295446,0.07411925849622866
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",keywords:frequency,25,0.5661427400447323,0.003168573987235632,0.07735974087169735
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",keywords:letter_frequency,50,0.18714181952874823,0.0010388554334516246,0.07462506850597864
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_paragraphs,17,0.6715567181336647,0.010066437823749604,0.12408970938786767
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_sentences,15,0.9487019965273371,0.02704157789479558,0.17569238699040698
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_words,18,0.7318232833393079,0.012446280226084147,0.132340718089577
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",punctuation:no_comma,50,0.8207179244063814,0.015116331066361097,0.13743757068485474
+train,gemma2b,instruction,d_dev,"disruptiveness, beyond type",startend:quotation,50,0.6268933143452303,0.006235447839329749,0.1001815951657009
+train,gemma2b,pair,I,interference (raw),ALL,1000,0.7201379467453457,0.016981217320261435,0.15990248043008007
+train,gemma2b,pair,I,interference (raw),change_case:capital_word_frequency,34,0.5712527804296946,0.00923523003972831,0.13652232134921938
+train,gemma2b,pair,I,interference (raw),change_case:english_capital,36,0.634656551103007,0.01907578875171468,0.17227597727390495
+train,gemma2b,pair,I,interference (raw),change_case:english_lowercase,30,0.6443060244487526,0.01896090534979424,0.17800153543040323
+train,gemma2b,pair,I,interference (raw),detectable_content:number_placeholders,100,0.7381737352173846,0.025129629629629634,0.18526499963508156
+train,gemma2b,pair,I,interference (raw),detectable_format:number_bullet_lists,100,0.4246111714780118,0.007842592592592592,0.13565776904781496
+train,gemma2b,pair,I,interference (raw),detectable_format:title,100,0.6177769294532938,0.005690740740740739,0.09606103091813555
+train,gemma2b,pair,I,interference (raw),keywords:existence,50,0.11948126511981247,0.0012666666666666662,0.10287477802964401
+train,gemma2b,pair,I,interference (raw),keywords:forbidden_words,100,0.744004221811144,0.004885185185185184,0.08129424462256975
+train,gemma2b,pair,I,interference (raw),keywords:frequency,50,0.7677206798888648,0.008862962962962961,0.10683872178033267
+train,gemma2b,pair,I,interference (raw),keywords:letter_frequency,100,0.8715394094308624,0.016472222222222225,0.13676394665399613
+train,gemma2b,pair,I,interference (raw),length_constraints:number_paragraphs,34,0.8875742392727551,0.043985486351403306,0.22639283028986312
+train,gemma2b,pair,I,interference (raw),length_constraints:number_sentences,30,0.9361810492562325,0.025895061728395063,0.16616783587901482
+train,gemma2b,pair,I,interference (raw),length_constraints:number_words,36,0.5106924019960747,0.002668467078189301,0.07514829548255224
+train,gemma2b,pair,I,interference (raw),punctuation:no_comma,100,0.7312586557386002,0.02597037037037037,0.1892403147990144
+train,gemma2b,pair,I,interference (raw),startend:quotation,100,0.8056456843957054,0.03937685185185185,0.22133433734712038
+train,gemma2b,pair,O,order (raw),ALL,1000,0.6242116155708404,0.01559784918905834,0.17180630458508814
+train,gemma2b,pair,O,order (raw),change_case:capital_word_frequency,34,0.5183611526617281,0.013296168140458801,0.16096608712458302
+train,gemma2b,pair,O,order (raw),change_case:english_capital,36,-0.17413013145526293,-0.003543667123914039,0.16638070706226635
+train,gemma2b,pair,O,order (raw),change_case:english_lowercase,30,0.5532507837571093,0.013209876543209872,0.1599648748162173
+train,gemma2b,pair,O,order (raw),detectable_content:number_placeholders,100,0.5761768565096071,0.014181481481481482,0.1582323796535314
+train,gemma2b,pair,O,order (raw),detectable_format:number_bullet_lists,100,0.3522408167760831,0.008114814814814813,0.15003029997000908
+train,gemma2b,pair,O,order (raw),detectable_format:title,100,0.7240667635447937,0.018114814814814816,0.15670427229730832
+train,gemma2b,pair,O,order (raw),keywords:existence,50,0.31769523009797396,0.0068148148148148135,0.14776337031024359
+train,gemma2b,pair,O,order (raw),keywords:forbidden_words,100,0.0,0.0,0.05102759975884884
+train,gemma2b,pair,O,order (raw),keywords:frequency,50,0.7499278644594388,0.010444444444444445,0.11810291833704996
+train,gemma2b,pair,O,order (raw),keywords:letter_frequency,100,0.7382936140251795,0.005162962962962965,0.08243216440440627
+train,gemma2b,pair,O,order (raw),length_constraints:number_paragraphs,34,0.14318860511574713,0.003604382929642447,0.16080605044147392
+train,gemma2b,pair,O,order (raw),length_constraints:number_sentences,30,0.6876506258305524,0.011810699588477367,0.13447784645710037
+train,gemma2b,pair,O,order (raw),length_constraints:number_words,36,0.6191998125722832,0.002700617283950617,0.06570738404061081
+train,gemma2b,pair,O,order (raw),punctuation:no_comma,100,0.7068782626535877,0.02580740740740741,0.19191749068889793
+train,gemma2b,pair,O,order (raw),startend:quotation,100,0.8671045927872615,0.06301851851851853,0.2694226274620456
+train,gemma2b,pair,gI,"interference, beyond type pair",ALL,1000,0.6673258669332771,0.013212604196630508,0.14016797834627753
+train,gemma2b,pair,gI,"interference, beyond type pair",change_case:capital_word_frequency,34,0.6663477392920666,0.013528846050996843,0.1530217261968251
+train,gemma2b,pair,gI,"interference, beyond type pair",change_case:english_capital,36,0.4713501725386516,0.009806534095879988,0.143403177542101
+train,gemma2b,pair,gI,"interference, beyond type pair",change_case:english_lowercase,30,0.6661300885849878,0.020795119518850158,0.18381916256512412
+train,gemma2b,pair,gI,"interference, beyond type pair",detectable_content:number_placeholders,100,0.6889032743841833,0.019684380713008973,0.16942316061476922
+train,gemma2b,pair,gI,"interference, beyond type pair",detectable_format:number_bullet_lists,100,0.4203726699013999,0.007694753427513971,0.13493479220902588
+train,gemma2b,pair,gI,"interference, beyond type pair",detectable_format:title,100,0.5218715416318357,0.003864607403485105,0.08658722191502162
+train,gemma2b,pair,gI,"interference, beyond type pair",keywords:existence,50,0.23011185875906703,0.0028102588406045776,0.11081533325771757
+train,gemma2b,pair,gI,"interference, beyond type pair",keywords:forbidden_words,100,0.7698684664927342,0.005640088918702265,0.08609929582474041
+train,gemma2b,pair,gI,"interference, beyond type pair",keywords:frequency,50,0.7861178298192515,0.010094247891189876,0.11301874494343743
+train,gemma2b,pair,gI,"interference, beyond type pair",keywords:letter_frequency,100,0.8845508512111078,0.018608767047273468,0.14434837329952863
+train,gemma2b,pair,gI,"interference, beyond type pair",length_constraints:number_paragraphs,34,0.8911233614518694,0.04556178349568862,0.22955397707479056
+train,gemma2b,pair,gI,"interference, beyond type pair",length_constraints:number_sentences,30,0.9462401033183714,0.03266129718507693,0.18600401816148554
+train,gemma2b,pair,gI,"interference, beyond type pair",length_constraints:number_words,36,0.6089551137717215,0.003976609139097125,0.08377983035853472
+train,gemma2b,pair,gI,"interference, beyond type pair",punctuation:no_comma,100,0.6057982919014623,0.01456695652092216,0.15506469224738284
+train,gemma2b,pair,gI,"interference, beyond type pair",startend:quotation,100,0.6084359972107684,0.014524563947858971,0.15367771633174285
+train,gemma2b,pair,gO,"order, beyond type pair",ALL,1000,0.5371343815130459,0.0109057708032274,0.14213052118950778
+train,gemma2b,pair,gO,"order, beyond type pair",change_case:capital_word_frequency,34,0.5435902153911454,0.014492530064675858,0.16346213274580937
+train,gemma2b,pair,gO,"order, beyond type pair",change_case:english_capital,36,-0.14953261248707253,-0.003056492092877459,0.16904597998241827
+train,gemma2b,pair,gO,"order, beyond type pair",change_case:english_lowercase,30,0.5557636475915733,0.01337819496926084,0.15959944509950283
+train,gemma2b,pair,gO,"order, beyond type pair",detectable_content:number_placeholders,100,0.6415364074866092,0.01867365730279051,0.17201686689314327
+train,gemma2b,pair,gO,"order, beyond type pair",detectable_format:number_bullet_lists,100,0.35082823252270956,0.008010778859424873,0.14921358173548502
+train,gemma2b,pair,gO,"order, beyond type pair",detectable_format:title,100,0.6589570028703805,0.013197730967364025,0.13991497675527237
+train,gemma2b,pair,gO,"order, beyond type pair",keywords:existence,50,0.43180853053053536,0.011073379410435126,0.16092621717153666
+train,gemma2b,pair,gO,"order, beyond type pair",keywords:forbidden_words,100,0.27048186985309963,0.0009184895304868838,0.05881926348602861
+train,gemma2b,pair,gO,"order, beyond type pair",keywords:frequency,50,0.7307358776786349,0.009540428023949511,0.11464600250041297
+train,gemma2b,pair,gO,"order, beyond type pair",keywords:letter_frequency,100,0.7637178297816952,0.005898306822959107,0.08664681783753024
+train,gemma2b,pair,gO,"order, beyond type pair",length_constraints:number_paragraphs,34,0.2427988405664367,0.006935644746433234,0.17175730365802722
+train,gemma2b,pair,gO,"order, beyond type pair",length_constraints:number_sentences,30,0.760882789344647,0.016891599625283273,0.15418757551762027
+train,gemma2b,pair,gO,"order, beyond type pair",length_constraints:number_words,36,0.6772113628873337,0.003551557683391648,0.07219214821253019
+train,gemma2b,pair,gO,"order, beyond type pair",punctuation:no_comma,100,0.6041605058222269,0.01636802221493628,0.1675696500012885
+train,gemma2b,pair,gO,"order, beyond type pair",startend:quotation,100,0.6662696531273848,0.01913907719039455,0.16875230423133566
+train,gemma2b,pair,rI,pair-specific compatibility,ALL,1000,0.6723585701055346,0.005711900859392056,0.09209226158520704
+train,gemma2b,pair,rI,pair-specific compatibility,change_case:capital_word_frequency,34,0.7275915818877502,0.006565617347443754,0.09799925199111578
+train,gemma2b,pair,rI,pair-specific compatibility,change_case:english_capital,36,0.6779278103096281,0.006791080841312199,0.10101895270855912
+train,gemma2b,pair,rI,pair-specific compatibility,change_case:english_lowercase,30,0.7465318760809274,0.00798649701744924,0.10738618300051084
+train,gemma2b,pair,rI,pair-specific compatibility,detectable_content:number_placeholders,100,0.7026618506572776,0.007472086532971057,0.10339087755274862
+train,gemma2b,pair,rI,pair-specific compatibility,detectable_format:number_bullet_lists,100,0.39164266366856576,0.0023838499248603874,0.07724052734798947
+train,gemma2b,pair,rI,pair-specific compatibility,detectable_format:title,100,0.6824935101628036,0.005317208354670806,0.08870894121450199
+train,gemma2b,pair,rI,pair-specific compatibility,keywords:existence,50,0.682491689846155,0.005549219296776043,0.0893017442608391
+train,gemma2b,pair,rI,pair-specific compatibility,keywords:forbidden_words,100,0.6352881696238254,0.0036700093524186773,0.07534426224059496
+train,gemma2b,pair,rI,pair-specific compatibility,keywords:frequency,50,0.8653286827417631,0.00933467407679146,0.10464765643361384
+train,gemma2b,pair,rI,pair-specific compatibility,keywords:letter_frequency,100,0.7167532613176407,0.004711324736627267,0.07991746557470428
+train,gemma2b,pair,rI,pair-specific compatibility,length_constraints:number_paragraphs,34,0.7441387383428242,0.010206309210081185,0.12038622584392494
+train,gemma2b,pair,rI,pair-specific compatibility,length_constraints:number_sentences,30,0.7951776197115895,0.009637641669053527,0.11039897148140632
+train,gemma2b,pair,rI,pair-specific compatibility,length_constraints:number_words,36,0.7554122305653801,0.004462038387311092,0.07697969232484043
+train,gemma2b,pair,rI,pair-specific compatibility,punctuation:no_comma,100,0.5505921560152287,0.004277281904938891,0.08848034939042278
+train,gemma2b,pair,rI,pair-specific compatibility,startend:quotation,100,0.6707504367238971,0.006804481542836019,0.10136567941944047
+train,gemma2b,pair,rO,pair-specific order,ALL,1000,0.41318975150576587,0.003399936990294351,0.09051919728446554
+train,gemma2b,pair,rO,pair-specific order,change_case:capital_word_frequency,34,0.34008095415743245,0.0028017314212559724,0.09114045825877005
+train,gemma2b,pair,rO,pair-specific order,change_case:english_capital,36,-0.6017077218572348,-0.0045353394835407086,0.09777621144682025
+train,gemma2b,pair,rO,pair-specific order,change_case:english_lowercase,30,0.3860946041395867,0.003767586371557441,0.10133151907232836
+train,gemma2b,pair,rO,pair-specific order,detectable_content:number_placeholders,100,0.6185509556462594,0.007304092916997671,0.11153299288786821
+train,gemma2b,pair,rO,pair-specific order,detectable_format:number_bullet_lists,100,-0.1411831102185079,-0.0010917887892119087,0.08664713079674177
+train,gemma2b,pair,rO,pair-specific order,detectable_format:title,100,0.5681718371202884,0.0037101907331710637,0.08177404902718682
+train,gemma2b,pair,rO,pair-specific order,keywords:existence,50,0.1859123161767999,0.0021588333932776194,0.10826172143860323
+train,gemma2b,pair,rO,pair-specific order,keywords:forbidden_words,100,0.4293740222179712,0.000640064934734693,0.03852078192388997
+train,gemma2b,pair,rO,pair-specific order,keywords:frequency,50,0.47519672775035676,0.0015797937293239835,0.057348091771464195
+train,gemma2b,pair,rO,pair-specific order,keywords:letter_frequency,100,0.6391295896022723,0.0016574636802316682,0.05029185127821257
+train,gemma2b,pair,rO,pair-specific order,length_constraints:number_paragraphs,34,0.0356647540914017,0.0004059037915774724,0.11169992216063374
+train,gemma2b,pair,rO,pair-specific order,length_constraints:number_sentences,30,0.7379088950409355,0.0073448108751889745,0.10000262993982632
+train,gemma2b,pair,rO,pair-specific order,length_constraints:number_words,36,0.6917077095626405,0.0016908510732608747,0.05114630550872461
+train,gemma2b,pair,rO,pair-specific order,punctuation:no_comma,100,0.48882258646678584,0.005762689122679313,0.11025309968051215
+train,gemma2b,pair,rO,pair-specific order,startend:quotation,100,0.6971050803658736,0.010747044424353655,0.12361336066719511
+train,gemma9b,instruction,a,alone,ALL,500,0.9211228349764528,0.027985233599612684,0.21821318472534137
+train,gemma9b,instruction,a,alone,change_case:capital_word_frequency,17,0.9650455297738875,0.04933999743688325,0.23157601555513505
+train,gemma9b,instruction,a,alone,change_case:english_capital,18,0.575154297826763,0.016460905349794237,0.17234341087166263
+train,gemma9b,instruction,a,alone,change_case:english_lowercase,15,0.8281680871671427,0.019012345679012343,0.16265001215808886
+train,gemma9b,instruction,a,alone,detectable_content:number_placeholders,50,0.5871784586474812,0.006074074074074074,0.10505586463342992
+train,gemma9b,instruction,a,alone,detectable_format:number_bullet_lists,50,0.8210538067430452,0.016266666666666665,0.1430728530149632
+train,gemma9b,instruction,a,alone,detectable_format:title,50,,0.0,0.0
+train,gemma9b,instruction,a,alone,keywords:existence,25,0.19675063590148645,0.0004444444444444444,0.04760952285695234
+train,gemma9b,instruction,a,alone,keywords:forbidden_words,50,0.8050580960078788,0.0023703703703703695,0.06572118666318522
+train,gemma9b,instruction,a,alone,keywords:frequency,25,0.8248019840134422,0.004503703703703703,0.07473409653688994
+train,gemma9b,instruction,a,alone,keywords:letter_frequency,50,0.9913986305256034,0.17444444444444443,0.4227134032831142
+train,gemma9b,instruction,a,alone,length_constraints:number_paragraphs,17,0.9492102026430773,0.10841983852364474,0.3455600739464592
+train,gemma9b,instruction,a,alone,length_constraints:number_sentences,15,0.8198562510839226,0.01563786008230453,0.14474937289114917
+train,gemma9b,instruction,a,alone,length_constraints:number_words,18,0.9750203793412859,0.015546410608139001,0.12828119077652927
+train,gemma9b,instruction,a,alone,punctuation:no_comma,50,0.6874458770594758,0.001866666666666666,0.05223355886019843
+train,gemma9b,instruction,a,alone,startend:quotation,50,0.4004810482690731,0.0007999999999999996,0.04428315404785779
+train,gemma9b,instruction,pi,placement (raw),ALL,500,0.699413553436222,0.0048785911401597664,0.09176184407263607
+train,gemma9b,instruction,pi,placement (raw),change_case:capital_word_frequency,17,0.6619864556088261,0.005286428296808919,0.09275204136012635
+train,gemma9b,instruction,pi,placement (raw),change_case:english_capital,18,0.48627226160215986,0.0031721536351165982,0.08149385923018668
+train,gemma9b,instruction,pi,placement (raw),change_case:english_lowercase,15,0.6587941336608913,0.005987654320987653,0.09973509887241275
+train,gemma9b,instruction,pi,placement (raw),detectable_content:number_placeholders,50,0.6565712943040981,0.008283333333333332,0.11170904871417468
+train,gemma9b,instruction,pi,placement (raw),detectable_format:number_bullet_lists,50,0.7253586254696015,0.008059259259259257,0.1078842076838575
+train,gemma9b,instruction,pi,placement (raw),detectable_format:title,50,,0.0,0.004714045207910316
+train,gemma9b,instruction,pi,placement (raw),keywords:existence,25,0.19380374616040058,0.00025925925925925926,0.036918328279635884
+train,gemma9b,instruction,pi,placement (raw),keywords:forbidden_words,50,0.4673238171363287,0.00018148148148148147,0.019529615861342744
+train,gemma9b,instruction,pi,placement (raw),keywords:frequency,25,0.6120350252681064,0.0025925925925925925,0.06596856715021064
+train,gemma9b,instruction,pi,placement (raw),keywords:letter_frequency,50,0.62949311945604,0.002544444444444444,0.06598288790738582
+train,gemma9b,instruction,pi,placement (raw),length_constraints:number_paragraphs,17,0.2787720333379578,0.002595155709342558,0.09934425522269334
+train,gemma9b,instruction,pi,placement (raw),length_constraints:number_sentences,15,0.11253859957413034,0.0002263374485596707,0.046575875400384784
+train,gemma9b,instruction,pi,placement (raw),length_constraints:number_words,18,0.5660676730164539,0.0033436213991769543,0.08470547889841785
+train,gemma9b,instruction,pi,placement (raw),punctuation:no_comma,50,0.40568364483018404,0.0007074074074074072,0.041343645849806175
+train,gemma9b,instruction,pi,placement (raw),startend:quotation,50,0.914398151766816,0.020694444444444442,0.15144953433816546
+train,gemma9b,instruction,v,load (raw),ALL,500,0.5751217762790849,0.0036913556039699824,0.08256171824206791
+train,gemma9b,instruction,v,load (raw),change_case:capital_word_frequency,17,0.8909806840935928,0.005622837370242212,0.0808073032679467
+train,gemma9b,instruction,v,load (raw),change_case:english_capital,18,0.2558746888002228,0.003922325102880656,0.1260432139932751
+train,gemma9b,instruction,v,load (raw),change_case:english_lowercase,15,-0.3577884867947748,-0.0012499999999999998,0.06407667364821698
+train,gemma9b,instruction,v,load (raw),detectable_content:number_placeholders,50,0.3164903333227771,0.002298611111111111,0.08435697821308341
+train,gemma9b,instruction,v,load (raw),detectable_format:number_bullet_lists,50,0.30908826336085066,0.0021259259259259256,0.08322033154684282
+train,gemma9b,instruction,v,load (raw),detectable_format:title,50,,0.0,0.002357022603955158
+train,gemma9b,instruction,v,load (raw),keywords:existence,25,0.21084709743706967,0.0006759259259259257,0.05674830720268553
+train,gemma9b,instruction,v,load (raw),keywords:forbidden_words,50,0.6213142651575875,0.0014685185185185185,0.06191300311443895
+train,gemma9b,instruction,v,load (raw),keywords:frequency,25,0.11803099607410898,0.0003555555555555558,0.055084110769433856
+train,gemma9b,instruction,v,load (raw),keywords:letter_frequency,50,0.8643187879113085,0.009358333333333331,0.10356458652824548
+train,gemma9b,instruction,v,load (raw),length_constraints:number_paragraphs,17,0.7142475625785537,0.011189606561578875,0.12641357584081997
+train,gemma9b,instruction,v,load (raw),length_constraints:number_sentences,15,0.5152126408406028,0.004984567901234567,0.10161395979587069
+train,gemma9b,instruction,v,load (raw),length_constraints:number_words,18,0.9571285765262217,0.0035651005944215813,0.06154038179228465
+train,gemma9b,instruction,v,load (raw),punctuation:no_comma,50,0.6948996800167044,0.00244074074074074,0.05891017028718645
+train,gemma9b,instruction,v,load (raw),startend:quotation,50,0.8661296583276898,0.009173611111111112,0.10218475109334596
+train,gemma9b,instruction,d,disruptiveness (raw),ALL,500,0.6442791792169784,0.0030918536673928826,0.07184718065498097
+train,gemma9b,instruction,d,disruptiveness (raw),change_case:capital_word_frequency,17,0.5901477170950977,0.002290785595283865,0.06589628412465992
+train,gemma9b,instruction,d,disruptiveness (raw),change_case:english_capital,18,0.6821197713788905,0.003415066300868771,0.07150854015047227
+train,gemma9b,instruction,d,disruptiveness (raw),change_case:english_lowercase,15,0.6103231329529478,0.0009722222222222222,0.040662503039522215
+train,gemma9b,instruction,d,disruptiveness (raw),detectable_content:number_placeholders,50,0.5433284386925172,0.0016898148148148148,0.055430698699156254
+train,gemma9b,instruction,d,disruptiveness (raw),detectable_format:number_bullet_lists,50,0.638858228894644,0.003320370370370369,0.07213067632512662
+train,gemma9b,instruction,d,disruptiveness (raw),detectable_format:title,50,0.7581113018120152,0.004378703703703703,0.07676937810719836
+train,gemma9b,instruction,d,disruptiveness (raw),keywords:existence,25,0.8163110607321382,0.0038629629629629626,0.06938886664887109
+train,gemma9b,instruction,d,disruptiveness (raw),keywords:forbidden_words,50,0.3859200332893703,0.0015157407407407402,0.06247085488250155
+train,gemma9b,instruction,d,disruptiveness (raw),keywords:frequency,25,-1.926380060009471,-0.0017759259259259256,0.030807045851137263
+train,gemma9b,instruction,d,disruptiveness (raw),keywords:letter_frequency,50,0.5683207307328576,0.0024189814814814816,0.06685008781118251
+train,gemma9b,instruction,d,disruptiveness (raw),length_constraints:number_paragraphs,17,0.9265240610914913,0.015771177752146606,0.1331723906104979
+train,gemma9b,instruction,d,disruptiveness (raw),length_constraints:number_sentences,15,0.9548340872296459,0.008518518518518517,0.09583937179043477
+train,gemma9b,instruction,d,disruptiveness (raw),length_constraints:number_words,18,0.6001958044878468,0.0042152491998171,0.08711985583692015
+train,gemma9b,instruction,d,disruptiveness (raw),punctuation:no_comma,50,0.6526238274921156,0.003313888888888889,0.0728867042424666
+train,gemma9b,instruction,d,disruptiveness (raw),startend:quotation,50,0.5156798503212706,0.0015023148148148146,0.05356243310719568
+train,gemma9b,instruction,pi_dev,"placement, beyond type",ALL,500,0.6493911283271141,0.0038594249542192966,0.07676050303514179
+train,gemma9b,instruction,pi_dev,"placement, beyond type",change_case:capital_word_frequency,17,0.7481250695739746,0.007981968235633193,0.10627158734831448
+train,gemma9b,instruction,pi_dev,"placement, beyond type",change_case:english_capital,18,0.5931319065601263,0.004683308164613254,0.08971314304449611
+train,gemma9b,instruction,pi_dev,"placement, beyond type",change_case:english_lowercase,15,0.6823257735930126,0.006644189314725202,0.10359582191207674
+train,gemma9b,instruction,pi_dev,"placement, beyond type",detectable_content:number_placeholders,50,0.6847701396723542,0.009357565210966206,0.11621790545256255
+train,gemma9b,instruction,pi_dev,"placement, beyond type",detectable_format:number_bullet_lists,50,0.7169833318097786,0.007747186199301883,0.10612324582892116
+train,gemma9b,instruction,pi_dev,"placement, beyond type",detectable_format:title,50,0.5789436590188015,2.490291380372556e-05,0.0068723640493687545
+train,gemma9b,instruction,pi_dev,"placement, beyond type",keywords:existence,25,0.3880784713504297,0.000614367163985933,0.04055941385458415
+train,gemma9b,instruction,pi_dev,"placement, beyond type",keywords:forbidden_words,50,0.5326093866799203,0.0002489547431562768,0.021401699670256652
+train,gemma9b,instruction,pi_dev,"placement, beyond type",keywords:frequency,25,0.6192489997986896,0.002665153258611774,0.06641896124098257
+train,gemma9b,instruction,pi_dev,"placement, beyond type",keywords:letter_frequency,50,0.6226703400066256,0.0024408004317271574,0.06554717655064164
+train,gemma9b,instruction,pi_dev,"placement, beyond type",length_constraints:number_paragraphs,17,0.44103191270161946,0.00530734987026542,0.11305734130187006
+train,gemma9b,instruction,pi_dev,"placement, beyond type",length_constraints:number_sentences,15,0.19298688053212673,0.0004242150365173181,0.04833845857217054
+train,gemma9b,instruction,pi_dev,"placement, beyond type",length_constraints:number_words,18,0.6521987226624667,0.0046183892934229635,0.09323588610043058
+train,gemma9b,instruction,pi_dev,"placement, beyond type",punctuation:no_comma,50,0.4983082361176237,0.0010345717634697162,0.04509827224407799
+train,gemma9b,instruction,pi_dev,"placement, beyond type",startend:quotation,50,0.7711024987866801,0.006113007522197824,0.08850509849578828
+train,gemma9b,instruction,v_dev,"load, beyond type",ALL,500,0.5734765484657951,0.0036829452136315456,0.07938151730356266
+train,gemma9b,instruction,v_dev,"load, beyond type",change_case:capital_word_frequency,17,0.8885841250426461,0.005496518950495624,0.08000498613842703
+train,gemma9b,instruction,v_dev,"load, beyond type",change_case:english_capital,18,0.3477859502813849,0.006167404476014262,0.13663432486192081
+train,gemma9b,instruction,v_dev,"load, beyond type",change_case:english_lowercase,15,-0.05656504120366219,-0.0002529561972740255,0.07255782859741886
+train,gemma9b,instruction,v_dev,"load, beyond type",detectable_content:number_placeholders,50,0.30181966082369305,0.00213174380893875,0.08317996931543575
+train,gemma9b,instruction,v_dev,"load, beyond type",detectable_format:number_bullet_lists,50,0.2533403707347444,0.001616913413965752,0.08032205794739274
+train,gemma9b,instruction,v_dev,"load, beyond type",detectable_format:title,50,0.9214774792280447,9.344204877319672e-05,0.010060791001947601
+train,gemma9b,instruction,v_dev,"load, beyond type",keywords:existence,25,0.27556996875283124,0.0009531914026140999,0.05889683819452741
+train,gemma9b,instruction,v_dev,"load, beyond type",keywords:forbidden_words,50,0.6416364674132157,0.0015760087758314872,0.0629129714678452
+train,gemma9b,instruction,v_dev,"load, beyond type",keywords:frequency,25,0.11580999701130551,0.0003546034877677281,0.055844115812424454
+train,gemma9b,instruction,v_dev,"load, beyond type",keywords:letter_frequency,50,0.8722033715798214,0.010004001452365484,0.10660450326211693
+train,gemma9b,instruction,v_dev,"load, beyond type",length_constraints:number_paragraphs,17,0.7581804164468748,0.013677130377010545,0.13565227571282887
+train,gemma9b,instruction,v_dev,"load, beyond type",length_constraints:number_sentences,15,0.6137896281662142,0.007420393226710695,0.11321645379895393
+train,gemma9b,instruction,v_dev,"load, beyond type",length_constraints:number_words,18,0.95617863817234,0.0035070007340920178,0.061068247200163246
+train,gemma9b,instruction,v_dev,"load, beyond type",punctuation:no_comma,50,0.7154152397444119,0.0027474556574512586,0.06177457942413771
+train,gemma9b,instruction,v_dev,"load, beyond type",startend:quotation,50,0.8017862261723275,0.005853931777977255,0.0847827239965844
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",ALL,500,0.6278129833087394,0.0028724925028517896,0.06723787686342456
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",change_case:capital_word_frequency,17,0.662644737748984,0.00315255875706185,0.07203072760357528
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",change_case:english_capital,18,0.7273680329158524,0.004256103697117815,0.07736594860209771
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",change_case:english_lowercase,15,0.41490240680579304,0.0004166241029588644,0.03213782333586306
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",detectable_content:number_placeholders,50,0.5695334137099753,0.0018302512626812222,0.056202943851246044
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",detectable_format:number_bullet_lists,50,0.6666761230830333,0.0037051673738250435,0.07436704337552051
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",detectable_format:title,50,0.5382537822604927,0.0016246322423593912,0.05545063263167247
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",keywords:existence,25,0.8326076094817219,0.0043846178855275085,0.07338532290178147
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",keywords:forbidden_words,50,0.37026614646293365,0.001407975554529601,0.06135870466319714
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",keywords:frequency,25,-1.0196542204913726,-0.001375637867673329,0.03764773879737229
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",keywords:letter_frequency,50,0.520470486449996,0.001983654028533833,0.06389848543343339
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_paragraphs,17,0.9191693224740644,0.01428292577420575,0.12724544955334632
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_sentences,15,0.9685044025643705,0.011490866277441215,0.11047220506712357
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",length_constraints:number_words,18,0.5827492206213037,0.003890824568438778,0.08607458478283149
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",punctuation:no_comma,50,0.630983027888671,0.0030199235287959873,0.07023075312031223
+train,gemma9b,instruction,d_dev,"disruptiveness, beyond type",startend:quotation,50,0.4571429307330002,0.0012156249985143428,0.05132728178039946
+train,gemma9b,pair,I,interference (raw),ALL,1000,0.6803934403078248,0.0070362630113773895,0.10336633956811699
+train,gemma9b,pair,I,interference (raw),change_case:capital_word_frequency,34,0.8421996810354667,0.007801486607714981,0.09623533576330029
+train,gemma9b,pair,I,interference (raw),change_case:english_capital,36,0.2932842033685065,0.005979938271604935,0.14536641048763627
+train,gemma9b,pair,I,interference (raw),change_case:english_lowercase,30,0.11828380953629572,0.0006790123456790132,0.0790185648361268
+train,gemma9b,pair,I,interference (raw),detectable_content:number_placeholders,100,0.4833020237153359,0.005585648148148148,0.10586822378825862
+train,gemma9b,pair,I,interference (raw),detectable_format:number_bullet_lists,100,0.4865920684513224,0.0049499999999999995,0.10055067235199232
+train,gemma9b,pair,I,interference (raw),detectable_format:title,100,,0.0,0.0033333333333333335
+train,gemma9b,pair,I,interference (raw),keywords:existence,50,0.3461693812366911,0.0015092592592592595,0.06583150346203982
+train,gemma9b,pair,I,interference (raw),keywords:forbidden_words,100,0.565245286879663,0.0014685185185185185,0.06254874642238921
+train,gemma9b,pair,I,interference (raw),keywords:frequency,50,0.49253922584588017,0.0029481481481481477,0.0767952190499789
+train,gemma9b,pair,I,interference (raw),keywords:letter_frequency,100,0.8761573706668382,0.01211296296296296,0.11638976277968013
+train,gemma9b,pair,I,interference (raw),length_constraints:number_paragraphs,34,0.7987286242741501,0.024669998718441624,0.1762149068740627
+train,gemma9b,pair,I,interference (raw),length_constraints:number_sentences,30,0.667584832385134,0.012623456790123456,0.14015590662158886
+train,gemma9b,pair,I,interference (raw),length_constraints:number_words,36,0.8871991294386037,0.005558413351623225,0.07865716021835215
+train,gemma9b,pair,I,interference (raw),punctuation:no_comma,100,0.6760011299177779,0.0033203703703703702,0.06935570087272262
+train,gemma9b,pair,I,interference (raw),startend:quotation,100,0.9248478205981954,0.02151157407407408,0.1516449275869481
+train,gemma9b,pair,O,order (raw),ALL,1000,0.6537466246848191,0.0084619244734931,0.11940541532428216
+train,gemma9b,pair,O,order (raw),change_case:capital_word_frequency,34,0.5427511888411617,0.006920415224913494,0.1154357439117962
+train,gemma9b,pair,O,order (raw),change_case:english_capital,36,0.5649300709211824,0.011917009602194786,0.14444444444444443
+train,gemma9b,pair,O,order (raw),change_case:english_lowercase,30,0.42143927445608004,0.0044444444444444444,0.10369914239193337
+train,gemma9b,pair,O,order (raw),detectable_content:number_placeholders,100,0.5615312844754897,0.010135185185185185,0.13302320835794268
+train,gemma9b,pair,O,order (raw),detectable_format:number_bullet_lists,100,0.6516774990122476,0.01065185185185185,0.13037802242618218
+train,gemma9b,pair,O,order (raw),detectable_format:title,100,,0.0,0.006666666666666667
+train,gemma9b,pair,O,order (raw),keywords:existence,50,-0.6554130875026353,-0.001962962962962963,0.054477522461238444
+train,gemma9b,pair,O,order (raw),keywords:forbidden_words,100,0.6827651548447732,0.0012925925925925924,0.04285543259908561
+train,gemma9b,pair,O,order (raw),keywords:frequency,50,0.5051905591602941,0.005185185185185184,0.10432810619146023
+train,gemma9b,pair,O,order (raw),keywords:letter_frequency,100,0.45076913809408864,0.0024518518518518505,0.07668789048930226
+train,gemma9b,pair,O,order (raw),length_constraints:number_paragraphs,34,0.30372012035042795,0.005318467256183518,0.13183952265766483
+train,gemma9b,pair,O,order (raw),length_constraints:number_sentences,30,0.2711248466235109,0.0011522633744855968,0.06570183044350496
+train,gemma9b,pair,O,order (raw),length_constraints:number_words,36,9.48980045230122e-17,5.782411586589357e-19,0.09420604832730331
+train,gemma9b,pair,O,order (raw),punctuation:no_comma,100,0.2308664552122706,0.0007074074074074077,0.05451139976946141
+train,gemma9b,pair,O,order (raw),startend:quotation,100,0.9227598796266437,0.047638888888888876,0.22679734794974352
+train,gemma9b,pair,gI,"interference, beyond type pair",ALL,1000,0.6553798972611793,0.006299332807651719,0.0971837139577061
+train,gemma9b,pair,gI,"interference, beyond type pair",change_case:capital_word_frequency,34,0.8318059627200161,0.0071959620208711175,0.09294314400493384
+train,gemma9b,pair,gI,"interference, beyond type pair",change_case:english_capital,36,0.3774256786674386,0.008758652584408184,0.15650874388479932
+train,gemma9b,pair,gI,"interference, beyond type pair",change_case:english_lowercase,30,0.21882814230086284,0.0014136774111500239,0.0843137442481114
+train,gemma9b,pair,gI,"interference, beyond type pair",detectable_content:number_placeholders,100,0.46649471700373335,0.0051919556327472026,0.10388675831814323
+train,gemma9b,pair,gI,"interference, beyond type pair",detectable_format:number_bullet_lists,100,0.43822111361381655,0.004088205832364971,0.0964535480555997
+train,gemma9b,pair,gI,"interference, beyond type pair",detectable_format:title,100,0.9205956036255959,0.0001866648601123019,0.014154798671194646
+train,gemma9b,pair,gI,"interference, beyond type pair",keywords:existence,50,0.3821767150343055,0.0017433469900784493,0.06716612698343048
+train,gemma9b,pair,gI,"interference, beyond type pair",keywords:forbidden_words,100,0.5952234703413043,0.00170595177236713,0.06445189858893209
+train,gemma9b,pair,gI,"interference, beyond type pair",keywords:frequency,50,0.4621942052944735,0.002683044850099372,0.07598394433989662
+train,gemma9b,pair,gI,"interference, beyond type pair",keywords:letter_frequency,100,0.8866054303944774,0.013356701013964635,0.1215288563744864
+train,gemma9b,pair,gI,"interference, beyond type pair",length_constraints:number_paragraphs,34,0.8105050140657807,0.025998699879983895,0.1791564010817176
+train,gemma9b,pair,gI,"interference, beyond type pair",length_constraints:number_sentences,30,0.6919519700218405,0.014097864369103756,0.14516262738679717
+train,gemma9b,pair,gI,"interference, beyond type pair",length_constraints:number_words,36,0.8870463069569465,0.005881536149809001,0.08095505551085526
+train,gemma9b,pair,gI,"interference, beyond type pair",punctuation:no_comma,100,0.6944008262677679,0.0036505712568412024,0.07186250699908667
+train,gemma9b,pair,gI,"interference, beyond type pair",startend:quotation,100,0.8674841358834575,0.011389966263345814,0.11362825914387327
+train,gemma9b,pair,gO,"order, beyond type pair",ALL,1000,0.5616978393298622,0.005700987991412099,0.09987689839697059
+train,gemma9b,pair,gO,"order, beyond type pair",change_case:capital_word_frequency,34,0.626348529104164,0.009762422759046256,0.12705815116320637
+train,gemma9b,pair,gO,"order, beyond type pair",change_case:english_capital,36,0.6326945926265168,0.015418741682849568,0.1551775345397907
+train,gemma9b,pair,gO,"order, beyond type pair",change_case:english_lowercase,30,0.4801695631407982,0.005668365361480504,0.11008026725048232
+train,gemma9b,pair,gO,"order, beyond type pair",detectable_content:number_placeholders,100,0.5988441697081064,0.011806876022949697,0.13905773131613983
+train,gemma9b,pair,gO,"order, beyond type pair",detectable_format:number_bullet_lists,100,0.6559740598245879,0.010884361887880915,0.1306136575133733
+train,gemma9b,pair,gO,"order, beyond type pair",detectable_format:title,100,0.577929155323796,5.407565815318477e-05,0.009949890715696073
+train,gemma9b,pair,gO,"order, beyond type pair",keywords:existence,50,-0.34289444057209495,-0.0012569166486718641,0.06020645501137601
+train,gemma9b,pair,gO,"order, beyond type pair",keywords:forbidden_words,100,0.7097335415914914,0.0014807973039173423,0.04500614345280271
+train,gemma9b,pair,gO,"order, beyond type pair",keywords:frequency,50,0.4803418980392396,0.004706146899026151,0.10130230729257082
+train,gemma9b,pair,gO,"order, beyond type pair",keywords:letter_frequency,100,0.4480709818371993,0.0024321038175030216,0.07637836361107192
+train,gemma9b,pair,gO,"order, beyond type pair",length_constraints:number_paragraphs,34,0.4450064244291003,0.009774187174922393,0.14775205636182692
+train,gemma9b,pair,gO,"order, beyond type pair",length_constraints:number_sentences,30,0.31559224326852187,0.001434164173077605,0.06808018060981454
+train,gemma9b,pair,gO,"order, beyond type pair",length_constraints:number_words,36,0.1449275139372512,0.0013594791396548303,0.10335717840899251
+train,gemma9b,pair,gO,"order, beyond type pair",punctuation:no_comma,100,0.334679926158016,0.001182652739036646,0.05853718534076656
+train,gemma9b,pair,gO,"order, beyond type pair",startend:quotation,100,0.7720526354619497,0.012631031625484679,0.12631632180773417
+train,gemma9b,pair,rI,pair-specific compatibility,ALL,1000,0.6715355130480651,0.00276168806296091,0.0636264180222176
+train,gemma9b,pair,rI,pair-specific compatibility,change_case:capital_word_frequency,34,0.7881422764183809,0.0022505343444432853,0.05332828169200428
+train,gemma9b,pair,rI,pair-specific compatibility,change_case:english_capital,36,0.6036010402830424,0.005460074305528989,0.0979818216369118
+train,gemma9b,pair,rI,pair-specific compatibility,change_case:english_lowercase,30,0.33603407757895876,0.001072879464591361,0.05776161923247148
+train,gemma9b,pair,rI,pair-specific compatibility,detectable_content:number_placeholders,100,0.553357895097764,0.0020337927291888156,0.06008937665092746
+train,gemma9b,pair,rI,pair-specific compatibility,detectable_format:number_bullet_lists,100,0.6252080297968636,0.002494792948930965,0.06264479407857229
+train,gemma9b,pair,rI,pair-specific compatibility,detectable_format:title,100,0.8489974022524917,0.0033787001980125136,0.062268848592784615
+train,gemma9b,pair,rI,pair-specific compatibility,keywords:existence,50,0.5729934443998915,0.001394795537503061,0.049282374950585364
+train,gemma9b,pair,rI,pair-specific compatibility,keywords:forbidden_words,100,0.4040462474910618,0.0006462238338871377,0.040186384403864406
+train,gemma9b,pair,rI,pair-specific compatibility,keywords:frequency,50,0.6386473248243835,0.002674426716125457,0.06509502039059546
+train,gemma9b,pair,rI,pair-specific compatibility,keywords:letter_frequency,100,0.7150863616819756,0.002724244404655905,0.06089829249414393
+train,gemma9b,pair,rI,pair-specific compatibility,length_constraints:number_paragraphs,34,0.9033679603212643,0.0068907065210856485,0.08707187320405158
+train,gemma9b,pair,rI,pair-specific compatibility,length_constraints:number_sentences,30,0.5575978165224189,0.0034865868340064232,0.0801104301742528
+train,gemma9b,pair,rI,pair-specific compatibility,length_constraints:number_words,36,0.5621387718929084,0.0017570395503442558,0.05594136535447545
+train,gemma9b,pair,rI,pair-specific compatibility,punctuation:no_comma,100,0.7676386234498638,0.003773207887769639,0.06957692357224281
+train,gemma9b,pair,rI,pair-specific compatibility,startend:quotation,100,0.7005156028693724,0.003457284728376321,0.07024555034348011
+train,gemma9b,pair,rO,pair-specific order,ALL,1000,0.43867807519546864,0.001841563037192803,0.06394621239831083
+train,gemma9b,pair,rO,pair-specific order,change_case:capital_word_frequency,34,0.36245124529423134,0.001780454523413065,0.0720579997368342
+train,gemma9b,pair,rO,pair-specific order,change_case:english_capital,36,0.6546437370522039,0.010735433518236316,0.12752088005133258
+train,gemma9b,pair,rO,pair-specific order,change_case:english_lowercase,30,-0.5617748257692465,-0.0009758239532446977,0.04190039544143346
+train,gemma9b,pair,rO,pair-specific order,detectable_content:number_placeholders,100,0.4049889669756678,0.002449310811983496,0.07724559152259385
+train,gemma9b,pair,rO,pair-specific order,detectable_format:number_bullet_lists,100,0.5425055066233034,0.003137175688579033,0.07688656090007315
+train,gemma9b,pair,rO,pair-specific order,detectable_format:title,100,0.5788573214216242,2.9172744349459214e-05,0.007228277951817031
+train,gemma9b,pair,rO,pair-specific order,keywords:existence,50,-0.9120370369677843,-0.0018712838126577972,0.04487007855336874
+train,gemma9b,pair,rO,pair-specific order,keywords:forbidden_words,100,0.7609728055447516,0.0012318425607610658,0.03965030634358794
+train,gemma9b,pair,rO,pair-specific order,keywords:frequency,50,0.37563758145510817,0.002040993640414378,0.07707599640710155
+train,gemma9b,pair,rO,pair-specific order,keywords:letter_frequency,100,-0.005814117327901928,-8.696614224135796e-06,0.03975701674859138
+train,gemma9b,pair,rO,pair-specific order,length_constraints:number_paragraphs,34,0.47295183905664384,0.004466837304656974,0.09713928109428498
+train,gemma9b,pair,rO,pair-specific order,length_constraints:number_sentences,30,0.43059391755419085,0.0010099491365602867,0.04877373325184703
+train,gemma9b,pair,rO,pair-specific order,length_constraints:number_words,36,-1.5641474056774447,-0.003258910153768135,0.0473090405035072
+train,gemma9b,pair,rO,pair-specific order,punctuation:no_comma,100,0.10160577241345074,0.00014808097556692946,0.03759377461264525
+train,gemma9b,pair,rO,pair-specific order,startend:quotation,100,0.773362898768557,0.006518024103286857,0.09056369828692157

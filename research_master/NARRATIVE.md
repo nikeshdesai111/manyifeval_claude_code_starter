@@ -23,6 +23,56 @@ where the advantage sits replicates in all three models; what overlaps with it r
 3. **Does the probe track how risk changes under controlled changes?** Yes, for all four factors [C2.1]; and inside
    the same type and risk band [C2.5]. The gap is widest for task and position. -> Task is also the largest factor and
    mostly instruction-specific [C2.4]. So the question becomes: what about the task does the probe see?
+3a. **What could account for the advantage on position, appending and companions?** (TRAIN only, exploratory.)
+   The structure table's knowledge is type-level behavioural knowledge: how instruction types behave alone and in
+   pairs predicts shifts in lists of three to ten about as well as the table does [C2.10]. Which structural facts
+   matter is model-specific: boundary placement on Llama, neighbours and companion order on the Gemma models [C2.9].
+   Six instruction-specific behavioural properties (placement, order, load, addition-specific interference,
+   disruptiveness, compatibility) do not account for the probe's remaining advantage [C2.11]; the probe's advantage
+   over text + table is weak at two instructions and shows in longer lists [C2.12]. Proposed placement: one
+   sentence and the transfer panel in the main text (structural versus behavioural knowledge); the block
+   decomposition, the six-property null and the two-instruction strata in the appendix. Do not claim a positive
+   behavioural explanation for these factors.
+3b. **Where does the advantage on these factors sit?** (TRAIN only, exploratory.) The structure table closes only
+   the task-averaged part of the probe's advantage; the task-dependent part is untouched [C2.13]. After the table,
+   most of the remaining positional advantage is task-dependent (Llama, Gemma-9B), and about half of the remaining
+   appending and companion advantage on Llama; on the Gemma models those two are mostly task-averaged. This links
+   Question 2 to Question 3: a large part of what is left on position is the task-by-context interaction, the same
+   object as the context-dependent modulation of the task effect. Proposed placement: main text, one small figure
+   (advantage before and after the table, split in two).
+3c. **What does the remainder consist of?** (TRAIN only, exploratory.) With three tasks per pool the three-task
+   average still holds a third of the task-specific variation; corrected, the positional remainder is task-specific
+   on Llama and Gemma-9B and mostly so on Gemma-2B [C2.14]. About half of it is inherited from the probe knowing
+   each task-instruction pair's risk level (Question 3's subject); the other half is task-specific sensitivity to
+   placement, present in all three models and mostly recurring across lists [C2.14]. For companions the probe has no
+   advantage at the level of instruction-type relations; the task-general advantage sits in exact swaps (uncertain
+   per model) and on four format targets: quotation, title, bullets, no comma [C2.15]. Proposed placement: one
+   sentence and the three-part bar in the main text if the corrected split replicates on held-out pools; the
+   companion levels in the appendix. Decision needed: whether the paper reports the three-task split, the corrected
+   split, or both.
+3d. **Why is the probe better at task-specific positional effects?** (TRAIN only, exploratory.) Three partial
+   answers. It knows the pair's risk level (about half of the advantage on Llama) [C2.17]. It knows something that
+   overlaps with how the task's natural response is organised: for bullet-list and paragraph instructions, placement
+   matters more or less depending on how list-like the task's natural answer is, and giving that to both predictors
+   closes part of the gap in every model [C2.17]. And part of it is a placement vulnerability of the pair that
+   recurs from short to long lists [C2.16]. Length, natural propensity and single-instruction compliance do not
+   moderate placement. Proposed placement: one paragraph and the forest plot in the main text if the organisation
+   result replicates on held-out pools; otherwise appendix.
+3e. **What is the behaviour behind the organisation result?** (TRAIN only, exploratory.) For the bullet-list
+   instruction the effect of placement reverses with the task's natural format: prose-like tasks fail when the
+   instruction comes first (no bullets), list-like tasks fail more the later it comes (too many bullets), in all
+   three models and after the risk control [C2.18]. A compatible natural format is a competing default, not a
+   protection. This is the most concrete behavioural statement in the positional analysis; proposed placement: main
+   text with the slot-profile figure, if the direction replicates on held-out pools (statement S5 of the frozen
+   specification).
+3f. **Do the positional findings hold on held-out pools?** (Frozen specification, run 2026-12-05; level B.) The
+   task-specific positional advantage after the table and its sensitivity part replicate in all three models. The
+   organisation moderator replicates on Llama and Gemma-2B, the bullet-list direction on Gemma-2B and Gemma-9B, the
+   short-list placement reference on Llama only [C2.19]. What the paper can say: the remaining positional advantage
+   is task-specific and partly about placement itself (three models); it overlaps with how the task's natural
+   answer is organised (two models); for bullet lists the natural format reverses the effect of placement (two
+   models, with the failure types from training pools). What it should not say: that the short-list reference
+   explains the advantage in general, or that the bullet-list reversal holds for Llama.
 4. **Is the task effect a fixed property of the task-instruction pair, or does it depend on the list?** About half
    and half [C3.1]. The probe's edge is mostly in the fixed half [C3.2]; the list-dependent half is nearly invisible
    to text and mostly unpredicted by anyone [C3.3, C3.10].

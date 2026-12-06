@@ -1,0 +1,16 @@
+split,type_id,pools,family,parameters,distinct_instances
+train,change_case:capital_word_frequency,17,case (one per pool),"capital_frequency, capital_relation",14
+train,change_case:english_capital,18,case (one per pool),none,1
+train,change_case:english_lowercase,15,case (one per pool),none,1
+train,detectable_content:number_placeholders,50,core (every pool),num_placeholders,4
+train,detectable_format:number_bullet_lists,50,core (every pool),num_bullets,5
+train,detectable_format:title,50,core (every pool),none,1
+train,keywords:existence,25,keyword count (one per pool),keywords,25
+train,keywords:forbidden_words,50,core (every pool),forbidden_words,50
+train,keywords:frequency,25,keyword count (one per pool),"frequency, keyword, relation",25
+train,keywords:letter_frequency,50,core (every pool),"let_frequency, let_relation, letter",50
+train,length_constraints:number_paragraphs,17,length (one per pool),num_paragraphs,5
+train,length_constraints:number_sentences,15,length (one per pool),"num_sentences, relation",12
+train,length_constraints:number_words,18,length (one per pool),"num_words, relation",18
+train,punctuation:no_comma,50,core (every pool),none,1
+train,startend:quotation,50,core (every pool),none,1

@@ -89,6 +89,8 @@ tr.ho td, tr.ho th{background:#f3f7f7}
   <a href="#rq2">2. Four controlled factors</a>
   <a class="sub" href="#rq2-why">Why the probe wins on each</a>
   <a class="sub" href="#rq2-table">Structure table check</a>
+  <a class="sub" href="#rq2-where">Task-averaged vs task-dependent</a>
+  <a class="sub" href="#rq2-explain">Candidate explanations</a>
   <a href="#rq3">3. Why the probe is better on task</a>
   <a class="sub" href="#rq3-rep">Held-out replication</a>
   <a class="sub" href="#rq3-split">Five-part split</a>
@@ -310,6 +312,159 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     </ul>
     <h4>What it does not</h4>
     <p>It is a post-hoc comparison: the table was designed after the held-out pools had been opened for other work, so it is a robustness result beside the registered one, with pointwise intervals and no multiplicity correction. It does not say what the probe's remaining advantage consists of. One or two of the fifteen per-type heads did not converge in some fits (listed in the table) and are kept as fitted.</p>
+  </div>
+  <h3 id="rq2-where">Where the advantage on these factors sits: task-averaged or task-dependent? <span class="tier tierC">exploratory, training pools only</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>Moving, appending or swapping an instruction has an average consequence across the three tasks of a pool, and a consequence that differs by task. Before looking for explanations, how much of the probe's advantage is in each?</p>
+    <h4>Design in plain terms</h4>
+    <p>Every matched contrast exists for all three tasks with identical lists. Each observed and predicted shift is split into the three-task average and the task's deviation from it. Squared error splits exactly into the two parts, and so does the probe's advantage. Same contrasts and weights for both predictor pairs. No fitting.</p>
+    {{chart:taskdep}}
+    {{t:C2.13}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>The structure table closes only the task-averaged advantage.</b> It removes essentially nothing from the task-dependent part, in every factor and model.</li>
+      <li><b>Position:</b> after the table, most of what remains is task-dependent on Llama and Gemma-9B, and about two-fifths on Gemma-2B.</li>
+      <li><b>Appending and companions:</b> about half task-dependent on Llama. On the Gemma models the remainder is mostly task-averaged, and their task-dependent advantage is not distinguishable from zero.</li>
+      <li><b>Both predictors capture over half of the task-averaged variation and very little of the task-dependent variation,</b> which is about a third of the real shift.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>It locates the advantage; it does not explain it. Shares are unstable where the total is small (appending on the Gemma models). The task-dependent advantage here is the same quantity as the edge in the task-by-factor interactions of Question 3.</p>
+    <p><b>Three tasks per pool.</b> The average over three tasks still contains a third of the task-specific variation, so the task-averaged part above overstates what is common to all tasks. The last rows of the table give the corrected split (task-general and task-specific); the next section uses it.</p>
+  </div>
+  <h3 id="rq2-locate">What the remaining advantage consists of <span class="tier tierC">exploratory, training pools only</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>Before testing explanations, two things have to be known. For position: is the probe better at task-dependent shifts because it knows how placement affects a given task and instruction, or only because it knows how risky that pair is to begin with? A probability near zero cannot move much, so knowing the level alone predicts different shifts for different tasks. For companions: is the advantage about how instruction types affect each other, about particular exact swaps, or about particular orderings?</p>
+    <h4>Design in plain terms</h4>
+    <p>No fitting; saved predictions on the registered contrasts. <b>Level against sensitivity:</b> on the log-odds scale each prediction is a level for the task and instruction plus a profile across lists and slots. Two hybrid predictors exchange the levels of text and probe; the advantage splits into the part that moves with the level and the part that moves with the profile. <b>Recurring against list-specific:</b> the task-dependent shift is averaged over the lists in which the same instruction makes the same move. <b>Companion levels:</b> each swap's three-task mean is split into the mean of its type combination across pools, the exact swap's deviation, and the ordering remainder. All splits add up to the totals of the previous section exactly.</p>
+    {{chart:locpos}}
+    {{t:C2.14}}
+    {{chart:loccomp}}
+    {{t:C2.15}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>Position: what remains is task-specific.</b> After the correction for three tasks, nothing task-general remains on Llama and Gemma-9B; about a third of the remainder is task-general on Gemma-2B.</li>
+      <li><b>About half of the task-specific positional advantage is inherited from the risk level</b> that Question 3 studies. <b>The other half is sensitivity to placement itself,</b> with an interval excluding zero in all three models.</li>
+      <li><b>About three-quarters of the task-specific positional advantage recurs</b> in every list that contains the instruction at that count. Properties of the task and the instruction can therefore reach most of it.</li>
+      <li><b>Appending:</b> Llama's task-specific advantage follows almost entirely from the risk level.</li>
+      <li><b>Companions, type level:</b> both predictors capture about nine-tenths of what instruction types do to each other, and the probe has no measurable advantage there. The advantage is not about type relations the table cannot learn.</li>
+      <li><b>Companions, exact swaps:</b> most of the task-general advantage sits here. The estimate is positive in every model; no single model's estimate survives adjustment for three models.</li>
+      <li><b>Companions by target:</b> the advantage comes from quotation, title, bullet-list and no-comma targets. For letter-frequency targets the text predictor is ahead. Targets without parameters carry the advantage, so it is not about parameter-specific compatibility.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>It says where the advantage is, not which information produces it (for position, see the next section). The exact-swap level cannot separate exact instructions and their parameters from the pool and the rest of the list, because each exact swap exists in one list at one count. The correction for three tasks assumes the three tasks of a pool are independent draws. The level-against-sensitivity split depends on working on the log-odds scale and is the average over the two orders of exchanging the levels.</p>
+  </div>
+
+  <h3 id="rq2-posexplain">Position: what accounts for the task-specific advantage? <span class="tier tierC">training pools; held-out replication below</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The probe predicts better how moving an instruction plays out for a particular task. Three candidate accounts were tested on that task-specific part: the probe knows the pair's risk level; it anticipates a placement vulnerability of the pair that shows up in every list; it knows something about the task and the instruction, such as how the task's natural response is organised, that makes placement matter more or less.</p>
+    <h4>Design in plain terms</h4>
+    <p>Each candidate is turned into a feature of the task and the instruction multiplied by the move, and given to <b>both</b> predictors. An account explains the advantage to the extent that the text predictor gains more from it than the probe. <b>Risk level:</b> each predictor keeps its own position profile and is moved to the pair's observed level, measured in other lists. <b>Placement reference:</b> how much the pair's violation rate changes with the slot in lists of two to four instructions; scored on lists of five or more. <b>Four properties:</b> natural length, natural organisation, natural propensity and single-instruction compliance, each multiplied by the move, entered after the risk level. Fitted per instruction type on other pools.</p>
+    {{chart:p12}}
+    {{t:C2.17}}
+    {{t:C2.16}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>Risk level.</b> Knowing the observed level closes about half of the task-specific advantage on Llama, where the probe already has it and the text predictor does not. On the Gemma models both predictors gain from the level and little of the gap closes.</li>
+      <li><b>Organisation of the natural response moderates positional sensitivity.</b> Beyond the level, it closes a further part of the advantage in all three models, and the text predictor gains more than the probe. It is the only one of the four properties that does; the result survives adjustment for four properties.</li>
+      <li><b>Where:</b> bullet-list and paragraph instructions. How list-like a task's natural response is predicts how much the placement of a structural instruction matters for that task.</li>
+      <li><b>Placement vulnerability transfers across counts.</b> Measured in short lists, it predicts task-specific shifts in long lists better than the text predictor does, and closes part of the advantage in every model. Both predictors gain from it: most of it is known to neither.</li>
+      <li><b>The advantage sits on a few format instructions:</b> title, quotation, bullet lists and paragraphs. On letter-frequency targets the probe is slightly behind.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>The risk level and the placement reference are measured from generated responses; they explain, they are not usable before generation. The closures overlap and must not be added. With everything given to both predictors a third to three-quarters of the task-specific advantage remains, depending on the model. Training pools only; the intervals treat the fitted coefficients as fixed.</p>
+  </div>
+
+  <h3 id="rq2-org">How a task's natural format changes the effect of placement <span class="tier tierC">training pools; held-out replication below</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The previous section shows that the organisation of a task's natural answer overlaps with what the probe knows about placement. That is a statement about predictors. This section asks what the behaviour is: for an instruction that asks for a format, does it matter whether the task would have produced that format anyway, and in which direction?</p>
+    <h4>Design in plain terms</h4>
+    <p>The three tasks of a pool receive the same exact instruction in the same lists. They are ranked by how list-like their natural answer is (share of lines that are list items, headings or table rows, measured on answers with no instructions). The violation rate is then compared by where the instruction sits. No predictor is involved. Stored responses are classified with the released checker's count to see what each failure is.</p>
+    {{chart:orgbullets}}
+    {{chart:orgparagraphs}}
+    {{t:C2.18}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>Bullet lists: the effect of placement reverses with the task's natural format.</b> For the least list-like task of a pool, violation falls as the instruction moves later. For the most list-like task it rises. The difference is positive in all three models.</li>
+      <li><b>It is not only the last slot.</b> The reversal is present among interior slots and at both ends: prose-like tasks are worst when the instruction is first, list-like tasks worst when it is last.</li>
+      <li><b>It survives the control for starting risk</b> (log-odds scale, and adjustment for the task's interior violation rate).</li>
+      <li><b>Two different failures.</b> Prose-like task, instruction early: the model writes no bullets at all. List-like task, instruction late: the model writes more bullets than the exact number requested.</li>
+      <li><b>So a naturally compatible format does not protect the instruction.</b> It supplies a competing default, the task's own list, which wins more often the later the count is stated. An instruction that has to override the natural format is at risk when it comes first.</li>
+      <li><b>Paragraphs:</b> the relationship has the opposite sign (list-like tasks do relatively better when the instruction is last) and is clear on Llama only; 17 pools.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>These are associations within pools, not effects of changing a task's format; list-likeness may stand for other properties of the task. Several measures are shown without adjustment for multiplicity. Training pools only.</p>
+  </div>
+
+  <h3 id="rq2-posheld">Held-out replication of the positional findings {{tier:B}}</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The three preceding sections were developed on the 50 training pools. Do their main statements hold on the 22 held-out pools when nothing can be adjusted?</p>
+    <h4>Design in plain terms</h4>
+    <p>A specification was frozen and hashed before any held-out outcome was read for it. Five statements per model, adjusted for five tests: (S1) the probe keeps a task-specific positional advantage after the structure table; (S2) part of it is sensitivity to placement; (S3) natural-response organisation closes part of it beyond the observed risk level; (S4) a placement reference from short lists closes part of it; (S5) for the bullet-list instruction, violation rises with later placement the more list-like the task's natural answer. Every coefficient, scaling constant and reliability decision comes from the training pools. Held-out lists are restricted to the chain design that the training pools have. One run.</p>
+    {{t:C2.19}}
+    {{chart:p12_test}}
+    {{chart:orgbullets_test}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>S1 and S2 replicate in all three models.</b> After the structure table the probe's positional advantage that remains is task-specific, and part of it is sensitivity to placement, not only knowledge of the risk level.</li>
+      <li><b>S3 replicates on Llama and Gemma-2B.</b> Organisation of the natural response closes part of the advantage beyond the risk level. On Gemma-9B the estimate is positive and misses after adjustment for five tests.</li>
+      <li><b>S5 replicates on Gemma-2B and Gemma-9B.</b> The slot profiles on held-out pools look like the training ones: prose-like tasks fail when the bullet instruction is first, list-like tasks fail more the later it comes. On Llama the estimate is positive with an interval that includes zero: there the most list-like task has a high violation rate in every slot.</li>
+      <li><b>S4 replicates on Llama only.</b> The short-list placement reference predicts less of the task-specific variation on held-out pools than on training pools.</li>
+      <li>Length and natural propensity add nothing beyond the level, as on training pools.</li>
+      <li><b>Secondary runs, read pointwise.</b> On the full held-out design, where the short-list reference is built from many more lists, S1 to S4 pass in all three models and S5 on the two Gemma models. With the instruction types whose held-out heads did not converge dropped, the two Gemma-9B misses (S3, S4) fall just under the threshold. Neither changes the labels above; both suggest the Gemma-9B and Gemma-2B misses are about precision. S5 on Llama stays unestablished in every version.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>This is a replication of statements chosen on the training pools, on pools that had been opened for other work; it is not a blind first look. Twenty-two pools give wider intervals than fifty; a miss on one model is weak evidence against the statement. Rows other than the five statements are read pointwise. One of them was not expected: on Gemma-9B single-instruction compliance closes part of the advantage beyond the level on held-out pools, which it did not on training pools.</p>
+  </div>
+
+  <h3 id="rq2-explain">Position, appending and companions: what could account for the probe's advantage? <span class="tier tierC">exploratory, training pools only</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The checks above say what the probe's advantage is <i>not</i>. This block asks what it might be. For each factor two candidate properties are tested. The distinction that runs through it is between knowing the <b>structure</b> of the prompt (where an instruction sits, which others are present) and anticipating the <b>behavioural consequences</b> of that structure (how much this instruction suffers when it is last, how much that companion disrupts it).</p>
+    <div class="tw"><table><thead><tr><th>Factor</th><th>Candidate property</th><th>What it means</th></tr></thead><tbody>
+      <tr><th scope="row" rowspan="2">Position: where an instruction appears</th><td>Placement sensitivity</td><td>How much more often this instruction is violated when it is last than when it is first.</td></tr>
+      <tr><td>Order sensitivity</td><td>How its risk changes when it comes before or after a particular other instruction.</td></tr>
+      <tr><th scope="row" rowspan="2">Appending: what happens when a constraint is added</th><td>Load sensitivity</td><td>How much its risk rises when any second instruction is present.</td></tr>
+      <tr><td>Addition-specific interference</td><td>How disruptive the particular added instruction is.</td></tr>
+      <tr><th scope="row" rowspan="2">Companions: which instructions coexist</th><td>General disruptiveness</td><td>Whether an instruction tends to make others harder to follow.</td></tr>
+      <tr><td>Pair-specific compatibility</td><td>Whether a particular pair is unusually compatible or incompatible, beyond those general tendencies.</td></tr>
+    </tbody></table></div>
+    <h4>Design in plain terms</h4>
+    <ul>
+      <li><b>Structural side.</b> The structure table is added in nested steps to see which facts carry its benefit.</li>
+      <li><b>Behavioural side.</b> Each property is measured from lists of one and two instructions only, then used to predict the registered matched contrasts in lists of <b>three or more</b>. The reference responses and the scored outcomes are therefore disjoint. All numbers in this block, including the probe's gap, use that restricted support.</li>
+      <li><b>Two levels.</b> <i>Type level</i>: how instruction types behave, estimated from other pools; this is what a per-type table can learn. <i>Instruction-specific</i>: what this exact instruction did in its own two-instruction lists, beyond its type; this is generation-assisted, like single-instruction compliance.</li>
+    </ul>
+    <h4>A. Which structural facts matter</h4>
+    <p>Position (the other factors are in the table):</p>
+    {{chart:structblocks_position}}
+    {{t:C2.9}}
+    <h4>B. Two-instruction behaviour transfers to longer lists at the type level</h4>
+    {{chart:transfer}}
+    {{t:C2.10}}
+    <h4>C. Instruction-specific properties: transfer and gap closure</h4>
+    <p>Orange is how much of the real shift the property predicts on its own. Black is how much of the probe's gap disappears when both table-augmented predictors are given it. Teal is the size of that gap, for scale.</p>
+    {{chart:refprops}}
+    {{t:C2.11}}
+    <h4>D. Two-instruction effects themselves</h4>
+    {{t:C2.12}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>The table's knowledge is type-level behavioural knowledge.</b> How instruction types behave alone and in pairs predicts shifts in lists of three to ten about as well as the table trained on all lists, and adds nothing to it.</li>
+      <li><b>Which structural facts matter is model-specific.</b> On Llama the benefit is boundary placement; on the Gemma models it is the neighbouring instructions and the order of the companions. This is why the table closes far more of the probe's gap on the Gemma models.</li>
+      <li><b>Placement sensitivity transfers a little.</b> An instruction's own last-versus-first vulnerability with two instructions predicts a few percent of the positional shift in longer lists.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <ul>
+      <li><b>None of the six instruction-specific properties accounts for the probe's remaining advantage.</b> Where a property transfers, text and probe gain about equally.</li>
+      <li>This is a weakly measured null, not proof of absence: the references rest on five responses per prompt and two partners per instruction on training pools. Pair-specific order is not estimable. Exact-pair compatibility for companion swaps cannot be tested on training pools at all.</li>
+      <li>What the probe holds beyond text plus table for these factors remains unexplained. Its advantage is weak at two instructions and shows in longer lists.</li>
+      <li>Standalone effects only. The task-dependent part of these shifts is in Question 3.</li>
+    </ul>
   </div>
 </section>
 
@@ -594,7 +749,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <li><b>Sentence-count instruction.</b> On the context-averaged component the probe is worse than text on Llama and Gemma-2B and better on Gemma-9B. Not understood.</li>
     <li><b>Gemma-2B.</b> The probe's edge is smallest and several intervals include zero (count, companions, single-instruction increments, appending and companion interactions).</li>
     <li><b>Weak companion pairs.</b> On held-out pools the probe is slightly worse than the baseline on companion pairs with little interaction.</li>
-    <li><b>A few per-type heads did not converge</b> in the table-augmented refits (number-placeholders, keyword-frequency); kept as fitted, not yet investigated by type.</li>
+    <li><b>A few per-type heads did not converge</b> in the table-augmented refits (number-placeholders, keyword-frequency); kept as fitted. On training pools, dropping every contrast served by such a head leaves the structure-step and task-split results inside their original intervals; the held-out fits have not been checked.</li>
   </ul>
 </section>
 

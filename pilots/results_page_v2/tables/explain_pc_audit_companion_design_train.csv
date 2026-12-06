@@ -1,0 +1,19 @@
+quantity,value,split
+"companion swap rows, k >= 3",561000.0,train
+"exact swaps (target, companion pair) per pool, total",8500.0,train
+type combinations (target type | unordered companion types),1063.0,train
+"pools per type combination, median",7.0,train
+type combinations with >= 10 pools,288.0,train
+share of swap rows in type combinations with >= 10 pools,0.5340213903743316,train
+share of swap rows in type combinations with >= 20 pools,0.23841711229946524,train
+share of swap rows: target and both companions have no parameter,0.02893048128342246,train
+share of swap rows: target has a parameter,0.634,train
+share of swap rows: at least one swapped companion has a parameter,0.8763101604278075,train
+share of swap rows: both swapped companions have a parameter,0.3916898395721925,train
+unordered exact pairs needed as k = 2 references (all pools),2250.0,train
+"of these, k = 2 lists already generated",500.0,train
+"of these, missing",1750.0,train
+missing prompts (pairs x 2 orders x 3 tasks),10500.0,train
+"responses to generate per model at 5 per prompt, missing lists only",52500.0,train
+responses to generate per model for 20 per prompt on all needed k = 2 lists,255000.0,train
+responses to generate per model for 20 per prompt on all k = 1 prompts (top-up),22500.0,train

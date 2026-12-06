@@ -232,6 +232,195 @@ Correction (2026-12-04): one further analysis was needed and has been run, 2.5.
   (listed in the convergence table); kept as fitted. The closing share is a ratio of two gaps and is unstable where
   the original gap is small.
 
+### 2.6 Candidate explanations for position, appending and companions (level C, TRAIN only, exploratory)
+
+Plan and status: `research_master/PLAN_factor_explanations_2026-12-04.md`. Six candidate properties, two per factor
+(owner's framing): placement and order sensitivity (position); load sensitivity and addition-specific interference
+(appending); general disruptiveness and pair-specific compatibility (companions). The distinction throughout is
+between structural information (facts about the prompt) and behavioural information (how the model responds to
+them). Standalone effects only; the task-dependent parts are in 3.8.
+
+- **Coverage (design only)** - `P/explain_ref_coverage.py`. Each TRAIN pool has 10 of the 45 possible
+  two-instruction lists (consecutive pairs of its chain), each in both orders, with all three tasks; each TEST pool
+  has all 45. On TRAIN no companion swap in lists of three or more has both exact-pair references, and a quarter of
+  append contrasts have one. Exact-pair analyses for companions are therefore possible only on TEST (E5, not run).
+- **Structural blocks (E1)** - `P/explain_fit_blocks.py`, `P/explain_blocks_eval.py`. The table's columns are added in
+  one fixed nested order: first/last indicators; all slot indicators by k; type of the last slot and of the
+  neighbours; each companion type before/after. Structure-only heads (S + block) and text heads (B2 + block) refitted
+  through the path of 2.5 with the recorded recipe, out of fold; scored with the encompassing engine on the
+  registered contrasts (cells `type`), 2,000 pool-bootstrap draws. The probe is not refitted per block. Token distance
+  to the end of the prompt is not a block: the structure baseline S already contains it.
+- **References (E0)** - `P/explain_ref_build.py`. From k = 1 and k = 2 responses only, rates pooled over a pool's
+  three tasks. Per instruction A: a(A) alone; first(A), last(A) in two-instruction lists; placement pi = last - first;
+  load v = (first + last)/2 - a. Per ordered pair: interference I(A,B) = mean over orders - a(A); order
+  O(A,B) = rate(A | B before) - rate(A | B after); disruptiveness d(B) = mean over partners of I(A,B). Type level:
+  the same by instruction type, from the other folds' pools (pair cells shrunk to the additive row + column value
+  with weight n/(n+6)). Instruction-specific deviations: gI = I - I_type, gO = O - O_type, and their means per target
+  (v_dev, pi_dev) and per companion (d_dev); pair residuals rI (double-centred within pool) and rO = gO - pi_dev.
+  Reliability: Spearman-Brown of the 2- vs 3-response halves within type; gate 0.70 per model, type and quantity.
+- **Transfer and gap closure (E2, E3)** - `P/explain_ref_eval.py`. Row features for every target in lists of three or
+  more: P = pi_dev x [last], pi_dev x relative slot; O = sum over referenced companions of +/- rO/2; L = v_dev x (k-1);
+  D = sum over companions of d_dev; G = sum over referenced companions of rI; tALL = the same constructions with the
+  type-level tables. A matched contrast differences these automatically (a swap changes D and G, an append changes
+  L, D and G, a move changes P and O). Augmented predictor base + X: the base's predicted shift plus a per-type
+  linear combination of the block's feature shifts, fitted within the engine's cells to (observed - base), out of
+  fold by pool, features centred within cell and fold. Bases: 0 (reference alone), T, B2+T, H2+T, and B2, H2. Scored
+  with the encompassing engine on contrasts among lists of three or more (restricted support; the probe's gap is
+  reported on the same support). Closure = gap(B2+T, H2+T) - gap(B2+T+X, H2+T+X), in R2 points, with each predictor's
+  own gain. Gated (primary) and ungated.
+- **Two discarded implementations (not results).** Fitting the combination on prompt-level residuals degraded every
+  predictor; fitting on the shift without centring within fold let cross-fitted type tables act as a spurious
+  within-cell feature. Neither is saved.
+- **Two-instruction strata (E4)**: read from the saved registered evaluation on the table-augmented pair.
+- **Limits.** Intervals are conditional on the references and augmentation coefficients. References are
+  generation-assisted. A null here is weakly measured (reliability 0.5-0.7; two partners per instruction on TRAIN).
+
+### 2.7 Task-averaged and task-dependent parts of the advantage (`factor_task_split`, level C) - `P/explain_b3.py`
+
+- **Question.** For position, appending and companions, how much of the probe's advantage over text is in the
+  average effect of the change across the pool's three tasks, and how much in how the effect differs by task?
+- **Decomposition.** Triplet = the same registered contrast under the three tasks (as in 3.8). With the registered
+  weights w, observed shift y and predicted shift x: task-averaged part = weighted triplet mean; task-dependent part
+  = deviation from it. sum w (y - x)^2 = sum_t W_t (ybar_t - xbar_t)^2 + sum w ((y - ybar_t) - (x - xbar_t))^2 holds
+  exactly, and the sampling noise splits the same way (within part: sum wV - sum_t sum w^2 V / W_t). Advantage =
+  error(text) - error(probe) per part; the noise cancels in it. Checked against a direct row-level computation
+  (`T/explain_b3_reconciliation_train.csv`).
+- **Reported** for B2 vs H2 and for B2+T vs H2+T on identical contrasts: total, task-averaged and task-dependent
+  advantage (x1e3), the task-dependent share, the part of each that the table closes, each predictor's captured share
+  of each part's noise-free variation (uncentred), and the size of each part. Pool bootstrap, 10,000 draws.
+- **Relation to 3.8.** The task-dependent advantage is the same quantity as `edge_within` there; 3.8 did not report
+  the total or the task-averaged advantage, so the shares are new.
+- **Limits.** TRAIN only, no held-out run. Locates the advantage; explains nothing.
+
+### 2.8 Convergence sensitivity and design audit for the next explanations (level C, TRAIN only)
+
+- **Non-converged heads** (`convergence_sensitivity`). Every per-type head of the out-of-fold table-augmented fits
+  (T, B2+T, H2+T and the block refits of 2.6) that reached the iteration cap is listed in
+  `T/explain_blocks_nonconverged_train.csv`. With `MIFE_EXCL_NONCONV=1`, `P/explain_convfilter.py` drops every
+  contrast whose target (instruction type, pool fold) was served by such a head in any of these fits of that model,
+  and `P/explain_blocks_eval.py` and `P/explain_b3.py` are rerun unchanged otherwise (outputs suffixed
+  `_convcheck`; side-by-side summary `T/explain_convcheck_summary_train.csv`). Every estimate of 2.6 (structure
+  steps) and 2.7 (task split) stays inside its original interval. The held-out fits are not covered.
+- **Design audit** (`factor_audit_pc`, `P/explain_pc_audit.py`). No predictor is scored and nothing is fitted.
+  (A) Task-specific placement references per (pool, task, instruction) from a source set of list lengths: last
+  minus first slot, and the slope on the relative slot; task-dependent part = centred over the pool's three tasks.
+  (B) Exact-pair companion reference at k = 2: difference in the target's rate between its two partners.
+  Reliability for both: responses {0,1} against {2,3,4}, Spearman-Brown; the projection to 20 responses is the
+  Spearman-Brown prophecy. (C) Companion-swap design: type combinations, pools per combination, parameter status,
+  missing two-instruction lists. (D) Instruction types, exclusive families and parameters. Used only to choose
+  designs in `PLAN_position_companions_2026-12-05.md`.
+
+### 2.9 Locator analyses for the remaining advantage (`factor_locator_position`, `factor_locator_companions`, level C)
+
+Scripts `P/explain_l1.py`, `P/explain_l2.py`, shared machinery `P/explain_nested.py`. TRAIN out of fold, existing
+predictions (B2+T, H2+T; B2, H2 beside them), registered contrasts and weights, no fitting. Every quantity is a
+weighted sum of squares of z in {y, y - x} over cell structures: E_C[z] = sum_c (sum w z)^2 / W_c, with expected
+noise N_C = sum_c (sum w^2 V) / W_c. For cells inside one pool these are sums over pools, so a pool-bootstrap
+replicate re-solves all cell means exactly (10,000 draws, seed 20261203; one-sided p = share of replicates <= 0).
+
+- **Three-task correction.** For a triplet y_j = g + s_j (s_j task-specific, mean zero, independent over the three
+  tasks) the three-task mean is g + mean(s). Hence E[task-averaged SS] = g^2 + var(s)/3 and E[task-dependent SS] =
+  2 var(s)/3. Unbiased components: task-specific = 1.5 x task-dependent; task-general = task-averaged - 0.5 x
+  task-dependent. Applies to each predictor's error and so to the advantage; the sum is unchanged. Section 2.7 reports
+  the uncorrected three-task split; both are kept.
+- **L1a, level against sensitivity.** log-odds(prediction) = level + profile. Level = the (task, instruction) mean
+  over all lists (mean over k of per-k means; "ti"), or the mean over the orderings of one list ("list"). Hybrid A =
+  text's log-odds shifted to the probe's level; hybrid B = the probe's shifted to text's level. For each component:
+  level part = mean of [err(text) - err(A)] and [err(B) - err(probe)]; sensitivity part = mean of
+  [err(A) - err(probe)] and [err(text) - err(B)]; they sum to the advantage.
+- **L1b, recurring against list-specific (position).** P = (pool, task, instruction, k, slot pair), Q = the same
+  without task. Recurring task-dependent SS = E_P - E_Q; list-specific = task-dependent - recurring. Checked against a
+  row-level computation (`T/explain_l1_reconciliation_train.csv`). At k = 10 a pool has one list.
+- **L2, companion levels.** Swaps oriented by instruction type. C1 = (target type, companion types, k, companion
+  before/after); C2 = exact swap (pool, target, companions, before/after); T = triplet; P = (C2, task).
+  Type level: sum_c W_c (Z_c^2 - sum_g Z_gc^2) / (W_c^2 - sum_g W_gc^2), products across different pools only
+  (unbiased for the cell mean, no noise term; verified on synthetic data, `--selftest`). Exact-swap level = E_C2 -
+  noise - type level - half of the recurring task-specific SS (E_P - E_C2). Ordering level = E_T - E_C2 minus half of
+  the remaining task-dependent SS. Task-specific: 1.5 x (E_P - E_C2) (same in every ordering) and 1.5 x the rest.
+  Five parts sum to the total (`T/explain_l2_reconciliation_train.csv`). Subsets: core types, pools per type
+  combination, parameter status, target type (2,000 draws). The bootstrap has fewer distinct pools per type
+  combination than the data, which shifts replicates from the type to the exact-swap level; jackknife standard errors
+  (`jk_se`) are in the table for that reason.
+- **Limits.** TRAIN only. Each exact swap exists at one k inside one fixed remainder of the list and each pool has
+  one instance of a type, so the exact-swap level confounds exact instructions and parameters with the pool and the
+  rest of the list.
+
+### 2.10 Explanations of the task-specific positional advantage (`factor_p2_transfer`, `factor_p1_moderators`, level C)
+
+Script `P/explain_p12.py`. TRAIN out of fold. Target: the task-specific positional component of 2.9 (1.5 x
+task-dependent; also its recurring part), text = B2+T, probe = H2+T.
+
+- **Augmentation.** x_aug = x_base + per-type linear combination of features, fitted by weighted least squares to
+  (y - x_base) with y, x and features centred within the triplet, out of fold by pool, ridge 1e-4 (features scaled).
+  Because features are triplet-centred only the task-dependent part of a prediction changes. Bases: 0 (features
+  alone, Level 1), B2+T, H2+T (Level 2). Reported per block: advantage before and after, closed = before - after,
+  share closed, share of the total positional advantage, each predictor's own error reduction, captured share alone.
+  Pool bootstrap 2,000 draws conditional on the coefficients; one-sided p.
+- **V, level control (generation-assisted).** Level of a (task, instruction) = mean over k = 2..9 of logit(rate at k).
+  Observed level: smoothed rate (v + 0.5) / (n + 1) from all prompts NOT in the scored prompt's chain of lists. Each
+  base's per-prompt log-odds are shifted by (observed level - the base's own level); the feature is that hybrid's
+  shift minus the base's shift. This is the control for starting risk and the bounded probability scale.
+- **R, P2 reference (generation-assisted).** Per (task, instruction, list): slope of the rate on the relative slot,
+  last-slot excess, first-slot excess; averaged per k and over k = 2..4. Features: slope x change in relative slot;
+  last excess x (enters/leaves last slot); first excess x (first slot). 0.70 Spearman-Brown gate per (model, type,
+  reference) on the task-centred reference (`T/explain_p12_reliability_train.csv`); Ru = ungated. Scored on k >= 5.
+  Rall = the same from every other chain at any count (upper bound).
+- **L, F, N, S, P1 moderators.** The four properties as in 3.3 / 3.5 / 3.6 (same standardisation, gates, clipping),
+  each times (a) the type's mean shift for that (k, slot pair), cross-fitted by pool, and (b) the change in relative
+  slot. "Beyond level" = block V+X minus block V. Holm across the four properties per model
+  (`T/explain_p12_holm_train.csv`).
+- **Supports.** k >= 5 (all blocks; primary) and all k (blocks without R). By instruction type in
+  `T/explain_p12_by_type_train.csv` (500 draws).
+- **Limits.** TRAIN only; closures of overlapping blocks are not additive; on all k the organisation closure for
+  Gemma-9B comes partly from the probe's error rising.
+- **Supports and S1.** The task-specific positional advantage is one estimand (1.5 x the task-dependent part of the
+  noise-free squared-error reduction, registered contrasts, registered weights: equal weight per count k, then per
+  pool, task, list and slot pair). On all counts (k = 2..10, nine strata) it is the C2.14 value; restricted to
+  k >= 5 (six strata, re-normalised) it is the "advantage before" of this section. They differ only by the
+  support: the advantage grows with the count on Llama and shrinks on Gemma-2B (`T/explain_l1_train.csv`, subsets).
+- **Apply mode** (`MIFE_EXPLAIN_APPLY=1`; for `PRESPEC_position_explanations`). On TRAIN: per-type coefficients for
+  every block and base fitted on all 50 pools (same estimator), saved with the per-(type, k, slot pair) mean shifts
+  to `results/k10_paper/explain/coefs/p12_{coefs,mu}_<model>`, then applied back to TRAIN as a pipeline check
+  (`T/explain_p12_train_apply.csv`; the out-of-fold tables are not touched). Held-out: saved coefficients, TRAIN
+  z-score constants, TRAIN clipping range and TRAIN reliability gates applied unchanged; features centred within
+  held-out triplets; 10,000 draws. `MIFE_EXPLAIN_LISTS=original` (default) keeps the original chain lists only.
+  `P/explain_guard.require_named` stops `explain_l1.py`, `explain_p12.py` and `explain_org.py` before any data is
+  imported unless the specification's hash matches. Verified 2026-12-05: every saved table is byte-identical after
+  the change; apply-mode closures agree with the out-of-fold ones.
+
+### 2.12 Held-out replication of the positional findings (`position_heldout`, level B)
+
+- **Specification.** `P/PRESPEC_position_explanations.md`, frozen 2026-12-05T22:02:14Z (sha256 12a16c8f...), before
+  any held-out outcome was read for it; logged in `results/k10_paper/prespec/CHANGES.md`. The .sha256 file also
+  lists the hashes of the scripts and of the coefficient files.
+- **Run.** `MIFE_K10_SPLIT=test`: `explain_l1.py`; `explain_p12.py` with `MIFE_EXPLAIN_APPLY=1`; `explain_org.py`;
+  `explain_pos_spec_summary.py test`. 22 pools, original chain lists only, 10,000 pool-bootstrap draws. Predictions
+  are the saved held-out ones; coefficients, type mean shifts, z-score constants, clipping ranges and reliability
+  gates come from the training pools. The first execution of the held-out path ran without error. Per-type rows for
+  types present in few held-out pools have bootstrap draws without that type; those draws are dropped.
+- **Decision rules.** Five statements per model (S1-S5, section 3 of the specification); one-sided bootstrap p; Holm
+  across the five; a statement replicates in a model if its estimate is positive, the adjusted p is below 0.05 and
+  its side condition holds; general = at least two models, model-specific = one. Table
+  `T/explain_pos_spec_summary_test.csv` (training-pool counterpart `..._train.csv`).
+- **Secondary runs** (same specification): full held-out design (`MIFE_EXPLAIN_LISTS=all`, tables `*_test_alllists`)
+  and non-converged heads dropped (`MIFE_EXCL_NONCONV=1`, tables `*_test_convcheck`).
+
+### 2.11 Natural organisation and placement: behaviour (`factor_org_behaviour`, level C) - `P/explain_org.py`
+
+- **Units.** (pool, task, instruction) for the bullet-list (50 pools) and paragraph (17 pools) instructions; lists
+  of three or more. Rates per (k, slot class), mean over k. Measures: first, interior, last; last excess and first
+  excess over interior; slope on the relative slot over all slots and over interior slots (k >= 4); the two excesses
+  on the log-odds scale (counts pooled over k, +0.5).
+- **List-likeness.** F2 of 3.5 (task-level, natural responses). Within-pool rank 1-3, and within-pool regression.
+- **Analyses.** Profile by rank; contrast rank 3 minus rank 1 (paired by pool); regression slope, and the slope
+  adjusted for the interior rate m and m(1 - m). Pool bootstrap 2,000 draws; two-sided p. F1 and F3 beside F2.
+- **What a violation is** (`P/explain_org_text.py`). TRAIN responses only are read. Bullet lines counted line by
+  line (first non-blank character '-' or '*' not followed by '*'), paragraphs by the released checker's rule; class
+  none / too few / too many; agreement with the stored verifier label in `T/explain_org_text_check_train.csv`.
+  Aggregated per (pool, task, instruction, k, slot class); no text is stored.
+- **Examples** (`T/explain_org_examples_train.csv`): among the ten pools with the widest spread of list-likeness,
+  the three whose contrast is closest to the mean contrast.
+
 ---
 
 ## 3. Question 3: why the probe is better on task (developed on TRAIN out of fold; 3.2, 3.3 and 3.8 replicated on TEST, see 3.10)

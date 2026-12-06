@@ -226,6 +226,416 @@ claims:
   - {label: 'heads not converged in the all-training fit (of 15 types), text + table', file: P/explain_fit_test_convergence.csv, where: {predictor: B2+T}, cols: [n_not_converged], dp: 0}
   - {label: 'heads not converged in the all-training fit (of 15 types), probe + table', file: P/explain_fit_test_convergence.csv, where: {predictor: H2+T}, cols: [n_not_converged], dp: 0}
   - {label: 'heads not converged in the all-training fit (of 15 types), table only', file: P/explain_fit_test_convergence.csv, where: {predictor: T}, cols: [n_not_converged], dp: 0}
+- id: C2.9
+  rq: 2
+  experiment: factor_structure_blocks
+  claim: Which structural facts carry the table's benefit differs by model. On Llama it is whether the target is first or last; on the Gemma models it is which instructions sit next to the target and which come before or after it.
+  wording: Adding the structure table in nested steps, boundary information (first and last slot) carries almost all of the table's benefit for position on Llama, and the order of the companions adds nothing there. On the two Gemma models boundary information adds little, and the types of the neighbouring instructions and of the companions before and after the target carry the benefit. For appending on Gemma-9B most of the gain comes with the neighbours block, which includes the type of the instruction in the last slot.
+  evidence: supported
+  placement: appendix
+  limits: 'TRAIN out of fold only, exploratory; no held-out run. Structure-only predictors (no text, no hidden state), registered contrasts at all counts, cells = type. Increments are nested in ONE fixed order (boundary, all slots, neighbours, companions before/after) and would differ in another order; first/last is derivable from slot and count, so its increment is about accessibility of the information. Token distance to the end of the prompt is already in the structure baseline and is not a separate block. Probe not refitted per block. The same nested steps on the text baseline give the same pattern in all three models (rows marked text baseline). A few per-type heads did not converge in the block refits; kept as fitted. Excluding every contrast served by a non-converged head leaves every increment inside its original interval (T/explain_convcheck_summary_train.csv).'
+  values:
+  - {label: 'position: + first / last indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#S:REF_structure->S+Tb'}, dp: 3}
+  - {label: 'position: + all slot indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#S:S+Tb->S+Tp'}, dp: 3}
+  - {label: 'position: + neighbours'' types and last-slot type', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#S:S+Tp->S+Tpn'}, dp: 3}
+  - {label: 'position: + each companion type before / after', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#S:S+Tpn->T'}, dp: 3}
+  - {label: 'position: + whole table', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#S:total'}, dp: 3}
+  - {label: 'appending: + first / last indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#S:REF_structure->S+Tb'}, dp: 3}
+  - {label: 'appending: + all slot indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#S:S+Tb->S+Tp'}, dp: 3}
+  - {label: 'appending: + neighbours'' types and last-slot type', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#S:S+Tp->S+Tpn'}, dp: 3}
+  - {label: 'appending: + each companion type before / after', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#S:S+Tpn->T'}, dp: 3}
+  - {label: 'appending: + whole table', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#S:total'}, dp: 3}
+  - {label: 'companions: + first / last indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#S:REF_structure->S+Tb'}, dp: 3}
+  - {label: 'companions: + all slot indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#S:S+Tb->S+Tp'}, dp: 3}
+  - {label: 'companions: + neighbours'' types and last-slot type', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#S:S+Tp->S+Tpn'}, dp: 3}
+  - {label: 'companions: + each companion type before / after', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#S:S+Tpn->T'}, dp: 3}
+  - {label: 'companions: + whole table', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#S:total'}, dp: 3}
+  - {label: 'text baseline, position: + first / last indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#B:B2->B2+Tb'}, dp: 3}
+  - {label: 'text baseline, position: + all slot indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#B:B2+Tb->B2+Tp'}, dp: 3}
+  - {label: 'text baseline, position: + neighbours'' types and last-slot type', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#B:B2+Tp->B2+Tpn'}, dp: 3}
+  - {label: 'text baseline, position: + each companion type before / after', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#B:B2+Tpn->B2+T'}, dp: 3}
+  - {label: 'text baseline, appending: + first / last indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#B:B2->B2+Tb'}, dp: 3}
+  - {label: 'text baseline, appending: + all slot indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#B:B2+Tb->B2+Tp'}, dp: 3}
+  - {label: 'text baseline, appending: + neighbours'' types and last-slot type', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#B:B2+Tp->B2+Tpn'}, dp: 3}
+  - {label: 'text baseline, appending: + each companion type before / after', file: P/explain_blocks_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#B:B2+Tpn->B2+T'}, dp: 3}
+  - {label: 'text baseline, companions: + first / last indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#B:B2->B2+Tb'}, dp: 3}
+  - {label: 'text baseline, companions: + all slot indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#B:B2+Tb->B2+Tp'}, dp: 3}
+  - {label: 'text baseline, companions: + neighbours'' types and last-slot type', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#B:B2+Tp->B2+Tpn'}, dp: 3}
+  - {label: 'text baseline, companions: + each companion type before / after', file: P/explain_blocks_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#B:B2+Tpn->B2+T'}, dp: 3}
+- id: C2.10
+  rq: 2
+  experiment: factor_reference_transfer
+  claim: Behaviour in one- and two-instruction lists, summarised by instruction type, predicts the controlled shifts in lists of three to ten about as well as the structure table does; it adds nothing on top of the table.
+  wording: A reference built only from one- and two-instruction lists in other pools (how each instruction type behaves alone, first, last, and beside each other type) explains about as much of the real shift under a position move, an appended instruction or a swapped companion in lists of three or more as the structure table trained on all lists. Given to a predictor that already has the table it adds nothing. The table's knowledge is therefore type-level behavioural knowledge that is already visible with two instructions.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN only, exploratory; no held-out run. Restricted support - scored contrasts come from lists of three or more, references from lists of one and two, so reference responses and scored outcomes are disjoint; the probe''s gap is reported on the same support in C2.11. Type tables cross-fitted by pool; the reference enters on the shift, within cells, out of fold. Intervals are conditional on the reference tables (not re-estimated per bootstrap draw). Share of the noise-free shift within instruction type.'
+  values:
+  - {label: 'position: two-instruction type-level reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_0+tALL'}, dp: 3}
+  - {label: 'position: structure table alone (no text, no state)', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_T'}, dp: 3}
+  - {label: 'position: reference added to the table', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#own_T|tALL'}, dp: 3}
+  - {label: 'appending: two-instruction type-level reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_0+tALL'}, dp: 3}
+  - {label: 'appending: structure table alone (no text, no state)', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_T'}, dp: 3}
+  - {label: 'appending: reference added to the table', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#own_T|tALL'}, dp: 3}
+  - {label: 'companions: two-instruction type-level reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_0+tALL'}, dp: 3}
+  - {label: 'companions: structure table alone (no text, no state)', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_T'}, dp: 3}
+  - {label: 'companions: reference added to the table', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#own_T|tALL'}, dp: 3}
+- id: C2.11
+  rq: 2
+  experiment: factor_reference_transfer
+  claim: Instruction-specific behavioural references from simpler lists account for almost none of the probe's remaining advantage on position, appending or companions.
+  wording: Six candidate properties were measured for each exact instruction from its one- and two-instruction lists, beyond what its type predicts - placement and order sensitivity (position), load sensitivity and the added instruction's interference (appending), general disruptiveness and pair-specific compatibility (companions). Only placement sensitivity transfers to longer lists, predicting a few percent of the real positional shift, and text and probe gain about equally from it. None of the six closes a meaningful part of the probe's advantage over the table-augmented text baseline.
+  evidence: negative
+  placement: appendix
+  limits: 'TRAIN only, exploratory; no held-out run. The references are generation-assisted and only moderately reliable (pooled split-half reliability about 0.5 to 0.7 from five responses per prompt; each training instruction has two two-instruction partners), so a real effect would be weakened, not erased; pair-specific order (about 0.4 to 0.5) is not estimable. Features failing the 0.70 gate for their instruction type are set to zero (primary); the ungated version gives the same picture. Exact-pair compatibility for companion swaps cannot be tested on training pools - no swap has both pair references there. Same restricted support as C2.10. Not evidence about what the hidden state encodes.'
+  values:
+  - {label: 'position: probe''s gap over text, both with the table (lists of 3+)', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#gap'}, dp: 3}
+  - {label: 'appending: probe''s gap over text, both with the table (lists of 3+)', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#gap'}, dp: 3}
+  - {label: 'companions: probe''s gap over text, both with the table (lists of 3+)', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_gain_#gap'}, dp: 3}
+  - {label: 'position - placement sensitivity: reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_0+P'}, dp: 3}
+  - {label: 'position - placement sensitivity: gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'gap_closed_abs|P'}, dp: 3}
+  - {label: 'position - order sensitivity: reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_0+O'}, dp: 3}
+  - {label: 'position - order sensitivity: gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'gap_closed_abs|O'}, dp: 3}
+  - {label: 'appending - load sensitivity: reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_0+L'}, dp: 3}
+  - {label: 'appending - load sensitivity: gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'gap_closed_abs|L'}, dp: 3}
+  - {label: 'appending - added instruction''s disruptiveness: reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_0+D'}, dp: 3}
+  - {label: 'appending - added instruction''s disruptiveness: gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'gap_closed_abs|D'}, dp: 3}
+  - {label: 'appending - pair-specific interference: reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_0+G'}, dp: 3}
+  - {label: 'appending - pair-specific interference: gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'gap_closed_abs|G'}, dp: 3}
+  - {label: 'companions - general disruptiveness: reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_0+D'}, dp: 3}
+  - {label: 'companions - general disruptiveness: gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'gap_closed_abs|D'}, dp: 3}
+  - {label: 'companions - pair-specific compatibility: reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'r2true_within_0+G'}, dp: 3}
+  - {label: 'companions - pair-specific compatibility: gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'gap_closed_abs|G'}, dp: 3}
+  - {label: 'placement sensitivity: text baseline''s own gain', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#own_text|P'}, dp: 3}
+  - {label: 'placement sensitivity: probe''s own gain', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#own_probe|P'}, dp: 3}
+  - {label: 'position: all instruction-specific references together, gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'gap_closed_abs|ALLx'}, dp: 3}
+  - {label: 'position: same, without the reliability gate', file: P/explain_ref_eval_train_ungated.csv, where: {factor: 'position', quantity: 'gap_closed_abs|ALLx'}, dp: 3}
+  - {label: 'position: same, registered pair', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'gap_closed_abs_registered|ALLx'}, dp: 3}
+  - {label: 'appending: all instruction-specific references together, gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'gap_closed_abs|ALLx'}, dp: 3}
+  - {label: 'appending: same, without the reliability gate', file: P/explain_ref_eval_train_ungated.csv, where: {factor: 'append', quantity: 'gap_closed_abs|ALLx'}, dp: 3}
+  - {label: 'appending: same, registered pair', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'gap_closed_abs_registered|ALLx'}, dp: 3}
+  - {label: 'companions: all instruction-specific references together, gap closed', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'gap_closed_abs|ALLx'}, dp: 3}
+  - {label: 'companions: same, without the reliability gate', file: P/explain_ref_eval_train_ungated.csv, where: {factor: 'companion', quantity: 'gap_closed_abs|ALLx'}, dp: 3}
+  - {label: 'companions: same, registered pair', file: P/explain_ref_eval_train.csv, where: {factor: 'companion', quantity: 'gap_closed_abs_registered|ALLx'}, dp: 3}
+  - {label: 'reliability of placement sensitivity (beyond type)', file: P/explain_ref_reliability_train.csv, where: {level: 'instruction', quantity: 'pi_dev', type_id: 'ALL'}, cols: [reliability], dp: 2}
+  - {label: 'reliability of load sensitivity (beyond type)', file: P/explain_ref_reliability_train.csv, where: {level: 'instruction', quantity: 'v_dev', type_id: 'ALL'}, cols: [reliability], dp: 2}
+  - {label: 'reliability of disruptiveness (beyond type)', file: P/explain_ref_reliability_train.csv, where: {level: 'instruction', quantity: 'd_dev', type_id: 'ALL'}, cols: [reliability], dp: 2}
+  - {label: 'reliability of pair-specific compatibility', file: P/explain_ref_reliability_train.csv, where: {level: 'pair', quantity: 'rI', type_id: 'ALL'}, cols: [reliability], dp: 2}
+  - {label: 'reliability of pair-specific order', file: P/explain_ref_reliability_train.csv, where: {level: 'pair', quantity: 'rO', type_id: 'ALL'}, cols: [reliability], dp: 2}
+- id: C2.12
+  rq: 2
+  experiment: factor_two_instruction
+  claim: Against the table-augmented text baseline, the probe is not clearly better at predicting what happens with two instructions; its advantage shows in longer lists.
+  wording: On held-out pools the probe's gain over the table-augmented text baseline at two instructions is not distinguishable from zero for the one-to-two append transition in any model and for position on two of three models; companions on Llama is the clear exception. At five instructions the position gain is positive in all three models.
+  evidence: supported
+  placement: appendix
+  limits: Read from the saved registered evaluation rerun on the table-augmented pair (post hoc; PRESPEC_table_throughout_ADDENDUM). Pointwise by stratum; strata at two instructions are small. Squared-error reduction x1e3.
+  values:
+  - {label: 'HELD-OUT: position, two instructions', file: RB/eval2_position_skill.csv, where: {stratum: '2', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: position, five instructions', file: RB/eval2_position_skill.csv, where: {stratum: '5', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: appending, one to two', file: RB/eval2_append_skill.csv, where: {stratum: '1->2', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: appending, three to four', file: RB/eval2_append_skill.csv, where: {stratum: '3->4', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: companions, two instructions', file: RB/eval2_companion_skill.csv, where: {stratum: '2', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+  - {label: 'HELD-OUT: companions, five instructions', file: RB/eval2_companion_skill.csv, where: {stratum: '5', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
+- id: C2.13
+  rq: 2
+  experiment: factor_task_split
+  claim: The structure table closes only the task-averaged part of the probe's advantage on position, appending and companions. What remains is mostly task-dependent for position, about half task-dependent on Llama for appending and companions, and mostly task-averaged for those two factors on the Gemma models.
+  wording: Splitting each matched contrast into its average over the pool's three tasks and each task's deviation from that average, the structure table removes advantage only from the task-averaged part and none from the task-dependent part. After the table, about two-thirds of the remaining positional advantage is task-dependent on Llama and Gemma-9B and about two-fifths on Gemma-2B. For appending and companions the remaining advantage is about half task-dependent on Llama and mostly task-averaged on the Gemma models, where the task-dependent advantage is not distinguishable from zero. Both predictors capture over half of the task-averaged variation and very little of the task-dependent variation, which is about a third of the real shift.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN out of fold only, exploratory; no held-out run. Existing predictions, no fitting. Registered contrasts at all counts, registered weights; cells are triplets (the same contrast under the three tasks). The split of squared error is exact (checked against a direct computation, P/explain_b3_reconciliation_train.csv - largest discrepancy below 1e-15). Advantages are error(text) - error(probe) x1e3 on the probability-shift scale; shares are reported with intervals and are unstable where the total is small. Says where the advantage sits, not what explains it. The task-dependent advantage is the same quantity as the edge in C3.10. Excluding every contrast served by a non-converged per-type head leaves every value inside its original interval (T/explain_convcheck_summary_train.csv). With three tasks per pool the three-task average still contains a third of the task-specific variation; the corrected (task-general / task-specific) values are the last rows and claim C2.14.'
+  values:
+  - {label: 'position: total advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'position: task-averaged advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_avg_x1e3|tbl'}, dp: 2}
+  - {label: 'position: task-dependent advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_dep_x1e3|tbl'}, dp: 2}
+  - {label: 'position: task-dependent share of the advantage, table-augmented pair', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_share_dep|tbl'}, dp: 2}
+  - {label: 'registered pair: position: total advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_total_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: position: task-averaged advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_avg_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: position: task-dependent advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_dep_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: position: task-dependent share of the advantage', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'advantage_share_dep|reg'}, dp: 2}
+  - {label: 'position: task-averaged advantage closed by the table (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'closed_by_table_avg_x1e3'}, dp: 2}
+  - {label: 'position: task-dependent advantage closed by the table (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'closed_by_table_dep_x1e3'}, dp: 2}
+  - {label: 'position: task-dependent share of the real shift', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'signal_share_dep'}, dp: 2}
+  - {label: 'position: task-averaged variation captured by text + table', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'captured_avg|B2+T'}, dp: 3}
+  - {label: 'position: task-averaged variation captured by probe + table', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'captured_avg|H2+T'}, dp: 3}
+  - {label: 'position: task-dependent variation captured by text + table', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'captured_dep|B2+T'}, dp: 3}
+  - {label: 'position: task-dependent variation captured by probe + table', file: P/explain_b3_train.csv, where: {factor: 'position', quantity: 'captured_dep|H2+T'}, dp: 3}
+  - {label: 'appending: total advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'appending: task-averaged advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_avg_x1e3|tbl'}, dp: 2}
+  - {label: 'appending: task-dependent advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_dep_x1e3|tbl'}, dp: 2}
+  - {label: 'appending: task-dependent share of the advantage, table-augmented pair', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_share_dep|tbl'}, dp: 2}
+  - {label: 'registered pair: appending: total advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_total_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: appending: task-averaged advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_avg_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: appending: task-dependent advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_dep_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: appending: task-dependent share of the advantage', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'advantage_share_dep|reg'}, dp: 2}
+  - {label: 'appending: task-averaged advantage closed by the table (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'closed_by_table_avg_x1e3'}, dp: 2}
+  - {label: 'appending: task-dependent advantage closed by the table (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'closed_by_table_dep_x1e3'}, dp: 2}
+  - {label: 'appending: task-dependent share of the real shift', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'signal_share_dep'}, dp: 2}
+  - {label: 'appending: task-averaged variation captured by text + table', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'captured_avg|B2+T'}, dp: 3}
+  - {label: 'appending: task-averaged variation captured by probe + table', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'captured_avg|H2+T'}, dp: 3}
+  - {label: 'appending: task-dependent variation captured by text + table', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'captured_dep|B2+T'}, dp: 3}
+  - {label: 'appending: task-dependent variation captured by probe + table', file: P/explain_b3_train.csv, where: {factor: 'append', quantity: 'captured_dep|H2+T'}, dp: 3}
+  - {label: 'companions: total advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'companions: task-averaged advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_avg_x1e3|tbl'}, dp: 2}
+  - {label: 'companions: task-dependent advantage, table-augmented pair (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_dep_x1e3|tbl'}, dp: 2}
+  - {label: 'companions: task-dependent share of the advantage, table-augmented pair', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_share_dep|tbl'}, dp: 2}
+  - {label: 'registered pair: companions: total advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_total_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: companions: task-averaged advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_avg_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: companions: task-dependent advantage (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_dep_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: companions: task-dependent share of the advantage', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'advantage_share_dep|reg'}, dp: 2}
+  - {label: 'companions: task-averaged advantage closed by the table (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'closed_by_table_avg_x1e3'}, dp: 2}
+  - {label: 'companions: task-dependent advantage closed by the table (x1e3)', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'closed_by_table_dep_x1e3'}, dp: 2}
+  - {label: 'companions: task-dependent share of the real shift', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'signal_share_dep'}, dp: 2}
+  - {label: 'companions: task-averaged variation captured by text + table', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'captured_avg|B2+T'}, dp: 3}
+  - {label: 'companions: task-averaged variation captured by probe + table', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'captured_avg|H2+T'}, dp: 3}
+  - {label: 'companions: task-dependent variation captured by text + table', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'captured_dep|B2+T'}, dp: 3}
+  - {label: 'companions: task-dependent variation captured by probe + table', file: P/explain_b3_train.csv, where: {factor: 'companion', quantity: 'captured_dep|H2+T'}, dp: 3}
+  - {label: 'corrected for three tasks: position: task-general advantage (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'corrected for three tasks: position: task-specific advantage (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_specific_x1e3|tbl'}, dp: 2}
+  - {label: 'corrected for three tasks: appending: task-general advantage (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'append', subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'corrected for three tasks: appending: task-specific advantage (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'append', subset: 'all', quantity: 'advantage_specific_x1e3|tbl'}, dp: 2}
+  - {label: 'corrected for three tasks: companions: task-general advantage (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'corrected for three tasks: companions: task-specific advantage (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'advantage_specific_x1e3|tbl'}, dp: 2}
+- id: C2.14
+  rq: 2
+  experiment: factor_locator_position
+  claim: After the structure table, the probe's remaining positional advantage is task-specific. About half of it follows from the probe knowing each task-instruction pair's risk level better; the other half is task-specific sensitivity to placement, present in all three models. About three-quarters of it recurs across lists.
+  wording: With three tasks per pool, a third of the task-specific variation sits in every three-task average. After correcting for this, the positional advantage that remains once both predictors have the structure table is task-specific on Llama and Gemma-9B and about two-thirds task-specific on Gemma-2B. Exchanging the two predictors' risk levels on the log-odds scale shows that roughly half of the task-specific advantage is inherited from the probe's better knowledge of how risky each task-instruction pair is; the remainder is how strongly placement matters for that pair, and its interval excludes zero in every model. About three-quarters of the task-specific advantage is the same in every list that contains the instruction at that count.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN out of fold only, exploratory; no held-out run. Existing predictions, no fitting; registered contrasts and weights; reconciles exactly with C2.13 (P/explain_l1_reconciliation_train.csv). The correction assumes the task-specific parts of the three tasks of a pool are independent draws; the uncorrected three-task split is C2.13. Level and sensitivity are defined on the log-odds scale and their contributions are the average over the two orders of exchanging them; two level definitions are reported (the task-instruction mean over all lists, and the mean over the orderings of one list). At k = 10 a pool has one list, so the recurring share is also given for k up to 9. The level part is the advantage already studied in Question 3; this analysis does not say what information the sensitivity part uses. Held-out replication of the two primary quantities under a frozen specification: C2.19 (both replicate in all three models).'
+  values:
+  - {label: 'position: task-general advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'position: task-specific advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_specific_x1e3|tbl'}, dp: 2}
+  - {label: 'task-specific advantage that follows from the risk level (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'level_avgpath_specific_x1e3|ti'}, dp: 2}
+  - {label: 'task-specific advantage from sensitivity to placement (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'sens_avgpath_specific_x1e3|ti'}, dp: 2}
+  - {label: 'share from the risk level, task-instruction level', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'level_share_dep|ti'}, dp: 2}
+  - {label: 'share from the risk level, list level', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'level_share_dep|list'}, dp: 2}
+  - {label: 'sensitivity part, list-level definition (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'sens_avgpath_specific_x1e3|list'}, dp: 2}
+  - {label: 'task-specific advantage recurring across lists (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_specific_persistent_x1e3|tbl'}, dp: 2}
+  - {label: 'task-specific advantage, list-specific (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_specific_list_x1e3|tbl'}, dp: 2}
+  - {label: 'share of the task-specific advantage recurring across lists', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_share_persistent_of_dep|tbl'}, dp: 2}
+  - {label: 'same share, counts 2 to 9 only', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'k 2-9', quantity: 'advantage_share_persistent_of_dep|tbl'}, dp: 2}
+  - {label: 'share of task-specific variation recurring across lists', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'signal_share_persistent_of_dep'}, dp: 2}
+  - {label: 'sensitivity part recurring across lists (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'sens_avgpath_specific_persistent_x1e3|ti'}, dp: 2}
+  - {label: 'task-specific variation captured by text + table', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'captured_specific|B2+T'}, dp: 3}
+  - {label: 'task-specific variation captured by probe + table', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'captured_specific|H2+T'}, dp: 3}
+  - {label: 'task-general variation captured by text + table', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'captured_general|B2+T'}, dp: 3}
+  - {label: 'task-general variation captured by probe + table', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'captured_general|H2+T'}, dp: 3}
+  - {label: 'registered pair: position: task-general advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_general_x1e3|reg'}, dp: 2}
+  - {label: 'registered pair: position: task-specific advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_specific_x1e3|reg'}, dp: 2}
+  - {label: 'appending: task-general advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'append', subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'appending: task-specific advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'append', subset: 'all', quantity: 'advantage_specific_x1e3|tbl'}, dp: 2}
+  - {label: 'appending: task-specific advantage that follows from the risk level (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'append', subset: 'all', quantity: 'level_avgpath_specific_x1e3|ti'}, dp: 2}
+  - {label: 'appending: task-specific advantage from sensitivity (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'append', subset: 'all', quantity: 'sens_avgpath_specific_x1e3|ti'}, dp: 2}
+  - {label: 'companions: task-general advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'companions: task-specific advantage, corrected (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'advantage_specific_x1e3|tbl'}, dp: 2}
+  - {label: 'companions: task-specific advantage that follows from the risk level (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'level_avgpath_specific_x1e3|ti'}, dp: 2}
+  - {label: 'companions: task-specific advantage from sensitivity (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'sens_avgpath_specific_x1e3|ti'}, dp: 2}
+  - {label: 'companions: task-general advantage that follows from the risk level (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'level_avgpath_general_x1e3|ti'}, dp: 2}
+  - {label: 'companions: task-general advantage from sensitivity (x1e3)', file: P/explain_l1_train.csv, where: {factor: 'companion', subset: 'all', quantity: 'sens_avgpath_general_x1e3|ti'}, dp: 2}
+- id: C2.15
+  rq: 2
+  experiment: factor_locator_companions
+  claim: For companions, both predictors already capture about nine-tenths of what instruction types do to each other, and the probe has no measurable advantage there. Its task-general advantage sits mainly in exact swaps, positive in every model but individually uncertain. The advantage is concentrated on quotation, title, bullet and no-comma targets, not on targets with rich parameters.
+  wording: Splitting the companion advantage into the mean of each instruction-type combination, the exact swap's deviation from it and the ordering-specific remainder, with the task-specific part separated, the probe has no measurable advantage at the level of type combinations, where both predictors capture about nine-tenths of the variation. The task-general advantage is mostly at the level of exact swaps; its point estimate is positive in all three models, but no single model's estimate survives adjustment for three models. On Llama most of the total advantage is task-specific and the same in every ordering. By target, the advantage comes from quotation, title, bullet-list and no-comma instructions; for letter-frequency targets the text predictor is ahead. Targets without parameters account for it, so parameter-specific compatibility is not where it sits.
+  evidence: mixed
+  placement: appendix
+  limits: 'TRAIN out of fold only, exploratory; no held-out run. Existing predictions, no fitting; swaps oriented by instruction type; reconciles exactly with C2.13 (P/explain_l2_reconciliation_train.csv). Each exact swap exists at one count inside one fixed remainder of the list, and each pool has one instance of a type, so the exact-swap level cannot separate exact instructions and parameters from the pool and the rest of the list. The type level uses products across different pools only; type combinations seen in one pool count as exact-swap level (weight share in the table). Bootstrap replicates have fewer distinct pools per type combination than the data, which moves them from the type level towards the exact-swap level; the table also carries delete-one-pool jackknife standard errors (jk_se) and one-sided bootstrap p-values (p_le0). Three-task correction as in C2.14. Subset rows use 2,000 draws.'
+  values:
+  - {label: 'companions: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'task-general: instruction-type combination (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_type_x1e3|tbl'}, dp: 2}
+  - {label: 'task-general: exact swap (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_exact_general_x1e3|tbl'}, dp: 2}
+  - {label: 'task-general: ordering (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_ordering_general_x1e3|tbl'}, dp: 2}
+  - {label: 'task-specific, same in every ordering (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_specific_stable_x1e3|tbl'}, dp: 2}
+  - {label: 'task-specific, ordering-dependent (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_specific_ordering_x1e3|tbl'}, dp: 2}
+  - {label: 'task-general advantage, sum of the three levels (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'type-combination variation captured by text + table', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'captured_type|B2+T'}, dp: 2}
+  - {label: 'type-combination variation captured by probe + table', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'captured_type|H2+T'}, dp: 2}
+  - {label: 'exact-swap variation (task-general) captured by text + table', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'captured_exact_general|B2+T'}, dp: 2}
+  - {label: 'exact-swap variation (task-general) captured by probe + table', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'captured_exact_general|H2+T'}, dp: 2}
+  - {label: 'share of task-general variation at the type level', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'signal_share_of_general_type'}, dp: 2}
+  - {label: 'share of task-general variation at the exact-swap level', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'signal_share_of_general_exact_general'}, dp: 2}
+  - {label: 'weight in type combinations seen in one pool', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'weight_share_single_pool_type_combinations'}, dp: 2}
+  - {label: 'uncorrected three-task split: exact-swap level (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'all', quantity: 'advantage_exact_x1e3|tbl'}, dp: 2}
+  - {label: 'core types only: task-general advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'core types only', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'core types only: task-general, exact swap (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'core types only', quantity: 'advantage_exact_general_x1e3|tbl'}, dp: 2}
+  - {label: 'target = quotation: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'target type: startend:quotation', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'target = title: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'target type: detectable_format:title', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'target = bullet list: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'target type: detectable_format:number_bullet_lists', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'target = no comma: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'target type: punctuation:no_comma', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'target = letter frequency: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'target type: keywords:letter_frequency', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'target has no parameter, both companions have one: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'params: target has no parameter, 2 of 2 companions have one', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'target has a parameter, both companions have one: total advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'params: target has a parameter, 2 of 2 companions have one', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'type combinations in 20 or more pools: task-general advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'pools: 20+', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'type combinations in 5 to 9 pools: task-general advantage (x1e3)', file: P/explain_l2_train.csv, where: {subset: 'pools: 5-9', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+- id: C2.16
+  rq: 2
+  experiment: factor_p2_transfer
+  claim: How strongly placement affects an instruction for a given task, measured in lists of two to four instructions, carries over to lists of five or more. Given to both predictors it closes part of the probe's task-specific positional advantage in every model, while both predictors gain from it.
+  wording: A task-specific placement reference built only from lists of two to four instructions predicts task-specific positional shifts in lists of five or more, and on its own captures more of that variation than the text predictor with the structure table. Added to both predictors it closes part of the probe's task-specific positional advantage in all three models. Both predictors improve, the text predictor more; most of what the reference knows is in neither predictor. Once both predictors are also given the observed risk level, the reference closes little more on Llama and clearly more on Gemma-9B.
+  evidence: supported
+  placement: appendix
+  limits: 'TRAIN out of fold only, exploratory; no held-out run. Generation-assisted reference (measured from responses to lists of two to four instructions; scored outcomes are lists of five or more, disjoint). Scored on the task-specific component of C2.14 (1.5 x task-dependent), restricted to five or more instructions; the advantage before is given on the same support. Features are centred over the three tasks of a triplet and fitted per instruction type out of fold by pool; intervals are conditional on the fitted coefficients. The 0.70 reliability gate keeps 8 / 10 / 11 of 15 types for the slope reference (P/explain_p12_reliability_train.csv); results without the gate are the same. The leave-one-chain-out reference uses lists of every count and is an upper bound, not a transfer test. Held-out replication under a frozen specification: C2.19 (replicates on Llama only).'
+  values:
+  - {label: 'task-specific positional advantage, five or more instructions (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'task-specific variation captured by the low-count reference alone', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'alone_captured_specific|R'}, dp: 2}
+  - {label: 'task-specific variation captured by text + table', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'captured_specific|B2+T'}, dp: 2}
+  - {label: 'task-specific variation captured by probe + table', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'captured_specific|H2+T'}, dp: 2}
+  - {label: 'advantage closed by the low-count reference (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_specific_x1e3|R'}, dp: 2}
+  - {label: 'share of the task-specific advantage closed', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_specific|R'}, dp: 2}
+  - {label: 'share of the total positional advantage closed', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_of_total|R'}, dp: 2}
+  - {label: 'text predictor own gain from the reference (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'text_gain_specific_x1e3|R'}, dp: 2}
+  - {label: 'probe own gain from the reference (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'probe_gain_specific_x1e3|R'}, dp: 2}
+  - {label: 'closed by the reference beyond the risk level (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+R'}, dp: 2}
+  - {label: 'without the reliability gate: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_specific_x1e3|Ru'}, dp: 2}
+  - {label: 'upper bound, reference from all other lists: captured alone', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'alone_captured_specific|Rall'}, dp: 2}
+  - {label: 'upper bound: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_specific_x1e3|Rall'}, dp: 2}
+  - {label: 'upper bound: share of the task-specific advantage closed', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_specific|Rall'}, dp: 2}
+  - {label: 'upper bound: closed beyond the risk level (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+Rall'}, dp: 2}
+  - {label: 'target = bullet list: closed by the reference (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'detectable_format:number_bullet_lists', quantity: 'closed_specific_x1e3|R'}, dp: 2}
+  - {label: 'target = title: closed by the reference (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'detectable_format:title', quantity: 'closed_specific_x1e3|R'}, dp: 2}
+- id: C2.17
+  rq: 2
+  experiment: factor_p1_moderators
+  claim: How the task's natural response is organised moderates how much placement matters for an instruction, beyond the risk level. Given to both predictors it closes part of the probe's task-specific positional advantage in every model, mainly for bullet-list and paragraph instructions. Length, natural propensity and single-instruction compliance add nothing.
+  wording: Giving both predictors the observed risk level of each task-instruction pair closes about half of the probe's task-specific positional advantage on Llama and less on the Gemma models. Beyond that level, one of the four task-instruction properties matters for placement, the organisation of the task's natural response; multiplied by the move, it closes a further part of the advantage in all three models and survives adjustment for four properties. The text predictor gains more from it than the probe. The effect is concentrated on bullet-list and paragraph instructions. Natural length, natural propensity and single-instruction compliance do not moderate positional sensitivity. The task-specific positional advantage itself sits on a few format instructions (title, quotation, bullet lists, paragraphs).
+  evidence: supported
+  placement: main
+  limits: 'TRAIN out of fold only, exploratory; no held-out run. Scored on the task-specific component of C2.14, five or more instructions (all counts in the table as support "all k"; there the closure on Gemma-9B comes partly from the probe getting worse, so the five-or-more support is the cleaner reading). The level control is generation-assisted: each predictor keeps its own log-odds profile and is moved to the observed risk level measured in other chains of lists. Organisation is three natural-response features (heading-like opening, share of list / heading / table lines, log words per sentence), standardised, gated and clipped as in the four-property ledger; single-instruction compliance is generation-assisted. Each property enters as property x the type average shift of that move (cross-fitted by pool) and property x change in relative slot, centred over the three tasks, per instruction type, out of fold by pool; intervals are conditional on the fitted coefficients. Holm across the four properties per model in P/explain_p12_holm_train.csv. Standalone closures of level, reference and organisation overlap and are not additive. Held-out replication under a frozen specification: C2.19 (organisation replicates on Llama and Gemma-2B; positive on Gemma-9B, missing after adjustment).'
+  values:
+  - {label: 'task-specific positional advantage, five or more instructions (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'closed by the observed risk level (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_specific_x1e3|V'}, dp: 2}
+  - {label: 'share of the task-specific advantage closed by the risk level', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_specific|V'}, dp: 2}
+  - {label: 'text predictor own gain from the risk level (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'text_gain_specific_x1e3|V'}, dp: 2}
+  - {label: 'probe own gain from the risk level (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'probe_gain_specific_x1e3|V'}, dp: 2}
+  - {label: 'organisation, beyond the risk level: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+F'}, dp: 2}
+  - {label: 'organisation, beyond the risk level: text predictor own gain (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'text_gain_beyond_level_specific_x1e3|V+F'}, dp: 2}
+  - {label: 'organisation, beyond the risk level: probe own gain (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'probe_gain_beyond_level_specific_x1e3|V+F'}, dp: 2}
+  - {label: 'organisation without the level control: share of the task-specific advantage closed', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_specific|F'}, dp: 2}
+  - {label: 'organisation alone: task-specific variation captured', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'alone_captured_specific|F'}, dp: 2}
+  - {label: 'length, beyond the risk level: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+L'}, dp: 2}
+  - {label: 'natural propensity, beyond the risk level: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+N'}, dp: 2}
+  - {label: 'single-instruction compliance, beyond the risk level: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+S'}, dp: 2}
+  - {label: 'all four properties, beyond the risk level: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+LFNS'}, dp: 2}
+  - {label: 'risk level + four properties: share of the task-specific advantage closed', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_specific|V+LFNS'}, dp: 2}
+  - {label: 'risk level + low-count reference + four properties: share closed', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_specific|V+R+LFNS'}, dp: 2}
+  - {label: 'risk level + low-count reference + four properties: share of the total positional advantage closed', file: P/explain_p12_train.csv, where: {support: 'k>=5', quantity: 'closed_share_of_total|V+R+LFNS'}, dp: 2}
+  - {label: 'all counts: organisation, beyond the risk level: advantage closed (x1e3)', file: P/explain_p12_train.csv, where: {support: 'all k', quantity: 'closed_beyond_level_specific_x1e3|V+F'}, dp: 2}
+  - {label: 'all counts: organisation, beyond the risk level: probe own gain (x1e3)', file: P/explain_p12_train.csv, where: {support: 'all k', quantity: 'probe_gain_beyond_level_specific_x1e3|V+F'}, dp: 2}
+  - {label: 'target = title: task-specific positional advantage (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'detectable_format:title', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'target = quotation: task-specific positional advantage (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'startend:quotation', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'target = bullet list: task-specific positional advantage (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'detectable_format:number_bullet_lists', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'target = paragraphs: task-specific positional advantage (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'length_constraints:number_paragraphs', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'target = letter frequency: task-specific positional advantage (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'keywords:letter_frequency', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'target = title: closed by the risk level (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'detectable_format:title', quantity: 'closed_specific_x1e3|V'}, dp: 2}
+  - {label: 'target = bullet list: natural tendencies beyond the risk level, closed (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'detectable_format:number_bullet_lists', quantity: 'closed_beyond_level_specific_x1e3|V+LFN'}, dp: 2}
+  - {label: 'target = paragraphs: natural tendencies beyond the risk level, closed (x1e3)', file: P/explain_p12_by_type_train.csv, where: {support: 'k>=5', type_id: 'length_constraints:number_paragraphs', quantity: 'closed_beyond_level_specific_x1e3|V+LFN'}, dp: 2}
+- id: C2.18
+  rq: 2
+  experiment: factor_org_behaviour
+  claim: For the bullet-list instruction, how list-like a task's natural answer is reverses the effect of placement. Tasks that naturally answer in prose fail when the instruction comes first, by producing no bullets; tasks that naturally answer in lists fail more the later the instruction comes, by producing too many bullets. The pattern holds in all three models and after controlling for starting risk.
+  wording: Within a pool, where three tasks receive the same exact bullet-list instruction in the same lists, the violation rate of the least list-like task falls as the instruction moves from the first slot to the last, and that of the most list-like task rises. The difference in slope is positive in all three models, is present among interior slots as well as at the two ends, and remains on the log-odds scale and after adjusting for the task's starting risk. The two directions are two different failures. Where the natural answer is prose, the model omits the bullets when the instruction comes early. Where the natural answer is a list, the model writes more bullets than the exact number asked for, increasingly so the later the instruction comes. A naturally compatible format therefore does not make the instruction more robust to late placement; it supplies a competing default. For the paragraph instruction the relationship has the opposite sign and is clear on Llama only.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN only, exploratory; no held-out run. Observed violation rates, no predictor involved. Lists of three or more instructions; 50 pools have the bullet-list instruction, 17 the paragraph instruction. List-likeness = mean share of lines of the natural response that are list items, headings or table rows (feature F2). Comparisons are within pool (same exact instruction and parameters, same lists); tasks ranked within pool, and a within-pool regression with and without the interior violation rate m and m(1 - m) as covariates. Pool bootstrap, two-sided p; several measures are reported and are not adjusted for multiplicity. What a violation is comes from the released checker count on stored responses (bullet lines counted line by line; agreement with the stored verifier labels in P/explain_org_text_check_train.csv). Associations, not causal effects: list-likeness is a property of the task and may stand for other task properties. Held-out replication of the bullet-list direction under a frozen specification: C2.19 (replicates on Gemma-2B and Gemma-9B; positive on Llama with an interval including zero).'
+  values:
+  - {label: 'bullet list, least list-like task: violation in the first slot (%)', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'first', level: 'rank 1'}, scale: 100, dp: 1}
+  - {label: 'bullet list, least list-like task: violation in interior slots (%)', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'interior', level: 'rank 1'}, scale: 100, dp: 1}
+  - {label: 'bullet list, least list-like task: violation in the last slot (%)', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'last', level: 'rank 1'}, scale: 100, dp: 1}
+  - {label: 'bullet list, most list-like task: violation in the first slot (%)', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'first', level: 'rank 3'}, scale: 100, dp: 1}
+  - {label: 'bullet list, most list-like task: violation in interior slots (%)', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'interior', level: 'rank 3'}, scale: 100, dp: 1}
+  - {label: 'bullet list, most list-like task: violation in the last slot (%)', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'last', level: 'rank 3'}, scale: 100, dp: 1}
+  - {label: 'bullet list, most minus least list-like: slope of violation on relative slot', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'overall_slope', level: 'most minus least'}, dp: 3}
+  - {label: 'same, interior slots only', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'interior_slope', level: 'most minus least'}, dp: 3}
+  - {label: 'same: last-slot excess over interior slots', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'last_excess', level: 'most minus least'}, dp: 3}
+  - {label: 'same: first-slot excess over interior slots', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'first_excess', level: 'most minus least'}, dp: 3}
+  - {label: 'same: last-slot excess, log-odds', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'lo_last_excess', level: 'most minus least'}, dp: 3}
+  - {label: 'same: first-slot excess, log-odds', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'lo_first_excess', level: 'most minus least'}, dp: 3}
+  - {label: 'same: last-slot excess, lists of 3 to 5', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'last_excess_k3_5', level: 'most minus least'}, dp: 3}
+  - {label: 'same: last-slot excess, lists of 6 to 9', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'last_excess_k6_9', level: 'most minus least'}, dp: 3}
+  - {label: 'bullet list, per unit of list-likeness, adjusted for starting risk: slope on relative slot', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'slope adjusted for starting risk', feature: 'F2', measure: 'overall_slope', level: 'per unit of the feature'}, dp: 3}
+  - {label: 'same, adjusted: interior slope', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'slope adjusted for starting risk', feature: 'F2', measure: 'interior_slope', level: 'per unit of the feature'}, dp: 3}
+  - {label: 'same, adjusted: last-slot excess', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'slope adjusted for starting risk', feature: 'F2', measure: 'last_excess', level: 'per unit of the feature'}, dp: 3}
+  - {label: 'same, adjusted: first-slot excess', file: P/explain_org_train.csv, where: {instruction: 'bullet list', analysis: 'slope adjusted for starting risk', feature: 'F2', measure: 'first_excess', level: 'per unit of the feature'}, dp: 3}
+  - {label: 'least list-like task, instruction first: responses with no bullets (%)', file: P/explain_org_text_train.csv, where: {instruction: 'bullet list', kind: 'none', rank: '1', slot: 'first'}, scale: 100, dp: 1}
+  - {label: 'least list-like task, instruction last: responses with no bullets (%)', file: P/explain_org_text_train.csv, where: {instruction: 'bullet list', kind: 'none', rank: '1', slot: 'last'}, scale: 100, dp: 1}
+  - {label: 'most list-like task, instruction first: responses with too many bullets (%)', file: P/explain_org_text_train.csv, where: {instruction: 'bullet list', kind: 'many', rank: '3', slot: 'first'}, scale: 100, dp: 1}
+  - {label: 'most list-like task, instruction last: responses with too many bullets (%)', file: P/explain_org_text_train.csv, where: {instruction: 'bullet list', kind: 'many', rank: '3', slot: 'last'}, scale: 100, dp: 1}
+  - {label: 'most list-like task, instruction last: responses with no bullets (%)', file: P/explain_org_text_train.csv, where: {instruction: 'bullet list', kind: 'none', rank: '3', slot: 'last'}, scale: 100, dp: 1}
+  - {label: 'paragraphs, most minus least list-like: slope of violation on relative slot', file: P/explain_org_train.csv, where: {instruction: 'paragraphs', analysis: 'contrast', feature: 'F2', measure: 'overall_slope', level: 'most minus least'}, dp: 3}
+  - {label: 'paragraphs: last-slot excess over interior slots', file: P/explain_org_train.csv, where: {instruction: 'paragraphs', analysis: 'contrast', feature: 'F2', measure: 'last_excess', level: 'most minus least'}, dp: 3}
+  - {label: 'paragraphs, per unit of list-likeness, adjusted for starting risk: slope on relative slot', file: P/explain_org_train.csv, where: {instruction: 'paragraphs', analysis: 'slope adjusted for starting risk', feature: 'F2', measure: 'overall_slope', level: 'per unit of the feature'}, dp: 3}
+  - {label: 'paragraphs, most list-like task, instruction first: too many paragraphs (%)', file: P/explain_org_text_train.csv, where: {instruction: 'paragraphs', kind: 'many', rank: '3', slot: 'first'}, scale: 100, dp: 1}
+  - {label: 'paragraphs, most list-like task, instruction last: too many paragraphs (%)', file: P/explain_org_text_train.csv, where: {instruction: 'paragraphs', kind: 'many', rank: '3', slot: 'last'}, scale: 100, dp: 1}
+- id: C2.19
+  rq: 2
+  experiment: position_heldout
+  claim: On the 22 held-out pools the probe keeps a task-specific positional advantage after the structure table, and part of it is sensitivity to placement, in all three models. Natural-response organisation closes part of it beyond the risk level in two models, and the bullet-list direction holds in two models. The short-list placement reference closes part of it on Llama only.
+  wording: Under a specification frozen before the run, with every coefficient fitted on the training pools, five statements were tested per model with adjustment across the five. The task-specific positional advantage after the structure table and its sensitivity part replicate in all three models. Organisation of the natural response closes part of the advantage beyond the observed risk level on Llama and Gemma-2B; on Gemma-9B the estimate is positive and misses after adjustment. For the bullet-list instruction, violation rises with later placement the more list-like the task's natural answer is, on Gemma-2B and Gemma-9B; on Llama the estimate is positive and its interval includes zero. The placement reference from lists of two to four instructions closes part of the advantage on Llama only.
+  evidence: mixed
+  placement: main
+  limits: 'Exploratory with a frozen specification (pilots/results_page_v2/PRESPEC_position_explanations.md, sha256 12a16c8f, hashed 2026-12-05T22:02:14Z, before any held-out outcome was read for it). The held-out pools had been opened for other analyses, the five statements were chosen on the training pools, and the table-augmented pair is itself post hoc. Original chain lists only (the construction of the training pools); 22 pools, pool bootstrap 10,000 draws, one-sided p, Holm across the five statements within a model; a statement is general if it replicates in at least two models and model-specific if in one. The risk level and the placement reference are generation-assisted. With 22 pools S3 and S4 were stated in advance to be weakly powered on Gemma-2B. Secondary rows are read pointwise. Secondary runs under the same specification: the full held-out design (every list; the short-list reference is then built from many more lists than on the training pools) and the run with the instruction types whose held-out heads did not converge dropped (number-placeholders on Llama; number-placeholders and keyword-frequency on Gemma-9B; none on Gemma-2B). They do not change the labels above.'
+  values:
+  - {label: 'HELD-OUT: S1 task-specific positional advantage after the table (x1e3, all counts)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S1'}, dp: 2}
+  - {label: 'HELD-OUT: S1 Holm-adjusted one-sided p (five statements)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S1'}, cols: [p_holm], dp: 4}
+  - {label: 'training pools: S1 task-specific positional advantage after the table (x1e3, all counts)', file: P/explain_pos_spec_summary_train.csv, where: {statement: 'S1'}, dp: 2}
+  - {label: 'HELD-OUT: S2 of which sensitivity to placement (x1e3)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S2'}, dp: 2}
+  - {label: 'HELD-OUT: S2 Holm-adjusted one-sided p (five statements)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S2'}, cols: [p_holm], dp: 4}
+  - {label: 'training pools: S2 of which sensitivity to placement (x1e3)', file: P/explain_pos_spec_summary_train.csv, where: {statement: 'S2'}, dp: 2}
+  - {label: 'HELD-OUT: S3 organisation closes part beyond the risk level (x1e3, five or more)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S3'}, dp: 2}
+  - {label: 'HELD-OUT: S3 Holm-adjusted one-sided p (five statements)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S3'}, cols: [p_holm], dp: 4}
+  - {label: 'training pools: S3 organisation closes part beyond the risk level (x1e3, five or more)', file: P/explain_pos_spec_summary_train.csv, where: {statement: 'S3'}, dp: 2}
+  - {label: 'HELD-OUT: S4 short-list placement reference closes part (x1e3, five or more)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S4'}, dp: 2}
+  - {label: 'HELD-OUT: S4 Holm-adjusted one-sided p (five statements)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S4'}, cols: [p_holm], dp: 4}
+  - {label: 'training pools: S4 short-list placement reference closes part (x1e3, five or more)', file: P/explain_pos_spec_summary_train.csv, where: {statement: 'S4'}, dp: 2}
+  - {label: 'HELD-OUT: S5 bullet list: placement slope per unit of list-likeness, risk-adjusted', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S5'}, dp: 3}
+  - {label: 'HELD-OUT: S5 Holm-adjusted one-sided p (five statements)', file: P/explain_pos_spec_summary_test.csv, where: {statement: 'S5'}, cols: [p_holm], dp: 4}
+  - {label: 'training pools: S5 bullet list: placement slope per unit of list-likeness, risk-adjusted', file: P/explain_pos_spec_summary_train.csv, where: {statement: 'S5'}, dp: 3}
+  - {label: 'HELD-OUT: total positional advantage after the table (x1e3)', file: P/explain_l1_test.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_total_x1e3|tbl'}, dp: 2}
+  - {label: 'HELD-OUT: task-general positional advantage, corrected (x1e3)', file: P/explain_l1_test.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_general_x1e3|tbl'}, dp: 2}
+  - {label: 'HELD-OUT: task-specific advantage that follows from the risk level (x1e3)', file: P/explain_l1_test.csv, where: {factor: 'position', subset: 'all', quantity: 'level_avgpath_specific_x1e3|ti'}, dp: 2}
+  - {label: 'HELD-OUT: share of the task-specific advantage recurring across lists', file: P/explain_l1_test.csv, where: {factor: 'position', subset: 'all', quantity: 'advantage_share_persistent_of_dep|tbl'}, dp: 2}
+  - {label: 'HELD-OUT: task-specific variation captured by text + table', file: P/explain_l1_test.csv, where: {factor: 'position', subset: 'all', quantity: 'captured_specific|B2+T'}, dp: 3}
+  - {label: 'HELD-OUT: task-specific variation captured by probe + table', file: P/explain_l1_test.csv, where: {factor: 'position', subset: 'all', quantity: 'captured_specific|H2+T'}, dp: 3}
+  - {label: 'HELD-OUT: task-specific positional advantage, five or more instructions (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'adv_before_specific_x1e3'}, dp: 2}
+  - {label: 'HELD-OUT: closed by the observed risk level (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'closed_specific_x1e3|V'}, dp: 2}
+  - {label: 'HELD-OUT: organisation beyond the level: text predictor own gain (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'text_gain_beyond_level_specific_x1e3|V+F'}, dp: 2}
+  - {label: 'HELD-OUT: organisation beyond the level: probe own gain (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'probe_gain_beyond_level_specific_x1e3|V+F'}, dp: 2}
+  - {label: 'HELD-OUT: length beyond the level: closed (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+L'}, dp: 2}
+  - {label: 'HELD-OUT: natural propensity beyond the level: closed (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+N'}, dp: 2}
+  - {label: 'HELD-OUT: single-instruction compliance beyond the level: closed (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+S'}, dp: 2}
+  - {label: 'HELD-OUT: placement reference alone: task-specific variation captured', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'alone_captured_specific|R'}, dp: 2}
+  - {label: 'HELD-OUT: placement reference: text predictor own gain (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'text_gain_specific_x1e3|R'}, dp: 2}
+  - {label: 'HELD-OUT: placement reference: probe own gain (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'probe_gain_specific_x1e3|R'}, dp: 2}
+  - {label: 'HELD-OUT: placement reference beyond the level: closed (x1e3)', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'closed_beyond_level_specific_x1e3|V+R'}, dp: 2}
+  - {label: 'HELD-OUT: level + reference + four properties: share of the task-specific advantage closed', file: P/explain_p12_test.csv, where: {support: 'k>=5', quantity: 'closed_share_specific|V+R+LFNS'}, dp: 2}
+  - {label: 'HELD-OUT: bullet list, least list-like task: violation in the first slot (%)', file: P/explain_org_test.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'first', level: 'rank 1'}, scale: 100, dp: 1}
+  - {label: 'HELD-OUT: bullet list, least list-like task: violation in the last slot (%)', file: P/explain_org_test.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'last', level: 'rank 1'}, scale: 100, dp: 1}
+  - {label: 'HELD-OUT: bullet list, most list-like task: violation in the first slot (%)', file: P/explain_org_test.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'first', level: 'rank 3'}, scale: 100, dp: 1}
+  - {label: 'HELD-OUT: bullet list, most list-like task: violation in the last slot (%)', file: P/explain_org_test.csv, where: {instruction: 'bullet list', analysis: 'profile', feature: 'F2', measure: 'last', level: 'rank 3'}, scale: 100, dp: 1}
+  - {label: 'HELD-OUT: bullet list, most minus least list-like: slope of violation on relative slot', file: P/explain_org_test.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'overall_slope', level: 'most minus least'}, dp: 3}
+  - {label: 'HELD-OUT: bullet list, most minus least list-like: first-slot excess', file: P/explain_org_test.csv, where: {instruction: 'bullet list', analysis: 'contrast', feature: 'F2', measure: 'first_excess', level: 'most minus least'}, dp: 3}
+  - {label: 'HELD-OUT: paragraphs (8 pools), most minus least list-like: last-slot excess', file: P/explain_org_test.csv, where: {instruction: 'paragraphs', analysis: 'contrast', feature: 'F2', measure: 'last_excess', level: 'most minus least'}, dp: 3}
+  - {label: 'SECONDARY, full held-out design: S1 estimate', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S1'}, dp: 2}
+  - {label: 'SECONDARY, full held-out design: S1 Holm-adjusted p', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S1'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, full held-out design: S2 estimate', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S2'}, dp: 2}
+  - {label: 'SECONDARY, full held-out design: S2 Holm-adjusted p', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S2'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, full held-out design: S3 estimate', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S3'}, dp: 2}
+  - {label: 'SECONDARY, full held-out design: S3 Holm-adjusted p', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S3'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, full held-out design: S4 estimate', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S4'}, dp: 2}
+  - {label: 'SECONDARY, full held-out design: S4 Holm-adjusted p', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S4'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, full held-out design: S5 estimate', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S5'}, dp: 3}
+  - {label: 'SECONDARY, full held-out design: S5 Holm-adjusted p', file: P/explain_pos_spec_summary_test_alllists.csv, where: {statement: 'S5'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, non-converged heads dropped: S1 estimate', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S1'}, dp: 2}
+  - {label: 'SECONDARY, non-converged heads dropped: S1 Holm-adjusted p', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S1'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, non-converged heads dropped: S2 estimate', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S2'}, dp: 2}
+  - {label: 'SECONDARY, non-converged heads dropped: S2 Holm-adjusted p', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S2'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, non-converged heads dropped: S3 estimate', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S3'}, dp: 2}
+  - {label: 'SECONDARY, non-converged heads dropped: S3 Holm-adjusted p', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S3'}, cols: [p_holm], dp: 4}
+  - {label: 'SECONDARY, non-converged heads dropped: S4 estimate', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S4'}, dp: 2}
+  - {label: 'SECONDARY, non-converged heads dropped: S4 Holm-adjusted p', file: P/explain_pos_spec_summary_test_convcheck.csv, where: {statement: 'S4'}, cols: [p_holm], dp: 4}
 - id: C2.7
   rq: 2
   experiment: cross_model_agreement

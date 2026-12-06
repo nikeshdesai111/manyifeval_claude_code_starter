@@ -1,0 +1,4 @@
+split,generator,responses,agreement_with_verifier
+train,llama,1835130,0.9999624004838894
+train,gemma2b,1835130,0.9999558614376093
+train,gemma9b,1835130,0.999717731168909

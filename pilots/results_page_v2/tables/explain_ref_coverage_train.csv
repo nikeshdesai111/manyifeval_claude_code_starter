@@ -1,0 +1,17 @@
+split,quantity,value
+train,pools,50.0
+train,k1_instructions_per_pool,10.0
+train,k2_unordered_pairs_per_pool,10.0
+train,k2_unordered_pairs_possible_per_pool,45.0
+train,k2_ordered_lists_per_pool,20.0
+train,ordered_type_pairs_present_of_210,186.0
+train,ordered_type_pairs_pools_median,4.0
+train,ordered_type_pairs_with_ge6_pools,58.0
+train,ordered_type_pairs_with_ge10_pools,30.0
+train,share_of_within_list_pairs_with_in_pool_k2_list,0.2907363492063492
+train,companion_swaps_k3plus,561000.0
+train,companion_swaps_both_exact_pair_refs,0.0
+train,companion_swaps_one_exact_pair_ref,0.39572192513368987
+train,append_targets_kbefore2plus,108000.0
+train,append_targets_with_exact_pair_ref,0.25
+train,append_pools_with_exact_pair_ref,50.0
