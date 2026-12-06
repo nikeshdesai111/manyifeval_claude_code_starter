@@ -66,3 +66,14 @@ Published master page: see the link recorded at the bottom of this file.
 ## Published master page
 
 https://claude.ai/artifact/6ri9N6k3HQCXvm1SFNnE9Z (version 1, 2026-12-03; private). Republish `research_master/page/index.html` to the same link after each rebuild. The earlier results page remains at https://claude.ai/artifact/3ivGJVSs7uo7u9SKV6v5rH.
+
+## Audit of 2026-12-06
+
+- Tables may now also live under `pilots/behaviour_factors/tables/` (alias `BF/` in `build_lib.py`); the page embeds
+  figures from `pilots/behaviour_factors/figures/` with `{{bfimg:file|caption}}`.
+- `METHODOLOGY.md` 0.10 defines the two decompositions and the two estimators of the first; 2.19 is the audit of which
+  component each explanatory analysis measures. Terms: "task-averaged / task-dependent" = exact sample split;
+  "task-general / task-specific" = corrected split; "context-averaged / context-dependent" = the task-instruction split
+  of Question 3.
+- The state of every master file before this audit is in `archive/pre_audit_2026-12-06/`.
+- Republished to the same link on 2026-12-06 (version 25) after this rebuild. The link is shared as "anyone with the link".

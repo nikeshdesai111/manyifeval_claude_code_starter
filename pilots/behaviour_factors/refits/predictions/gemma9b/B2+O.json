@@ -1,0 +1,1 @@
+{"model": "gemma9b", "spec": "B2+O", "blocks": [["EP", "P"], ["ER", "R"], ["S", "S"], ["O", "S"]], "setting": {"P": 1000000.0, "R": 10000000.0}, "oof_loss": 0.4060493039326114, "wall_s": 120.0, "prespec": "PRESPEC_explain_gain_DRAFT.md (TRAIN development)"}

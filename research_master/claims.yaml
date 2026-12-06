@@ -184,7 +184,7 @@ claims:
   wording: When both predictors are given an explicit table of structural facts (the target's slot, whether it is first or last, the types of its neighbours, which companions come before or after), the text baseline improves a great deal and the probe hardly at all. On held-out pools the gap between them shrinks by about a fifth to a third on Llama for position, appending and companions (and not measurably when only the target moves) and by about half to four-fifths on the two Gemma models. The interval of the remaining gap excludes zero for every factor and model. For task the table closes nothing. The pooled likelihood advantage of the probe is also smaller with the table and remains clearly positive.
   evidence: supported
   placement: appendix
-  limits: 'POST HOC, stronger baseline. The table-augmented predictors were designed in a draft specification and first run on training pools; the held-out run follows addendum pilots/results_page_v2/PRESPEC_table_baseline_ADDENDUM.md (sha256 ab6af027..., hashed 2026-12-04T05:29:07Z before any table-augmented predictor was scored on held-out pools), written after the held-out pools had been opened for other work. The registered comparison (text against probe, K10_TEST_PRESPEC) is unchanged and remains the headline; this is shown beside it. Intervals are pointwise, no multiplicity correction. Path check passed (structure-only refit reproduces the saved held-out predictions to below 1e-6). One or two of 15 per-type heads did not converge in some all-training fits (number-placeholders; keyword-frequency for text + table on Gemma-9B); they are kept as fitted and not excluded.'
+  limits: 'COMPONENT - this scores the overall advantage (task-general and task-specific together); for the task-general advantage see C2.13 and C2.24. POST HOC, stronger baseline. The table-augmented predictors were designed in a draft specification and first run on training pools; the held-out run follows addendum pilots/results_page_v2/PRESPEC_table_baseline_ADDENDUM.md (sha256 ab6af027..., hashed 2026-12-04T05:29:07Z before any table-augmented predictor was scored on held-out pools), written after the held-out pools had been opened for other work. The registered comparison (text against probe, K10_TEST_PRESPEC) is unchanged and remains the headline; this is shown beside it. Intervals are pointwise, no multiplicity correction. Path check passed (structure-only refit reproduces the saved held-out predictions to below 1e-6). One or two of 15 per-type heads did not converge in some all-training fits (number-placeholders; keyword-frequency for text + table on Gemma-9B); they are kept as fitted and not excluded.'
   values:
   - {label: 'HELD-OUT: position, original gap (probe minus text)', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_gain_#2'}, dp: 3}
   - {label: 'HELD-OUT: position, gap with the table (probe + table minus text + table)', file: P/explain_e1_test.csv, where: {control: type, factor: position, quantity: 'r2true_within_gain_#T'}, dp: 3}
@@ -233,7 +233,7 @@ claims:
   wording: Adding the structure table in nested steps, boundary information (first and last slot) carries almost all of the table's benefit for position on Llama, and the order of the companions adds nothing there. On the two Gemma models boundary information adds little, and the types of the neighbouring instructions and of the companions before and after the target carry the benefit. For appending on Gemma-9B most of the gain comes with the neighbours block, which includes the type of the instruction in the last slot.
   evidence: supported
   placement: appendix
-  limits: 'TRAIN out of fold only, exploratory; no held-out run. Structure-only predictors (no text, no hidden state), registered contrasts at all counts, cells = type. Increments are nested in ONE fixed order (boundary, all slots, neighbours, companions before/after) and would differ in another order; first/last is derivable from slot and count, so its increment is about accessibility of the information. Token distance to the end of the prompt is already in the structure baseline and is not a separate block. Probe not refitted per block. The same nested steps on the text baseline give the same pattern in all three models (rows marked text baseline). A few per-type heads did not converge in the block refits; kept as fitted. Excluding every contrast served by a non-converged head leaves every increment inside its original interval (T/explain_convcheck_summary_train.csv).'
+  limits: 'COMPONENT - this scores the overall advantage, text side only, in one nesting order, and is SUPERSEDED for any statement about the task-general advantage by C2.24. TRAIN out of fold only, exploratory; no held-out run. Structure-only predictors (no text, no hidden state), registered contrasts at all counts, cells = type. Increments are nested in ONE fixed order (boundary, all slots, neighbours, companions before/after) and would differ in another order; first/last is derivable from slot and count, so its increment is about accessibility of the information. Token distance to the end of the prompt is already in the structure baseline and is not a separate block. Probe not refitted per block. The same nested steps on the text baseline give the same pattern in all three models (rows marked text baseline). A few per-type heads did not converge in the block refits; kept as fitted. Excluding every contrast served by a non-converged head leaves every increment inside its original interval (T/explain_convcheck_summary_train.csv).'
   values:
   - {label: 'position: + first / last indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#S:REF_structure->S+Tb'}, dp: 3}
   - {label: 'position: + all slot indicators', file: P/explain_blocks_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#S:S+Tb->S+Tp'}, dp: 3}
@@ -269,7 +269,7 @@ claims:
   wording: A reference built only from one- and two-instruction lists in other pools (how each instruction type behaves alone, first, last, and beside each other type) explains about as much of the real shift under a position move, an appended instruction or a swapped companion in lists of three or more as the structure table trained on all lists. Given to a predictor that already has the table it adds nothing. The table's knowledge is therefore type-level behavioural knowledge that is already visible with two instructions.
   evidence: supported
   placement: main
-  limits: 'TRAIN only, exploratory; no held-out run. Restricted support - scored contrasts come from lists of three or more, references from lists of one and two, so reference responses and scored outcomes are disjoint; the probe''s gap is reported on the same support in C2.11. Type tables cross-fitted by pool; the reference enters on the shift, within cells, out of fold. Intervals are conditional on the reference tables (not re-estimated per bootstrap draw). Share of the noise-free shift within instruction type.'
+  limits: 'COMPONENT - references are pooled over the three tasks and scored on the overall shift; the comparison with the table is on one denominator and stands. TRAIN only, exploratory; no held-out run. Restricted support - scored contrasts come from lists of three or more, references from lists of one and two, so reference responses and scored outcomes are disjoint; the probe''s gap is reported on the same support in C2.11. Type tables cross-fitted by pool; the reference enters on the shift, within cells, out of fold. Intervals are conditional on the reference tables (not re-estimated per bootstrap draw). Share of the noise-free shift within instruction type.'
   values:
   - {label: 'position: two-instruction type-level reference alone', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_0+tALL'}, dp: 3}
   - {label: 'position: structure table alone (no text, no state)', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_T'}, dp: 3}
@@ -287,7 +287,7 @@ claims:
   wording: Six candidate properties were measured for each exact instruction from its one- and two-instruction lists, beyond what its type predicts - placement and order sensitivity (position), load sensitivity and the added instruction's interference (appending), general disruptiveness and pair-specific compatibility (companions). Only placement sensitivity transfers to longer lists, predicting a few percent of the real positional shift, and text and probe gain about equally from it. None of the six closes a meaningful part of the probe's advantage over the table-augmented text baseline.
   evidence: negative
   placement: appendix
-  limits: 'TRAIN only, exploratory; no held-out run. The references are generation-assisted and only moderately reliable (pooled split-half reliability about 0.5 to 0.7 from five responses per prompt; each training instruction has two two-instruction partners), so a real effect would be weakened, not erased; pair-specific order (about 0.4 to 0.5) is not estimable. Features failing the 0.70 gate for their instruction type are set to zero (primary); the ungated version gives the same picture. Exact-pair compatibility for companion swaps cannot be tested on training pools - no swap has both pair references there. Same restricted support as C2.10. Not evidence about what the hidden state encodes.'
+  limits: 'COMPONENT - the gap is the overall gap on lists of three or more; the features do not vary by task so they can only close the task-averaged part; the null holds under any denominator. TRAIN only, exploratory; no held-out run. The references are generation-assisted and only moderately reliable (pooled split-half reliability about 0.5 to 0.7 from five responses per prompt; each training instruction has two two-instruction partners), so a real effect would be weakened, not erased; pair-specific order (about 0.4 to 0.5) is not estimable. Features failing the 0.70 gate for their instruction type are set to zero (primary); the ungated version gives the same picture. Exact-pair compatibility for companion swaps cannot be tested on training pools - no swap has both pair references there. Same restricted support as C2.10. Not evidence about what the hidden state encodes.'
   values:
   - {label: 'position: probe''s gap over text, both with the table (lists of 3+)', file: P/explain_ref_eval_train.csv, where: {factor: 'position', quantity: 'r2true_within_gain_#gap'}, dp: 3}
   - {label: 'appending: probe''s gap over text, both with the table (lists of 3+)', file: P/explain_ref_eval_train.csv, where: {factor: 'append', quantity: 'r2true_within_gain_#gap'}, dp: 3}
@@ -329,7 +329,7 @@ claims:
   wording: On held-out pools the probe's gain over the table-augmented text baseline at two instructions is not distinguishable from zero for the one-to-two append transition in any model and for position on two of three models; companions on Llama is the clear exception. At five instructions the position gain is positive in all three models.
   evidence: supported
   placement: appendix
-  limits: Read from the saved registered evaluation rerun on the table-augmented pair (post hoc; PRESPEC_table_throughout_ADDENDUM). Pointwise by stratum; strata at two instructions are small. Squared-error reduction x1e3.
+  limits: COMPONENT - overall advantage by stratum. Read from the saved registered evaluation rerun on the table-augmented pair (post hoc; PRESPEC_table_throughout_ADDENDUM). Pointwise by stratum; strata at two instructions are small. Squared-error reduction x1e3.
   values:
   - {label: 'HELD-OUT: position, two instructions', file: RB/eval2_position_skill.csv, where: {stratum: '2', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
   - {label: 'HELD-OUT: position, five instructions', file: RB/eval2_position_skill.csv, where: {stratum: '5', quantity: 'dmse_#2'}, scale: 1000, dp: 2}
@@ -340,7 +340,7 @@ claims:
 - id: C2.13
   rq: 2
   experiment: factor_task_split
-  claim: The structure table closes only the task-averaged part of the probe's advantage on position, appending and companions. What remains is mostly task-dependent for position, about half task-dependent on Llama for appending and companions, and mostly task-averaged for those two factors on the Gemma models.
+  claim: SUPPORTING ANALYSIS (exact sample split; the corrected split of C2.14 and C2.33 is the primary estimator). The structure table closes only the task-averaged part of the probe's advantage on position, appending and companions. What remains is mostly task-dependent for position, about half task-dependent on Llama for appending and companions, and mostly task-averaged for those two factors on the Gemma models.
   wording: Splitting each matched contrast into its average over the pool's three tasks and each task's deviation from that average, the structure table removes advantage only from the task-averaged part and none from the task-dependent part. After the table, about two-thirds of the remaining positional advantage is task-dependent on Llama and Gemma-9B and about two-fifths on Gemma-2B. For appending and companions the remaining advantage is about half task-dependent on Llama and mostly task-averaged on the Gemma models, where the task-dependent advantage is not distinguishable from zero. Both predictors capture over half of the task-averaged variation and very little of the task-dependent variation, which is about a third of the real shift.
   evidence: supported
   placement: main
@@ -645,6 +645,2039 @@ claims:
   placement: internal
   limits: Draft spec, TRAIN only, unresolved anomaly.
   values: []
+- id: C2.20
+  rq: 2
+  experiment: bf_position_behaviour
+  claim: 'Absolute placement: the slot number itself is something the text baseline already tracks; what it misses is the boundary (first, last) and, above all, which companion types a move puts in front of the target.'
+  wording: Averaged over orderings, where an instruction sits changes its task-general risk. A straight line in the slot number accounts for two-fifths to a half of that variation and the text baseline already reproduces it, so the probe has no advantage there. First and last position account for a fifth to a third, the text baseline misses part of it, and a fifth to a third of the probe's task-general placement advantage sits there. A description that also knows which companion types end up before the target accounts for about seven-tenths of the variation, more than giving every slot at every count its own value, and about three-quarters of the probe's advantage sits on it. Counting slots from the start, from the end or relatively makes little difference.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN only, exploratory, no multiplicity correction unless stated; pool bootstrap conditional on the fitted coefficients. Task-general = three-task corrected (averaged - 0.5 x dependent); the descriptions are fitted on other pools at instruction-type level, so the components are task-general by construction. Target: slot profile of an instruction within one instruction set, averaged over the orderings, centred over slots; weights equal per count, not the registered weights, so totals differ from C2.14. ''Advantage on a property'' = text gain minus probe gain when the description is handed to each as a residual augmentation fitted out of fold. First-minus-middle rows come from the earlier frozen hygiene analysis (all tasks pooled, means).'
+  values:
+  - label: task-general placement variation (x1e3)
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: signal_general_x1e3
+    dp: 2
+  - label: 'share accounted for: slot number, linear'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: absolute slot (linear)||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: first / last'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: boundary (first, last)||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: every slot at every count'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: every slot at every count||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: first / last + which companion types come before'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: boundary + relative x companion types||share_of_general_signal
+    dp: 2
+  - label: 'first / last: part the text baseline misses (share of the component)'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: boundary (first, last)||missed_share|B2
+    dp: 2
+  - label: 'first / last: part the probe misses'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: boundary (first, last)||missed_share|H2
+    dp: 2
+  - label: probe's task-general placement advantage (x1e3)
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: adv_general_x1e3|orig
+    dp: 2
+  - label: 'share of that advantage on: slot number, linear'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: absolute slot (linear)||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: first / last'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: boundary (first, last)||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: first / last + companion types before'
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: boundary + relative x companion types||share_of_general_adv|orig
+    dp: 2
+  - label: advantage left with the structure table (x1e3)
+    file: BF/position_components_train.csv
+    where:
+      target: placement
+      quantity: adv_general_x1e3|tbl
+    dp: 2
+  - label: 'HELD-OUT, earlier frozen analysis: first minus middle slot (points)'
+    file: T/hyg_firstmid_test.csv
+    where: {}
+    dp: 2
+    cols:
+    - est_pp
+    - lo
+    - hi
+  - label: 'training pools: first minus middle slot (points)'
+    file: T/hyg_firstmid_train.csv
+    where: {}
+    dp: 2
+    cols:
+    - est_pp
+    - lo
+    - hi
+- id: C2.21
+  rq: 2
+  experiment: bf_position_behaviour
+  claim: 'Relational placement with the target''s slot fixed: whether each companion type comes before or after the target is a strong behavioural effect that the text baseline barely captures and the probe captures well.'
+  wording: Holding the instruction set and the target's slot fixed and only reordering the companions, the text baseline captures about a tenth of the task-general variation and the probe about half to two-thirds. Which companion types come before the target accounts for a quarter to a half of that variation; the text baseline misses 70 to 86 percent of this component and the probe 2 to 8 percent; 45 to 77 percent of the probe's advantage sits on it. The types of the two neighbours account for 11 to 19 percent and add a little beyond side; the type in the last slot adds almost nothing once side and neighbours are known; proximity explains less than side.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN only, exploratory, no multiplicity correction unless stated; pool bootstrap conditional on the fitted coefficients. Task-general = three-task corrected (averaged - 0.5 x dependent); the descriptions are fitted on other pools at instruction-type level, so the components are task-general by construction. Target: rate in one ordering minus the mean over the orderings of the same set with the same target slot (lists of three or more). This is not the registered position contrast, which averages over orderings. Weights equal per count.'
+  values:
+  - label: task-general arrangement variation (x1e3)
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: signal_general_x1e3
+    dp: 2
+  - label: share captured by the text baseline
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: captured_general|B2
+    dp: 2
+  - label: share captured by the probe
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: captured_general|H2
+    dp: 2
+  - label: share captured by text + table
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: captured_general|B2T
+    dp: 2
+  - label: 'share accounted for: each companion type before / after'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: side (each companion type before/after)||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: both neighbours'' types'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: both neighbours' types||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: type in the last slot'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: type in the last slot||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: side + neighbours + last-slot type'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: side + neighbours + last-slot type||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: proximity (1/distance by side)'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: proximity (1/distance by side)||share_of_general_signal
+    dp: 2
+  - label: 'side: part the text baseline misses'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: side (each companion type before/after)||missed_share|B2
+    dp: 2
+  - label: 'side: part the probe misses'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: side (each companion type before/after)||missed_share|H2
+    dp: 2
+  - label: probe's task-general arrangement advantage (x1e3)
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: adv_general_x1e3|orig
+    dp: 2
+  - label: 'share of that advantage on: side'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: side (each companion type before/after)||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: both neighbours'' types'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: both neighbours' types||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: side + neighbours + last-slot type'
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: side + neighbours + last-slot type||share_of_general_adv|orig
+    dp: 2
+  - label: advantage left with the structure table (x1e3)
+    file: BF/position_components_train.csv
+    where:
+      target: arrangement
+      quantity: adv_general_x1e3|tbl
+    dp: 2
+- id: C2.22
+  rq: 2
+  experiment: bf_swap_behaviour
+  claim: 'Appending: the shift is mostly about which instruction type is appended after which target, not general burden; the former-last instruction''s loss of the last slot is real but small.'
+  wording: The common burden of one more instruction accounts for about 2 percent of the task-general variation of the append shift, target type and added type together for about a sixth, and the target-by-added type pair for about three-fifths to two-thirds. Between two-fifths and three-quarters of the probe's task-general appending advantage sits on the pair level. An instruction that was last shifts by about a point less than the others when one more is appended; this accounts for at most 2 percent of the variation and a few percent of the advantage. Target position and added-type-by-count add nothing.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN only, exploratory, no multiplicity correction unless stated; pool bootstrap conditional on the fitted coefficients. Task-general = three-task corrected (averaged - 0.5 x dependent); the descriptions are fitted on other pools at instruction-type level, so the components are task-general by construction. Target: the append shift, uncentred, all transitions including one to two and the former-last instruction (the registered append contrast excludes the former-last instruction). Descriptions fitted across target types, nested in one order. An appended instruction is always after the target, so the pair effect here cannot separate compatibility from order (see C2.27). Weights equal per transition.'
+  values:
+  - label: task-general variation of the append shift (x1e3)
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: signal_general_x1e3
+    dp: 2
+  - label: 'share accounted for: common burden (level, count)'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 1 common burden (level, count)||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: + target type + added type'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 3 + added type||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: + target x added type'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 4 + target x added type||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: + former-last role + target position'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 6 + target position||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: former-last role alone'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 'alone: former-last role||share_of_general_signal'
+    dp: 2
+  - label: probe's task-general appending advantage (x1e3)
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: adv_general_x1e3|orig
+    dp: 2
+  - label: 'share of that advantage on: common burden'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 1 common burden (level, count)||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: + target type + added type'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 3 + added type||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: + target x added type'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 4 + target x added type||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: former-last role alone'
+    file: BF/swap_components_train.csv
+    where:
+      target: append shift
+      quantity: 'alone: former-last role||share_of_general_adv|orig'
+    dp: 2
+  - label: mean shift, instructions that were not last (points)
+    file: BF/swap_behaviour_train.csv
+    where:
+      measure: append:others
+      quantity: all transitions
+    dp: 2
+  - label: mean shift, the former-last instruction (points)
+    file: BF/swap_behaviour_train.csv
+    where:
+      measure: append:former_last
+      quantity: all transitions
+    dp: 2
+  - label: former-last minus others (points)
+    file: BF/swap_behaviour_train.csv
+    where:
+      measure: append:former_last_minus_others
+      quantity: all transitions
+    dp: 2
+- id: C2.23
+  rq: 2
+  experiment: bf_swap_behaviour
+  claim: 'Companions: unordered type compatibility is strong and both predictors already capture it; its dependence on whether the companion is before or after the target is where the probe is ahead. Adjacency, count and last-slot modifiers contribute nothing reliable.'
+  wording: A companion type's general disruptiveness accounts for 4 to 8 percent of the task-general variation of a swap; the target-by-companion type pair for a quarter to three-fifths, and neither predictor leaves a measurable part of it unexplained. Letting the pair effect depend on the side adds 7 to 19 percent of the variation; the text baseline misses a third to three-quarters of this side dependence and the probe almost none, and about half of the probe's task-general companion advantage sits on pair-by-side. Adjacency adds nothing. The apparent closure from a count modifier comes from both predictors getting worse out of fold and is not a finding.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN only, exploratory, no multiplicity correction unless stated; pool bootstrap conditional on the fitted coefficients. Task-general = three-task corrected (averaged - 0.5 x dependent); the descriptions are fitted on other pools at instruction-type level, so the components are task-general by construction. Target: the registered companion swap shift, uncentred; weights equal per count. Type level only: exact instructions and parameters are not identifiable (each pool has one instance of a type; each exact swap exists at one count). Additivity and side rows come from the earlier frozen companion analyses.'
+  values:
+  - label: task-general variation of the swap shift (x1e3)
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: signal_general_x1e3
+    dp: 2
+  - label: 'share accounted for: general disruptiveness of the companion type'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 1 general disruptiveness of the companion type||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: + target x companion type'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 2 + target x companion type||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: + side (before / after)'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 3 + side (companion before/after)||share_of_general_signal
+    dp: 2
+  - label: 'share accounted for: + adjacency'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 4 + adjacency||share_of_general_signal
+    dp: 2
+  - label: 'side dependence alone: share accounted for'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 'alone: side modifier||share_of_general_signal'
+    dp: 2
+  - label: 'side dependence: part the text baseline misses'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 'alone: side modifier||missed_share|B2'
+    dp: 2
+  - label: 'side dependence: part the probe misses'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 'alone: side modifier||missed_share|H2'
+    dp: 2
+  - label: probe's task-general companion advantage (x1e3)
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: adv_general_x1e3|orig
+    dp: 2
+  - label: 'share of that advantage on: general disruptiveness'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 1 general disruptiveness of the companion type||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: + target x companion type'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 2 + target x companion type||share_of_general_adv|orig
+    dp: 2
+  - label: 'share of that advantage on: + side'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 3 + side (companion before/after)||share_of_general_adv|orig
+    dp: 2
+  - label: 'count modifier: text baseline''s own out-of-fold gain (x1e3; negative = worse)'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 'alone: count modifier||missed_x1e3|B2'
+    dp: 2
+  - label: 'count modifier: probe''s own out-of-fold gain (x1e3)'
+    file: BF/swap_components_train.csv
+    where:
+      target: swap shift
+      quantity: 'alone: count modifier||missed_x1e3|H2'
+    dp: 2
+  - label: 'earlier analysis: additive share of type-pair effects'
+    file: T/companion_additive_additivity_train.csv
+    where:
+      quantity: share_additive
+    dp: 2
+  - label: 'earlier analysis: later minus earlier companion, RMS effect (points)'
+    file: T/companion_side.csv
+    where:
+      quantity: later_minus_earlier
+    dp: 2
+    cols:
+    - rms_pp
+    - lo
+    - hi
+- id: C2.24
+  rq: 2
+  experiment: bf_block_closure
+  claim: On the registered contrasts, the ordered-companion block of the existing structure table closes a large part of the probe's task-general advantage on position, appending and companions; boundary and neighbours are secondary and overlap with it on position.
+  wording: With the registered contrasts and weights and the three-task correction, handing both predictors only the ordered-companion columns (each companion type before or after the target) closes about half to two-thirds of the task-general advantage on position, about a third to a half on appending and about a quarter to a third on companions. The boundary block closes about a fifth to three-tenths on position and is structurally zero on the other two; the neighbour block closes two-fifths to two-thirds on position and about a fifth on companions. On position a move changes order, neighbours, boundary and slot together, so the blocks are largely interchangeable there and the ordered-companion block's contribution given the other three is small. In appending the appended instruction is also the last-slot type, so the controls block carries the same information. The whole table closes nine-tenths or more of the task-general positional advantage.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN out of fold, exploratory. Registered position, append and companion contrasts, registered hierarchical weights, triplets over the pool''s three tasks, corrected task-general component only (table columns do not vary across the three tasks, so only the task-averaged error can change). Closure = text gain minus probe gain from residual augmentation (per target type, out of fold by pool, ridge strength chosen per block set by the summed gain of both predictors). Augmentation understates each predictor''s own gain; own gains must be read from the refits in C2.25. Holm over 18 tests per model (three blocks alone and given the rest, three factors); the smallest attainable adjusted p with 5,000 draws is 0.004. No feature was added to the table. Supersedes C2.9 for component-specific statements. Held-out: C2.29.'
+  values:
+  - label: 'position: task-general advantage, registered pair (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: adv_general_x1e3|B2 vs H2
+    dp: 2
+  - label: 'position: closed by ordered companions alone (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: O||closure_x1e3
+    dp: 2
+  - label: 'position: share closed by ordered companions alone'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: O||closure_share
+    dp: 2
+  - label: 'position: Holm-adjusted one-sided p, ordered companions alone (18 tests per model)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: O||closure_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'position: share closed by ordered companions given the other three blocks'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: O given the other three||closure_share
+    dp: 2
+  - label: 'position: share closed by the whole table'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: ALL||closure_share
+    dp: 2
+  - label: 'position: task-general advantage left with the table, full refits (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: adv_general_x1e3|B2+T vs H2+T
+    dp: 2
+  - label: 'appending: task-general advantage, registered pair (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: adv_general_x1e3|B2 vs H2
+    dp: 2
+  - label: 'appending: closed by ordered companions alone (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: O||closure_x1e3
+    dp: 2
+  - label: 'appending: share closed by ordered companions alone'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: O||closure_share
+    dp: 2
+  - label: 'appending: Holm-adjusted one-sided p, ordered companions alone (18 tests per model)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: O||closure_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'appending: share closed by ordered companions given the other three blocks'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: O given the other three||closure_share
+    dp: 2
+  - label: 'appending: share closed by the whole table'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: ALL||closure_share
+    dp: 2
+  - label: 'appending: task-general advantage left with the table, full refits (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: adv_general_x1e3|B2+T vs H2+T
+    dp: 2
+  - label: 'companions: task-general advantage, registered pair (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: adv_general_x1e3|B2 vs H2
+    dp: 2
+  - label: 'companions: closed by ordered companions alone (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: O||closure_x1e3
+    dp: 2
+  - label: 'companions: share closed by ordered companions alone'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: O||closure_share
+    dp: 2
+  - label: 'companions: Holm-adjusted one-sided p, ordered companions alone (18 tests per model)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: O||closure_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'companions: share closed by ordered companions given the other three blocks'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: O given the other three||closure_share
+    dp: 2
+  - label: 'companions: share closed by the whole table'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: ALL||closure_share
+    dp: 2
+  - label: 'companions: task-general advantage left with the table, full refits (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: adv_general_x1e3|B2+T vs H2+T
+    dp: 2
+  - label: 'position: share closed by boundary alone'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: Bd||closure_share
+    dp: 2
+  - label: 'position: share closed by neighbours alone'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: N||closure_share
+    dp: 2
+  - label: 'position: share closed by controls alone (slot-by-count, last-slot type)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: C||closure_share
+    dp: 2
+  - label: 'appending: share closed by controls alone (the last-slot type is the appended type)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: C||closure_share
+    dp: 2
+  - label: 'companions: share closed by neighbours alone'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: N||closure_share
+    dp: 2
+- id: C2.25
+  rq: 2
+  experiment: bf_refit_verification
+  claim: Residual augmentation gives the same sign of closure as refitting both predictors with the block, usually a smaller size; the closure comes from the text baseline improving, not from the probe getting worse.
+  wording: For the ordered-companion block alone, the closure from augmentation and from full out-of-fold refits of both predictors agree in sign in all nine factor-by-model cells and every interval excludes zero; augmentation gives the smaller closure in eight of nine. For the whole table the two agree within intervals in all nine. In the refits the text baseline's own gain is several times the probe's, and the probe's own gain is never negative.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN out of fold. Refits use the recorded K10 recipe with the selected penalties and layer of B2 / H2 and no tuning. One of 75 fold-by-type heads reached the iteration cap in the Llama and Gemma-9B probe refits and four in Gemma-2B's; diagnosed as a strict-tolerance artefact (C2.30). For appending and companions augmentation gives the boundary block exactly zero while a refitted head still gains a little, because a refit changes other predictions too.
+  values:
+  - label: 'position: closure by ordered companions, augmentation (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: VERIFY O||closure_aug_x1e3
+    dp: 2
+  - label: 'position: closure by ordered companions, both predictors refitted (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: VERIFY O||closure_refit_x1e3
+    dp: 2
+  - label: 'position: text baseline''s own gain, refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: VERIFY O||text_gain_refit_x1e3
+    dp: 2
+  - label: 'position: probe''s own gain, refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: VERIFY O||probe_gain_refit_x1e3
+    dp: 2
+  - label: 'position: whole table, closure by augmentation (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: VERIFY ALL||closure_aug_x1e3
+    dp: 2
+  - label: 'position: whole table, closure by refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: VERIFY ALL||closure_refit_x1e3
+    dp: 2
+  - label: 'appending: closure by ordered companions, augmentation (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: VERIFY O||closure_aug_x1e3
+    dp: 2
+  - label: 'appending: closure by ordered companions, both predictors refitted (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: VERIFY O||closure_refit_x1e3
+    dp: 2
+  - label: 'appending: text baseline''s own gain, refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: VERIFY O||text_gain_refit_x1e3
+    dp: 2
+  - label: 'appending: probe''s own gain, refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: VERIFY O||probe_gain_refit_x1e3
+    dp: 2
+  - label: 'appending: whole table, closure by augmentation (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: VERIFY ALL||closure_aug_x1e3
+    dp: 2
+  - label: 'appending: whole table, closure by refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: VERIFY ALL||closure_refit_x1e3
+    dp: 2
+  - label: 'companions: closure by ordered companions, augmentation (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: VERIFY O||closure_aug_x1e3
+    dp: 2
+  - label: 'companions: closure by ordered companions, both predictors refitted (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: VERIFY O||closure_refit_x1e3
+    dp: 2
+  - label: 'companions: text baseline''s own gain, refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: VERIFY O||text_gain_refit_x1e3
+    dp: 2
+  - label: 'companions: probe''s own gain, refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: VERIFY O||probe_gain_refit_x1e3
+    dp: 2
+  - label: 'companions: whole table, closure by augmentation (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: VERIFY ALL||closure_aug_x1e3
+    dp: 2
+  - label: 'companions: whole table, closure by refit (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: VERIFY ALL||closure_refit_x1e3
+    dp: 2
+- id: C2.26
+  rq: 2
+  experiment: bf_block_closure
+  claim: The ordered-companion block closes the advantage where the ordered-companion behaviour is large, and almost all of the probe's task-general advantage sits on those contrasts.
+  wording: Splitting the registered contrasts at the median of the ordered-companion behaviour component predicted from other pools, nearly all of the probe's task-general advantage and nearly all of the block's closure fall in the half where that behaviour is large, for all three factors and models.
+  evidence: supported
+  placement: appendix
+  limits: TRAIN out of fold, exploratory. Contributions to the total (each half's sum over the total weight). The behaviour component is fitted on other pools; the split is a function of the prompts only.
+  values:
+  - label: 'position: advantage in the half of contrasts with the larger ordered-companion behaviour (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: SPEC O hi||adv_general_x1e3
+    dp: 2
+  - label: 'position: advantage in the other half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: SPEC O lo||adv_general_x1e3
+    dp: 2
+  - label: 'position: closure by ordered companions in the larger-behaviour half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: SPEC O hi||closure_by_block_x1e3
+    dp: 2
+  - label: 'position: closure in the other half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: position
+      quantity: SPEC O lo||closure_by_block_x1e3
+    dp: 2
+  - label: 'appending: advantage in the half of contrasts with the larger ordered-companion behaviour (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: SPEC O hi||adv_general_x1e3
+    dp: 2
+  - label: 'appending: advantage in the other half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: SPEC O lo||adv_general_x1e3
+    dp: 2
+  - label: 'appending: closure by ordered companions in the larger-behaviour half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: SPEC O hi||closure_by_block_x1e3
+    dp: 2
+  - label: 'appending: closure in the other half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: append
+      quantity: SPEC O lo||closure_by_block_x1e3
+    dp: 2
+  - label: 'companions: advantage in the half of contrasts with the larger ordered-companion behaviour (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: SPEC O hi||adv_general_x1e3
+    dp: 2
+  - label: 'companions: advantage in the other half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: SPEC O lo||adv_general_x1e3
+    dp: 2
+  - label: 'companions: closure by ordered companions in the larger-behaviour half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: SPEC O hi||closure_by_block_x1e3
+    dp: 2
+  - label: 'companions: closure in the other half (x1e3)'
+    file: BF/closure_train.csv
+    where:
+      factor: companion
+      quantity: SPEC O lo||closure_by_block_x1e3
+    dp: 2
+- id: C2.27
+  rq: 2
+  experiment: bf_cross_factor
+  claim: 'The ordered type relationship is one behavioural property across the three experiments, and it is order, not only compatibility: the appended-after table predicts swaps of a companion after the target as well as the swap experiment itself, and fails on swaps of a companion before it.'
+  wording: Type-level tables fitted in one experiment on other pools were applied to another experiment's contrasts. The table of what an appended type does to a target reproduces swaps of a companion that sits after the target as well as the swap experiment's own fit, and reproduces about half, none or less than none of swaps of a companion that sits before it. The swap table reproduces appends almost fully. The order table fitted on position moves predicts swaps about as well as the swap experiment's own order fit; in the other direction it recovers a little over half, partly because position's own fit also absorbs slot effects. Before-side swaps predict after-side swaps only partly. Presence and order tables are distinct.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN, exploratory; observed behaviour only, registered contrasts and weights, task-averaged shifts, type-level coefficients from other pools (so the transferred component is task-general). Ratios are transferred gain over the target experiment''s own out-of-fold gain; a ratio is unstable where the own gain is small (before-side swaps on Gemma-9B). Table correlations use type pairs present in at least 10 pools and are not corrected for estimation noise. Held-out: statements S3 and S4 of C2.29.'
+  values:
+  - label: appended-after table -> swaps of a companion AFTER the target (ratio to own fit)
+    file: BF/cross_factor_train.csv
+    where:
+      test: append -> swap of a companion after the target
+      quantity: transfer_over_own
+    dp: 2
+  - label: appended-after table -> swaps of a companion BEFORE the target
+    file: BF/cross_factor_train.csv
+    where:
+      test: append -> swap of a companion before the target
+      quantity: transfer_over_own
+    dp: 2
+  - label: swap table -> appends, beyond a per-type mean
+    file: BF/cross_factor_train.csv
+    where:
+      test: 'after-pair: swap -> append'
+      quantity: transfer_over_own
+    dp: 2
+  - label: order table from position moves -> swaps, beyond presence
+    file: BF/cross_factor_train.csv
+    where:
+      test: 'order: position -> swap'
+      quantity: transfer_over_own
+    dp: 2
+  - label: order table from swaps -> position moves
+    file: BF/cross_factor_train.csv
+    where:
+      test: 'order: swap -> position'
+      quantity: transfer_over_own
+    dp: 2
+  - label: before-side swaps -> after-side swaps
+    file: BF/cross_factor_train.csv
+    where:
+      test: swap (companion before) -> swap (companion after)
+      quantity: transfer_over_own
+    dp: 2
+  - label: own gain on before-side swaps (x1e3)
+    file: BF/cross_factor_train.csv
+    where:
+      test: append -> swap of a companion before the target
+      quantity: own_gain_x1e3
+    dp: 2
+  - label: own gain on after-side swaps (x1e3)
+    file: BF/cross_factor_train.csv
+    where:
+      test: append -> swap of a companion after the target
+      quantity: own_gain_x1e3
+    dp: 2
+  - label: correlation of after-pair tables, appending vs swaps
+    file: BF/cross_factor_train.csv
+    where:
+      test: 'table agreement: after-pair: append vs swap (row-centred)'
+      quantity: correlation
+    dp: 2
+    cols:
+    - est
+  - label: correlation of order tables, position vs swaps
+    file: BF/cross_factor_train.csv
+    where:
+      test: 'table agreement: order D: position vs swap'
+      quantity: correlation
+    dp: 2
+    cols:
+    - est
+  - label: correlation of presence and order tables (swaps)
+    file: BF/cross_factor_train.csv
+    where:
+      test: 'table agreement: presence P vs order D (swap)'
+      quantity: correlation
+    dp: 2
+    cols:
+    - est
+- id: C2.28
+  rq: 2
+  experiment: bf_examples
+  claim: 'Concrete ordering effects with the target''s slot held fixed: quotation is violated far less often on the Gemma models when the title instruction comes before it than after it; the text baseline predicts a fraction of the effect and the probe most of it.'
+  wording: 'Inside cells that hold the instruction set and the target''s slot fixed, the quotation instruction''s violation rate on the two Gemma models is about 40 and 55 points lower when the title instruction precedes it than when it follows; the text baseline forecasts a few points and the probe most of the effect. On Llama the title instruction is violated about 20 points less often with quotation before it. A counter-example: for the word-count target with a bullet-list companion the text baseline already forecasts most of the effect.'
+  evidence: supported
+  placement: main
+  limits: TRAIN, exploratory, descriptive. Pairs were chosen for the size of their effect, so the values are illustrations, not estimates of a typical pair. Within-cell differences over cells that contain both sides (interior target slots), task-averaged, mean over pools with a pool-bootstrap interval. Two of the four pairs occur in 15 to 18 pools.
+  values:
+  - label: 'quotation <- title: observed (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: quotation
+      companion: title
+      quantity: observed
+    dp: 1
+  - label: 'quotation <- title: text baseline (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: quotation
+      companion: title
+      quantity: B2
+    dp: 1
+  - label: 'quotation <- title: probe (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: quotation
+      companion: title
+      quantity: H2
+    dp: 1
+  - label: 'quotation <- title: text + table (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: quotation
+      companion: title
+      quantity: B2T
+    dp: 1
+  - label: 'title <- quotation: observed (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: title
+      companion: quotation
+      quantity: observed
+    dp: 1
+  - label: 'title <- quotation: text baseline (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: title
+      companion: quotation
+      quantity: B2
+    dp: 1
+  - label: 'title <- quotation: probe (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: title
+      companion: quotation
+      quantity: H2
+    dp: 1
+  - label: 'title <- quotation: text + table (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: title
+      companion: quotation
+      quantity: B2T
+    dp: 1
+  - label: 'no comma <- all lowercase: observed (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: no comma
+      companion: all lowercase
+      quantity: observed
+    dp: 1
+  - label: 'no comma <- all lowercase: text baseline (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: no comma
+      companion: all lowercase
+      quantity: B2
+    dp: 1
+  - label: 'no comma <- all lowercase: probe (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: no comma
+      companion: all lowercase
+      quantity: H2
+    dp: 1
+  - label: 'no comma <- all lowercase: text + table (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: no comma
+      companion: all lowercase
+      quantity: B2T
+    dp: 1
+  - label: 'words <- bullet list: observed (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: words
+      companion: bullet list
+      quantity: observed
+    dp: 1
+  - label: 'words <- bullet list: text baseline (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: words
+      companion: bullet list
+      quantity: B2
+    dp: 1
+  - label: 'words <- bullet list: probe (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: words
+      companion: bullet list
+      quantity: H2
+    dp: 1
+  - label: 'words <- bullet list: text + table (points, companion before minus after)'
+    file: BF/examples_slot_fixed_train.csv
+    where:
+      target: words
+      companion: bullet list
+      quantity: B2T
+    dp: 1
+- id: C2.29
+  rq: 2
+  experiment: ordered_heldout
+  claim: 'On the 22 held-out pools, under a specification frozen before the run: the ordered-companion block closes part of the probe''s task-general advantage on appending and companions in all three models and on position in the two Gemma models; both shared-property tests hold in all three models. Llama has no task-general positional advantage to close on these pools.'
+  wording: Eight one-sided tests per model with Holm adjustment, every coefficient fixed on the training pools. Closure by the ordered-companion block and its specificity replicate for appending and companions in all three models and for position in Gemma-2B and Gemma-9B; on Llama the task-general positional advantage itself is not distinguishable from zero on these pools and the two position statements fail. The appended-after table predicts after-side swaps and not before-side swaps, and the order table from position moves predicts swaps, in all three models. Wherever closure replicates the text baseline's own gain is positive and larger than the probe's. The shares closed are somewhat smaller than on training pools because the probe also gains. The secondary refit closure has the same sign as the primary in all nine cells. The full held-out design gives the same pattern.
+  evidence: mixed
+  placement: main
+  limits: 'Exploratory with a frozen specification (pilots/behaviour_factors/PRESPEC_ordered_relationships.md, sha256 58105aa9..., hashed 2026-12-06T03:33:52Z UTC before any held-out pool was read for it; logged in results/k10_paper/prespec/CHANGES.md). The held-out pools had been opened for other work, so this is a replication of statements chosen on training pools, not a blind first look. Primary: residual augmentation with training-pool coefficients on the original chain lists; secondary: full design and full refits (all-training heads; path check below 1e-7). By the frozen rule a statement is reported as holding in three, two, one or no models; the shared-property claim needs S1 on all three factors plus S3 and S4 in the same model and holds for Gemma-2B and Gemma-9B. On Gemma-9B the result rests almost entirely on quotation targets (C2.30). Predictive overlap only: nothing here shows that the hidden state encodes or uses instruction order.'
+  values:
+  - label: 'HELD-OUT position: task-general advantage, registered pair (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: adv_general_x1e3|B2 vs H2
+    dp: 2
+  - label: 'HELD-OUT position: S1 closure by ordered companions (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'HELD-OUT position: S1 Holm-adjusted one-sided p (eight tests)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: S1 closure(O)_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'HELD-OUT position: share of the advantage closed'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: O||closure_share
+    dp: 2
+  - label: 'HELD-OUT position: S2 text baseline''s own gain (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: O||text_gain_x1e3
+    dp: 2
+  - label: 'HELD-OUT position: S2 probe''s own gain (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: O||probe_gain_x1e3
+    dp: 2
+  - label: 'HELD-OUT position: S5 closure in the larger-behaviour half minus the other half (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: S5 closure(O) high minus low half_x1e3
+    dp: 2
+  - label: 'HELD-OUT position: S5 Holm-adjusted one-sided p'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: S5 closure(O) high minus low half_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'HELD-OUT position: secondary, closure with both predictors refitted (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: 'SECONDARY refit: closure(O)_x1e3'
+    dp: 2
+  - label: 'HELD-OUT position: secondary, same with non-converged target types dropped (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: 'SECONDARY refit, non-converged types dropped: closure(O)_x1e3'
+    dp: 2
+  - label: 'HELD-OUT position: task-general advantage left with the whole table, full refits (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: position
+      quantity: adv_general_x1e3|B2+T vs H2+T
+    dp: 2
+  - label: 'HELD-OUT, full design (secondary) position: S1 closure (x1e3)'
+    file: BF/heldout_summary_test_alllists.csv
+    where:
+      factor: position
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'training pools, same pipeline (in sample) position: S1 closure (x1e3)'
+    file: BF/heldout_summary_train.csv
+    where:
+      factor: position
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'HELD-OUT appending: task-general advantage, registered pair (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: adv_general_x1e3|B2 vs H2
+    dp: 2
+  - label: 'HELD-OUT appending: S1 closure by ordered companions (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'HELD-OUT appending: S1 Holm-adjusted one-sided p (eight tests)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: S1 closure(O)_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'HELD-OUT appending: share of the advantage closed'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: O||closure_share
+    dp: 2
+  - label: 'HELD-OUT appending: S2 text baseline''s own gain (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: O||text_gain_x1e3
+    dp: 2
+  - label: 'HELD-OUT appending: S2 probe''s own gain (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: O||probe_gain_x1e3
+    dp: 2
+  - label: 'HELD-OUT appending: S5 closure in the larger-behaviour half minus the other half (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: S5 closure(O) high minus low half_x1e3
+    dp: 2
+  - label: 'HELD-OUT appending: S5 Holm-adjusted one-sided p'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: S5 closure(O) high minus low half_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'HELD-OUT appending: secondary, closure with both predictors refitted (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: 'SECONDARY refit: closure(O)_x1e3'
+    dp: 2
+  - label: 'HELD-OUT appending: secondary, same with non-converged target types dropped (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: 'SECONDARY refit, non-converged types dropped: closure(O)_x1e3'
+    dp: 2
+  - label: 'HELD-OUT appending: task-general advantage left with the whole table, full refits (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: append
+      quantity: adv_general_x1e3|B2+T vs H2+T
+    dp: 2
+  - label: 'HELD-OUT, full design (secondary) appending: S1 closure (x1e3)'
+    file: BF/heldout_summary_test_alllists.csv
+    where:
+      factor: append
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'training pools, same pipeline (in sample) appending: S1 closure (x1e3)'
+    file: BF/heldout_summary_train.csv
+    where:
+      factor: append
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'HELD-OUT companions: task-general advantage, registered pair (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: adv_general_x1e3|B2 vs H2
+    dp: 2
+  - label: 'HELD-OUT companions: S1 closure by ordered companions (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'HELD-OUT companions: S1 Holm-adjusted one-sided p (eight tests)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: S1 closure(O)_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'HELD-OUT companions: share of the advantage closed'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: O||closure_share
+    dp: 2
+  - label: 'HELD-OUT companions: S2 text baseline''s own gain (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: O||text_gain_x1e3
+    dp: 2
+  - label: 'HELD-OUT companions: S2 probe''s own gain (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: O||probe_gain_x1e3
+    dp: 2
+  - label: 'HELD-OUT companions: S5 closure in the larger-behaviour half minus the other half (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: S5 closure(O) high minus low half_x1e3
+    dp: 2
+  - label: 'HELD-OUT companions: S5 Holm-adjusted one-sided p'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: S5 closure(O) high minus low half_x1e3
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'HELD-OUT companions: secondary, closure with both predictors refitted (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: 'SECONDARY refit: closure(O)_x1e3'
+    dp: 2
+  - label: 'HELD-OUT companions: secondary, same with non-converged target types dropped (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: 'SECONDARY refit, non-converged types dropped: closure(O)_x1e3'
+    dp: 2
+  - label: 'HELD-OUT companions: task-general advantage left with the whole table, full refits (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: adv_general_x1e3|B2+T vs H2+T
+    dp: 2
+  - label: 'HELD-OUT, full design (secondary) companions: S1 closure (x1e3)'
+    file: BF/heldout_summary_test_alllists.csv
+    where:
+      factor: companion
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'training pools, same pipeline (in sample) companions: S1 closure (x1e3)'
+    file: BF/heldout_summary_train.csv
+    where:
+      factor: companion
+      quantity: S1 closure(O)_x1e3
+    dp: 2
+  - label: 'HELD-OUT: S3 appended-after table, gain on after-side minus before-side swaps (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: 'S3 appended-after table: gain on after-side minus before-side swaps_x1e3'
+    dp: 2
+  - label: 'HELD-OUT: S3 Holm-adjusted one-sided p'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: 'S3 appended-after table: gain on after-side minus before-side swaps_x1e3'
+    dp: 3
+    cols:
+    - p_holm
+  - label: 'HELD-OUT: S3 gain on after-side swaps (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: S3 gain on after-side swaps_x1e3
+    dp: 2
+  - label: 'HELD-OUT: S3 gain on before-side swaps (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: S3 gain on before-side swaps_x1e3
+    dp: 2
+  - label: 'HELD-OUT: S4 order table from position moves, gain on swaps beyond presence (x1e3)'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: 'S4 order table from position: gain on swaps beyond presence_x1e3'
+    dp: 2
+  - label: 'HELD-OUT: S4 Holm-adjusted one-sided p'
+    file: BF/heldout_summary_test.csv
+    where:
+      factor: companion
+      quantity: 'S4 order table from position: gain on swaps beyond presence_x1e3'
+    dp: 3
+    cols:
+    - p_holm
+- id: C2.30
+  rq: 2
+  experiment: quotation_diagnostic
+  claim: 'The ordered-relationship result is concentrated on quotation targets: almost entirely on Gemma-9B, about two-thirds on Gemma-2B, a minority on Llama. This is a genuine concentration, present in the primary analysis that fits no heads; the non-converged Gemma-9B quotation head is a strict-tolerance artefact.'
+  wording: Broken down by the target's instruction type, quotation targets carry about 70 to 100 percent of Gemma-9B's task-general advantage and of its closure on all three factors, about 60 to 70 percent on Gemma-2B and about a quarter to two-fifths on Llama, on training and on held-out pools. Without quotation targets Gemma-9B has no reliable task-general advantage left to explain; Gemma-2B's closure stays clearly positive on all three factors; Llama's stays positive for appending and companions. The Gemma-9B quotation head of the secondary refit stopped at a gradient about a hundred times the solver's very strict tolerance; one exact Newton step converges it and changes no training or held-out prediction beyond the sixth decimal. Heads are fitted independently per instruction type and share nothing.
+  evidence: supported
+  placement: main
+  limits: 'Exploratory diagnostic run after the frozen held-out analysis; the held-out by-type breakdown is NOT part of the frozen specification and carries no registered status. Same contrasts, weights, coefficients and bootstrap as C2.24 / C2.29; unadjusted intervals. Without-quotation values are renormalised to the remaining weight. Shares are unstable where the total is near zero (Llama position on held-out pools). Head diagnostics: pilots/behaviour_factors/diag/*.json; rows marked Gemma-9B only show nan for the other models.'
+  values:
+  - label: 'HELD-OUT position: share of the primary closure on quotation targets'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: position
+      quantity: quotation||share_of_closure
+    dp: 2
+  - label: 'HELD-OUT position: share of the task-general advantage on quotation targets'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: position
+      quantity: quotation||share_of_advantage
+    dp: 2
+  - label: 'HELD-OUT position: task-general advantage without quotation targets (x1e3)'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: position
+      quantity: WITHOUT QUOTATION||adv_x1e3
+    dp: 2
+  - label: 'HELD-OUT position: primary closure without quotation targets (x1e3)'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: position
+      quantity: WITHOUT QUOTATION||closure_x1e3
+    dp: 2
+  - label: 'training pools position: share of the primary closure on quotation targets'
+    file: BF/diag_bytype_train.csv
+    where:
+      factor: position
+      quantity: quotation||share_of_closure
+    dp: 2
+  - label: 'training pools position: primary closure without quotation targets (x1e3)'
+    file: BF/diag_bytype_train.csv
+    where:
+      factor: position
+      quantity: WITHOUT QUOTATION||closure_x1e3
+    dp: 2
+  - label: 'HELD-OUT appending: share of the primary closure on quotation targets'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: append
+      quantity: quotation||share_of_closure
+    dp: 2
+  - label: 'HELD-OUT appending: share of the task-general advantage on quotation targets'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: append
+      quantity: quotation||share_of_advantage
+    dp: 2
+  - label: 'HELD-OUT appending: task-general advantage without quotation targets (x1e3)'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: append
+      quantity: WITHOUT QUOTATION||adv_x1e3
+    dp: 2
+  - label: 'HELD-OUT appending: primary closure without quotation targets (x1e3)'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: append
+      quantity: WITHOUT QUOTATION||closure_x1e3
+    dp: 2
+  - label: 'training pools appending: share of the primary closure on quotation targets'
+    file: BF/diag_bytype_train.csv
+    where:
+      factor: append
+      quantity: quotation||share_of_closure
+    dp: 2
+  - label: 'training pools appending: primary closure without quotation targets (x1e3)'
+    file: BF/diag_bytype_train.csv
+    where:
+      factor: append
+      quantity: WITHOUT QUOTATION||closure_x1e3
+    dp: 2
+  - label: 'HELD-OUT companions: share of the primary closure on quotation targets'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: companion
+      quantity: quotation||share_of_closure
+    dp: 2
+  - label: 'HELD-OUT companions: share of the task-general advantage on quotation targets'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: companion
+      quantity: quotation||share_of_advantage
+    dp: 2
+  - label: 'HELD-OUT companions: task-general advantage without quotation targets (x1e3)'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: companion
+      quantity: WITHOUT QUOTATION||adv_x1e3
+    dp: 2
+  - label: 'HELD-OUT companions: primary closure without quotation targets (x1e3)'
+    file: BF/diag_bytype_test.csv
+    where:
+      factor: companion
+      quantity: WITHOUT QUOTATION||closure_x1e3
+    dp: 2
+  - label: 'training pools companions: share of the primary closure on quotation targets'
+    file: BF/diag_bytype_train.csv
+    where:
+      factor: companion
+      quantity: quotation||share_of_closure
+    dp: 2
+  - label: 'training pools companions: primary closure without quotation targets (x1e3)'
+    file: BF/diag_bytype_train.csv
+    where:
+      factor: companion
+      quantity: WITHOUT QUOTATION||closure_x1e3
+    dp: 2
+  - label: 'quotation head of the all-training probe + block fit: largest gradient at the saved solution (x1e-9; tolerance 1)'
+    file: BF/diag_quotation_head.csv
+    where:
+      quantity: max_abs_gradient_saved
+    dp: 1
+    cols:
+    - est
+    scale: 1000000000.0
+  - label: 'same head: largest ordered-companion coefficient'
+    file: BF/diag_quotation_head.csv
+    where:
+      quantity: coef_maxabs_O_block
+    dp: 2
+    cols:
+    - est
+  - label: 'Gemma-9B only: largest change in a training prediction after continuing to convergence (x1e-6)'
+    file: BF/diag_quotation_head.csv
+    where:
+      quantity: train_pred_max_abs_change
+    dp: 2
+    cols:
+    - est
+    scale: 1000000.0
+  - label: 'Gemma-9B only: largest change in a held-out prediction (x1e-6)'
+    file: BF/diag_quotation_head.csv
+    where:
+      quantity: heldout_pred_max_abs_change
+    dp: 2
+    cols:
+    - est
+    scale: 1000000.0
+- id: C2.31
+  rq: 2
+  experiment: strength_order
+  claim: Type pairs that interact more strongly are also more sensitive to their relative order, in all three models and without quotation targets; the relationship is mostly between targets and weak within a target. On slot-fixed ordering effects the probe captures most of the effect and the text baseline about a fifth to a quarter, in strongly and weakly order-sensitive pairs alike, so the probe's absolute advantage is concentrated in order-sensitive pairs; its relative skill does not measurably increase with ordering sensitivity.
+  wording: 'With interaction strength (order-free effect of a companion type on a target, from swaps) and ordering sensitivity (before minus after with the target''s slot fixed) estimated from disjoint groups of pools, the two are positively rank-correlated across about 126 type pairs in all three models, also without quotation targets. The strongest-interacting third of pairs has ordering effects several times larger than the rest. Within a single target the relationship is weak and not distinguishable from zero on Gemma-9B. On the slot-fixed ordering effects themselves, the text baseline captures about a fifth to a quarter of the type-level effect and the probe about five-sixths to nine-tenths (fold-respecting estimator); in the most order-sensitive third the shares are about the same. The probe''s absolute advantage is therefore much larger in order-sensitive pairs and rises with a pair''s ordering sensitivity (a moderate rank correlation overall, also within target and without quotation on Llama and Gemma-2B, weaker on Gemma-9B without quotation), but this is a relationship of size: the advantage as a share of the effect is not distinguishable between the most and the middle order-sensitive thirds in any model. Do NOT state that the probe is relatively better on strongly order-sensitive pairs. Quotation is an extreme case of a general but moderate tendency.'
+  evidence: partial
+  placement: appendix
+  limits: 'CORRECTED 2026-12-06 (METHODOLOGY 2.18a). Every quantity that involves a predictor''s ordering forecast (errors, advantage, shares, correlations with the advantage) now uses the fold-respecting estimator: error products formed inside one CV fold, whose out-of-fold model saw none of its pools; sensitivity and strength from the other folds. The original four-group products crossed CV folds and were biased downward; their rows are kept, labelled superseded. Rows built from observed rates only (strength vs ordering, ordering effect by strength third) are unaffected and unchanged. Bootstrap: percentile intervals of the fold-respecting correlations lie below their point estimates (a replicate has fewer distinct pools, so its products are noisier and its correlations attenuated); by simulation the percentile interval RECENTRED on the point estimate is close to nominal coverage, so the corrected correlation rows cite that interval (lo_recentred, hi_recentred); the relative-advantage contrast is too noisy for any interval to cover well, so its null result is weak evidence (2.18a). Relative-advantage contrasts use the middle third because the least sensitive third''s effect is about zero (share undefined). Log-odds sensitivity (rows so labelled): effects divided by m(1-m) of the target''s mean rate in that pool (clipped to 0.02-0.98); after the correction the ordering-advantage relationship on that scale is not distinguishable from zero for Gemma-9B without quotation. TRAIN only, exploratory; the held-out validation under PRESPEC_strength_order uses the frozen four-group estimator, which is unbiased there (predictions from the 50-pool fits). Pairs present together in at least 16 pools. Strength is relative to a target''s typical companion. Probability scale: a target near 0 or 1 cannot move on either measure. Mean squares are x1e4 on the probability scale.'
+  values:
+  - label: rank correlation, strength vs ordering, all pairs
+    file: BF/strength_order_train.csv
+    where:
+      scope: all pairs
+      quantity: spearman strength vs ordering
+    dp: 2
+  - label: same, without quotation targets
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman strength vs ordering
+    dp: 2
+  - label: same, without quotation on either side
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation on either side
+      quantity: spearman strength vs ordering
+    dp: 2
+  - label: same, pairs present in 45+ pools
+    file: BF/strength_order_train.csv
+    where:
+      scope: pairs present in 45+ pools
+      quantity: spearman strength vs ordering
+    dp: 2
+  - label: within target, all pairs
+    file: BF/strength_order_train.csv
+    where:
+      scope: all pairs
+      quantity: spearman strength vs ordering, within target
+    dp: 2
+  - label: within target, without quotation targets
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman strength vs ordering, within target
+    dp: 2
+  - label: ordering effect, weak third of strength (mean square x1e4; all pairs)
+    file: BF/strength_order_train.csv
+    where:
+      scope: all pairs
+      quantity: 'weak third: ordering effect, mean square x1e4'
+    dp: 1
+  - label: ordering effect, strong third of strength (all pairs)
+    file: BF/strength_order_train.csv
+    where:
+      scope: all pairs
+      quantity: 'strong third: ordering effect, mean square x1e4'
+    dp: 1
+  - label: ordering effect, weak third of strength, without quotation targets
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: 'weak third: ordering effect, mean square x1e4'
+    dp: 1
+  - label: ordering effect, strong third of strength, without quotation targets
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: 'strong third: ordering effect, mean square x1e4'
+    dp: 1
+  - label: '[corrected] share of the slot-fixed ordering effect captured by the text baseline, all pairs'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'all pairs: share of the ordering effect captured by text'
+    dp: 2
+  - label: '[corrected] share captured by the probe, all pairs'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'all pairs: share of the ordering effect captured by probe'
+    dp: 2
+  - label: '[corrected] probe''s advantage as a share of the ordering effect, all pairs'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'all pairs: probe advantage as a share of the ordering effect'
+    dp: 2
+  - label: '[corrected] most order-sensitive third: share captured by the probe'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'strong third of ordering sensitivity: share of the ordering effect captured by probe'
+    dp: 2
+  - label: '[corrected] most order-sensitive third: probe''s advantage as a share of the effect'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'strong third of ordering sensitivity: probe advantage as a share of the ordering effect'
+    dp: 2
+  - label: '[corrected] absolute advantage, most minus least order-sensitive third (x1e4)'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'thirds of ordering sensitivity: absolute advantage, strong minus weak x1e4'
+    dp: 1
+  - label: '[corrected] relative advantage (share of the effect), most minus middle order-sensitive third'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'thirds of ordering sensitivity: relative advantage (share of effect), strong minus middle'
+    dp: 2
+  - label: '[corrected] text baseline''s error on ordering effects, strong third of strength (x1e4)'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'strong third of strength: text error on ordering, mean square x1e4'
+    dp: 1
+  - label: '[corrected] probe''s error on ordering effects, strong third of strength (x1e4)'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: 'strong third of strength: probe error on ordering, mean square x1e4'
+    dp: 1
+  - label: '[corrected] probe''s advantage, strong third of strength, without quotation targets (x1e4)'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: without quotation targets
+      quantity: 'strong third of strength: probe advantage on ordering x1e4'
+    dp: 1
+  - label: '[corrected] probe''s advantage, weak third of strength, without quotation targets (x1e4)'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: without quotation targets
+      quantity: 'weak third of strength: probe advantage on ordering x1e4'
+    dp: 1
+  - label: '[corrected] rank correlation, ordering sensitivity vs probe''s advantage, all pairs'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: all pairs
+      quantity: spearman ordering vs probe advantage on ordering
+    dp: 2
+    cols:
+    - est
+    - lo_recentred
+    - hi_recentred
+  - label: '[corrected] same, without quotation targets'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage on ordering
+    dp: 2
+    cols:
+    - est
+    - lo_recentred
+    - hi_recentred
+  - label: '[corrected] same, within target, without quotation targets'
+    file: BF/strength_order_foldsafe_train.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage, within target
+    dp: 2
+    cols:
+    - est
+    - lo_recentred
+    - hi_recentred
+  - label: 'log-odds-scale sensitivity: rank correlation, strength vs ordering, all pairs'
+    file: BF/strength_order_train_logodds.csv
+    where:
+      scope: all pairs
+      quantity: spearman strength vs ordering
+    dp: 2
+  - label: 'log-odds-scale sensitivity: same, without quotation targets'
+    file: BF/strength_order_train_logodds.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman strength vs ordering
+    dp: 2
+  - label: 'log-odds-scale sensitivity: within target, all pairs'
+    file: BF/strength_order_train_logodds.csv
+    where:
+      scope: all pairs
+      quantity: spearman strength vs ordering, within target
+    dp: 2
+  - label: '[corrected] log-odds-scale sensitivity: ordering sensitivity vs probe''s advantage, without quotation targets'
+    file: BF/strength_order_foldsafe_train_logodds.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage on ordering
+    dp: 2
+    cols:
+    - est
+    - lo_recentred
+    - hi_recentred
+  - label: '[corrected] log-odds-scale sensitivity: same, within target, without quotation targets'
+    file: BF/strength_order_foldsafe_train_logodds.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage, within target
+    dp: 2
+    cols:
+    - est
+    - lo_recentred
+    - hi_recentred
+  - label: '[superseded, four-group estimator] text baseline''s error on ordering effects, strong third of strength (x1e4)'
+    file: BF/strength_order_train.csv
+    where:
+      scope: all pairs
+      quantity: 'strong third: text error on ordering, mean square x1e4'
+    dp: 1
+  - label: '[superseded, four-group estimator] probe''s error on ordering effects, strong third of strength (x1e4)'
+    file: BF/strength_order_train.csv
+    where:
+      scope: all pairs
+      quantity: 'strong third: probe error on ordering, mean square x1e4'
+    dp: 1
+  - label: '[superseded, four-group estimator] probe''s advantage, strong third of strength, without quotation targets (x1e4)'
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: 'strong third: probe advantage on ordering x1e4'
+    dp: 1
+  - label: '[superseded, four-group estimator] probe''s advantage, weak third of strength, without quotation targets (x1e4)'
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: 'weak third: probe advantage on ordering x1e4'
+    dp: 1
+  - label: '[superseded, four-group estimator] ordering sensitivity vs probe''s advantage, without quotation targets'
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage on ordering
+    dp: 2
+  - label: '[superseded, four-group estimator] same, within target, without quotation targets'
+    file: BF/strength_order_train.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage, within target
+    dp: 2
+  - label: '[superseded, four-group estimator] log-odds: ordering sensitivity vs probe''s advantage, without quotation targets'
+    file: BF/strength_order_train_logodds.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage on ordering
+    dp: 2
+  - label: '[superseded, four-group estimator] log-odds: same, within target, without quotation targets'
+    file: BF/strength_order_train_logodds.csv
+    where:
+      scope: without quotation targets
+      quantity: spearman ordering vs probe advantage, within target
+    dp: 2
+- id: C2.32
+  rq: 2
+  experiment: bf_behaviour_registered
+  claim: 'With the registered contrasts and weights the behavioural picture is the same as with equal weights per count: the slot number as a line and unordered type compatibility are large effects both predictors already have; ordered companion types are a large effect on which the probe''s task-general advantage sits.'
+  wording: On the registered contrasts with the registered weights (the estimand of the closure analysis), a straight line in the slot number accounts for about two-fifths to a half of the task-general positional shift and carries none of the probe's advantage; which companion types come before or after accounts for about two-thirds and carries about half to two-thirds of the advantage; with first / last added, about seven-tenths and four-fifths. For appending, the common burden accounts for 3 to 5 percent and the target-by-added type pair brings the total to about three-fifths to two-thirds, with two-fifths to over half of the advantage. For companions, the unordered type pair accounts for three-tenths to three-fifths with almost none of the advantage; the side dependence alone carries a third to a half of the advantage.
+  evidence: supported
+  placement: main
+  limits: 'TRAIN out of fold, exploratory. This is the main-text version of C2.20, C2.22 and C2.23: registered contrasts, registered hierarchical weights, triplets, corrected task-general component; C2.20-C2.23 (equal weight per count, own targets) are the sensitivity version and agree. Differences of estimand: the registered append contrast excludes the former-last instruction and the one-to-two transition, so the former-last role is only in C2.22; adjacency is only in C2.23; the slot-fixed arrangement target (C2.21) has no registered counterpart. Nested descriptions for appending and companions (one order); ''side dependence alone'' is a separate fit, so its share and the nested increment differ. Ridge strength chosen separately for the behaviour fit (largest behaviour gain) and the predictors'' errors (largest summed gain).'
+  values:
+  - label: 'position: task-general variation of the registered shift (x1e3)'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: signal_general_x1e3
+    dp: 2
+  - label: 'position: probe''s task-general advantage (x1e3)'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: adv_general_x1e3
+    dp: 2
+  - label: 'position: share of behaviour accounted for: slot number, linear'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: slot number (linear)||share_of_general_signal
+    dp: 2
+  - label: 'position: share of the probe''s advantage on: slot number, linear'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: slot number (linear)||share_of_general_adv
+    dp: 2
+  - label: 'position: share of behaviour accounted for: first / last'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: first / last||share_of_general_signal
+    dp: 2
+  - label: 'position: share of the probe''s advantage on: first / last'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: first / last||share_of_general_adv
+    dp: 2
+  - label: 'position: share of behaviour accounted for: every slot at every count'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: every slot at every count||share_of_general_signal
+    dp: 2
+  - label: 'position: share of the probe''s advantage on: every slot at every count'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: every slot at every count||share_of_general_adv
+    dp: 2
+  - label: 'position: share of behaviour accounted for: which companion types come before / after'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: which companion types come before / after||share_of_general_signal
+    dp: 2
+  - label: 'position: share of the probe''s advantage on: which companion types come before / after'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: which companion types come before / after||share_of_general_adv
+    dp: 2
+  - label: 'position: share of behaviour accounted for: first / last + companion types before / after'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: first / last + companion types before / after||share_of_general_signal
+    dp: 2
+  - label: 'position: share of the probe''s advantage on: first / last + companion types before / after'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: position
+      quantity: first / last + companion types before / after||share_of_general_adv
+    dp: 2
+  - label: 'appending: task-general variation of the registered shift (x1e3)'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: signal_general_x1e3
+    dp: 2
+  - label: 'appending: probe''s task-general advantage (x1e3)'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: adv_general_x1e3
+    dp: 2
+  - label: 'appending: share of behaviour accounted for: common burden'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: 1 common burden (level, count)||share_of_general_signal
+    dp: 2
+  - label: 'appending: share of the probe''s advantage on: common burden'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: 1 common burden (level, count)||share_of_general_adv
+    dp: 2
+  - label: 'appending: share of behaviour accounted for: + target type + added type'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: 3 + added type||share_of_general_signal
+    dp: 2
+  - label: 'appending: share of the probe''s advantage on: + target type + added type'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: 3 + added type||share_of_general_adv
+    dp: 2
+  - label: 'appending: share of behaviour accounted for: + target x added type pair'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: 4 + target x added type||share_of_general_signal
+    dp: 2
+  - label: 'appending: share of the probe''s advantage on: + target x added type pair'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: append
+      quantity: 4 + target x added type||share_of_general_adv
+    dp: 2
+  - label: 'companions: task-general variation of the registered shift (x1e3)'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: signal_general_x1e3
+    dp: 2
+  - label: 'companions: probe''s task-general advantage (x1e3)'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: adv_general_x1e3
+    dp: 2
+  - label: 'companions: share of behaviour accounted for: general disruptiveness'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: 1 general disruptiveness of the companion type||share_of_general_signal
+    dp: 2
+  - label: 'companions: share of the probe''s advantage on: general disruptiveness'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: 1 general disruptiveness of the companion type||share_of_general_adv
+    dp: 2
+  - label: 'companions: share of behaviour accounted for: + target x companion type pair'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: 2 + target x companion type||share_of_general_signal
+    dp: 2
+  - label: 'companions: share of the probe''s advantage on: + target x companion type pair'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: 2 + target x companion type||share_of_general_adv
+    dp: 2
+  - label: 'companions: share of behaviour accounted for: + pair by side'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: 3 + side (before / after)||share_of_general_signal
+    dp: 2
+  - label: 'companions: share of the probe''s advantage on: + pair by side'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: 3 + side (before / after)||share_of_general_adv
+    dp: 2
+  - label: 'companions: share of behaviour accounted for: side dependence alone'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: side dependence alone||share_of_general_signal
+    dp: 2
+  - label: 'companions: share of the probe''s advantage on: side dependence alone'
+    file: BF/behaviour_registered_train.csv
+    where:
+      factor: companion
+      quantity: side dependence alone||share_of_general_adv
+    dp: 2
+- id: C2.33
+  rq: 2
+  experiment: task_split_heldout
+  claim: 'Corrected task split on held-out pools for all three factors (the primary estimator): the probe''s task-general advantage is positive for position, appending and companions in all three models and largely closed by the structure table for position; a task-specific advantage is present for position in all three models and for appending and companions on Llama only.'
+  wording: With the corrected three-task split, which is the primary estimator for claims about task-general and task-specific contextual effects, the held-out pools give a positive task-general advantage of the probe over the text baseline on all three factors in all three models. With the structure table given to both, the task-general positional advantage is small or indistinguishable from zero, and a task-general advantage remains for appending and companions. The task-specific advantage is positive for position in all three models; for appending and companions it is clearly positive on Llama and not distinguishable from zero on the two Gemma models. The training pools show the same pattern.
+  evidence: supported
+  placement: main
+  limits: Held-out values computed in the frozen held-out run of 2026-12-05 (pilots/results_page_v2/PRESPEC_position_explanations.md). That specification's registered statements concern position only; the appending and companion rows were produced by the same script in the same run and are reported as SECONDARY, pointwise, without multiplicity correction. Original chain lists; full-design rows beside them. Corrected split (task-specific = 1.5 x task-dependent, task-general = task-averaged - 0.5 x task-dependent); the exact sample split is the supporting analysis in C2.13. PRIMARY ESTIMATOR by the owner's decision of 2026-12-06.
+  values:
+  - label: 'HELD-OUT position: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT position: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT position: task-general advantage, both with the table (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_general_x1e3|tbl
+    dp: 2
+  - label: 'HELD-OUT position: task-specific advantage, both with the table (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_specific_x1e3|tbl
+    dp: 2
+  - label: 'HELD-OUT, full design position: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_test_alllists.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT, full design position: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_test_alllists.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'training pools position: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_train.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'training pools position: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_train.csv
+    where:
+      factor: position
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT appending: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT appending: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT appending: task-general advantage, both with the table (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_general_x1e3|tbl
+    dp: 2
+  - label: 'HELD-OUT appending: task-specific advantage, both with the table (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_specific_x1e3|tbl
+    dp: 2
+  - label: 'HELD-OUT, full design appending: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_test_alllists.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT, full design appending: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_test_alllists.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'training pools appending: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_train.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'training pools appending: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_train.csv
+    where:
+      factor: append
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT companions: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT companions: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT companions: task-general advantage, both with the table (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_general_x1e3|tbl
+    dp: 2
+  - label: 'HELD-OUT companions: task-specific advantage, both with the table (x1e3)'
+    file: P/explain_l1_test.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_specific_x1e3|tbl
+    dp: 2
+  - label: 'HELD-OUT, full design companions: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_test_alllists.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'HELD-OUT, full design companions: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_test_alllists.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
+  - label: 'training pools companions: task-general advantage, registered pair (x1e3)'
+    file: P/explain_l1_train.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_general_x1e3|reg
+    dp: 2
+  - label: 'training pools companions: task-specific advantage, registered pair (x1e3)'
+    file: P/explain_l1_train.csv
+    where:
+      factor: companion
+      subset: all
+      quantity: advantage_specific_x1e3|reg
+    dp: 2
 - id: C3.0
   rq: 3
   experiment: joint_decomposition
@@ -1241,6 +3274,464 @@ claims:
   - {label: 10 components, file: P/explain_t4_train.csv, where: {quantity: gain_HT_alone, q: 10}, cols: [est_x1e3, lo_x1e3, hi_x1e3], dp: 2}
   - {label: 20 components, file: P/explain_t4_train.csv, where: {quantity: gain_HT_alone, q: 20}, cols: [est_x1e3, lo_x1e3, hi_x1e3], dp: 2}
   - {label: 'added to the full-prompt probe, 10 components', file: P/explain_t4_train.csv, where: {quantity: gain_H2_from_HT, q: 10}, cols: [est_x1e3, lo_x1e3, hi_x1e3], dp: 2}
+- id: C4.5
+  rq: 4
+  experiment: other_model_state_pooled
+  claim: 'SUPERSEDED by C4.6 to C4.8 (the full scoring with intervals); kept as the first read-out. Originally recorded as unresolved - on training pools a different model''s hidden state recovers most of the probe''s pooled likelihood gain over the text baseline.'
+  wording: Saved out-of-fold fits from the stopped swapped-state run show that replacing the generating model's hidden state by another model's state for the same prompt recovers roughly four-fifths to all of the pooled likelihood gain of the probe over the text baseline. If this holds up it would mean that most of the pooled advantage reflects a language model's reading of the prompt being a better text representation than the sentence encoder, not information specific to the generating model. It has not been scored on the controlled contrasts, has no intervals, and has not been run on held-out pools.
+  evidence: inconclusive
+  placement: internal
+  limits: TRAIN out of fold, pooled negative log-likelihood only, no intervals; the other-model fits reuse the target's penalties without tuning (which if anything favours the own state); registered pair, not the table pair; Gemma-9B from Gemma-2B's state was never fitted; Evaluation 2 and every decomposition are unscored for these predictors. Found in the read-only baseline audit of 2026-12-05. The owner has not yet decided whether to pursue it; it bears directly on any wording about 'the generating model's own' representations.
+  values:
+  - label: pooled NLL, text baseline
+    file: BF/other_model_state_pooled_train.csv
+    where:
+      quantity: pooled_nll_text_B2
+    dp: 4
+    cols:
+    - est
+  - label: pooled NLL, own hidden state
+    file: BF/other_model_state_pooled_train.csv
+    where:
+      quantity: pooled_nll_own_state_H2
+    dp: 4
+    cols:
+    - est
+  - label: pooled NLL, best other model's hidden state
+    file: BF/other_model_state_pooled_train.csv
+    where:
+      quantity: pooled_nll_other_model_state_best
+    dp: 4
+    cols:
+    - est
+  - label: share of the own-state gain recovered by the other model's state
+    file: BF/other_model_state_pooled_train.csv
+    where:
+      quantity: share_of_own_gain_recovered_by_other_state
+    dp: 2
+    cols:
+    - est
+  - label: number of other models fitted
+    file: BF/other_model_state_pooled_train.csv
+    where:
+      quantity: n_other_models_fitted
+    dp: 0
+    cols:
+    - est
+- id: C4.6
+  rq: 4
+  experiment: other_model_scoring
+  claim: Another model's hidden state for the same prompt recovers most of the probe's advantage over the text baseline on individual violations, and a half to all of it on the controlled factors. The generating model's own state is reliably ahead on position in all three models; on appending, companions and task it is ahead in some models only.
+  wording: On pooled likelihood the other model's state recovers about 84 to 100 percent of the own state's advantage over text and the own-minus-other difference is not distinguishable from zero in any model. Ranking within instruction type, the own state is ahead on Gemma-9B, not on Llama, and behind on Gemma-2B (where the other state is its larger sibling, Gemma-9B). On the registered contrasts the own state is ahead of the other state for position and for matched position in all three models, for appending on Llama only, for companions on Llama and Gemma-9B, and for task on Gemma-9B only. So most of the probe's advantage reflects what a language model's representation of the prompt holds beyond the sentence encoder; a model-specific part exists and is clearest for position.
+  evidence: mixed
+  placement: main
+  limits: 'TRAIN out of fold, exploratory; no held-out run. Registered pair without the structure table (text B2, own state H2, other state XH2 with identical heads, folds and penalties; the other-state fits reuse the own state''s penalty and are not re-tuned, which can only understate the other state). Other model fixed in advance as the larger of the two alternatives: Gemma-9B''s state for Llama and for Gemma-2B, Llama''s state for Gemma-9B; the second pairing is in the table (role = second) and gives lower recovery for the weaker source in most cells. A different model''s state for the same prompt is still prompt-only information. Being as predictive is not the same as carrying the same information. Overall shifts (task-general and task-specific together), registered contrasts and weights; pool bootstrap 2,000 draws (AUROC 300).'
+  values:
+  - label: 'Evaluation 1, pooled NLL: own state minus text (advantage)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: eval1
+      factor: pooled NLL per response
+      quantity: own_minus_text_advantage
+    dp: 3
+  - label: 'Evaluation 1, pooled NLL: other state minus text'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: eval1
+      factor: pooled NLL per response
+      quantity: other_minus_text_advantage
+    dp: 3
+  - label: 'Evaluation 1, pooled NLL: own minus other (positive = own better)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: eval1
+      factor: pooled NLL per response
+      quantity: own_minus_other_advantage
+    dp: 3
+  - label: 'Evaluation 1, pooled NLL: share of the own-state advantage recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: eval1
+      factor: pooled NLL per response
+      quantity: share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'Evaluation 1, within-type AUROC: own minus text'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: eval1
+      factor: within-type AUROC (macro)
+      quantity: own_minus_text_advantage
+    dp: 3
+  - label: 'Evaluation 1, within-type AUROC: own minus other'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: eval1
+      factor: within-type AUROC (macro)
+      quantity: own_minus_other_advantage
+    dp: 3
+  - label: 'Evaluation 1, type-macro NLL: own minus other'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: eval1
+      factor: type-macro NLL per response
+      quantity: own_minus_other_advantage
+    dp: 3
+  - label: 'position: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: position
+      quantity: own_minus_text_advantage
+    dp: 2
+  - label: 'position: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: position
+      quantity: own_minus_other_advantage
+    dp: 2
+  - label: 'position: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: position
+      quantity: share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'position, only the target moves: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: position_matched
+      quantity: own_minus_text_advantage
+    dp: 2
+  - label: 'position, only the target moves: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: position_matched
+      quantity: own_minus_other_advantage
+    dp: 2
+  - label: 'position, only the target moves: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: position_matched
+      quantity: share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'appending: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: append
+      quantity: own_minus_text_advantage
+    dp: 2
+  - label: 'appending: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: append
+      quantity: own_minus_other_advantage
+    dp: 2
+  - label: 'appending: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: append
+      quantity: share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'companions: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: companion
+      quantity: own_minus_text_advantage
+    dp: 2
+  - label: 'companions: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: companion
+      quantity: own_minus_other_advantage
+    dp: 2
+  - label: 'companions: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: companion
+      quantity: share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'task: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: task
+      quantity: own_minus_text_advantage
+    dp: 2
+  - label: 'task: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: task
+      quantity: own_minus_other_advantage
+    dp: 2
+  - label: 'task: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, overall (x1e3)
+      factor: task
+      quantity: share_of_own_advantage_recovered_by_other
+    dp: 2
+- id: C4.7
+  rq: 4
+  experiment: other_model_scoring
+  claim: 'Corrected task split: the task-general advantage on appending and companions is recovered by another model''s state on the two Gemma models and partly on Llama; on position the own state keeps a task-general lead in all three models. The task-specific advantage is model-specific on Llama (all three factors) and on Gemma-9B (position and companions), not on Gemma-2B.'
+  wording: With the corrected three-task split on the registered contrasts, the other model's state recovers about 60 to 75 percent of the task-general positional advantage and the own state is ahead in all three models. For appending and companions it recovers essentially all of the task-general advantage on Gemma-2B and Gemma-9B and about 60 to 65 percent on Llama, where the own state is ahead. For the task-specific part the own state is ahead of the other state on Llama for all three factors and on Gemma-9B for position and companions; on Gemma-2B it is not ahead for any factor.
+  evidence: mixed
+  placement: main
+  limits: 'TRAIN out of fold, exploratory; no held-out run. Registered pair without the structure table (text B2, own state H2, other state XH2 with identical heads, folds and penalties; the other-state fits reuse the own state''s penalty and are not re-tuned, which can only understate the other state). Other model fixed in advance as the larger of the two alternatives: Gemma-9B''s state for Llama and for Gemma-2B, Llama''s state for Gemma-9B; the second pairing is in the table (role = second) and gives lower recovery for the weaker source in most cells. A different model''s state for the same prompt is still prompt-only information. Being as predictive is not the same as carrying the same information. Corrected split (primary estimator): task-specific = 1.5 x task-dependent, task-general = task-averaged - 0.5 x task-dependent; shares are unstable where the own-state advantage is near zero (task-specific appending and companions on the Gemma models) and are not listed for those.'
+  values:
+  - label: 'position, task-general: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: position
+      quantity: task-general|own_minus_text_advantage
+    dp: 2
+  - label: 'position, task-general: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: position
+      quantity: task-general|own_minus_other_advantage
+    dp: 2
+  - label: 'position, task-general: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: position
+      quantity: task-general|share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'position, task-specific: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: position
+      quantity: task-specific|own_minus_text_advantage
+    dp: 2
+  - label: 'position, task-specific: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: position
+      quantity: task-specific|own_minus_other_advantage
+    dp: 2
+  - label: 'appending, task-general: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: append
+      quantity: task-general|own_minus_text_advantage
+    dp: 2
+  - label: 'appending, task-general: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: append
+      quantity: task-general|own_minus_other_advantage
+    dp: 2
+  - label: 'appending, task-general: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: append
+      quantity: task-general|share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'appending, task-specific: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: append
+      quantity: task-specific|own_minus_text_advantage
+    dp: 2
+  - label: 'appending, task-specific: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: append
+      quantity: task-specific|own_minus_other_advantage
+    dp: 2
+  - label: 'companions, task-general: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: companion
+      quantity: task-general|own_minus_text_advantage
+    dp: 2
+  - label: 'companions, task-general: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: companion
+      quantity: task-general|own_minus_other_advantage
+    dp: 2
+  - label: 'companions, task-general: share recovered by the other state'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: companion
+      quantity: task-general|share_of_own_advantage_recovered_by_other
+    dp: 2
+  - label: 'companions, task-specific: own state minus text (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: companion
+      quantity: task-specific|own_minus_text_advantage
+    dp: 2
+  - label: 'companions, task-specific: own minus other (x1e3)'
+    file: BF/other_model_train.csv
+    where:
+      role: primary
+      block: factor, corrected split (x1e3)
+      factor: companion
+      quantity: task-specific|own_minus_other_advantage
+    dp: 2
+- id: C4.8
+  rq: 4
+  experiment: other_model_scoring
+  claim: 'The probe''s advantage on the context-averaged task-instruction effect, the paper''s main locus, is not specific to the generating model for Llama or Gemma-2B: another model''s state captures as much (Llama) or more (Gemma-2B, from Gemma-9B''s state). On Gemma-9B the own state is ahead of Llama''s state. Small model-specific leads appear in the context-dependent parts.'
+  wording: 'Running the task-instruction decomposition with another model''s hidden state in place of the generating model''s: the other state''s advantage over text on the context-averaged effect is as large as the own state''s on Llama, larger on Gemma-2B and smaller on Gemma-9B. Own state against other state on the context-averaged effect: no difference on Llama, the other state ahead on Gemma-2B, the own state ahead on Gemma-9B. In the context-dependent parts the own state has small leads on slot and arrangement for Llama, arrangement for Gemma-2B, and count, slot and companions for Gemma-9B. Each state captures about a fifth of the whole task-instruction effect.'
+  evidence: mixed
+  placement: main
+  limits: 'TRAIN out of fold, exploratory; no held-out run. Registered pair without the structure table (text B2, own state H2, other state XH2 with identical heads, folds and penalties; the other-state fits reuse the own state''s penalty and are not re-tuned, which can only understate the other state). Other model fixed in advance as the larger of the two alternatives: Gemma-9B''s state for Llama and for Gemma-2B, Llama''s state for Gemma-9B; the second pairing is in the table (role = second) and gives lower recovery for the weaker source in most cells. A different model''s state for the same prompt is still prompt-only information. Being as predictive is not the same as carrying the same information. Decomposition B (context-averaged / context-dependent) of METHODOLOGY 3.2, script explain_b2.py unchanged with one predictor substituted; per-type slopes refitted for each pairing; equal weight per count; 2,000 pool-bootstrap draws. An edge here is first predictor''s error minus second predictor''s error.'
+  values:
+  - label: 'context-averaged: text error minus own-state error (x1e3; existing result)'
+    file: P/explain_b2_train.csv
+    where:
+      support: all_types
+      component: persistent
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'context-averaged: text error minus other-state error (x1e3)'
+    file: BF/explain_b2_train_text_vs_other.csv
+    where:
+      support: all_types
+      component: persistent
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'context-averaged: other-state error minus own-state error (x1e3; positive = own better)'
+    file: BF/explain_b2_train_other_vs_own.csv
+    where:
+      support: all_types
+      component: persistent
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'whole effect: text minus own (x1e3; existing result)'
+    file: P/explain_b2_train.csv
+    where:
+      support: all_types
+      component: total
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'whole effect: text minus other (x1e3)'
+    file: BF/explain_b2_train_text_vs_other.csv
+    where:
+      support: all_types
+      component: total
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'whole effect: other minus own (x1e3)'
+    file: BF/explain_b2_train_other_vs_own.csv
+    where:
+      support: all_types
+      component: total
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'count-dependent part: other minus own (x1e3)'
+    file: BF/explain_b2_train_other_vs_own.csv
+    where:
+      support: all_types
+      component: count
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'slot-dependent part: other minus own (x1e3)'
+    file: BF/explain_b2_train_other_vs_own.csv
+    where:
+      support: all_types
+      component: slot
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'companion-dependent part: other minus own (x1e3)'
+    file: BF/explain_b2_train_other_vs_own.csv
+    where:
+      support: all_types
+      component: companions
+      quantity: edge_x1e3
+    dp: 2
+  - label: 'arrangement part: other minus own (x1e3)'
+    file: BF/explain_b2_train_other_vs_own.csv
+    where:
+      support: all_types
+      component: arrangement
+      quantity: edge_x1e3
+    dp: 2
+  - label: share of the whole effect captured by text
+    file: BF/explain_b2_train_text_vs_other.csv
+    where:
+      support: all_types
+      component: total
+      quantity: captured_B2_of_total
+    dp: 2
+  - label: share of the whole effect captured by the other state
+    file: BF/explain_b2_train_text_vs_other.csv
+    where:
+      support: all_types
+      component: total
+      quantity: captured_H2_of_total
+    dp: 2
+  - label: share of the whole effect captured by the own state
+    file: BF/explain_b2_train_other_vs_own.csv
+    where:
+      support: all_types
+      component: total
+      quantity: captured_H2_of_total
+    dp: 2
 - id: C5.1
   rq: 5
   experiment: difficulty_confirmation

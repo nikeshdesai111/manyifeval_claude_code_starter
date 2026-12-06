@@ -91,6 +91,14 @@ tr.ho td, tr.ho th{background:#f3f7f7}
   <a class="sub" href="#rq2-table">Structure table check</a>
   <a class="sub" href="#rq2-where">Task-averaged vs task-dependent</a>
   <a class="sub" href="#rq2-explain">Candidate explanations</a>
+  <a class="sub" href="#rq2-order">Ordered type relationships: behaviour first</a>
+  <a class="sub" href="#rq2-closure">Block closure, task-general</a>
+  <a class="sub" href="#rq2-shared">One shared property?</a>
+  <a class="sub" href="#rq2-ordheld">Held-out validation (ordered relationships)</a>
+  <a class="sub" href="#rq2-quotation">Concentration on quotation</a>
+  <a class="sub" href="#rq2-strength">Strength and ordering</a>
+  <a class="sub" href="#rq2-consistent">Registered estimand; held-out task split</a>
+  <a class="sub" href="#rq2-audit">Which component does each analysis measure?</a>
   <a href="#rq3">3. Why the probe is better on task</a>
   <a class="sub" href="#rq3-rep">Held-out replication</a>
   <a class="sub" href="#rq3-split">Five-part split</a>
@@ -100,6 +108,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
   <a class="sub" href="#rq3-list">List-specific part</a>
   <a class="sub" href="#rq3-modes">How three instructions fail</a>
   <a href="#rq4">4. What the representations hold</a>
+  <a class="sub" href="#rq4-other">Another model's hidden state</a>
   <a href="#rq5">5. The difficulty dataset</a>
   <b>Status</b>
   <a href="#archive">Archive: awkwardness</a>
@@ -129,6 +138,25 @@ tr.ho td, tr.ho th{background:#f3f7f7}
         <li>The probe captures roughly a fifth to a quarter of the real effect and the text baseline about a tenth. Most is captured by neither.</li>
         <li>On the context-dependent half the probe's advantage is smaller but positive in all three models on held-out pools.</li>
         <li>Four properties were tested on the probe's advantage in the context-averaged component. Natural length overlaps with little or none of it; natural propensity with a part; single-instruction behaviour (a generation-assisted yardstick) with a large part on the two Gemma models. Jointly they overlap with over half on training pools; on held-out pools that replicated for the Gemma models and not for Llama as frozen, and holds in all three after a post-hoc correction of a scaling fault.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h4>Position, appending and companions: what the task-general advantage consists of (exploratory; validated on held-out pools under a frozen specification)</h4>
+      <ul>
+        <li>What a companion instruction type does to a target depends on whether it comes before or after it. The text baseline barely represents this order; the probe does.</li>
+        <li>Giving both predictors the ordered-companion columns of the structure table closes a large part of the probe's task-general advantage on all three factors, through the text baseline's gain. On held-out pools this holds for appending and companions in all three models and for position in the two Gemma models.</li>
+        <li>The same ordered relationships transfer between the three experiments, so it is one property, and it is order, not only compatibility.</li>
+        <li>On the Gemma models the result is concentrated on the quotation instruction, almost entirely so on Gemma-9B.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Unresolved, and important for how the result is worded</h4>
+      <ul>
+        <li>On training pools a different model's hidden state recovers most of the probe's advantage over the text baseline, including on the context-averaged task-instruction effect for two of three models; the generating model's own state keeps a lead on position and on some task-specific effects (Question 4). Not yet run on held-out pools.</li>
+        <li>After the full table a task-general advantage remains on appending and companions; no instruction-type-level property tested accounts for it.</li>
+        <li>Roughly two-fifths of the context-averaged task advantage and most of the context-dependent task effect are unexplained.</li>
       </ul>
     </div>
   </div>
@@ -168,11 +196,19 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <li><b>Share of the probe's edge.</b> The edge is the text baseline's squared error minus the probe's. This says where the probe's advantage sits.</li>
     <li><b>Share of the edge removed by a property.</b> Both predictors are given a property (say, the task's natural tendency); the edge shrinks; the shrinkage is the overlap. It is predictive overlap, not a cause.</li>
   </ol>
+  <h3>Two decompositions that are not the same thing</h3>
+  <ul>
+    <li><b>A. Task-general against task-specific contextual effects</b> (Question 2). The object is a shift: what moving, appending or swapping an instruction does to a target. Each such contrast exists for the three tasks of a pool. <i>Task-general</i> is what the change does whatever the task; <i>task-specific</i> is what it does for one task in particular.</li>
+    <li><b>B. Context-averaged against context-dependent task-instruction effects</b> (Question 3). The object is not a shift but how much a given task raises or lowers the risk of a given instruction. <i>Context-averaged</i> is that effect on average over all lists; <i>context-dependent</i> is how it changes with the count, the slot, the companions and their arrangement.</li>
+    <li><b>How they meet.</b> A's task-specific part and B's context-dependent part look at the same three-way interaction (task, instruction, context) from two sides. A's task-general part has no counterpart in B, and B's context-averaged part has none in A. Shares from A and from B have different denominators and are never added or compared.</li>
+    <li><b>Two estimators of A, never mixed.</b> The <i>exact sample split</i> ("task-averaged" and "task-dependent") divides each triplet into its three-task mean and the deviations. With only three tasks the mean still holds a third of the task-specific variation, so the <i>corrected split</i> ("task-general" and "task-specific") moves it: task-specific = 1.5 x task-dependent, task-general = task-averaged minus 0.5 x task-dependent. A table says which one it uses in its row labels; the words are never interchanged.</li>
+  </ul>
   <h3>Conventions</h3>
   <ul>
     <li>Brackets are 95% intervals from resampling pools (a pool is three tasks that share one set of instructions; it is the independent unit).</li>
     <li>"Text" is the text-embedding baseline and "probe" the hidden-state probe, both with the structure table added (B2+T, H2+T) unless a row says "registered pair" (B2, H2 without the table). In charts text is grey and the probe is teal.</li>
     <li>Squared errors are on the probability scale and shown ×10⁻³.</li>
+    <li>The sections on ordered type relationships (behaviour first, block closure, shared property, held-out validation, quotation, strength and ordering) start from the <b>registered pair</b> (text B2, probe H2, without the table), because their question is which part of the table accounts for the original advantage. Their rows say so.</li>
     <li>Older figures say "rule" where the text says "instruction". They mean the same.</li>
   </ul>
 </section>
@@ -330,6 +366,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     </ul>
     <h4>What it does not</h4>
     <p>It locates the advantage; it does not explain it. Shares are unstable where the total is small (appending on the Gemma models). The task-dependent advantage here is the same quantity as the edge in the task-by-factor interactions of Question 3.</p>
+    <p><b>Supporting analysis.</b> This section uses the exact sample split. The corrected split is the primary estimator (owner's decision, 6 December); see the following sections and the held-out values for all three factors.</p>
     <p><b>Three tasks per pool.</b> The average over three tasks still contains a third of the task-specific variation, so the task-averaged part above overstates what is common to all tasks. The last rows of the table give the corrected split (task-general and task-specific); the next section uses it.</p>
   </div>
   <h3 id="rq2-locate">What the remaining advantage consists of <span class="tier tierC">exploratory, training pools only</span></h3>
@@ -464,6 +501,162 @@ tr.ho td, tr.ho th{background:#f3f7f7}
       <li>This is a weakly measured null, not proof of absence: the references rest on five responses per prompt and two partners per instruction on training pools. Pair-specific order is not estimable. Exact-pair compatibility for companion swaps cannot be tested on training pools at all.</li>
       <li>What the probe holds beyond text plus table for these factors remains unexplained. Its advantage is weak at two instructions and shows in longer lists.</li>
       <li>Standalone effects only. The task-dependent part of these shifts is in Question 3.</li>
+    </ul>
+  </div>
+
+  <h3 id="rq2-order">Behaviour first: what position, appending and companions actually do <span class="tier tierC">exploratory, training pools only</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The structure table was added to both predictors before its columns had a behavioural basis. A reviewer could say the table was built to close a gap and explained afterwards. So the order was reversed: first describe the behaviour with no predictor involved, then name the structural property that goes with it, and only then ask whether the probe was ahead on that property. Everything here concerns the task-general part of each effect (decomposition A, corrected).</p>
+    <h4>Design in plain terms</h4>
+    <p>Four targets, each cleaned of everything but one kind of change: (1) <b>placement</b>, an instruction's risk by slot, averaged over the orderings of one instruction set; (2) <b>arrangement</b>, the same instruction in the same slot of the same set, with only the companions reordered; (3) the <b>append</b> shift; (4) the <b>companion swap</b> shift. A <i>description</i> is a set of prompt-only facts at the level of instruction types (for example "first or last", or "which companion types come before the target"). It is fitted on other pools. Three numbers per description: how much of the task-general behaviour it accounts for; how much of that the text baseline and the probe each miss; and the difference, which is the probe's advantage on that property.</p>
+    {{bfimg:property_summary.png|Left: share of the task-general behaviour each description accounts for. Right: share of the probe's task-general advantage that sits on it. Training pools, registered pair, weights equal per count.}}
+    <h4>Position: absolute placement</h4>
+    {{t:C2.20}}
+    <h4>Position: relational arrangement, target slot fixed</h4>
+    {{t:C2.21}}
+    <h4>Appending</h4>
+    {{t:C2.22}}
+    <h4>Companions</h4>
+    {{t:C2.23}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>One property recurs in all four targets:</b> what a companion type does to a target depends on whether it comes before or after it. The text baseline barely represents this; the probe does.</li>
+      <li><b>Strong effect, both predictors have it:</b> the slot number as a straight line; unordered type-pair compatibility; general burden (small).</li>
+      <li><b>Strong effect, probe ahead, property accounts for the advantage:</b> ordered companions; first and last position (smaller).</li>
+      <li><b>Little or no reliable importance:</b> adjacency, proximity, count modifiers, the last-slot type beyond side and neighbours, target position within an append; the former-last role is real but small.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>Instruction-type level only: exact instructions and parameters cannot be separated from the pool in this design. Weights are equal per count, not the registered weights; the registered version for the table's blocks is the next section. A description accounting for a share of the advantage is predictive overlap.</p>
+  </div>
+
+  <h3 id="rq2-closure">Which block of the table closes the task-general advantage? <span class="tier tierC">exploratory, training pools; held-out validation below</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The behavioural analyses point at ordered companions, then the boundary, then neighbours. Do those blocks of the <i>existing</i> table, given to both predictors, close the probe's task-general advantage on the registered contrasts, and through whose gain?</p>
+    <h4>Design in plain terms</h4>
+    <p>The registered position, append and companion contrasts with the registered weights, each as a triplet over the pool's three tasks, corrected task-general error. The table's columns are grouped into four blocks without adding any: ordered companions, boundary, neighbours, controls (slot-by-count indicators and last-slot type). A block is handed to each predictor by fitting, on other pools, how that predictor's error depends on the block ("residual augmentation"). Closure is the text baseline's gain minus the probe's gain. Each block is taken alone and given the other three.</p>
+    {{t:C2.24}}
+    <h4>Is the cheap method right? Full refits</h4>
+    <p>Both predictors were also refitted from scratch with the block, out of fold, and the closure recomputed.</p>
+    {{t:C2.25}}
+    <h4>Is the closure where the behaviour is?</h4>
+    {{t:C2.26}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li>The ordered-companion block alone closes a large part of the task-general advantage on all three factors, in all three models.</li>
+      <li>The closure comes from the text baseline improving. In the refits the probe's own gain is small and never negative.</li>
+      <li>Augmentation and refits agree in sign everywhere; augmentation is the more conservative.</li>
+      <li>The advantage and the closure both sit on the contrasts where the ordered-companion behaviour is large.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>On position, a move changes order, neighbours, boundary and slot at once, so the blocks cannot be told apart there: "ordered companions alone" is a valid quantity, "ordered companions and not neighbours" is not. In appending the appended instruction is also the last-slot type. This supersedes the earlier nested-block analysis (below, C2.9) for any statement about the task-general advantage: that analysis scored the overall advantage, the text side only, in one order.</p>
+  </div>
+
+  <h3 id="rq2-shared">Is it one property across the three experiments? <span class="tier tierC">exploratory, training pools; two statements validated on held-out pools below</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>Three experiments each show "ordered type relationships". Are they the same relationships, or three similar-looking effects? And is it really order, or only which types get along? Appending cannot tell on its own, because an appended instruction is always after the target.</p>
+    <h4>Design in plain terms</h4>
+    <p>A table of what each companion type does to each target type is fitted in one experiment on some pools and applied to another experiment's contrasts on other pools. If only compatibility mattered, the table learned from appends (companion after) would predict swaps equally well whichever side the swapped companion is on.</p>
+    {{t:C2.27}}
+    <h4>Examples with the target's slot held fixed</h4>
+    {{bfimg:examples_slot_fixed.png|Target's violation rate with the companion before it minus after it, target slot fixed. Black: observed. Grey: text baseline without and with the table. Colour: probe without and with the table. Panels have different vertical scales.}}
+    {{t:C2.28}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li>The table learned from appends reproduces swaps of a companion <i>after</i> the target as well as the swap experiment does, and fails for a companion <i>before</i> it. So the relationship is about order.</li>
+      <li>The order learned from position moves predicts swaps about as well as the swap experiment's own order fit.</li>
+      <li>Presence and order are distinct tables.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>Position keeps a boundary component that order does not explain, and on Gemma-9B companions placed before the target matter little. The examples were picked for size and are illustrations.</p>
+  </div>
+
+  <h3 id="rq2-ordheld">Held-out validation of the ordered-relationship findings {{tier:B}}</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>Do the three preceding sections hold on the 22 held-out pools when nothing can be adjusted?</p>
+    <h4>Design in plain terms</h4>
+    <p>A specification was frozen and hashed before any held-out pool was read for it. Eight one-sided tests per model, adjusted for eight: closure by the ordered-companion block on each factor (S1); the appended-after table predicts after-side better than before-side swaps (S3); the order table from position moves predicts swaps (S4); closure is larger where the behaviour is larger, each factor (S5). Each predictor's own gain is reported with the closure (S2). Primary: augmentation with training-pool coefficients on the original lists. Secondary: the full held-out design, and full refits of both predictors. Across models a statement is counted, never pooled.</p>
+    {{t:C2.29}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>Appending and companions:</b> closure and specificity replicate in all three models.</li>
+      <li><b>Position:</b> they replicate in Gemma-2B and Gemma-9B. On Llama the task-general positional advantage is itself not distinguishable from zero on these pools, so there is nothing to close; this matches the training-pool finding that Llama's positional advantage is task-specific.</li>
+      <li><b>Shared property:</b> S3 and S4 hold in all three models.</li>
+      <li>The text baseline's own gain exceeds the probe's wherever closure replicates. The probe also gains on held-out pools, so the shares closed are smaller than on training pools.</li>
+      <li>The refit check and the full design give the same pattern.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>The held-out pools had been opened for other work; this is a replication of statements chosen on training pools. It shows predictive overlap, not that the hidden state encodes or uses instruction order. On Gemma-9B the result rests on one instruction (next section).</p>
+  </div>
+
+  <h3 id="rq2-quotation">How much of this is the quotation instruction? <span class="tier tierC">exploratory diagnostic, after the held-out run</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>In the secondary refit check, dropping the instruction types whose head had not converged removed almost all of Gemma-9B's closure, and the only such type was quotation. Either the head was faulty, or the effect really sits on quotation.</p>
+    <h4>Design in plain terms</h4>
+    <p>(1) The task-general advantage and the primary closure, which fits no heads, were broken down by the target's instruction type and recomputed without quotation targets, on training and on held-out pools. (2) The Gemma-9B quotation head was continued to full convergence on training pools with the same objective, penalties and features, and its predictions compared.</p>
+    {{t:C2.30}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>The concentration is genuine.</b> It is in the primary analysis and on training pools as well.</li>
+      <li><b>Gemma-9B:</b> essentially a quotation finding; without quotation targets there is no reliable task-general advantage left.</li>
+      <li><b>Gemma-2B:</b> about two-thirds quotation; closure stays clearly positive without it.</li>
+      <li><b>Llama:</b> quotation is a minority share.</li>
+      <li><b>The head was not faulty:</b> it missed a very strict tolerance by a factor of about a hundred; converging it changes no prediction beyond the sixth decimal.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>The held-out breakdown by type was not in the frozen specification. It is a post-hoc reading and carries no registered status.</p>
+  </div>
+
+  <h3 id="rq2-strength">Is quotation an extreme case of something general? Interaction strength and ordering sensitivity <span class="tier tierC">exploratory, training pools only</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>If the ordering effect were peculiar to quotation it would be a curiosity. Do type pairs that interact strongly in general also depend more on their order?</p>
+    <h4>Design in plain terms</h4>
+    <p>For every pair of types: <i>strength</i> is how much the companion type changes the target's risk whichever side it is on; <i>ordering sensitivity</i> is the before-minus-after difference with the target's slot fixed. The two are estimated from disjoint groups of pools, so they share no noise and rarely-seen pairs are not pushed up in both.</p>
+    {{bfimg:strength_vs_ordering.png|Each dot is a type pair (all-pool means, absolute values, descriptive only: unlike the estimates in the table these are inflated by noise). Orange: quotation is the target.}}
+    {{t:C2.31}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li>Strongly interacting pairs are more order-sensitive in all three models, also without quotation targets.</li>
+      <li>The relationship is mostly between targets: some targets are sensitive to their companions in both ways. Within one target it is weak.</li>
+      <li>On slot-fixed ordering effects the probe captures most of the effect and the text baseline about a fifth to a quarter, and the shares are about the same in the most order-sensitive pairs. The probe's <i>absolute</i> advantage is therefore concentrated in order-sensitive pairs and follows a pair's ordering sensitivity, also within target and (on Llama and Gemma-2B) without quotation.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>It does not show that the probe is <i>relatively</i> better on strongly order-sensitive pairs: its advantage as a share of the effect is not distinguishable between the most and the middle order-sensitive thirds. Training pools only. A target whose rate is near 0 or 1 cannot move on either measure, which contributes to the between-target relationship.</p>
+    <h4>Correction of 6 December</h4>
+    <p>The first version estimated the predictors' errors from pool groups that crossed cross-validation folds, so an out-of-fold forecast for one group had been fitted on pools of the other group, and the errors came out too small. Every row that involves a forecast now uses a fold-respecting estimator (errors formed inside one fold); the original rows are kept, marked superseded. Rows that use observed rates only, and the figure, are unchanged. Held-out values are not affected (METHODOLOGY 2.18a).</p>
+  </div>
+
+  <h3 id="rq2-consistent">The same picture on the registered estimand, and the held-out task split for all three factors <span class="tier tierC">training pools</span> {{tier:B}}</h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>Two loose ends before the paper. (1) The behaviour-first shares above use equal weight per count, while the closure analysis uses the registered weights: do the shares hold on the same estimand? (2) The corrected task split is the primary estimator (owner's decision, 6 December); is it available on held-out pools for all three factors?</p>
+    <h4>Behaviour on the registered contrasts and weights (main-text version)</h4>
+    {{t:C2.32}}
+    <h4>Corrected task split on held-out pools, all three factors</h4>
+    {{t:C2.33}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li>The behavioural shares are the same on the registered estimand: nothing depended on the weighting.</li>
+      <li>On held-out pools the task-general advantage is positive on all three factors in all three models; the task-specific advantage is general for position and a Llama finding for appending and companions.</li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>The appending and companion held-out rows were produced by a frozen run whose registered statements concerned position; they are secondary and pointwise. The slot-fixed arrangement target has no registered counterpart and keeps its own estimand.</p>
+  </div>
+
+  <h3 id="rq2-audit">Which component does each explanatory analysis measure? <span class="tier tierC">audit, 2026-12-06</span></h3>
+  <div class="card">
+    <p>The controlled evaluations measure the overall shift, task-general and task-specific together, and that is their question. The explanatory analyses that followed must say which component they explain. The audit table is in <code>METHODOLOGY.md</code> section 2.19; its conclusions:</p>
+    <ul>
+      <li><b>Scores the task-general component, corrected split:</b> the behaviour-first analyses, block closure and its verification, specificity, cross-experiment transfer, the held-out validation, the quotation breakdown, strength against ordering, and the companion locator.</li>
+      <li><b>Scores the task-specific component, corrected split:</b> the positional locator and everything built on it (risk level, short-list reference, natural organisation, bullet lists), including their held-out replication.</li>
+      <li><b>Uses the exact sample split:</b> the first task split of the advantage; corrected rows sit beside it.</li>
+      <li><b>Scores the overall advantage and is worded so:</b> the table-augmented baseline's closing shares, the nested table blocks (superseded for component statements), the behavioural references from one- and two-instruction lists (their null result holds under any denominator), the two-instruction strata.</li>
+      <li><b>Nothing needs to be rerun.</b> Every component-specific statement is backed by an analysis that scores that component.</li>
     </ul>
   </div>
 </section>
@@ -719,7 +912,28 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     {{t:C4.4}}
     <p>The stable part is the last row: adding the task-only state to the full-prompt probe never helps, so the full-prompt state already holds what the task-only state knows about the task.</p>
   </div>
-  <p>A further analysis, replacing the generator's own state with another model's state, is still running and has no result yet.</p>
+  <h3 id="rq4-other">Is the advantage specific to the generating model? Another model's hidden state <span class="tier tierC">exploratory, training pools only</span></h3>
+  <div class="card">
+    <h4>Question and reason</h4>
+    <p>The probe reads the generating model's own hidden state. A sceptic can say: any large language model reads a prompt better than a sentence encoder, so perhaps any model's state would do, and nothing here is about the model knowing itself. This decides how the central claim may be worded.</p>
+    <h4>Design in plain terms</h4>
+    <p>Three predictors with identical heads, penalties and folds, none with the structure table: the text baseline; the probe on the generating model's own state; and the same probe fed a <i>different</i> model's state for the same prompt, trained to predict the generating model's violations. The other model was fixed in advance as the larger alternative (Gemma-9B for Llama and Gemma-2B; Llama for Gemma-9B).</p>
+    <h4>Individual violations and the four controlled factors</h4>
+    {{t:C4.6}}
+    <h4>Task-general and task-specific parts (corrected split)</h4>
+    {{t:C4.7}}
+    <h4>The task-instruction effect</h4>
+    {{t:C4.8}}
+    <h4>What it establishes</h4>
+    <ul>
+      <li><b>Most of the probe's advantage is not specific to the generating model.</b> Another model's state recovers most of it on individual violations, and on the context-averaged task-instruction effect it does as well as the own state on Llama and better on Gemma-2B.</li>
+      <li><b>A model-specific part exists.</b> The own state is ahead on position in all three models, on Llama's task-specific contextual effects, and on Gemma-9B's task effect and within-type ranking.</li>
+      <li><b>Gemma-2B is predicted at least as well from Gemma-9B's state as from its own.</b></li>
+    </ul>
+    <h4>What it does not</h4>
+    <p>Training pools only, and the other state's penalty was not re-tuned. "Other" is confounded with model size and family. Equal predictive value does not mean the two states hold the same information. The first read-out that raised the question is kept below.</p>
+    {{t:C4.5}}
+  </div>
 </section>
 
 <section id="rq5">

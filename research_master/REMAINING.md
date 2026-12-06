@@ -83,3 +83,35 @@ appendix from the ledger.
 
 Anything on the difficulty dataset. Its held-out groups are sealed and its specification is handled in its own
 worktree.
+
+## E. Status after the audit of 2026-12-06
+
+Added to the master since 5 December: behaviour-first analyses (C2.20-C2.23), block closure with verification and
+specificity (C2.24-C2.26), cross-experiment transfer and examples (C2.27, C2.28), the held-out validation of ordered
+relationships (C2.29), the quotation diagnostics (C2.30), strength against ordering (C2.31), the other-model state
+read-out (C4.5), the component audit (METHODOLOGY 2.19) and the definitions of the two decompositions (METHODOLOGY 0.10).
+
+| # | Item | Importance for the paper | Status |
+|---|---|---|---|
+| E1 | Other-model hidden state: score the saved training-pool predictions on Evaluation 1 and 2 and the task split; fit the missing Gemma-9B pair; then decide on a held-out run | **Important.** Decides whether "the generating model's own state" can be claimed | Not started; owner's decision |
+| E2 | Which estimator of decomposition A the paper reports (exact sample split, corrected split, or both) | **Important** for consistent wording | Owner's decision (open since 5 December) |
+| E3 | Held-out run of the corrected task split for all three factors (C2.13 / C2.14 beyond position) | Useful. Held-out values now exist for the task-general advantage of all three factors (C2.29) and for the task-specific positional advantage (C2.19); the task-specific advantage for appending and companions has no held-out value | Scoring only; needs a short hashed specification |
+| E4 | Behavioural shares of C2.20-C2.23 with the registered weights | Optional. The registered-weight version exists for the table's blocks (C2.24) | Not started |
+| E5 | Held-out versions of the behaviour-only findings (description shares, strength against ordering) | Optional; the closure and transfer statements that rest on them are validated | Not started |
+| E6 | Strength against ordering on the log-odds scale | Optional robustness for the between-target relationship | Not started |
+| E7 | Held-out run of the adaptation-required subset (C3.17) | Optional (unchanged from C4 above) | Not started |
+| E8 | Risk-level sensitivity for the task-by-factor interactions (B1 above); seed and split sensitivity of the five-part split (B4 above) | Useful robustness, unchanged | Not started |
+| E9 | Nonlinear heads, task-embedding interactions, stronger text encoder | Deferred by the owner on 2026-12-05; to be stated as a limitation | Deferred |
+| E10 | The task-general advantage that remains after the whole table on appending and companions | Unexplained; no type-level property tested accounts for it; the design cannot resolve exact-instruction effects | Open finding, no experiment proposed |
+| E11 | Commit: nothing since 12fc7d0 is committed (research_master, pilots/results_page_v2 additions, pilots/behaviour_factors) | Housekeeping | Owner's go-ahead needed |
+
+## F. Targeted checks before the paper (owner's list of 2026-12-06): status
+
+| Item | Status |
+|---|---|
+| 1. Other-model hidden state | Stage A DONE on training pools (C4.6-C4.8): most of the advantage is recovered by another model's state; a model-specific part remains, clearest for position. Stage B (held-out: hashed specification, six all-training fits, about 2 to 3 hours) awaits the owner's decision |
+| 2. Corrected split as primary estimator | DONE (METHODOLOGY 0.10; C2.13 labelled supporting) |
+| 3. Held-out corrected split for appending and companions | DONE from the existing frozen run (C2.33, secondary rows) |
+| 4. Strength versus ordering on held-out pools | Log-odds sensitivity DONE on training pools. Held-out specification frozen and run 2026-12-06 (PRESPEC_strength_order; tables BF/strength_order_test*.csv); its claim entry is NOT yet in claims.yaml. **Estimator correction 2026-12-06 (METHODOLOGY 2.18a):** TRAIN forecast-error rows of C2.31 recomputed fold-respecting; held-out values unaffected by the leak. After the correction the log-odds ordering-advantage relationship for Gemma-9B without quotation is not distinguishable from zero. Open: the frozen held-out bootstrap lets a resampled pool fall into two groups of one product (see 2.18a for its calibration) |
+| 5. Adaptation-required subset on held-out pools | Recommended against (low power; one-model result on training pools); not run |
+| 6. Consistent weighting for main-text behaviour | DONE (C2.32, registered contrasts and weights; C2.20-C2.23 kept as the equal-weight sensitivity version) |

@@ -1,0 +1,49 @@
+scenario,estimator,n_pools,bootstrap,quantity,estimand,sampling_sd,boot_mean_minus_est_in_sd,percentile_width_over_ideal,one_sided_p_lt_005_rate,n_datasets,n_boot,interval,coverage_95
+realistic,FR,50,weighted,spearman ordering vs probe advantage on ordering,0.5650175082598651,0.04065254955303029,-1.9779161250124775,1.004642839398202,1.0,100,120,percentile,0.44
+realistic,FR,50,weighted,spearman ordering vs probe advantage on ordering,0.5650175082598651,0.04065254955303029,-1.9779161250124775,1.004642839398202,1.0,100,120,basic,0.54
+realistic,FR,50,weighted,spearman ordering vs probe advantage on ordering,0.5650175082598651,0.04065254955303029,-1.9779161250124775,1.004642839398202,1.0,100,120,recentred percentile,0.95
+realistic,FR,50,weighted,"spearman ordering vs probe advantage, within target",0.4389282211830068,0.04588260867813351,-1.6582277386753013,0.99237169813541,1.0,100,120,percentile,0.68
+realistic,FR,50,weighted,"spearman ordering vs probe advantage, within target",0.4389282211830068,0.04588260867813351,-1.6582277386753013,0.99237169813541,1.0,100,120,basic,0.53
+realistic,FR,50,weighted,"spearman ordering vs probe advantage, within target",0.4389282211830068,0.04588260867813351,-1.6582277386753013,0.99237169813541,1.0,100,120,recentred percentile,0.96
+realistic,FR,50,weighted,strong third of ordering sensitivity: share of the ordering effect captured by probe,0.8559997824164195,0.03814203719649911,0.15644295257070362,1.2444115760394945,1.0,100,120,percentile,1.0
+realistic,FR,50,weighted,strong third of ordering sensitivity: share of the ordering effect captured by probe,0.8559997824164195,0.03814203719649911,0.15644295257070362,1.2444115760394945,1.0,100,120,basic,0.93
+realistic,FR,50,weighted,strong third of ordering sensitivity: share of the ordering effect captured by probe,0.8559997824164195,0.03814203719649911,0.15644295257070362,1.2444115760394945,1.0,100,120,recentred percentile,0.99
+realistic,FR,50,weighted,"thirds of ordering sensitivity: relative advantage (share of effect), strong minus middle",-0.20557442316703853,0.9499388430932681,,0.8074244651055247,0.0,100,120,percentile,1.0
+realistic,FR,50,weighted,"thirds of ordering sensitivity: relative advantage (share of effect), strong minus middle",-0.20557442316703853,0.9499388430932681,,0.8074244651055247,0.0,100,120,basic,0.4
+realistic,FR,50,weighted,"thirds of ordering sensitivity: relative advantage (share of effect), strong minus middle",-0.20557442316703853,0.9499388430932681,,0.8074244651055247,0.0,100,120,recentred percentile,0.87
+realistic,K10,22,frozen (duplicates across groups),spearman ordering vs probe advantage on ordering,0.4588437621540797,0.03963423636559435,1.780216941107157,1.1122578543019397,1.0,100,120,percentile,0.75
+realistic,K10,22,frozen (duplicates across groups),spearman ordering vs probe advantage on ordering,0.4588437621540797,0.03963423636559435,1.780216941107157,1.1122578543019397,1.0,100,120,basic,0.6
+realistic,K10,22,frozen (duplicates across groups),spearman ordering vs probe advantage on ordering,0.4588437621540797,0.03963423636559435,1.780216941107157,1.1122578543019397,1.0,100,120,recentred percentile,0.95
+realistic,K10,22,frozen (duplicates across groups),"spearman ordering vs probe advantage, within target",0.3369113458467193,0.04302207403736444,1.7296800133653287,1.0865139220704114,1.0,100,120,percentile,0.77
+realistic,K10,22,frozen (duplicates across groups),"spearman ordering vs probe advantage, within target",0.3369113458467193,0.04302207403736444,1.7296800133653287,1.0865139220704114,1.0,100,120,basic,0.59
+realistic,K10,22,frozen (duplicates across groups),"spearman ordering vs probe advantage, within target",0.3369113458467193,0.04302207403736444,1.7296800133653287,1.0865139220704114,1.0,100,120,recentred percentile,0.97
+realistic,K10,22,weighted,spearman ordering vs probe advantage on ordering,0.4588437621540797,0.03963423636559435,-1.2186722867291757,1.1168605638208198,1.0,100,120,percentile,0.9
+realistic,K10,22,weighted,spearman ordering vs probe advantage on ordering,0.4588437621540797,0.03963423636559435,-1.2186722867291757,1.1168605638208198,1.0,100,120,basic,0.69
+realistic,K10,22,weighted,spearman ordering vs probe advantage on ordering,0.4588437621540797,0.03963423636559435,-1.2186722867291757,1.1168605638208198,1.0,100,120,recentred percentile,0.97
+realistic,K10,22,weighted,"spearman ordering vs probe advantage, within target",0.3369113458467193,0.04302207403736444,-1.0517440918428578,1.0335592421891422,1.0,100,120,percentile,0.86
+realistic,K10,22,weighted,"spearman ordering vs probe advantage, within target",0.3369113458467193,0.04302207403736444,-1.0517440918428578,1.0335592421891422,1.0,100,120,basic,0.75
+realistic,K10,22,weighted,"spearman ordering vs probe advantage, within target",0.3369113458467193,0.04302207403736444,-1.0517440918428578,1.0335592421891422,1.0,100,120,recentred percentile,0.93
+null,FR,50,weighted,spearman ordering vs probe advantage on ordering,0.001458381566331953,0.04794684473303836,-0.002523547892699756,0.8957743741613621,0.0,100,120,percentile,1.0
+null,FR,50,weighted,spearman ordering vs probe advantage on ordering,0.001458381566331953,0.04794684473303836,-0.002523547892699756,0.8957743741613621,0.0,100,120,basic,0.7
+null,FR,50,weighted,spearman ordering vs probe advantage on ordering,0.001458381566331953,0.04794684473303836,-0.002523547892699756,0.8957743741613621,0.0,100,120,recentred percentile,0.92
+null,FR,50,weighted,"spearman ordering vs probe advantage, within target",0.0037109719092879336,0.04783816180084366,0.006270023638935345,0.9235770413119578,0.01,100,120,percentile,1.0
+null,FR,50,weighted,"spearman ordering vs probe advantage, within target",0.0037109719092879336,0.04783816180084366,0.006270023638935345,0.9235770413119578,0.01,100,120,basic,0.79
+null,FR,50,weighted,"spearman ordering vs probe advantage, within target",0.0037109719092879336,0.04783816180084366,0.006270023638935345,0.9235770413119578,0.01,100,120,recentred percentile,0.94
+null,FR,50,weighted,strong third of ordering sensitivity: share of the ordering effect captured by probe,0.5792089137538322,0.02696300961453424,0.11091178663700935,1.2478064928591188,1.0,100,120,percentile,0.99
+null,FR,50,weighted,strong third of ordering sensitivity: share of the ordering effect captured by probe,0.5792089137538322,0.02696300961453424,0.11091178663700935,1.2478064928591188,1.0,100,120,basic,0.94
+null,FR,50,weighted,strong third of ordering sensitivity: share of the ordering effect captured by probe,0.5792089137538322,0.02696300961453424,0.11091178663700935,1.2478064928591188,1.0,100,120,recentred percentile,0.95
+null,FR,50,weighted,"thirds of ordering sensitivity: relative advantage (share of effect), strong minus middle",0.004457909907483196,0.04674755437471581,,1.0622782172831762,0.0,100,120,percentile,1.0
+null,FR,50,weighted,"thirds of ordering sensitivity: relative advantage (share of effect), strong minus middle",0.004457909907483196,0.04674755437471581,,1.0622782172831762,0.0,100,120,basic,0.93
+null,FR,50,weighted,"thirds of ordering sensitivity: relative advantage (share of effect), strong minus middle",0.004457909907483196,0.04674755437471581,,1.0622782172831762,0.0,100,120,recentred percentile,0.96
+null,K10,22,frozen (duplicates across groups),spearman ordering vs probe advantage on ordering,0.0025126740639626753,0.0444799091040709,-0.0652547636539585,1.134206821477855,0.0,100,120,percentile,1.0
+null,K10,22,frozen (duplicates across groups),spearman ordering vs probe advantage on ordering,0.0025126740639626753,0.0444799091040709,-0.0652547636539585,1.134206821477855,0.0,100,120,basic,0.9
+null,K10,22,frozen (duplicates across groups),spearman ordering vs probe advantage on ordering,0.0025126740639626753,0.0444799091040709,-0.0652547636539585,1.134206821477855,0.0,100,120,recentred percentile,0.97
+null,K10,22,frozen (duplicates across groups),"spearman ordering vs probe advantage, within target",0.004942322592063503,0.03793941926794136,-0.12571718333456677,1.2425287338610855,0.01,100,120,percentile,1.0
+null,K10,22,frozen (duplicates across groups),"spearman ordering vs probe advantage, within target",0.004942322592063503,0.03793941926794136,-0.12571718333456677,1.2425287338610855,0.01,100,120,basic,0.9
+null,K10,22,frozen (duplicates across groups),"spearman ordering vs probe advantage, within target",0.004942322592063503,0.03793941926794136,-0.12571718333456677,1.2425287338610855,0.01,100,120,recentred percentile,0.98
+null,K10,22,weighted,spearman ordering vs probe advantage on ordering,0.0025126740639626753,0.0444799091040709,-0.061546748835110715,1.0222745485897626,0.02,100,120,percentile,1.0
+null,K10,22,weighted,spearman ordering vs probe advantage on ordering,0.0025126740639626753,0.0444799091040709,-0.061546748835110715,1.0222745485897626,0.02,100,120,basic,0.87
+null,K10,22,weighted,spearman ordering vs probe advantage on ordering,0.0025126740639626753,0.0444799091040709,-0.061546748835110715,1.0222745485897626,0.02,100,120,recentred percentile,0.98
+null,K10,22,weighted,"spearman ordering vs probe advantage, within target",0.004942322592063503,0.03793941926794136,-0.13996358869467201,1.0935638420577478,0.02,100,120,percentile,0.99
+null,K10,22,weighted,"spearman ordering vs probe advantage, within target",0.004942322592063503,0.03793941926794136,-0.13996358869467201,1.0935638420577478,0.02,100,120,basic,0.89
+null,K10,22,weighted,"spearman ordering vs probe advantage, within target",0.004942322592063503,0.03793941926794136,-0.13996358869467201,1.0935638420577478,0.02,100,120,recentred percentile,0.99

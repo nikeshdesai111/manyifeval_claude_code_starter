@@ -1,0 +1,217 @@
+generator,scope,quantity,est,lo,hi,p_le0
+llama,all pairs,spearman strength vs ordering,0.2766576103372102,0.21944659534845212,0.35100901910332627,0.0
+llama,all pairs,"spearman strength vs ordering, within target",0.13411680019015498,0.06578427245471778,0.18773066111612552,0.0
+llama,all pairs,spearman strength vs probe advantage on ordering,0.20952306171644633,0.11661352811704565,0.2718612116115837,0.0
+llama,all pairs,spearman ordering vs probe advantage on ordering,0.40273840574570696,0.33634130958371533,0.4615821822740122,0.0
+llama,all pairs,"spearman ordering vs probe advantage, within target",0.3185223328013227,0.24428753221585928,0.3849961710148726,0.0
+llama,all pairs,"weak third: ordering effect, mean square x1e4",2.9520546905450264,2.0925194895812944,4.3752910099910345,0.0
+llama,all pairs,"weak third: text error on ordering, mean square x1e4",2.0475925982110335,1.3355014948433885,3.337069712526012,0.0
+llama,all pairs,"weak third: probe error on ordering, mean square x1e4",0.41967561398986875,0.28158571968927903,1.4512914267254748,0.0
+llama,all pairs,weak third: probe advantage on ordering x1e4,1.6279169842211647,0.7233816305824677,2.461876736515845,0.0
+llama,all pairs,"middle third: ordering effect, mean square x1e4",3.6955943839830496,2.903987493243398,5.387776191099971,0.0
+llama,all pairs,"middle third: text error on ordering, mean square x1e4",2.7822316882387783,2.2078669419529624,4.498999378856376,0.0
+llama,all pairs,"middle third: probe error on ordering, mean square x1e4",0.7263069849591715,0.547754896490479,1.6719776332111833,0.0
+llama,all pairs,middle third: probe advantage on ordering x1e4,2.055924703279607,1.316543216662047,3.3205780098260003,0.0
+llama,all pairs,"strong third: ordering effect, mean square x1e4",18.353646795021668,14.794454524987305,23.50122217323646,0.0
+llama,all pairs,"strong third: text error on ordering, mean square x1e4",13.940665821598962,10.901680931558476,18.920632366251322,0.0
+llama,all pairs,"strong third: probe error on ordering, mean square x1e4",1.2944852451003959,1.0754081189073375,3.329906180229231,0.0
+llama,all pairs,strong third: probe advantage on ordering x1e4,12.646180576498566,9.101023671087846,16.232007018358583,0.0
+llama,all pairs,n pairs,125.51,122.15,126.0,0.0
+llama,without quotation targets,spearman strength vs ordering,0.26872211480956953,0.21209193054272815,0.35096684874477474,0.0
+llama,without quotation targets,"spearman strength vs ordering, within target",0.14416777212374632,0.07465728187228654,0.20152802437955,0.0
+llama,without quotation targets,spearman strength vs probe advantage on ordering,0.1989722171812728,0.12300449211087663,0.2638667447998947,0.0
+llama,without quotation targets,spearman ordering vs probe advantage on ordering,0.39288320416253597,0.3196346416188554,0.45282422817083684,0.0
+llama,without quotation targets,"spearman ordering vs probe advantage, within target",0.2970334437616474,0.21806703647159448,0.37103175596801735,0.0
+llama,without quotation targets,"weak third: ordering effect, mean square x1e4",2.698436105965925,1.8500322287629305,4.038101466146137,0.0
+llama,without quotation targets,"weak third: text error on ordering, mean square x1e4",2.0535296282640516,1.236085844846916,3.3106263447769932,0.0
+llama,without quotation targets,"weak third: probe error on ordering, mean square x1e4",0.41949341939699536,0.19681112266256828,1.4819609966309697,0.0033333333333333335
+llama,without quotation targets,weak third: probe advantage on ordering x1e4,1.6340362088670566,0.6142298263197312,2.4268227352817062,0.0
+llama,without quotation targets,"middle third: ordering effect, mean square x1e4",2.932934163545263,2.328575697972909,4.6559539442779405,0.0
+llama,without quotation targets,"middle third: text error on ordering, mean square x1e4",2.375933620144622,1.8300478559127997,4.1097696330448255,0.0
+llama,without quotation targets,"middle third: probe error on ordering, mean square x1e4",0.6826697673112284,0.4868937752556156,1.5766442606343776,0.0
+llama,without quotation targets,middle third: probe advantage on ordering x1e4,1.6932638528333936,1.0156805271119749,2.9732364960677433,0.0
+llama,without quotation targets,"strong third: ordering effect, mean square x1e4",18.284187720816018,14.299071092634579,23.868440787897494,0.0
+llama,without quotation targets,"strong third: text error on ordering, mean square x1e4",13.655422734477229,10.547914267418937,18.970642670386802,0.0
+llama,without quotation targets,"strong third: probe error on ordering, mean square x1e4",0.9522909060332487,0.783377233451633,3.126976449639213,0.0
+llama,without quotation targets,strong third: probe advantage on ordering x1e4,12.70313182844398,9.112387031845087,16.7886143642349,0.0
+llama,without quotation targets,n pairs,113.545,110.425,114.0,0.0
+llama,without quotation on either side,spearman strength vs ordering,0.24849806914710773,0.18015496097277728,0.3337111560437119,0.0
+llama,without quotation on either side,"spearman strength vs ordering, within target",0.12718604023498234,0.05019093777879678,0.18972097577273958,0.0
+llama,without quotation on either side,spearman strength vs probe advantage on ordering,0.1623794230536147,0.08355334325360757,0.2315013115424064,0.0
+llama,without quotation on either side,spearman ordering vs probe advantage on ordering,0.37088624043121726,0.2969161969853881,0.44104300215294884,0.0
+llama,without quotation on either side,"spearman ordering vs probe advantage, within target",0.29530679252275477,0.20573797351664438,0.36664187503228474,0.0
+llama,without quotation on either side,"weak third: ordering effect, mean square x1e4",2.9532271311923397,1.9713439754511517,4.432078006073575,0.0
+llama,without quotation on either side,"weak third: text error on ordering, mean square x1e4",2.2432881439193735,1.2832428808949725,3.597663017807087,0.0
+llama,without quotation on either side,"weak third: probe error on ordering, mean square x1e4",0.423323267478754,0.20153928577545438,1.605877791187895,0.0033333333333333335
+llama,without quotation on either side,weak third: probe advantage on ordering x1e4,1.8199648764406193,0.6735153071957476,2.7442024231620086,0.0
+llama,without quotation on either side,"middle third: ordering effect, mean square x1e4",3.062643017110554,2.4821366466199493,4.814014523346532,0.0
+llama,without quotation on either side,"middle third: text error on ordering, mean square x1e4",2.4509385784004127,1.8744518815577103,4.226489968532148,0.0
+llama,without quotation on either side,"middle third: probe error on ordering, mean square x1e4",0.6955901441731619,0.5130375147717531,1.6976879792636417,0.0033333333333333335
+llama,without quotation on either side,middle third: probe advantage on ordering x1e4,1.7553484342272514,1.0839910993707713,3.0931526709789123,0.0
+llama,without quotation on either side,"strong third: ordering effect, mean square x1e4",7.787808521174623,5.865679982938361,11.864246497894253,0.0
+llama,without quotation on either side,"strong third: text error on ordering, mean square x1e4",6.274334992285144,4.539494527938292,10.411016606928731,0.0
+llama,without quotation on either side,"strong third: probe error on ordering, mean square x1e4",0.9317801008062933,0.6851257214102398,3.3832326521666585,0.0
+llama,without quotation on either side,strong third: probe advantage on ordering x1e4,5.342554891478851,3.2401529823754,7.9674837859299625,0.0
+llama,without quotation on either side,n pairs,101.58,98.7,102.0,0.0
+llama,pairs present in 45+ pools,spearman strength vs ordering,0.5091702455230532,0.4170468357507496,0.5832176282310997,0.0
+llama,pairs present in 45+ pools,"spearman strength vs ordering, within target",0.21359183673469392,0.11675000000000002,0.28310204081632656,0.0
+llama,pairs present in 45+ pools,spearman strength vs probe advantage on ordering,0.3809026821165222,0.23052193906490565,0.45926879912486823,0.0
+llama,pairs present in 45+ pools,spearman ordering vs probe advantage on ordering,0.5828522810145046,0.45247325986548903,0.6577881654647111,0.0
+llama,pairs present in 45+ pools,"spearman ordering vs probe advantage, within target",0.4014693877551021,0.3067448979591837,0.5066530612244897,0.0
+llama,pairs present in 45+ pools,"weak third: ordering effect, mean square x1e4",1.3527102439918843,0.4949595137113811,3.230526910982614,0.0
+llama,pairs present in 45+ pools,"weak third: text error on ordering, mean square x1e4",0.35556801005142064,0.13918941020703257,1.1003172273039108,0.0
+llama,pairs present in 45+ pools,"weak third: probe error on ordering, mean square x1e4",0.14251091562753146,0.11593627807420687,0.4544935796241501,0.0
+llama,pairs present in 45+ pools,weak third: probe advantage on ordering x1e4,0.21305709442388912,-0.14599708405560163,0.7428118112457639,0.1
+llama,pairs present in 45+ pools,"middle third: ordering effect, mean square x1e4",3.8081829190848127,2.686726424042828,4.793768717052623,0.0
+llama,pairs present in 45+ pools,"middle third: text error on ordering, mean square x1e4",2.2716327843107145,1.469618678759946,3.3383849928074687,0.0
+llama,pairs present in 45+ pools,"middle third: probe error on ordering, mean square x1e4",0.577080492793125,0.41081645088425084,0.9047054864860119,0.0
+llama,pairs present in 45+ pools,middle third: probe advantage on ordering x1e4,1.69455229151759,0.9202922521491508,2.5829408403292473,0.0
+llama,pairs present in 45+ pools,"strong third: ordering effect, mean square x1e4",39.62808044300552,30.400304062250807,48.498164663348625,0.0
+llama,pairs present in 45+ pools,"strong third: text error on ordering, mean square x1e4",28.51064546028065,20.348920132361126,36.21017620643572,0.0
+llama,pairs present in 45+ pools,"strong third: probe error on ordering, mean square x1e4",1.9434771333098644,1.3513106936743544,3.1817463791567437,0.0
+llama,pairs present in 45+ pools,strong third: probe advantage on ordering x1e4,26.567168326970783,18.22950384306339,33.41082227074693,0.0
+llama,pairs present in 45+ pools,n pairs,42.0,42.0,42.0,0.0
+gemma2b,all pairs,spearman strength vs ordering,0.30882357162809454,0.23819601915184938,0.38113054242850825,0.0
+gemma2b,all pairs,"spearman strength vs ordering, within target",0.07619183107108361,0.01762670230959809,0.16760185185054238,0.006666666666666667
+gemma2b,all pairs,spearman strength vs probe advantage on ordering,0.22804724536432416,0.14300095646005864,0.2698436381426072,0.0
+gemma2b,all pairs,spearman ordering vs probe advantage on ordering,0.4833043471061839,0.4208330391182263,0.5498047244578762,0.0
+gemma2b,all pairs,"spearman ordering vs probe advantage, within target",0.3060938916457244,0.23808491959524064,0.3743801582009458,0.0
+gemma2b,all pairs,"weak third: ordering effect, mean square x1e4",7.888392481992007,5.2379660542777415,10.743766104887413,0.0
+gemma2b,all pairs,"weak third: text error on ordering, mean square x1e4",6.146364060640013,4.580916737906935,9.442049230762565,0.0
+gemma2b,all pairs,"weak third: probe error on ordering, mean square x1e4",3.5666354180314284,2.5474458288330917,5.289620439522007,0.0
+gemma2b,all pairs,weak third: probe advantage on ordering x1e4,2.579728642608585,1.7178200616359947,4.871951762845993,0.0
+gemma2b,all pairs,"middle third: ordering effect, mean square x1e4",7.111713334663381,6.0288421514292585,9.983900197827808,0.0
+gemma2b,all pairs,"middle third: text error on ordering, mean square x1e4",7.455279198937184,5.691736300731658,9.959767229992064,0.0
+gemma2b,all pairs,"middle third: probe error on ordering, mean square x1e4",3.2225667492330343,2.7565083645723725,4.792888003188788,0.0
+gemma2b,all pairs,middle third: probe advantage on ordering x1e4,4.23271244970415,2.5276358353277413,5.714835150174706,0.0
+gemma2b,all pairs,"strong third: ordering effect, mean square x1e4",70.01307023236797,61.21926205654501,86.74521220346769,0.0
+gemma2b,all pairs,"strong third: text error on ordering, mean square x1e4",55.193245978997,49.9862724663777,65.89986319282241,0.0
+gemma2b,all pairs,"strong third: probe error on ordering, mean square x1e4",6.373245925399316,4.972950061762837,13.09291052907774,0.0
+gemma2b,all pairs,strong third: probe advantage on ordering x1e4,48.82000005359769,42.37998873476309,56.634053636417214,0.0
+gemma2b,all pairs,n pairs,125.51,122.15,126.0,0.0
+gemma2b,without quotation targets,spearman strength vs ordering,0.2272051779004847,0.14797775839511831,0.32718509506713944,0.0
+gemma2b,without quotation targets,"spearman strength vs ordering, within target",0.07629473688596673,0.008228721659800514,0.1601348004103469,0.013333333333333334
+gemma2b,without quotation targets,spearman strength vs probe advantage on ordering,0.1570606296910675,0.056471143171360684,0.20882918531418962,0.0033333333333333335
+gemma2b,without quotation targets,spearman ordering vs probe advantage on ordering,0.3512516200360579,0.27633996144974254,0.43371518801805364,0.0
+gemma2b,without quotation targets,"spearman ordering vs probe advantage, within target",0.26350561239517034,0.18481906863035902,0.33844446117938226,0.0
+gemma2b,without quotation targets,"weak third: ordering effect, mean square x1e4",6.207758645250188,4.074699627671767,8.652097542936668,0.0
+gemma2b,without quotation targets,"weak third: text error on ordering, mean square x1e4",4.479947489924318,3.157821437914948,6.74243859139455,0.0
+gemma2b,without quotation targets,"weak third: probe error on ordering, mean square x1e4",3.2288012750052246,2.2437019932131594,4.823554433997912,0.0
+gemma2b,without quotation targets,weak third: probe advantage on ordering x1e4,1.251146214919093,0.799146523842944,2.176492396853344,0.0
+gemma2b,without quotation targets,"middle third: ordering effect, mean square x1e4",4.879987153050738,4.324485390843535,7.648511877329364,0.0
+gemma2b,without quotation targets,"middle third: text error on ordering, mean square x1e4",4.600040415420983,3.788909327117886,6.811063944766634,0.0
+gemma2b,without quotation targets,"middle third: probe error on ordering, mean square x1e4",2.832069606480631,2.3557903802502205,4.443527541911476,0.0
+gemma2b,without quotation targets,middle third: probe advantage on ordering x1e4,1.767970808940352,1.2294391910164921,2.5751161360634267,0.0
+gemma2b,without quotation targets,"strong third: ordering effect, mean square x1e4",22.428009102252467,14.936612909039122,37.82714765065021,0.0
+gemma2b,without quotation targets,"strong third: text error on ordering, mean square x1e4",11.06416709021952,8.713251844347488,20.513285863647205,0.0
+gemma2b,without quotation targets,"strong third: probe error on ordering, mean square x1e4",5.371748517676724,4.2289818051680195,12.739522154409373,0.0
+gemma2b,without quotation targets,strong third: probe advantage on ordering x1e4,5.6924185725427945,3.8220593231407136,7.665295931720234,0.0
+gemma2b,without quotation targets,n pairs,113.545,110.425,114.0,0.0
+gemma2b,without quotation on either side,spearman strength vs ordering,0.19087829453018984,0.10584558457580805,0.30812636291344925,0.0
+gemma2b,without quotation on either side,"spearman strength vs ordering, within target",0.06100419469189656,-0.01725573097810637,0.15925075917818496,0.04666666666666667
+gemma2b,without quotation on either side,spearman strength vs probe advantage on ordering,0.0819672799208946,-0.013636289771354353,0.14668456780001227,0.06333333333333334
+gemma2b,without quotation on either side,spearman ordering vs probe advantage on ordering,0.30566429790501537,0.22830936290296183,0.40005314256177926,0.0
+gemma2b,without quotation on either side,"spearman ordering vs probe advantage, within target",0.23717975431542115,0.16215579209706962,0.3249472862469218,0.0
+gemma2b,without quotation on either side,"weak third: ordering effect, mean square x1e4",6.770683346631108,4.445190405000138,9.505187577394143,0.0
+gemma2b,without quotation on either side,"weak third: text error on ordering, mean square x1e4",4.728867803635335,3.2719529605577495,7.021721096612286,0.0
+gemma2b,without quotation on either side,"weak third: probe error on ordering, mean square x1e4",3.4275825472356276,2.320143679751307,5.102363344093959,0.0
+gemma2b,without quotation on either side,weak third: probe advantage on ordering x1e4,1.3012852563997086,0.7755414748884929,2.2309818040517375,0.0
+gemma2b,without quotation on either side,"middle third: ordering effect, mean square x1e4",5.013562718487533,4.274094913559692,7.547849336637206,0.0
+gemma2b,without quotation on either side,"middle third: text error on ordering, mean square x1e4",4.4461258729394215,3.4951095355973045,6.664340483933984,0.0
+gemma2b,without quotation on either side,"middle third: probe error on ordering, mean square x1e4",2.7791122141715277,2.203074019186187,4.497402034340805,0.0
+gemma2b,without quotation on either side,middle third: probe advantage on ordering x1e4,1.6670136587678939,1.0307849544065628,2.433059299566791,0.0
+gemma2b,without quotation on either side,"strong third: ordering effect, mean square x1e4",21.286304806138578,12.537885539665341,38.84998079607011,0.0
+gemma2b,without quotation on either side,"strong third: text error on ordering, mean square x1e4",9.501042529711675,6.819818045956915,20.243029243349426,0.0
+gemma2b,without quotation on either side,"strong third: probe error on ordering, mean square x1e4",5.336547702303067,4.182521552917126,13.476743436931637,0.0
+gemma2b,without quotation on either side,strong third: probe advantage on ordering x1e4,4.1644948274086095,2.0005916531437475,6.4974458727277105,0.0
+gemma2b,without quotation on either side,n pairs,101.58,98.7,102.0,0.0
+gemma2b,pairs present in 45+ pools,spearman strength vs ordering,0.6078753747670368,0.4764251276233693,0.6813587837290332,0.0
+gemma2b,pairs present in 45+ pools,"spearman strength vs ordering, within target",0.31273469387755104,0.16117857142857145,0.4030255102040816,0.0
+gemma2b,pairs present in 45+ pools,spearman strength vs probe advantage on ordering,0.4778802366096751,0.34569058423142374,0.519692589741512,0.0
+gemma2b,pairs present in 45+ pools,spearman ordering vs probe advantage on ordering,0.6703670691191964,0.604754173081598,0.7181011465845555,0.0
+gemma2b,pairs present in 45+ pools,"spearman ordering vs probe advantage, within target",0.3809387755102041,0.2561683673469388,0.482295918367347,0.0
+gemma2b,pairs present in 45+ pools,"weak third: ordering effect, mean square x1e4",1.1370390056665423,0.7384898595196747,3.351503465068906,0.0
+gemma2b,pairs present in 45+ pools,"weak third: text error on ordering, mean square x1e4",1.100384511828798,0.3846454765191199,6.609876755317927,0.0
+gemma2b,pairs present in 45+ pools,"weak third: probe error on ordering, mean square x1e4",0.27109117686406015,0.09892926467114964,0.7235746936887427,0.0
+gemma2b,pairs present in 45+ pools,weak third: probe advantage on ordering x1e4,0.8292933349647379,0.023472345927745678,6.372466942354095,0.016666666666666666
+gemma2b,pairs present in 45+ pools,"middle third: ordering effect, mean square x1e4",5.572100228218611,4.1338246123354265,8.983986515329383,0.0
+gemma2b,pairs present in 45+ pools,"middle third: text error on ordering, mean square x1e4",7.060322283970306,2.8921003255258553,10.128657064103496,0.0
+gemma2b,pairs present in 45+ pools,"middle third: probe error on ordering, mean square x1e4",0.6151954442432555,0.4608328099605688,1.606333354697608,0.0
+gemma2b,pairs present in 45+ pools,middle third: probe advantage on ordering x1e4,6.44512683972705,1.9018477507327578,9.016697376856968,0.0
+gemma2b,pairs present in 45+ pools,"strong third: ordering effect, mean square x1e4",149.4038864574803,129.96923484463122,171.2347289464759,0.0
+gemma2b,pairs present in 45+ pools,"strong third: text error on ordering, mean square x1e4",131.2881857852016,112.99782749996928,152.51866447752346,0.0
+gemma2b,pairs present in 45+ pools,"strong third: probe error on ordering, mean square x1e4",4.053521418636337,3.2227487775474906,5.48620132766662,0.0
+gemma2b,pairs present in 45+ pools,strong third: probe advantage on ordering x1e4,127.23466436656527,109.09309115142717,147.89540558397871,0.0
+gemma2b,pairs present in 45+ pools,n pairs,42.0,42.0,42.0,0.0
+gemma9b,all pairs,spearman strength vs ordering,0.27643721368196644,0.20813143195607087,0.33443873038808025,0.0
+gemma9b,all pairs,"spearman strength vs ordering, within target",0.057422179988619745,-0.009260534176499456,0.11331180774403117,0.06
+gemma9b,all pairs,spearman strength vs probe advantage on ordering,0.202546384433925,0.11940391094085649,0.2614973247120739,0.0
+gemma9b,all pairs,spearman ordering vs probe advantage on ordering,0.36094379993887427,0.31815522614630964,0.4642234846649651,0.0
+gemma9b,all pairs,"spearman ordering vs probe advantage, within target",0.26046863448858604,0.21022602665214427,0.3574648684396131,0.0
+gemma9b,all pairs,"weak third: ordering effect, mean square x1e4",3.765852624942701,2.5964140670527374,9.187231404874534,0.0
+gemma9b,all pairs,"weak third: text error on ordering, mean square x1e4",2.4470304932462947,1.480265698038428,7.92328503459674,0.006666666666666667
+gemma9b,all pairs,"weak third: probe error on ordering, mean square x1e4",0.5621025987800123,0.228267500135719,3.814685594530362,0.01
+gemma9b,all pairs,weak third: probe advantage on ordering x1e4,1.8849278944662826,0.7152828398046609,4.674316127407189,0.0033333333333333335
+gemma9b,all pairs,"middle third: ordering effect, mean square x1e4",4.773607458384345,3.168934163957465,8.528912780416759,0.0
+gemma9b,all pairs,"middle third: text error on ordering, mean square x1e4",3.4841687234871483,2.4175560349435576,6.577178815484336,0.0
+gemma9b,all pairs,"middle third: probe error on ordering, mean square x1e4",1.3471495770879776,0.9429689374744785,2.896659719201154,0.0
+gemma9b,all pairs,middle third: probe advantage on ordering x1e4,2.1370191463991706,1.3059776152749574,3.8091828185882104,0.0
+gemma9b,all pairs,"strong third: ordering effect, mean square x1e4",96.83350395420162,86.04150530074446,109.20297893796405,0.0
+gemma9b,all pairs,"strong third: text error on ordering, mean square x1e4",70.7282286424915,63.12420378181903,80.64107611202259,0.0
+gemma9b,all pairs,"strong third: probe error on ordering, mean square x1e4",6.079437045996456,4.708262373850033,9.397757120564096,0.0
+gemma9b,all pairs,strong third: probe advantage on ordering x1e4,64.64879159649504,57.70917048798607,72.80710824443,0.0
+gemma9b,all pairs,n pairs,125.51,122.15,126.0,0.0
+gemma9b,without quotation targets,spearman strength vs ordering,0.13112637074008784,0.06441771002590667,0.21941678788659483,0.0
+gemma9b,without quotation targets,"spearman strength vs ordering, within target",0.06716433674445525,-0.006187100330424464,0.12496054538646202,0.056666666666666664
+gemma9b,without quotation targets,spearman strength vs probe advantage on ordering,0.07576010081910846,-0.015487783333208905,0.1492053844003808,0.05333333333333334
+gemma9b,without quotation targets,spearman ordering vs probe advantage on ordering,0.2085331735761081,0.15327775365002416,0.3272953806766849,0.0
+gemma9b,without quotation targets,"spearman ordering vs probe advantage, within target",0.1969069895146741,0.1412953452688013,0.3045124626528219,0.0
+gemma9b,without quotation targets,"weak third: ordering effect, mean square x1e4",2.7839520080801305,1.3812193087957507,8.2378494626616,0.0033333333333333335
+gemma9b,without quotation targets,"weak third: text error on ordering, mean square x1e4",1.8324301562262475,0.7543516433305816,7.516333297258737,0.006666666666666667
+gemma9b,without quotation targets,"weak third: probe error on ordering, mean square x1e4",0.4318202904952684,0.024448650554592777,3.9841592561139514,0.023333333333333334
+gemma9b,without quotation targets,weak third: probe advantage on ordering x1e4,1.4006098657309791,0.10617429387302832,4.1578749614202435,0.02
+gemma9b,without quotation targets,"middle third: ordering effect, mean square x1e4",1.907460471580689,1.297172782102144,4.16924262615513,0.0
+gemma9b,without quotation targets,"middle third: text error on ordering, mean square x1e4",1.6015651509354285,1.0319582100007807,3.7667097857768486,0.0
+gemma9b,without quotation targets,"middle third: probe error on ordering, mean square x1e4",0.8533341011184623,0.6284051545306588,2.26493320158487,0.0
+gemma9b,without quotation targets,middle third: probe advantage on ordering x1e4,0.748231049816966,0.3777496026041485,1.5575382479618518,0.0033333333333333335
+gemma9b,without quotation targets,"strong third: ordering effect, mean square x1e4",9.99325057686388,5.396286727025669,18.227518748776827,0.0
+gemma9b,without quotation targets,"strong third: text error on ordering, mean square x1e4",5.672082886332905,2.861545043778184,11.342440178262873,0.0
+gemma9b,without quotation targets,"strong third: probe error on ordering, mean square x1e4",2.3484705545863034,1.2919272903888688,5.593722214061744,0.0
+gemma9b,without quotation targets,strong third: probe advantage on ordering x1e4,3.323612331746601,1.160255803654693,6.182467282981837,0.0033333333333333335
+gemma9b,without quotation targets,n pairs,113.545,110.425,114.0,0.0
+gemma9b,without quotation on either side,spearman strength vs ordering,0.1213378501341371,0.05227995455195422,0.21519318078427763,0.0
+gemma9b,without quotation on either side,"spearman strength vs ordering, within target",0.06705452191183793,-0.008357503718812881,0.13548203179804655,0.056666666666666664
+gemma9b,without quotation on either side,spearman strength vs probe advantage on ordering,0.0754099764052381,-0.030326526321689282,0.14834815792738562,0.08333333333333333
+gemma9b,without quotation on either side,spearman ordering vs probe advantage on ordering,0.21008112894548783,0.15062090183979834,0.3373475473546552,0.0
+gemma9b,without quotation on either side,"spearman ordering vs probe advantage, within target",0.1868194843021354,0.13047152285856647,0.30435204150927225,0.0
+gemma9b,without quotation on either side,"weak third: ordering effect, mean square x1e4",2.7044890966337105,1.0820859548204742,8.605616757149807,0.006666666666666667
+gemma9b,without quotation on either side,"weak third: text error on ordering, mean square x1e4",1.3839421649722983,0.06064115430332856,7.146409869878648,0.02666666666666667
+gemma9b,without quotation on either side,"weak third: probe error on ordering, mean square x1e4",0.3215505863115186,-0.04928876187108666,3.6682217048509718,0.04
+gemma9b,without quotation on either side,weak third: probe advantage on ordering x1e4,1.0623915786607794,-0.4243621158008551,4.290762534803043,0.09333333333333334
+gemma9b,without quotation on either side,"middle third: ordering effect, mean square x1e4",1.9366836633047857,1.2614887011120461,4.154322519482728,0.0
+gemma9b,without quotation on either side,"middle third: text error on ordering, mean square x1e4",1.4903638191199013,0.8300419185725721,3.638446998071124,0.0
+gemma9b,without quotation on either side,"middle third: probe error on ordering, mean square x1e4",0.8574896768813943,0.5127431902677086,2.3103312926760835,0.0
+gemma9b,without quotation on either side,middle third: probe advantage on ordering x1e4,0.6328741422385074,0.2827049854645267,1.4232933855726997,0.0033333333333333335
+gemma9b,without quotation on either side,"strong third: ordering effect, mean square x1e4",10.198606498262409,4.876525130430735,19.554695713629695,0.0
+gemma9b,without quotation on either side,"strong third: text error on ordering, mean square x1e4",5.111301276886348,1.6437549070072293,11.86018424890035,0.0
+gemma9b,without quotation on either side,"strong third: probe error on ordering, mean square x1e4",2.2596904252385888,1.0320055028178643,5.936422035400064,0.0
+gemma9b,without quotation on either side,strong third: probe advantage on ordering x1e4,2.8516108516477594,0.4138303265464074,6.574819860899714,0.016666666666666666
+gemma9b,without quotation on either side,n pairs,101.58,98.7,102.0,0.0
+gemma9b,pairs present in 45+ pools,spearman strength vs ordering,0.510725224860222,0.41416473521263747,0.580956162385544,0.0
+gemma9b,pairs present in 45+ pools,"spearman strength vs ordering, within target",0.14216326530612247,0.023693877551020422,0.2316326530612245,0.013333333333333334
+gemma9b,pairs present in 45+ pools,spearman strength vs probe advantage on ordering,0.3778316181832915,0.26591655862571917,0.45959656834940443,0.0
+gemma9b,pairs present in 45+ pools,spearman ordering vs probe advantage on ordering,0.5556770115873917,0.47371434648731875,0.6535352686168057,0.0
+gemma9b,pairs present in 45+ pools,"spearman ordering vs probe advantage, within target",0.3955102040816327,0.2576479591836735,0.5385051020408165,0.0
+gemma9b,pairs present in 45+ pools,"weak third: ordering effect, mean square x1e4",0.2999544044234569,0.1490857473245673,1.4011858606944656,0.0
+gemma9b,pairs present in 45+ pools,"weak third: text error on ordering, mean square x1e4",0.2566752010999826,0.137196356687663,1.1716601970034246,0.0
+gemma9b,pairs present in 45+ pools,"weak third: probe error on ordering, mean square x1e4",0.10649489030739258,0.04942090922823878,0.34686905267049684,0.0
+gemma9b,pairs present in 45+ pools,weak third: probe advantage on ordering x1e4,0.15018031079259006,0.012425868883444872,0.9908454274490985,0.013333333333333334
+gemma9b,pairs present in 45+ pools,"middle third: ordering effect, mean square x1e4",2.1670465741816267,0.820270426727057,6.8784505972111605,0.0
+gemma9b,pairs present in 45+ pools,"middle third: text error on ordering, mean square x1e4",1.4659953243992023,0.6711742464894076,5.370663001273651,0.0
+gemma9b,pairs present in 45+ pools,"middle third: probe error on ordering, mean square x1e4",0.24362415490907346,0.1783495168381909,0.7541997479335004,0.0
+gemma9b,pairs present in 45+ pools,middle third: probe advantage on ordering x1e4,1.2223711694901291,0.3610964523045701,4.88805432337333,0.0
+gemma9b,pairs present in 45+ pools,"strong third: ordering effect, mean square x1e4",245.671771894586,215.2462933279488,271.61759838547187,0.0
+gemma9b,pairs present in 45+ pools,"strong third: text error on ordering, mean square x1e4",181.5130754748522,156.73338006108892,202.8899940368143,0.0
+gemma9b,pairs present in 45+ pools,"strong third: probe error on ordering, mean square x1e4",6.008535033660519,3.2042261393204012,9.576612868673825,0.0
+gemma9b,pairs present in 45+ pools,strong third: probe advantage on ordering x1e4,175.50454044119164,153.67791743298605,194.09913020962026,0.0
+gemma9b,pairs present in 45+ pools,n pairs,42.0,42.0,42.0,0.0

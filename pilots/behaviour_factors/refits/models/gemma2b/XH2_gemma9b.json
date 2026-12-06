@@ -1,0 +1,1 @@
+{"model": "gemma2b", "spec": "XH2_gemma9b", "source_model": "gemma9b", "source_row": 21, "blocks": [["Xgemma9b:H21", "P"], ["ER", "R"], ["S", "S"]], "setting": {"P": 1000000.0, "R": 10000000.0}, "n_fitting_groups": 50, "not_converged": [], "wall_s": 249.8}

@@ -112,6 +112,40 @@ They have different denominators and are never tabulated in one column.
   results. They are to be read as estimates with intervals, and nothing in them is called "significant". The frozen
   specification that precedes their TEST run must name a small primary family.
 
+### 0.10 Two decompositions that must not be confused, and two estimators of the first
+
+**Decomposition A: task-general against task-specific contextual effects** (Question 2; position, appending,
+companions). Object: the shift y of one target instruction under a controlled change of its list (a move, an append, a
+swap), for the pool's three tasks j = 1..3 with identical lists (a triplet). y_j = g + s_j, where g is what the change
+does whatever the task and s_j is what it does for task j in particular (mean zero over tasks).
+
+- *Exact sample split (sections 2.7, C2.13; "task-averaged" / "task-dependent").* ybar = mean_j y_j and y_j - ybar.
+  Squared error splits exactly: sum w (y - x)^2 = sum_t W_t (ybar - xbar)^2 + sum w ((y - ybar) - (x - xbar))^2.
+  An identity of the sample; but with three tasks ybar still contains mean_j s_j.
+- *Corrected, population-oriented split (section 2.9 onward, C2.14 onward; "task-general" / "task-specific").*
+  E[averaged SS] = g^2 + var(s)/3 and E[dependent SS] = 2 var(s)/3, so
+  task-specific = 1.5 x task-dependent and task-general = task-averaged - 0.5 x task-dependent. The sum is unchanged.
+  Assumes the three tasks' specific parts are independent draws (the pool's tasks come from three different families).
+- **Primary estimator (owner's decision, 2026-12-06): the corrected split.** Every claim about task-general or
+  task-specific contextual effects leads with it; the exact sample split is a supporting analysis (C2.13), kept because
+  it is an identity of the data and needs no independence assumption.
+- The two are never tabulated in one column. Terms: "task-averaged / task-dependent" always means the exact sample
+  split; "task-general / task-specific" always means the corrected one.
+
+**Decomposition B: context-averaged against context-dependent task-instruction effects** (Question 3). Object: not a
+shift but the task-by-instruction interaction r_obs of a list (section 3.1): what a task does to one instruction
+beyond what it does to all instructions of the list and beyond what the list does to that instruction under every
+task. It is split by how it varies over list contexts: context-averaged (the cell mean over all designed lists,
+"persistent" in code) and context-dependent (count, slot, companions, arrangement) (section 3.2).
+
+**How they relate.** A conditions on a contextual change and asks whether its effect depends on the task; B conditions
+on a task-instruction pair and asks whether its effect depends on the context. The task-specific part of A and the
+context-dependent part of B are two views of the same interaction (task x instruction x context): for position,
+A's task-specific shift is B's slot-dependent modulation differenced between two slots (section 3.8 uses exactly A's
+task-dependent part). A's task-general part has no counterpart in B (it is removed by B's double-centring), and B's
+context-averaged part has no counterpart in A (it cancels in every within-list shift). Numbers from A and B have
+different denominators and are never added or compared as shares.
+
 ---
 
 ## 1. Question 1: prediction
@@ -420,6 +454,253 @@ task-dependent; also its recurring part), text = B2+T, probe = H2+T.
   Aggregated per (pool, task, instruction, k, slot class); no text is stored.
 - **Examples** (`T/explain_org_examples_train.csv`): among the ten pools with the widest spread of list-likeness,
   the three whose contrast is closest to the mean contrast.
+
+### 2.13 Behaviour-first analyses of position, appending and companions (`bf_position_behaviour`, `bf_swap_behaviour`, level C)
+
+Folder `pilots/behaviour_factors/` (BF). Scripts `bf_build.py` (one row per (instruction list, slot), the pool's three
+tasks as columns: violation rates in responses {0,1} and {2,3,4}, out-of-fold probabilities of B2, H2, B2+T, H2+T),
+`bf_lib.py` (engine), `bf_position.py`, `bf_swap.py`. TRAIN only.
+
+- **Motivation.** The structure table of 2.5 was built before its features had a behavioural basis. These analyses
+  first characterise the behaviour without any predictor, then ask which structural property goes with it, and only
+  then whether the probe is ahead on that property.
+- **Targets** (each a linear summary of rates, computed identically for both response halves and every predictor):
+  *placement* = rate at slot s of one instruction set, averaged over the k-1 orderings, minus the mean over slots
+  (cell: pool x set x instruction); *arrangement* = rate in one ordering minus the mean over the orderings with the
+  same set and the same target slot (cell: pool x set x instruction x slot; lists of 3+); *append shift* and *swap
+  shift* = the matched shifts of 2.1 (uncentred; append includes the one-to-two transition and the former-last
+  instruction).
+- **Descriptions.** Prompt-only, instruction-type-level feature sets (listed in the tables), transformed like the
+  target. Position: fitted per target type. Appending and companions: fitted across target types so that general,
+  target-specific and pair-specific parts separate; nested in the order given in the tables.
+- **Engine.** For each description, out of fold by pool, a ridge fit (relative penalty 1e-3) of (i) the task-averaged
+  behaviour z and (ii) each predictor's task-averaged error z - z_P. With c the out-of-fold fit and r what was fitted,
+  gain = sum w [r^2 - (r - c)^2]. For z it is the behaviour the description accounts for (share of the task-general
+  signal); for a predictor's error it is what that predictor misses of the property; advantage on the property = gain
+  (text) - gain(probe).
+- **Component.** Task-general throughout: signal and advantage use the corrected split of 0.10; descriptions are
+  fitted on other pools at type level and do not vary across the three tasks, so they can only move the task-averaged
+  error. **Weights:** rows equal within a count (or transition), counts equal; NOT the registered hierarchical weights,
+  so totals differ from 2.9. Pool bootstrap 2,000 draws conditional on the coefficients.
+- **Limits.** Exploratory, no multiplicity correction. Type level only. The `before_minus_after` rows of
+  `BF/position_behaviour_train.csv` average over cells without both sides and are attenuated; superseded by 2.15.
+  Out-of-fold gains of both predictors can be negative together (shared overfitting); a difference of two negative
+  gains is not read as closure (stated for the count modifier in C2.23).
+
+### 2.14 Block closure on the registered contrasts and its verification (`bf_block_closure`, `bf_refit_verification`, level C)
+
+Scripts `BF/bf_reg_build.py`, `bf_closure.py`, `bf_refit.py`. TRAIN out of fold.
+
+- **Contrasts and weights.** Exactly those of 2.7 / 2.9: `encompassing.build`, registered hierarchical weights,
+  triplets. dF = change of the target's structure-table columns across the contrast (position: cell mean over
+  orderings).
+- **Blocks** (existing columns, nothing added): O ordered companions (`before:*`, `after:*`); Bd boundary (`is_first`,
+  `is_last`); N neighbours (`prev_type:*`, `next_type:*`); C controls (slot-by-count, `last_type:*`).
+- **Estimand.** Corrected task-general error E_gen(P) = E_avg(P) - 0.5 E_dep(P); advantage A = E_gen(B2) - E_gen(H2).
+  Augmentation: per target type, out of fold by pool, ridge fit of the triplet-mean residual of each predictor on
+  dF[S]; gain_P(S) = sum W [r^2 - (r - c)^2] / sum W; closure K(S) = gain_B2(S) - gain_H2(S); share K/A. Table columns
+  do not vary across a triplet's tasks, so only E_avg changes.
+- **Ridge.** Relative strength from {1e-3, 0.03, 0.3, 3, 30}, chosen per block set by the summed out-of-fold gain of
+  the two predictors (symmetric; `BF/closure_ridge_train.csv`). SUPERSEDED first version: fixed 1e-3, which gave
+  negative own gains for both predictors (a shared overfitting penalty of 0.4 to 1.5 x 1e-3) while the closure agreed
+  with the refits.
+- **Sets.** Each block alone; pairs; O+Bd+N; all; each leave-one-out ("X given the other three" = all - all without
+  X). Holm per model over 18 tests (O, Bd, N alone and given the rest, three factors); 5,000 draws.
+- **Specificity.** Triplets split at the weighted median of the squared out-of-fold behaviour component of the block;
+  advantage and closure reported as contributions of each half.
+- **Verification.** Full out-of-fold refits through the path of 2.5 (recorded recipe, no tuning): B2+O, B2+N,
+  B2+O+Bd+N and H2+O for all three models (`BF/refits/`), plus the existing B2+T, H2+T, B2+Tb. Refit gain =
+  E_gen(P) - E_gen(P+S); refit closure = A - [E_gen(B2+S) - E_gen(H2+S)]. Result: closure agrees in sign in all nine
+  cells for O and within intervals for the whole table; augmentation understates each predictor's own gain by a
+  similar amount, so own gains are read from the refits.
+- **Limits.** On position O, N and C change together with a move (conditional contributions small); in appending the
+  appended type is also the last-slot type. All-pool coefficients for the held-out run: `BF/tables/coefs/`.
+
+### 2.15 Cross-experiment transfer and slot-fixed examples (`bf_cross_factor`, `bf_examples`, level C)
+
+- **Parametrisation.** For target type A and companion type B: presence P = before + after, order D = before - after
+  (table columns). A move changes only D; a swap changes P and D; an append adds B after the target (P - D).
+- **Transfers** (`bf_cross.py`; registered contrasts and weights, task-averaged shifts, per-type ridge 0.3,
+  coefficients from the source experiment on the other folds' pools): order from swaps to position; order from
+  position to swaps beyond the swap experiment's own presence fit; swap table to appends beyond a per-type mean (the
+  common burden is not identified by swaps); appended-after table to swaps with the companion after / before the
+  target; before-side swaps to after-side swaps. Reported: transferred gain, own gain, their ratio, slope; pool
+  bootstrap 2,000. Table agreement: correlations of all-pool tables over type pairs present in 10+ pools (not
+  corrected for estimation noise).
+- **Why it separates order from compatibility.** Appending alone cannot (the added instruction is always after). If
+  only compatibility mattered, the appended-after table would predict before-side and after-side swaps equally.
+- **Examples** (`bf_examples.py`): inside every cell (pool, set, target, target slot) that contains both sides, mean
+  rate with B before minus with B after; mean over cells, then pools; observed and each predictor. Pairs chosen for
+  effect size (illustration only).
+
+### 2.16 Held-out validation of ordered relationships (`ordered_heldout`, level B)
+
+Specification `BF/PRESPEC_ordered_relationships.md` (sha256 58105aa9..., frozen 2026-12-06T03:33:52Z UTC; the .sha256
+file also hashes the scripts, the coefficients and the all-training heads; logged in
+`results/k10_paper/prespec/CHANGES.md`). It is the full reference for estimands, tests and decision rules; summary:
+
+- 22 held-out pools; original chain lists primary, full design secondary; registered contrasts, weights recomputed on
+  the retained contrasts with the registered function; triplets; corrected task-general error.
+- Eight one-sided tests per model, Holm within model: S1 closure by O on each factor (3); S3 appended-after table gains
+  more on after-side than before-side swaps; S4 order table from position moves gains on swaps beyond presence; S5
+  closure by O larger in the larger-behaviour half, each factor (3). S2 (reported): each predictor's own gain; a closure
+  without a positive text gain does not count. 10,000 pool resamples, seed 20261205, coefficients fixed.
+- Across models: counted (three, two, one, none); no pooled test; equal-weight mean over models descriptive only.
+- Secondary: other blocks; full design; full refits (B2+O, H2+O fitted on all 50 training pools before the freeze,
+  applied after it; structure-only path check below 1e-7; closure also with non-converged target types dropped).
+- Execution: `bf_refit_test.py apply`, `bf_reg_build.py`, `bf_heldout.py` with MIFE_K10_SPLIT=test. One invocation
+  error (module path in the command) before any result; no script changed after the freeze.
+
+### 2.17 Quotation diagnostics (`quotation_diagnostic`, level C; post hoc)
+
+- **By target type** (`bf_diag_bytype.py`): contributions of each target instruction type to the task-general
+  advantage and to the primary closure by O (same contrasts, weights, coefficients, bootstrap as 2.14 / 2.16), and
+  both recomputed without quotation targets (renormalised to the remaining weight). Run on training pools (out of
+  fold) and on held-out pools; the held-out breakdown is NOT in the frozen specification.
+- **Head convergence** (`bf_diag_head.py`, training pools): the quotation head of Gemma-9B's all-training H2+O fit,
+  which had reached the solver's cap of 200 iterations. Objective, penalties, features and standardisation unchanged;
+  the saved solution is mapped to the solver's coordinates, its objective and gradient evaluated in float64, and the
+  optimisation continued with an exact float64 Hessian. Compared with the title and bullet-list heads and the frozen H2
+  quotation head. Per-type heads share no preprocessing, penalty selection or calibration (`cv.Engine.prepare` runs
+  per head on its own rows; penalties are fixed from B2 / H2).
+
+### 2.18 Interaction strength against ordering sensitivity (`strength_order`, level C)
+
+Script `bf_strength_order.py`, TRAIN only. Per pool and ordered type pair (target A, companion B), task-averaged:
+P = order-free strength (from the registered swaps: weighted mean shift with B entering minus leaving, averaged over
+the two sides with equal weight, centred over the target's companions); D = ordering sensitivity (slot-fixed
+before-minus-after as in 2.15), also for B2 and H2. Pools are split at random into four groups; strength^2 = product
+of the means of groups 1 and 2, ordering^2 = product of groups 3 and 4, squared errors of a predictor's D likewise.
+Products of independent groups are unbiased for the squared type-level effect, share no pool, and are task-general by
+construction (task-specific leftovers do not survive across pools). 200 splits averaged; intervals from 300 pool
+resamples x 40 splits. Pairs present together in 16+ pools. "Within target": ranks taken inside each target type.
+Reported: rank correlations (all pairs; without quotation targets; without quotation on either side; pairs in 45+
+pools; within target), thirds of strength, and the relation to the probe's advantage on ordering effects.
+
+### 2.18a Correction of 2.18: fold-respecting estimator for the forecast errors (2026-12-06, level C)
+
+**Issue (found on the difficulty dataset, `manyifeval_difficulty/pilots/difficulty_ordered/order_stats.py`).** In 2.18
+a predictor's squared error on the type-level ordering effect is the product (obs - pred) of group 3 times (obs -
+pred) of group 4. That product is unbiased only if the forecast for one group is independent of the outcomes of the
+other. TRAIN forecasts are out of fold by CV fold, not by group: the model that forecasts a group-3 pool was fitted on
+the other four folds, which contain group-4 pools. A predictor that learns the type-level ordering table from those
+pools carries their sampling noise into its forecast, and the product is biased downward.
+
+**Scope (audit of every K10 script that forms cross-pool products).** Only `bf_strength_order.py` splits pools into
+groups and multiplies forecast errors across them. Every other split-half quantity in K10 (`bf_lib` targets,
+`explain_adapt_where`, `explain_g6_support`, `explain_pc_audit`, `explain_g_corrected`, `explain_t1`, `explain_p12`,
+`explain_e2`) multiplies RESPONSE halves of the same prompts, whose out-of-fold forecast saw neither half, so it is
+unaffected. Inside 2.18 the affected quantities are those involving a forecast: text and probe errors, the advantage,
+shares, and the correlations of strength or ordering sensitivity with the advantage (all scopes, both scales).
+Strength against ordering and the ordering effect by strength third use observed rates only and are unaffected. The
+figure `BF/figures/strength_vs_ordering.png` uses observed means only and is unaffected. No paper draft cites C2.31.
+
+**Fix** (`BF/bf_order_folds.py`, adapted from the difficulty implementation; driver `BF/bf_strength_order_folds.py`;
+synthetic tests `tests/test_bf_order_folds.py`). Inside each CV fold f: random halves A, B of fold f give the effect
+(obs_A x obs_B) and each predictor's error ((obs_A - pred_A) x (obs_B - pred_B)); random halves C, D of the other
+folds give ordering sensitivity (obs_C x obs_D) and strength (P_C x P_D, centred over companions). 100 halvings per
+fold; correlations across pairs inside each fold, averaged over the five folds; shares are ratios of sums (fold means
+of third means). Bootstrap: 300 pool resamples, a resampled pool enters one half with its multiplicity as weight (it
+is never on both sides of a product), 20 halvings each. Thirds are thirds of sensitivity or strength measured on the
+other folds. The frozen `bf_strength_order.py` is not modified (its table-building code is executed read-only); its
+tables stay as the record. Tables `BF/strength_order_foldsafe_train.csv`, `..._logodds.csv`.
+
+**Direct comparison** (`BF/bf_strength_order_estimator_check.py`, tables `BF/strength_order_estimator_check_<split>.csv`).
+Both estimators target the same mean squares (effect, text error, probe error; all eligible pairs), so they must agree
+when forecasts contain no outcome of the scored pools. TRAIN: the four-group probe error is lower than the
+fold-respecting one for Llama and about equal for the Gemmas; no difference is distinguishable from zero. Held-out
+(through the frozen specification's guard; 22 pools, fold-respecting halves formed in random pseudo-folds, averaged
+over 20 assignments): no sign of a downward shift of the four-group errors. This check is noisy at 22 pools: the
+ordering effect, which involves no forecast, differs between the two estimators by as much as the errors do.
+
+**Held-out values are unaffected.** The held-out forecasts are those of the frozen 50-pool fits
+(`results/k10_paper/v2/models/<model>/obj1`, `n_fitting_groups` 50, hash-checked by `mife.k10paper.predict`), so no
+forecast contains a held-out outcome and the four-group product is unbiased there
+(`test_fixed_predictor_four_group_is_unbiased`). The registered held-out statistics of PRESPEC_strength_order keep
+the frozen estimator.
+
+**Absolute against relative advantage.** Two different statements: (a) the absolute advantage (text error minus
+probe error) grows with ordering sensitivity; (b) the probe's relative skill (advantage as a share of the effect, or
+share captured) grows with ordering sensitivity. A predictor that captures a fixed share of every effect gives (a)
+without (b) (`test_constant_share_gives_absolute_but_not_relative_gain`), so the correlation of sensitivity with the
+advantage (rows "spearman ordering vs probe advantage") measures (a) only. (b) is read from the thirds rows: share
+captured and advantage as a share, by third of sensitivity, and the strong-minus-middle contrast (the least sensitive
+third's effect is about zero, so its share is undefined).
+
+**Bootstrap calibration** (`BF/bf_order_boot_calibration.py`, table `BF/strength_order_boot_calibration.csv`).
+Parametric simulation calibrated to the Llama TRAIN tables (per-pair noise SD and missingness of the real per-pool
+ordering tables; true table rescaled to the fold-respecting mean square; predictors capture a fixed share of every
+effect). Two scenarios: realistic (text about a fifth, probe about 0.85 of the effect) and null (equal shares, no
+advantage anywhere). 100 synthetic data sets x 120 bootstrap replicates; estimand = the estimator's mean over 200
+independent data sets at the same number of pools. Findings:
+1. Fold-respecting estimator, weighted bootstrap, correlations: with a real relationship the bootstrap distribution
+   lies about two sampling SDs below the point estimate (a replicate has about 63% distinct pools, so its halves are
+   noisier and its rank correlations attenuated). Percentile intervals then under-cover badly; "basic" intervals
+   (reflected) do no better. The percentile interval RECENTRED on the point estimate (shifted by est - bootstrap median)
+   has close to nominal coverage, and its width matches the true sampling spread. Under the null there is no shift and
+   the one-sided test (share of replicates <= 0) rejects at or below its nominal rate (conservative).
+2. Shares by third (share captured by the probe): percentile intervals are adequate (slightly conservative).
+3. Relative-advantage contrast (strong minus middle third): its sampling SD is large in the realistic scenario (of the
+   order of the contrast's plausible range), and no interval covers well. "Not distinguishable from zero" is therefore
+   weak evidence: the design cannot rule out a moderate rise in relative skill; it gives no evidence for one.
+4. Frozen four-group estimator with a fixed predictor (the held-out situation, 22 pools), frozen bootstrap (the
+   resampled index list is split into groups, so a duplicated pool can be on both sides of a product): with a real
+   relationship the bootstrap lies about 1.8 SDs ABOVE the point estimate (the duplicate's noise is shared), percentile
+   coverage about three-quarters; the recentred percentile interval is close to nominal. Under the null the one-sided
+   test is conservative (rejection at or below its nominal rate), so the held-out "replicates" decisions are not
+   inflated by this; only the reported percentile intervals are displaced upward. A multiplicity-weighted bootstrap
+   removes the duplication but shifts downward instead (as in 1); recentring fixes both.
+
+Consequence: corrected TRAIN tables carry `lo_recentred` / `hi_recentred`, and C2.31 cites them for the correlations.
+Held-out intervals stay as frozen (percentile) and are to be read with point 4; recentring them needs the bootstrap
+medians, which the frozen script does not save. Shared with the difficulty implementation (whose TEST draft reuses the
+four-group estimator) on 2026-12-06.
+
+### 2.19 Component audit of the explanatory analyses of position, appending and companions (2026-12-06)
+
+Which component each analysis measures. "Overall" = the pooled shift (task-general and task-specific together); the
+original controlled evaluations are overall by design and answer their own question.
+
+| Analysis (claim) | Behaviour measured | Probe's advantage evaluated | Split used | Contrasts / weights | Supports a component-specific reading? |
+|---|---|---|---|---|---|
+| Evaluation 2, factor sizes, encompassing, error cuts (C2.1, C2.5) | overall | overall | none | registered | No, and not intended: overall evaluations |
+| Last vs middle, first vs middle, append cost and shape, former-last, companion additive effects (C2.2, C2.3, C2.6) | means over tasks | none | none | registered or frozen-spec | Yes for behaviour: a mean over tasks is the task-general effect |
+| Table-augmented baseline, share of the gap closed (C2.8) | overall within type cells | overall | none | registered | No: an overall statement. Component version: C2.13 / C2.24 |
+| Nested table blocks (C2.9) | overall | overall; text side only, probe not refitted | none | registered, cells = type | No. SUPERSEDED for component statements by C2.24 |
+| Type-level and instruction-specific references (C2.10, C2.11) | overall; references pooled over the pool's three tasks | overall gap on lists of 3+ | none | registered, restricted support | Partly: the features do not vary by task, so what they close is task-averaged, but the gap they are compared with is overall. The null (about zero closed) stands under any denominator |
+| Two-instruction strata (C2.12) | overall | overall | none | registered | No (overall by stratum) |
+| Task split of the advantage (C2.13) | averaged / dependent | averaged / dependent | exact sample split | registered | Yes for the sample split; corrected rows beside it |
+| Locators L1, L2 (C2.14, C2.15) | general / specific | general / specific | corrected | registered | Yes |
+| P1, P2, organisation, position held-out (C2.16-C2.19) | task-specific positional | task-specific positional | corrected | registered | Yes (task-specific) |
+| Behaviour-first analyses (C2.20-C2.23) | task-general | task-general | corrected | own targets, equal weight per count | Yes (task-general), on their own targets and weights |
+| Block closure, verification, specificity (C2.24-C2.26) | task-general | task-general | corrected | registered | Yes |
+| Cross-experiment transfer (C2.27) | task-averaged shifts, type-level tables from other pools | none | n/a | registered | Yes: the transferred component is task-general by construction |
+| Held-out validation (C2.29), quotation breakdown (C2.30) | task-general | task-general | corrected | registered, held-out | Yes |
+| Strength vs ordering (C2.31) | task-general (cross-pool products) | task-general error on ordering effects | n/a | own slot-fixed cells; swaps with registered weights | Yes |
+
+Consequences. (i) No analysis has to be rerun: every component-specific statement the investigation makes is backed by
+an analysis that scores that component. (ii) C2.9's block shares and C2.8's closing shares are statements about the
+overall advantage and are worded so; statements about the task-general advantage cite C2.24. (iii) The behavioural
+shares of C2.20-C2.23 exist only with equal-per-count weights; the registered-weight version exists for the blocks of
+the table (C2.24), not for every description. (iv) Per-type behavioural tables from the earlier frozen analyses (last
+vs middle by type, former-last by transition) are means over tasks and need no correction.
+
+### 2.20 Consistent weighting, held-out task split for all factors, log-odds sensitivity (2026-12-06)
+
+- **Behaviour on the registered estimand** (`bf_behaviour_registered`, `BF/bf_behaviour_reg.py`, level C). The
+  descriptions of 2.13 rescored on the registered contrasts with the registered weights, triplets, corrected
+  task-general component (same caches as 2.14). Position: per target type; appending and companions: across types,
+  nested. Ridge chosen separately for the behaviour fit (largest out-of-fold behaviour gain) and for the predictors'
+  errors (largest summed gain). Main-text version (C2.32); 2.13 is the equal-weight sensitivity version. Differences of
+  estimand are listed in C2.32's limits. Note: `behaviour_share` in `BF/closure_train.csv` uses the predictors' ridge
+  and understates the behaviour share of blocks both predictors already have; it is not cited by any claim.
+- **Held-out corrected split, all three factors** (`task_split_heldout`, level B, secondary). `P/explain_l1.py` computes
+  the corrected split of 2.9 for position, appending and companions in one run; its held-out execution under
+  `PRESPEC_position_explanations.md` therefore produced all three. Only position is covered by registered statements;
+  the other two are reported pointwise as secondary (C2.33).
+- **Log-odds sensitivity of 2.18** (`MIFE_BF_LOGODDS=1`): every per-pool effect (strength, ordering, predictors'
+  ordering forecasts) divided by m(1 - m), m = the target type's mean violation rate in that pool (lists of 3+),
+  clipped to [0.02, 0.98]; a first-order log-odds scale. Table `BF/strength_order_train_logodds.csv`.
 
 ---
 
@@ -738,6 +1019,34 @@ TEST; one documented deviation (grid widened before the TEST run).
 Refit of H2 with a different model's hidden state for the same prompt, TRAIN out of fold. Refits complete for
 Llama and Gemma-2B and partial for Gemma-9B; stopped on 2026-12-04 to free the machine for 2.5. Not on held-out
 pools; supports no paper statement.
+
+**Pooled read-out (`other_model_state_pooled`, level E, 2026-12-05 audit).** The saved fit records give the pooled
+out-of-fold negative log-likelihood of each other-model predictor (`BF/other_model_state_pooled_train.csv`): another
+model's state recovers most of the own-state gain over text (claim C4.5). No intervals; other-model fits at the
+target's penalties; controlled contrasts unscored; Gemma-9B from Gemma-2B missing. UNRESOLVED and important for any
+wording about the generating model's own representations.
+
+### 4.5 Other-model hidden state, full scoring (`other_model_scoring`, level C, 2026-12-06)
+
+- **Question.** Is the probe's advantage specific to the generating model, or would any language model's hidden state
+  for the same prompt do as well? This separates "language-model representations of the prompt beat a sentence encoder"
+  from "the generating model knows something about itself".
+- **Predictors.** Text B2; own state H2; other state XH2 = structure + another model's final-prompt-token state at that
+  model's selected layer + instruction embedding, fitted to the TARGET model's violations with the target's H2 penalties
+  (no re-tuning), same folds and recipe (`explain_fit.py` XH2 specs; the missing pair by `BF/bf_xfit.py`). No structure
+  table in any of the three.
+- **Other model.** Fixed in advance as the larger alternative: Gemma-9B for Llama and Gemma-2B, Llama for Gemma-9B
+  (role = primary in the table); the second pairing is reported beside it (role = second).
+- **Scored** (`BF/bf_other.py`): Evaluation 1 (pooled and type-macro NLL per response; pooled and within-type AUROC);
+  the registered contrasts and weights for position, matched position, appending, companions, task (squared error of
+  the shift); the corrected task-general / task-specific split of 0.10 for position, appending, companions. For each:
+  own minus text, other minus text, own minus other, and the share of the own-state advantage the other state recovers.
+  2,000 pool-bootstrap draws (AUROC: 300).
+- **Task-instruction decomposition** (`BF/bf_other_b2.py`): `explain_b2.py` unchanged with one predictor substituted
+  (text vs other; other vs own), outputs and slopes under `pilots/behaviour_factors/tables/`.
+- **Limits.** Training pools only. Untuned penalty for the other state. Model size and family are confounded with
+  "other": Gemma-2B's other model is its larger sibling. Equal predictive value does not show the two states hold the
+  same information.
 
 ---
 

@@ -1,0 +1,24 @@
+{
+ "model": "llama",
+ "spec": "H2+O",
+ "type": "startend:quotation",
+ "rows": 274650,
+ "columns": 4146,
+ "widths_effective": [
+  4096,
+  0,
+  20,
+  30
+ ],
+ "objective_saved": 0.4627256026648403,
+ "max_abs_gradient_saved": 9.346594150000953e-10,
+ "gtol": 1e-09,
+ "coef_norm": 0.8436677282051973,
+ "pred_min": 0.005370371628208526,
+ "pred_max": 0.9886017504066476,
+ "pred_mean": 0.5389266338976847,
+ "min_scale": 0.029022464232004122,
+ "n_scale_one_constant": 1028,
+ "coef_norm_O_block": 0.42979480468557635,
+ "coef_maxabs_O_block": 0.24783965629565696
+}

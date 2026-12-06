@@ -1,0 +1,985 @@
+generator,factor,target,quantity,est,lo,hi,p_le0
+llama,appending,append shift,signal_general_x1e3,7.957111625514403,6.541754620443858,9.37244359935332,0.0
+llama,appending,append shift,signal_specific_x1e3,11.623649691358029,10.06354855599648,13.275974151234566,0.0
+llama,appending,append shift,adv_general_x1e3|orig,1.0335081701797837,0.660936108047739,1.4431719989906575,0.0
+llama,appending,append shift,adv_specific_x1e3|orig,0.6549396527286105,0.3712324087245218,0.9439388020167259,0.0
+llama,appending,append shift,adv_general_x1e3|tbl,0.33491006206542473,0.1315021809236283,0.5430432581481824,0.0
+llama,appending,append shift,adv_specific_x1e3|tbl,0.6519405818005818,0.32848332869058516,0.9845499525196009,0.0
+llama,appending,append shift,captured_general|B2,0.5724878046584195,0.5055196473536794,0.6345550973558027,0.0
+llama,appending,append shift,captured_general|H2,0.7023726446380234,0.6248536256467344,0.7790379703504265,0.0
+llama,appending,append shift,captured_general|B2T,0.7189681583483535,0.6398176895175338,0.7903837052791395,0.0
+llama,appending,append shift,captured_general|H2T,0.7610575593555655,0.6869022723588607,0.832204612931156,0.0
+llama,appending,append shift,"1 common burden (level, count)||behaviour_x1e3",0.13270225101580047,0.08768621891131323,0.17791419848741988,0.0
+llama,appending,append shift,"1 common burden (level, count)||share_of_general_signal",0.01667718856554581,0.011005512539011145,0.022600056963976923,0.0
+llama,appending,append shift,"1 common burden (level, count)||missed_x1e3|B2",0.06245516043814401,0.009975535237835823,0.11777638956106339,0.0075
+llama,appending,append shift,"1 common burden (level, count)||missed_share|B2",0.4706413038216485,0.06597201483905374,1.154282590333368,0.0075
+llama,appending,append shift,"1 common burden (level, count)||missed_x1e3|H2",-0.00036080002862253906,-0.01588932455992261,0.014071535168854376,0.513
+llama,appending,append shift,"1 common burden (level, count)||missed_share|H2",-0.002718868940509379,-0.10371617106810342,0.13235624252173658,0.513
+llama,appending,append shift,"1 common burden (level, count)||missed_x1e3|B2T",-0.004411436709206511,-0.017517819879303717,0.006661501485983183,0.741
+llama,appending,append shift,"1 common burden (level, count)||missed_share|B2T",-0.03324311890294351,-0.15964720441350452,0.04606193401264885,0.741
+llama,appending,append shift,"1 common burden (level, count)||missed_x1e3|H2T",-0.002980833366099009,-0.014820548868116928,0.007668557440858328,0.677
+llama,appending,append shift,"1 common burden (level, count)||missed_share|H2T",-0.022462568217807326,-0.13412989827851846,0.05409845400947315,0.677
+llama,appending,append shift,"1 common burden (level, count)||adv_on_property_x1e3|orig",0.06281596046676655,0.024424517325131827,0.10569626032795566,0.0005
+llama,appending,append shift,"1 common burden (level, count)||adv_on_property_x1e3|tbl",-0.0014306033431075015,-0.005293300401672716,0.0023488869405454025,0.7505
+llama,appending,append shift,"1 common burden (level, count)||share_of_general_adv|orig",0.06077935547992756,0.024550291437299313,0.1092928551625786,0.0005
+llama,appending,append shift,"1 common burden (level, count)||share_of_general_adv|tbl",-0.004271604544470309,-0.021696495158664324,0.008260567267904646,0.7505
+llama,appending,append shift,2 + target type||behaviour_x1e3,0.815638982159101,0.5649055482493209,1.0706074998883568,0.0
+llama,appending,append shift,2 + target type||share_of_general_signal,0.10250440367629912,0.07972347950513602,0.1223432682286928,0.0
+llama,appending,append shift,2 + target type||missed_x1e3|B2,0.1795990525460742,0.051909960329689385,0.30547914618969485,0.0035
+llama,appending,append shift,2 + target type||missed_share|B2,0.22019429732337273,0.07369788269782694,0.3504866250392564,0.0035
+llama,appending,append shift,2 + target type||missed_x1e3|H2,0.02793170632265857,-0.07030381833859885,0.1266410054174217,0.3195
+llama,appending,append shift,2 + target type||missed_share|H2,0.03424518314306136,-0.1091360280054879,0.13026163407289465,0.3195
+llama,appending,append shift,2 + target type||missed_x1e3|B2T,-0.12837824870459597,-0.16852008637858923,-0.08856026840616503,1.0
+llama,appending,append shift,2 + target type||missed_share|B2T,-0.1573959208824991,-0.26374172695406256,-0.09587556713707071,1.0
+llama,appending,append shift,2 + target type||missed_x1e3|H2T,-0.11515494633160775,-0.15929435860180624,-0.06987611326056373,1.0
+llama,appending,append shift,2 + target type||missed_share|H2T,-0.14118372080105568,-0.24444337667627192,-0.07599279568094344,1.0
+llama,appending,append shift,2 + target type||adv_on_property_x1e3|orig,0.15166734622341563,0.06290956306141297,0.24107798645763004,0.0
+llama,appending,append shift,2 + target type||adv_on_property_x1e3|tbl,-0.013223302372988213,-0.03365078057810568,0.0053393083611365565,0.908
+llama,appending,append shift,2 + target type||share_of_general_adv|orig,0.14675002152816302,0.07232162075638826,0.2297837540201146,0.0
+llama,appending,append shift,2 + target type||share_of_general_adv|tbl,-0.03948314449389412,-0.12182022653811916,0.01843477540032235,0.908
+llama,appending,append shift,3 + added type||behaviour_x1e3,1.3430423451007858,0.9849757491777403,1.7029476209401258,0.0
+llama,appending,append shift,3 + added type||share_of_general_signal,0.16878515827204602,0.13937597896750958,0.19487889354793927,0.0
+llama,appending,append shift,3 + added type||missed_x1e3|B2,0.1886615015862369,0.05079461759387454,0.32625490262237467,0.004
+llama,appending,append shift,3 + added type||missed_share|B2,0.1404732339783964,0.04354284751799921,0.22707908179580888,0.004
+llama,appending,append shift,3 + added type||missed_x1e3|H2,0.021195335169585078,-0.07854424863232957,0.11590277751363909,0.3595
+llama,appending,append shift,3 + added type||missed_share|H2,0.015781583690866068,-0.06966040909988405,0.07715811581885028,0.3595
+llama,appending,append shift,3 + added type||missed_x1e3|B2T,-0.12297193379308965,-0.18300961172907207,-0.06773350131985914,1.0
+llama,appending,append shift,3 + added type||missed_share|B2T,-0.09156221636769128,-0.1566378459106987,-0.045410715149694754,1.0
+llama,appending,append shift,3 + added type||missed_x1e3|H2T,-0.12198113397068916,-0.1719266013262972,-0.07141057709437268,1.0
+llama,appending,append shift,3 + added type||missed_share|H2T,-0.09082448845761101,-0.14935846762928254,-0.0481106515493054,1.0
+llama,appending,append shift,3 + added type||adv_on_property_x1e3|orig,0.16746616641665182,0.0638343759257132,0.27527304493663285,0.0015
+llama,appending,append shift,3 + added type||adv_on_property_x1e3|tbl,-0.0009907998224005054,-0.031086033746743322,0.026506045802594354,0.5095
+llama,appending,append shift,3 + added type||share_of_general_adv|orig,0.16203661591520876,0.07994614645543242,0.23954980305280008,0.0015
+llama,appending,append shift,3 + added type||share_of_general_adv|tbl,-0.0029584056575969716,-0.10667553574748191,0.09021486658650835,0.5095
+llama,appending,append shift,4 + target x added type||behaviour_x1e3,5.015194651251581,3.854813769017751,6.233481371480245,0.0
+llama,appending,append shift,4 + target x added type||share_of_general_signal,0.6302782827842212,0.5511964733923224,0.7082403904839807,0.0
+llama,appending,append shift,4 + target x added type||missed_x1e3|B2,0.39317381372528776,0.028267075109706084,0.7741110742183848,0.0175
+llama,appending,append shift,4 + target x added type||missed_share|B2,0.07839652118530796,0.006245387782245947,0.13568402711405533,0.0175
+llama,appending,append shift,4 + target x added type||missed_x1e3|H2,-0.2646219851941096,-0.4715162852900513,-0.04809434765160706,0.992
+llama,appending,append shift,4 + target x added type||missed_share|H2,-0.05276405076881136,-0.11428275012963536,-0.008641605519471834,0.992
+llama,appending,append shift,4 + target x added type||missed_x1e3|B2T,-0.35793692073652295,-0.5599316338787388,-0.16715786992175488,1.0
+llama,appending,append shift,4 + target x added type||missed_share|B2T,-0.07137049419351989,-0.1252921909147038,-0.031134806165644412,1.0
+llama,appending,append shift,4 + target x added type||missed_x1e3|H2T,-0.45212646299156783,-0.6199308777328154,-0.2879658884119957,1.0
+llama,appending,append shift,4 + target x added type||missed_share|H2T,-0.09015132899751681,-0.1438265405717206,-0.050892048894974236,1.0
+llama,appending,append shift,4 + target x added type||adv_on_property_x1e3|orig,0.6577957989193973,0.395974174994168,0.9205282498326142,0.0
+llama,appending,append shift,4 + target x added type||adv_on_property_x1e3|tbl,0.0941895422550449,0.024589196698153095,0.1618052956624565,0.0025
+llama,appending,append shift,4 + target x added type||share_of_general_adv|orig,0.6364688910054486,0.49339187148040176,0.8036150822864553,0.0
+llama,appending,append shift,4 + target x added type||share_of_general_adv|tbl,0.28123831715944375,0.06421572202307398,0.7904468972755093,0.0025
+llama,appending,append shift,5 + former-last role||behaviour_x1e3,5.066502083993748,3.9064964718267365,6.2928729842219475,0.0
+llama,appending,append shift,5 + former-last role||share_of_general_signal,0.6367262798913184,0.5582132073086411,0.7147872429393105,0.0
+llama,appending,append shift,5 + former-last role||missed_x1e3|B2,0.44013020924414215,0.06871101584928102,0.8274896012544214,0.0125
+llama,appending,append shift,5 + former-last role||missed_share|B2,0.08687062631131946,0.016280208847901278,0.14454234590017276,0.0125
+llama,appending,append shift,5 + former-last role||missed_x1e3|H2,-0.23519024844045933,-0.4443972712485487,-0.01526507192301432,0.9785
+llama,appending,append shift,5 + former-last role||missed_share|H2,-0.0464206358827878,-0.10646375062456732,-0.00246820844406442,0.9785
+llama,appending,append shift,5 + former-last role||missed_x1e3|B2T,-0.37354099258068657,-0.5722248997834496,-0.18523962019137352,1.0
+llama,appending,append shift,5 + former-last role||missed_share|B2T,-0.07372759082854995,-0.12770081683682932,-0.03316386472272631,1.0
+llama,appending,append shift,5 + former-last role||missed_x1e3|H2T,-0.46994883926650316,-0.6363677670067927,-0.30849984526192614,1.0
+llama,appending,append shift,5 + former-last role||missed_share|H2T,-0.09275607341624911,-0.1462010737924364,-0.053264149508928785,1.0
+llama,appending,append shift,5 + former-last role||adv_on_property_x1e3|orig,0.6753204576846015,0.41795757303317793,0.9355529135329623,0.0
+llama,appending,append shift,5 + former-last role||adv_on_property_x1e3|tbl,0.09640784668581658,0.025581433733883756,0.16463604017156347,0.001
+llama,appending,append shift,5 + former-last role||share_of_general_adv|orig,0.653425369213217,0.5072925618097762,0.8267963053973361,0.0
+llama,appending,append shift,5 + former-last role||share_of_general_adv|tbl,0.2878618996731824,0.07159366666622528,0.802381193109782,0.001
+llama,appending,append shift,6 + target position||behaviour_x1e3,5.098643425013362,3.951310043775409,6.332587897257931,0.0
+llama,appending,append shift,6 + target position||share_of_general_signal,0.6407656025164471,0.5644461277507451,0.7187352749922156,0.0
+llama,appending,append shift,6 + target position||missed_x1e3|B2,0.4651373796150055,0.09676941906121467,0.85579333832066,0.007
+llama,appending,append shift,6 + target position||missed_share|B2,0.09122767388146712,0.021047232741972254,0.14869507338987917,0.007
+llama,appending,append shift,6 + target position||missed_x1e3|H2,-0.20247094114422212,-0.41775351136860345,0.025540273769816775,0.964
+llama,appending,append shift,6 + target position||missed_share|H2,-0.03971074740212717,-0.09989876318128088,0.004432983397953931,0.964
+llama,appending,append shift,6 + target position||missed_x1e3|B2T,-0.39012114513897606,-0.5916825031814508,-0.20315535975765003,1.0
+llama,appending,append shift,6 + target position||missed_share|B2T,-0.07651469471763533,-0.13083480302541745,-0.03604479662730006,1.0
+llama,appending,append shift,6 + target position||missed_x1e3|H2T,-0.4849323477607807,-0.6484620004854573,-0.32088654897043917,1.0
+llama,appending,append shift,6 + target position||missed_share|H2T,-0.09511007288365333,-0.1485258290437746,-0.05545911958235396,1.0
+llama,appending,append shift,6 + target position||adv_on_property_x1e3|orig,0.6676083207592276,0.40677277825938396,0.9324040074946495,0.0
+llama,appending,append shift,6 + target position||adv_on_property_x1e3|tbl,0.09481120262180467,0.02519772186559282,0.16273917197145968,0.001
+llama,appending,append shift,6 + target position||share_of_general_adv|orig,0.6459632734621672,0.49958745494749984,0.8153791444004957,0.0
+llama,appending,append shift,6 + target position||share_of_general_adv|tbl,0.2830945180837334,0.06930627932146995,0.7906560283758608,0.001
+llama,appending,append shift,7 + added type x count||behaviour_x1e3,5.1255590140304745,3.9730172028775566,6.363528340601341,0.0
+llama,appending,append shift,7 + added type x count||share_of_general_signal,0.6441481853283819,0.5656115169669119,0.7226969300143494,0.0
+llama,appending,append shift,7 + added type x count||missed_x1e3|B2,0.4745933291154028,0.10386113076853669,0.8632910644106657,0.007
+llama,appending,append shift,7 + added type x count||missed_share|B2,0.09259347669518045,0.022337352835591552,0.15013696941414478,0.007
+llama,appending,append shift,7 + added type x count||missed_x1e3|H2,-0.17485947965499776,-0.39311038517654917,0.05321777787389831,0.939
+llama,appending,append shift,7 + added type x count||missed_share|H2,-0.03411520171289518,-0.09226520299148142,0.008901287213287989,0.939
+llama,appending,append shift,7 + added type x count||missed_x1e3|B2T,-0.4001820380607906,-0.6086022781686665,-0.2075030084622328,1.0
+llama,appending,append shift,7 + added type x count||missed_share|B2T,-0.07807578392236833,-0.13269145479294375,-0.03735552564086002,1.0
+llama,appending,append shift,7 + added type x count||missed_x1e3|H2T,-0.4827136687144818,-0.6509323445230009,-0.3193892338616493,1.0
+llama,appending,append shift,7 + added type x count||missed_share|H2T,-0.09417776039513409,-0.14628401578438768,-0.05472945877367678,1.0
+llama,appending,append shift,7 + added type x count||adv_on_property_x1e3|orig,0.6494528087704006,0.3886782215330441,0.9107827330910505,0.0
+llama,appending,append shift,7 + added type x count||adv_on_property_x1e3|tbl,0.08253163065369122,0.012340877277448122,0.1519103117365449,0.0135
+llama,appending,append shift,7 + added type x count||share_of_general_adv|orig,0.6283963954125541,0.4820408088669882,0.7895519847750152,0.0
+llama,appending,append shift,7 + added type x count||share_of_general_adv|tbl,0.24642923579157397,0.0322787947843053,0.6815853224482518,0.0135
+llama,appending,append shift,alone: target type||behaviour_x1e3,0.8155051892396808,0.5646504122810948,1.07080874049527,0.0
+llama,appending,append shift,alone: target type||share_of_general_signal,0.10248758941935301,0.07967729455641114,0.12235120269428473,0.0
+llama,appending,append shift,alone: target type||missed_x1e3|B2,0.1794348411815006,0.05167547584755313,0.3053908205946008,0.0035
+llama,appending,append shift,alone: target type||missed_share|B2,0.22002906118695936,0.07341639012136221,0.350451273761104,0.0035
+llama,appending,append shift,alone: target type||missed_x1e3|H2,0.027748727909428107,-0.07060490765122444,0.12659951385278015,0.3205
+llama,appending,append shift,alone: target type||missed_share|H2,0.034026427146710184,-0.10976625541782326,0.13026140751216997,0.3205
+llama,appending,append shift,alone: target type||missed_x1e3|B2T,-0.12858133276408237,-0.1687884594981893,-0.08872569444868122,1.0
+llama,appending,append shift,alone: target type||missed_share|B2T,-0.15767077200816157,-0.26424143836692865,-0.09604263466076107,1.0
+llama,appending,append shift,alone: target type||missed_x1e3|H2T,-0.1153507626957643,-0.1595263328019479,-0.07003850645701927,1.0
+llama,appending,append shift,alone: target type||missed_share|H2T,-0.14144700023712806,-0.24486483542143636,-0.07617751000080471,1.0
+llama,appending,append shift,alone: target type||adv_on_property_x1e3|orig,0.1516861132720725,0.06293822524745543,0.2411144990117181,0.0
+llama,appending,append shift,alone: target type||adv_on_property_x1e3|tbl,-0.01323057006831808,-0.03367545526240758,0.0053555440729378114,0.9075
+llama,appending,append shift,alone: target type||share_of_general_adv|orig,0.14676818011577591,0.07227476238858259,0.229832391755324,0.0
+llama,appending,append shift,alone: target type||share_of_general_adv|tbl,-0.03950484493276731,-0.1218811626566491,0.018481599499927254,0.9075
+llama,appending,append shift,alone: added type||behaviour_x1e3,0.5206362945863268,0.36143291381704606,0.6823217107748383,0.0
+llama,appending,append shift,alone: added type||share_of_general_signal,0.06543031178762296,0.0504907663001969,0.07845510064935719,0.0
+llama,appending,append shift,alone: added type||missed_x1e3|B2,0.03841954596491868,-0.014699572371941225,0.09280002300170852,0.0765
+llama,appending,append shift,alone: added type||missed_share|B2,0.0737934453752308,-0.028912470006418136,0.18520523897009075,0.0765
+llama,appending,append shift,alone: added type||missed_x1e3|H2,-0.013266957820822593,-0.04316386232378831,0.01574709874642392,0.8
+llama,appending,append shift,alone: added type||missed_share|H2,-0.025482199298771317,-0.09717649808019627,0.029969855865630318,0.8
+llama,appending,append shift,alone: added type||missed_x1e3|B2T,0.0012563389823641768,-0.04003198171275969,0.041315370455072685,0.4635
+llama,appending,append shift,alone: added type||missed_share|B2T,0.002413083750456554,-0.08252203578746804,0.07843075230061326,0.4635
+llama,appending,append shift,alone: added type||missed_x1e3|H2T,-0.010498860519909448,-0.04268424399375206,0.021179739708750468,0.72
+llama,appending,append shift,alone: added type||missed_share|H2T,-0.020165441074851208,-0.08988661324633429,0.038842246614583006,0.72
+llama,appending,append shift,alone: added type||adv_on_property_x1e3|orig,0.05168650378574127,0.005487794531443214,0.09893342898668805,0.0175
+llama,appending,append shift,alone: added type||adv_on_property_x1e3|tbl,0.011755199502273623,-0.007296662087309093,0.029375585456623058,0.1125
+llama,appending,append shift,alone: added type||share_of_general_adv|orig,0.0500107355481768,0.006779658707892878,0.0815455690362255,0.0175
+llama,appending,append shift,alone: added type||share_of_general_adv|tbl,0.03509957100057878,-0.024242200484862517,0.10803530270887463,0.1125
+llama,appending,append shift,alone: target x added type||behaviour_x1e3,4.939154968625125,3.7797010015199985,6.173654254610589,0.0
+llama,appending,append shift,alone: target x added type||share_of_general_signal,0.6207220912658522,0.5410380055496036,0.6990770031433642,0.0
+llama,appending,append shift,alone: target x added type||missed_x1e3|B2,0.2820489807243576,-0.06416108483308956,0.6473420501137975,0.0555
+llama,appending,append shift,alone: target x added type||missed_share|B2,0.05710470364181941,-0.01478903405145251,0.11320183995787447,0.0555
+llama,appending,append shift,alone: target x added type||missed_x1e3|H2,-0.30277610131565996,-0.48771371897609306,-0.10205923310686614,0.999
+llama,appending,append shift,alone: target x added type||missed_share|H2,-0.0613011948883923,-0.12383648228290929,-0.017437537100954383,0.999
+llama,appending,append shift,alone: target x added type||missed_x1e3|B2T,-0.30460602831129147,-0.49825067360053693,-0.12003925932198523,0.999
+llama,appending,append shift,alone: target x added type||missed_share|B2T,-0.0616716888306265,-0.11336724952139003,-0.022428739423196425,0.999
+llama,appending,append shift,alone: target x added type||missed_x1e3|H2T,-0.4174674856177987,-0.5835084857183122,-0.2572884397605745,1.0
+llama,appending,append shift,alone: target x added type||missed_share|H2T,-0.08452204643702563,-0.13721173243873921,-0.04616236865901333,1.0
+llama,appending,append shift,alone: target x added type||adv_on_property_x1e3|orig,0.5848250820400176,0.3408653509181957,0.8324652360278098,0.0
+llama,appending,append shift,alone: target x added type||adv_on_property_x1e3|tbl,0.11286145730650718,0.044621239590885105,0.17977427467936274,0.0
+llama,appending,append shift,alone: target x added type||share_of_general_adv|orig,0.5658640143486089,0.42736964710205844,0.7221348128201087,0.0
+llama,appending,append shift,alone: target x added type||share_of_general_adv|tbl,0.3369903448420719,0.12314159217826637,0.8997391229912297,0.0
+llama,appending,append shift,alone: former-last role||behaviour_x1e3,0.03896934243688811,-0.015800206786485707,0.09437495190744145,0.0825
+llama,appending,append shift,alone: former-last role||share_of_general_signal,0.004897423119204874,-0.0021227631578596105,0.011269923031542076,0.0825
+llama,appending,append shift,alone: former-last role||missed_x1e3|B2,0.05352248294366836,0.005414579365599763,0.1026223835223038,0.0125
+llama,appending,append shift,alone: former-last role||missed_share|B2,1.3734510155091644,-6.990786962117478,9.69099208267576,0.087
+llama,appending,append shift,alone: former-last role||missed_x1e3|H2,-0.005802062702660916,-0.040127507617270464,0.025832983010989727,0.6525
+llama,appending,append shift,alone: former-last role||missed_share|H2,-0.1488878780045496,-4.102702411669356,3.9549697113968043,0.575
+llama,appending,append shift,alone: former-last role||missed_x1e3|B2T,-0.03621385564065821,-0.05557865741827502,-0.01876234824780895,1.0
+llama,appending,append shift,alone: former-last role||missed_share|B2T,-0.9292909085984067,-9.530541193177987,7.733037883203676,0.9175
+llama,appending,append shift,alone: former-last role||missed_x1e3|H2T,-0.037582867783946,-0.05618048266575537,-0.020642413682252413,1.0
+llama,appending,append shift,alone: former-last role||missed_share|H2T,-0.9644213998430292,-9.608838221103465,7.630831423780673,0.9175
+llama,appending,append shift,alone: former-last role||adv_on_property_x1e3|orig,0.059324545646329274,0.02713264554238966,0.09312343994402918,0.0005
+llama,appending,append shift,alone: former-last role||adv_on_property_x1e3|tbl,0.0013690121432877926,-0.003361926473378509,0.006219754253492451,0.298
+llama,appending,append shift,alone: former-last role||share_of_general_adv|orig,0.05740113852801907,0.027436690198909965,0.0951641938145064,0.0005
+llama,appending,append shift,alone: former-last role||share_of_general_adv|tbl,0.004087700843757737,-0.012060315779756354,0.023574109951133557,0.298
+llama,appending,append shift,burden + target + added + former-last role (no pair)||behaviour_x1e3,1.3951298166413604,1.0467541134670864,1.7571469508858277,0.0
+llama,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_signal,0.1753311857744825,0.14543048738488415,0.20114276428166308,0.0
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|B2,0.23496708343607564,0.09093907427782888,0.37859406616760155,0.0005
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|B2,0.16841951238755407,0.07380011595492252,0.25571044956145683,0.0005
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|H2,0.04927657088163203,-0.05373555344941973,0.14843897728716135,0.178
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|H2,0.03532041985903547,-0.046991590710420604,0.09411150081619885,0.178
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|B2T,-0.14115752686931088,-0.20185516070873177,-0.08373925826786963,1.0
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|B2T,-0.10117877575660589,-0.16659701417954878,-0.05545751934902041,1.0
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|H2T,-0.14189883994615687,-0.19068199389357968,-0.0918387305690047,1.0
+llama,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|H2T,-0.10171013353278088,-0.159723496687341,-0.058765178679040686,1.0
+llama,appending,append shift,burden + target + added + former-last role (no pair)||adv_on_property_x1e3|orig,0.18569051255444363,0.08238937510851085,0.28901928582832304,0.001
+llama,appending,append shift,burden + target + added + former-last role (no pair)||adv_on_property_x1e3|tbl,0.0007413130768459814,-0.03051022756416333,0.029238663006668036,0.4725
+llama,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_adv|orig,0.17967009638844159,0.10078160481281863,0.25951441956725907,0.001
+llama,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_adv|tbl,0.0022134691095102594,-0.10230571758829773,0.10073780588956113,0.4725
+llama,companions,swap shift,signal_general_x1e3,13.99433641975318,11.447758377425128,16.577205467372234,0.0
+llama,companions,swap shift,signal_specific_x1e3,19.317687389770832,17.178440421075944,21.84156128747806,0.0
+llama,companions,swap shift,adv_general_x1e3|orig,1.2011687557329327,0.7562562803457756,1.677762032630783,0.0
+llama,companions,swap shift,adv_specific_x1e3|orig,1.2029333275829839,0.6835147006398357,1.728193660187967,0.0
+llama,companions,swap shift,adv_general_x1e3|tbl,0.6908741788295503,0.3008967905658341,1.0772647097161314,0.0
+llama,companions,swap shift,adv_specific_x1e3|tbl,1.2416167075752849,0.7038507231269041,1.7891698749440754,0.0
+llama,companions,swap shift,captured_general|B2,0.6515745413976959,0.5974548915755608,0.6986764598025997,0.0
+llama,companions,swap shift,captured_general|H2,0.7374070324644012,0.6840414560483914,0.787484982473902,0.0
+llama,companions,swap shift,captured_general|B2T,0.7015455520214426,0.6313381309946916,0.7594067095839298,0.0
+llama,companions,swap shift,captured_general|H2T,0.7509136791056517,0.6940681482902243,0.8041732513910144,0.0
+llama,companions,swap shift,1 general disruptiveness of the companion type||behaviour_x1e3,1.0474765310523584,0.7497645746752248,1.3474559266833035,0.0
+llama,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_signal,0.07485003215828313,0.059318372558375854,0.09014075252026582,0.0
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|B2,-0.02872348174485722,-0.10994327704295197,0.050045699899375344,0.7525
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_share|B2,-0.027421599332635996,-0.12326367538435061,0.04514091099556915,0.7525
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|H2,-0.02569395358453832,-0.09010472383998233,0.041778629819925306,0.7705
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_share|H2,-0.024529383544970324,-0.10042358025873237,0.0367353066513058,0.7705
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|B2T,-0.030028744327111657,-0.11014755708056141,0.05053741438985049,0.7505
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_share|B2T,-0.028667701315410816,-0.12121149137310075,0.04540953932342778,0.7505
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|H2T,-0.019746555181780118,-0.07667901432629284,0.04509034226571403,0.7235
+llama,companions,swap shift,1 general disruptiveness of the companion type||missed_share|H2T,-0.01885154902892338,-0.08732246058520012,0.040945689371919995,0.7235
+llama,companions,swap shift,1 general disruptiveness of the companion type||adv_on_property_x1e3|orig,-0.0030295281603189036,-0.06572068679464367,0.06269122724051258,0.5345
+llama,companions,swap shift,1 general disruptiveness of the companion type||adv_on_property_x1e3|tbl,-0.010282189145331539,-0.0681108260453228,0.050400907282563,0.64
+llama,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_adv|orig,-0.002522150318895314,-0.06884271009029587,0.05064048084704733,0.5345
+llama,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_adv|tbl,-0.014882867909104936,-0.15051265494796962,0.07055743398862752,0.64
+llama,companions,swap shift,2 + target x companion type||behaviour_x1e3,8.464506058049187,6.567393550312346,10.402471658237015,0.0
+llama,companions,swap shift,2 + target x companion type||share_of_general_signal,0.6048522633843096,0.5471061516646564,0.6570483137838784,0.0
+llama,companions,swap shift,2 + target x companion type||missed_x1e3|B2,-0.3731553469500659,-0.7492382629029285,0.009827406348705818,0.972
+llama,companions,swap shift,2 + target x companion type||missed_share|B2,-0.04408471615366378,-0.09704847400240225,0.0012730326808912497,0.972
+llama,companions,swap shift,2 + target x companion type||missed_x1e3|H2,-0.5614073168455782,-0.8764685731940383,-0.2488990725013582,0.9995
+llama,companions,swap shift,2 + target x companion type||missed_share|H2,-0.06632487625331862,-0.11878601304942235,-0.02592682440409696,0.9995
+llama,companions,swap shift,2 + target x companion type||missed_x1e3|B2T,-0.3212294759942345,-0.686419506322309,0.06551926842882334,0.947
+llama,companions,swap shift,2 + target x companion type||missed_share|B2T,-0.037950173795287964,-0.08863798799065643,0.007622181460029339,0.947
+llama,companions,swap shift,2 + target x companion type||missed_x1e3|H2T,-0.5097489544643865,-0.8013021983115995,-0.19600391185512506,0.9995
+llama,companions,swap shift,2 + target x companion type||missed_share|H2T,-0.060221937460798305,-0.10808132886309209,-0.021032844122295627,0.9995
+llama,companions,swap shift,2 + target x companion type||adv_on_property_x1e3|orig,0.18825196989551227,-0.0038432055939411586,0.3643713757509552,0.0275
+llama,companions,swap shift,2 + target x companion type||adv_on_property_x1e3|tbl,0.18851947847015202,0.003958604753982112,0.35785190997697436,0.023
+llama,companions,swap shift,2 + target x companion type||share_of_general_adv|orig,0.15672399818678612,-0.003682648304563939,0.3290151209090883,0.0275
+llama,companions,swap shift,2 + target x companion type||share_of_general_adv|tbl,0.27287092823404363,0.007520104213330307,0.6618604618604559,0.023
+llama,companions,swap shift,3 + side (companion before/after)||behaviour_x1e3,9.462340943724104,7.1841844268534185,11.817388947666116,0.0
+llama,companions,swap shift,3 + side (companion before/after)||share_of_general_signal,0.6761550287134652,0.6051449489168118,0.7388525025258165,0.0
+llama,companions,swap shift,3 + side (companion before/after)||missed_x1e3|B2,-0.06251344123018548,-0.5536896884501439,0.46439760236301336,0.5945
+llama,companions,swap shift,3 + side (companion before/after)||missed_share|B2,-0.006606551338825676,-0.06800999601897866,0.04322963005334773,0.5945
+llama,companions,swap shift,3 + side (companion before/after)||missed_x1e3|H2,-0.6447544779052076,-0.9988241336856287,-0.2914149953753855,1.0
+llama,companions,swap shift,3 + side (companion before/after)||missed_share|H2,-0.0681390029951141,-0.12368237465051564,-0.027598527877130328,1.0
+llama,companions,swap shift,3 + side (companion before/after)||missed_x1e3|B2T,-0.4266880023867205,-0.826683232931011,-0.019661081056395247,0.9775
+llama,companions,swap shift,3 + side (companion before/after)||missed_share|B2T,-0.045093281348070766,-0.09569012017213424,-0.0020287459403691473,0.9775
+llama,companions,swap shift,3 + side (companion before/after)||missed_x1e3|H2T,-0.6498329338323977,-0.9701420541008539,-0.31110405529341045,0.9995
+llama,companions,swap shift,3 + side (companion before/after)||missed_share|H2T,-0.06867570484906267,-0.11872109620940606,-0.02948935556883385,0.9995
+llama,companions,swap shift,3 + side (companion before/after)||adv_on_property_x1e3|orig,0.5822410366750221,0.3191761021702607,0.8614002006551238,0.0
+llama,companions,swap shift,3 + side (companion before/after)||adv_on_property_x1e3|tbl,0.22314493144567726,0.02831577910124518,0.39827537650283346,0.012
+llama,companions,swap shift,3 + side (companion before/after)||share_of_general_adv|orig,0.4847287559688052,0.3095229681290584,0.6902817768020039,0.0
+llama,companions,swap shift,3 + side (companion before/after)||share_of_general_adv|tbl,0.3229892479463047,0.05161857144114321,0.7319369081765609,0.012
+llama,companions,swap shift,4 + adjacency||behaviour_x1e3,9.435991024095973,7.144969610594988,11.792407466014943,0.0
+llama,companions,swap shift,4 + adjacency||share_of_general_signal,0.6742721298865557,0.6007059545001359,0.7373550929948511,0.0
+llama,companions,swap shift,4 + adjacency||missed_x1e3|B2,-0.1498985913446974,-0.6480604130689377,0.3713482785261029,0.7155
+llama,companions,swap shift,4 + adjacency||missed_share|B2,-0.015885834456806157,-0.08244192240575084,0.03535724043358163,0.7155
+llama,companions,swap shift,4 + adjacency||missed_x1e3|H2,-0.7399904171675502,-1.1131879062286987,-0.3788947753639454,1.0
+llama,companions,swap shift,4 + adjacency||missed_share|H2,-0.07842211965631304,-0.1412581094333277,-0.035746245296928644,1.0
+llama,companions,swap shift,4 + adjacency||missed_x1e3|B2T,-0.5290655244246226,-0.9536826894143862,-0.09904445919461913,0.992
+llama,companions,swap shift,4 + adjacency||missed_share|B2T,-0.056068888055699526,-0.11144486693116722,-0.01001362268310443,0.992
+llama,companions,swap shift,4 + adjacency||missed_x1e3|H2T,-0.7670385506098786,-1.125843788642749,-0.4039187213151833,1.0
+llama,companions,swap shift,4 + adjacency||missed_share|H2T,-0.08128860536759208,-0.13796795836275613,-0.038409125112764717,1.0
+llama,companions,swap shift,4 + adjacency||adv_on_property_x1e3|orig,0.5900918258228529,0.32183189099223425,0.8851331010531641,0.0
+llama,companions,swap shift,4 + adjacency||adv_on_property_x1e3|tbl,0.23797302618525595,0.026860053457054663,0.43583592027969986,0.015
+llama,companions,swap shift,4 + adjacency||share_of_general_adv|orig,0.4912647144761844,0.30834255794977933,0.709329857018918,0.0
+llama,companions,swap shift,4 + adjacency||share_of_general_adv|tbl,0.34445204854582895,0.050270667824165366,0.7776677633750514,0.015
+llama,companions,swap shift,5 + count||behaviour_x1e3,9.2757766226782,6.975879867556949,11.73142109448572,0.0
+llama,companions,swap shift,5 + count||share_of_general_signal,0.6628236126712893,0.580959319041715,0.7333962330709857,0.0
+llama,companions,swap shift,5 + count||missed_x1e3|B2,-0.561405365497462,-1.205908786933021,0.10038746993232843,0.9585
+llama,companions,swap shift,5 + count||missed_share|B2,-0.060523812542541286,-0.15604650221612626,0.00981471922140715,0.9585
+llama,companions,swap shift,5 + count||missed_x1e3|H2,-1.1355172797003332,-1.6539670086360878,-0.6146254534771446,1.0
+llama,companions,swap shift,5 + count||missed_share|H2,-0.12241748867950583,-0.21346658351136824,-0.05837709114958372,1.0
+llama,companions,swap shift,5 + count||missed_x1e3|B2T,-1.0259716142355888,-1.5898853268853517,-0.44399246706206486,0.999
+llama,companions,swap shift,5 + count||missed_share|B2T,-0.11060762413437246,-0.19707337758790014,-0.046946085317614974,0.999
+llama,companions,swap shift,5 + count||missed_x1e3|H2T,-1.2613397869097047,-1.7526236081054953,-0.7573202222716277,1.0
+llama,companions,swap shift,5 + count||missed_share|H2T,-0.1359821218447494,-0.22284975263951629,-0.07320776282578453,1.0
+llama,companions,swap shift,5 + count||adv_on_property_x1e3|orig,0.5741119142028711,0.21151405383023544,0.9454888617166753,0.0
+llama,companions,swap shift,5 + count||adv_on_property_x1e3|tbl,0.2353681726741158,-0.05689168594643289,0.5236339960222683,0.0625
+llama,companions,swap shift,5 + count||share_of_general_adv|orig,0.4779610787100084,0.21628785003750195,0.7339542005584302,0.0
+llama,companions,swap shift,5 + count||share_of_general_adv|tbl,0.3406816753129587,-0.12324806038945686,0.8567626284664689,0.0625
+llama,companions,swap shift,6 + companion in last slot||behaviour_x1e3,9.261453923029498,6.9349192246864835,11.722176005907716,0.0
+llama,companions,swap shift,6 + companion in last slot||share_of_general_signal,0.6618001486627719,0.5783325162425454,0.7332152561928886,0.0
+llama,companions,swap shift,6 + companion in last slot||missed_x1e3|B2,-0.5130635004020496,-1.1617311154651997,0.16655543099842124,0.9425
+llama,companions,swap shift,6 + companion in last slot||missed_share|B2,-0.05539772746979475,-0.15256918097560415,0.01598200126224062,0.9425
+llama,companions,swap shift,6 + companion in last slot||missed_x1e3|H2,-1.1756503585375022,-1.698700924915135,-0.6485882030534895,1.0
+llama,companions,swap shift,6 + companion in last slot||missed_share|H2,-0.12694015089943214,-0.21963284124430937,-0.06161499621904474,1.0
+llama,companions,swap shift,6 + companion in last slot||missed_x1e3|B2T,-1.1055341811210233,-1.666342847467299,-0.5360008118300813,1.0
+llama,companions,swap shift,6 + companion in last slot||missed_share|B2T,-0.1193693981861753,-0.20776078295263367,-0.05505283412535733,1.0
+llama,companions,swap shift,6 + companion in last slot||missed_x1e3|H2T,-1.3392934330803732,-1.8216562716301121,-0.8421977232851506,1.0
+llama,companions,swap shift,6 + companion in last slot||missed_share|H2T,-0.14460941491595516,-0.2344034722266834,-0.08120377595023753,1.0
+llama,companions,swap shift,6 + companion in last slot||adv_on_property_x1e3|orig,0.6625868581354527,0.2841893184078282,1.045949682868981,0.0
+llama,companions,swap shift,6 + companion in last slot||adv_on_property_x1e3|tbl,0.2337592519593499,-0.06100234560687494,0.5228346875640295,0.065
+llama,companions,swap shift,6 + companion in last slot||share_of_general_adv|orig,0.5516184590825071,0.28895214975634037,0.8098081365851885,0.0
+llama,companions,swap shift,6 + companion in last slot||share_of_general_adv|tbl,0.3383528566017258,-0.12971396637131427,0.851622672662006,0.065
+llama,companions,swap shift,alone: side modifier||behaviour_x1e3,0.9973926803863672,0.5479008379032415,1.4887695629153919,0.0
+llama,companions,swap shift,alone: side modifier||share_of_general_signal,0.07127116645406173,0.04370950242265716,0.09412580676618364,0.0
+llama,companions,swap shift,alone: side modifier||missed_x1e3|B2,0.311325334902087,0.04309618648021463,0.5941530322488031,0.0105
+llama,companions,swap shift,alone: side modifier||missed_share|B2,0.31213918151222714,0.08146177268735731,0.4063752241295765,0.0105
+llama,companions,swap shift,alone: side modifier||missed_x1e3|H2,-0.08273073717783527,-0.1905759642904888,0.014112154168132678,0.9525
+llama,companions,swap shift,alone: side modifier||missed_share|H2,-0.08294700653486575,-0.31617883662490653,0.010074934816621493,0.9525
+llama,companions,swap shift,alone: side modifier||missed_x1e3|B2T,-0.10495032365835809,-0.2005959850027206,-0.021402567602142052,0.992
+llama,companions,swap shift,alone: side modifier||missed_share|B2T,-0.10522467802521142,-0.2923614390652045,-0.018254296155288348,0.992
+llama,companions,swap shift,alone: side modifier||missed_x1e3|H2T,-0.1396076459355084,-0.2248757213342095,-0.064336508825369,1.0
+llama,companions,swap shift,alone: side modifier||missed_share|H2T,-0.1399725992388751,-0.3509847148423594,-0.053995240891876885,1.0
+llama,companions,swap shift,alone: side modifier||adv_on_property_x1e3|orig,0.39405607207992227,0.19807387336967094,0.6153637988657442,0.0
+llama,companions,swap shift,alone: side modifier||adv_on_property_x1e3|tbl,0.03465732227715031,0.007334126609523585,0.06119183346028113,0.005
+llama,companions,swap shift,alone: side modifier||share_of_general_adv|orig,0.3280605412013701,0.1904736815139407,0.4965239905796387,0.0
+llama,companions,swap shift,alone: side modifier||share_of_general_adv|tbl,0.05016444866395973,0.011371337880100677,0.11698876860137689,0.005
+llama,companions,swap shift,alone: adjacency modifier||behaviour_x1e3,1.2478214114787707,0.4289508662350727,2.108654078955493,0.0005
+llama,companions,swap shift,alone: adjacency modifier||share_of_general_signal,0.08916617223217924,0.03682403331250435,0.13262544376721622,0.0005
+llama,companions,swap shift,alone: adjacency modifier||missed_x1e3|B2,-0.06755109880939594,-0.26531302817237673,0.13284615386255239,0.7595
+llama,companions,swap shift,alone: adjacency modifier||missed_share|B2,-0.05413522975963552,-0.40090116285173255,0.09635979963507889,0.759
+llama,companions,swap shift,alone: adjacency modifier||missed_x1e3|H2,-0.15916952127883668,-0.33017777043576063,0.01096020177081921,0.967
+llama,companions,swap shift,alone: adjacency modifier||missed_share|H2,-0.12755793402375407,-0.6040183296050773,0.007902029497187345,0.9665
+llama,companions,swap shift,alone: adjacency modifier||missed_x1e3|B2T,-0.05388376498341559,-0.2617043825593453,0.16574332557858043,0.709
+llama,companions,swap shift,alone: adjacency modifier||missed_share|B2T,-0.04318227311034751,-0.36768235588926423,0.14117709546345206,0.7085
+llama,companions,swap shift,alone: adjacency modifier||missed_x1e3|H2T,-0.16251970533205387,-0.34110484625427606,0.013205314739329947,0.967
+llama,companions,swap shift,alone: adjacency modifier||missed_share|H2T,-0.13024276057216772,-0.5690557696433978,0.01004095117983821,0.9665
+llama,companions,swap shift,alone: adjacency modifier||adv_on_property_x1e3|orig,0.09161842246944074,-0.02001361396498693,0.1968202137938877,0.052
+llama,companions,swap shift,alone: adjacency modifier||adv_on_property_x1e3|tbl,0.10863594034863827,-0.008440445148843057,0.216309382547957,0.0345
+llama,companions,swap shift,alone: adjacency modifier||share_of_general_adv|orig,0.07627439694228205,-0.018860560817418267,0.17037318861770545,0.052
+llama,companions,swap shift,alone: adjacency modifier||share_of_general_adv|tbl,0.15724417510100708,-0.015693819020053748,0.38558176764022933,0.0345
+llama,companions,swap shift,alone: count modifier||behaviour_x1e3,3.151079494457588,1.5635446727714595,4.785451598100158,0.0
+llama,companions,swap shift,alone: count modifier||share_of_general_signal,0.22516819661486773,0.130688170428637,0.30308082396836755,0.0
+llama,companions,swap shift,alone: count modifier||missed_x1e3|B2,-0.48594018963169017,-1.015291912487776,0.0029110212163313094,0.974
+llama,companions,swap shift,alone: count modifier||missed_share|B2,-0.15421387828723682,-0.49859735195544186,0.0007244094489601764,0.974
+llama,companions,swap shift,alone: count modifier||missed_x1e3|H2,-0.6758177316243202,-1.181967376975276,-0.20779090008553883,0.9965
+llama,companions,swap shift,alone: count modifier||missed_share|H2,-0.2144718128542969,-0.6200218038044168,-0.05026635809673399,0.9965
+llama,companions,swap shift,alone: count modifier||missed_x1e3|B2T,-0.5102695597970428,-1.045562681528173,0.0023683686619769815,0.973
+llama,companions,swap shift,alone: count modifier||missed_share|B2T,-0.16193484191514448,-0.49113085773746457,0.0008359005912337328,0.973
+llama,companions,swap shift,alone: count modifier||missed_x1e3|H2T,-0.7390703479102305,-1.2218782822662289,-0.26433843003265556,0.9985
+llama,companions,swap shift,alone: count modifier||missed_share|H2T,-0.23454512944220426,-0.6345608506989652,-0.06843394495762113,0.9985
+llama,companions,swap shift,alone: count modifier||adv_on_property_x1e3|orig,0.1898775419926301,-0.10088752825466125,0.45693959550259716,0.094
+llama,companions,swap shift,alone: count modifier||adv_on_property_x1e3|tbl,0.2288007881131877,-0.05373803780343398,0.49116381375759816,0.0515
+llama,companions,swap shift,alone: count modifier||share_of_general_adv|orig,0.15807732351210724,-0.09537288905694971,0.3713893912834461,0.094
+llama,companions,swap shift,alone: count modifier||share_of_general_adv|tbl,0.33117576995106734,-0.09530154969003331,0.796990632794797,0.0515
+llama,companions,swap shift,pair + side only||behaviour_x1e3,9.462340943724104,7.1841844268534185,11.817388947666116,0.0
+llama,companions,swap shift,pair + side only||share_of_general_signal,0.6761550287134652,0.6051449489168118,0.7388525025258165,0.0
+llama,companions,swap shift,pair + side only||missed_x1e3|B2,-0.06251344123018548,-0.5536896884501439,0.46439760236301336,0.5945
+llama,companions,swap shift,pair + side only||missed_share|B2,-0.006606551338825676,-0.06800999601897866,0.04322963005334773,0.5945
+llama,companions,swap shift,pair + side only||missed_x1e3|H2,-0.6447544779052076,-0.9988241336856287,-0.2914149953753855,1.0
+llama,companions,swap shift,pair + side only||missed_share|H2,-0.0681390029951141,-0.12368237465051564,-0.027598527877130328,1.0
+llama,companions,swap shift,pair + side only||missed_x1e3|B2T,-0.4266880023867205,-0.826683232931011,-0.019661081056395247,0.9775
+llama,companions,swap shift,pair + side only||missed_share|B2T,-0.045093281348070766,-0.09569012017213424,-0.0020287459403691473,0.9775
+llama,companions,swap shift,pair + side only||missed_x1e3|H2T,-0.6498329338323977,-0.9701420541008539,-0.31110405529341045,0.9995
+llama,companions,swap shift,pair + side only||missed_share|H2T,-0.06867570484906267,-0.11872109620940606,-0.02948935556883385,0.9995
+llama,companions,swap shift,pair + side only||adv_on_property_x1e3|orig,0.5822410366750221,0.3191761021702607,0.8614002006551238,0.0
+llama,companions,swap shift,pair + side only||adv_on_property_x1e3|tbl,0.22314493144567726,0.02831577910124518,0.39827537650283346,0.012
+llama,companions,swap shift,pair + side only||share_of_general_adv|orig,0.4847287559688052,0.3095229681290584,0.6902817768020039,0.0
+llama,companions,swap shift,pair + side only||share_of_general_adv|tbl,0.3229892479463047,0.05161857144114321,0.7319369081765609,0.012
+gemma2b,appending,append shift,signal_general_x1e3,13.866696061140496,11.984043852880651,15.716964745002935,0.0
+gemma2b,appending,append shift,signal_specific_x1e3,17.503417107583783,15.914848802175198,19.109851971266913,0.0
+gemma2b,appending,append shift,adv_general_x1e3|orig,1.493297095503313,1.1233959832637852,1.85532664199326,0.0
+gemma2b,appending,append shift,adv_specific_x1e3|orig,-0.13411866057994049,-0.5054647405751952,0.25637749257449177,0.763
+gemma2b,appending,append shift,adv_general_x1e3|tbl,0.47891492769891464,0.23536189731081358,0.7170944666909609,0.0
+gemma2b,appending,append shift,adv_specific_x1e3|tbl,-0.01594891990505838,-0.326476182253936,0.31822202046274634,0.5305
+gemma2b,appending,append shift,captured_general|B2,0.5837121988471183,0.519555035109754,0.6434809412787835,0.0
+gemma2b,appending,append shift,captured_general|H2,0.6914016649549155,0.6232229379748182,0.7559342514887143,0.0
+gemma2b,appending,append shift,captured_general|B2T,0.680913673138769,0.6168902171838533,0.7417286512896095,0.0
+gemma2b,appending,append shift,captured_general|H2T,0.7154507341363782,0.6533781230426133,0.7737071786890459,0.0
+gemma2b,appending,append shift,"1 common burden (level, count)||behaviour_x1e3",0.33512582418722636,0.20229905141525087,0.4585379444508329,0.0
+gemma2b,appending,append shift,"1 common burden (level, count)||share_of_general_signal",0.024167676475319182,0.01501708786441687,0.032950433307139364,0.0
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_x1e3|B2",0.000973759161214572,-0.0283717680819725,0.031025103537431813,0.4715
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_share|B2",0.0029056524174948606,-0.0684497477768924,0.13823018566462508,0.4715
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_x1e3|H2",-0.0069256021709003576,-0.014917615268109002,0.0008000648131787088,0.964
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_share|H2",-0.02066567739951666,-0.06228261452758346,0.0019327442050225147,0.964
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_x1e3|B2T",-0.016089145640998698,-0.02769011509224606,-0.006252765672826521,1.0
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_share|B2T",-0.048009268399471644,-0.1084511875663865,-0.01737906976428287,1.0
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_x1e3|H2T",-0.014738566472483033,-0.02595365661793672,-0.005583951721562083,0.9995
+gemma2b,appending,append shift,"1 common burden (level, count)||missed_share|H2T",-0.04397920246292022,-0.10139579481193843,-0.015424662018504743,0.9995
+gemma2b,appending,append shift,"1 common burden (level, count)||adv_on_property_x1e3|orig",0.00789936133211493,-0.024866558928872493,0.04097480730623593,0.321
+gemma2b,appending,append shift,"1 common burden (level, count)||adv_on_property_x1e3|tbl",-0.0013505791685156628,-0.0037975515611378876,0.0010532409895853037,0.852
+gemma2b,appending,append shift,"1 common burden (level, count)||share_of_general_adv|orig",0.00528987925838861,-0.015895049746643162,0.02918640409668237,0.321
+gemma2b,appending,append shift,"1 common burden (level, count)||share_of_general_adv|tbl",-0.0028200815852721718,-0.008792953727803511,0.00254955327510624,0.852
+gemma2b,appending,append shift,2 + target type||behaviour_x1e3,1.449617922064443,1.1121970040315863,1.7893617783418636,0.0
+gemma2b,appending,append shift,2 + target type||share_of_general_signal,0.1045395323927808,0.08534246548362982,0.12247785961491511,0.0
+gemma2b,appending,append shift,2 + target type||missed_x1e3|B2,0.12548819541238795,-0.017248458997209427,0.27804511627552475,0.0445
+gemma2b,appending,append shift,2 + target type||missed_share|B2,0.08656639346295925,-0.011381884836320787,0.19500094394260306,0.0445
+gemma2b,appending,append shift,2 + target type||missed_x1e3|H2,0.10598491454847465,-0.040298101453812504,0.25568018651410923,0.0785
+gemma2b,appending,append shift,2 + target type||missed_share|H2,0.07311230975782809,-0.028172253726812493,0.18496401780709718,0.0785
+gemma2b,appending,append shift,2 + target type||missed_x1e3|B2T,-0.2034901348710804,-0.24810895868259608,-0.1607755990878722,1.0
+gemma2b,appending,append shift,2 + target type||missed_share|B2T,-0.14037501314917808,-0.19720276638939865,-0.09994700481791775,1.0
+gemma2b,appending,append shift,2 + target type||missed_x1e3|H2T,-0.19247907274140494,-0.23450291703556014,-0.1545922524778828,1.0
+gemma2b,appending,append shift,2 + target type||missed_share|H2T,-0.13277917567912648,-0.18174750007233464,-0.09732684899638222,1.0
+gemma2b,appending,append shift,2 + target type||adv_on_property_x1e3|orig,0.019503280863913296,-0.057751035332701754,0.09246825661244601,0.2955
+gemma2b,appending,append shift,2 + target type||adv_on_property_x1e3|tbl,-0.011011062129675462,-0.02740105689897712,0.0055132491172527436,0.8945
+gemma2b,appending,append shift,2 + target type||share_of_general_adv|orig,0.013060549653945288,-0.03990790117094744,0.06279716001655156,0.2955
+gemma2b,appending,append shift,2 + target type||share_of_general_adv|tbl,-0.022991687025880142,-0.06304845784892144,0.015232220337432455,0.8945
+gemma2b,appending,append shift,3 + added type||behaviour_x1e3,2.387054562065463,1.8554748090119197,2.942489191808451,0.0
+gemma2b,appending,append shift,3 + added type||share_of_general_signal,0.17214299293361268,0.1440865694034278,0.19628010917300684,0.0
+gemma2b,appending,append shift,3 + added type||missed_x1e3|B2,0.12973696027581746,-0.06485592534939685,0.3266769629872266,0.086
+gemma2b,appending,append shift,3 + added type||missed_share|B2,0.054350228242608364,-0.02973712876319785,0.1335733533700431,0.086
+gemma2b,appending,append shift,3 + added type||missed_x1e3|H2,0.05266626660891262,-0.12447934978786815,0.22719801759503835,0.294
+gemma2b,appending,append shift,3 + added type||missed_share|H2,0.0220632856265094,-0.055453424070474946,0.09463329558396669,0.294
+gemma2b,appending,append shift,3 + added type||missed_x1e3|B2T,-0.2943451938656518,-0.3809620164433624,-0.21345590614455778,1.0
+gemma2b,appending,append shift,3 + added type||missed_share|B2T,-0.12330895093196433,-0.17836308524566064,-0.08218614388535113,1.0
+gemma2b,appending,append shift,3 + added type||missed_x1e3|H2T,-0.2808003207020611,-0.3555250466158202,-0.21274664237485105,1.0
+gemma2b,appending,append shift,3 + added type||missed_share|H2T,-0.1176346469680572,-0.1680341558609299,-0.08090485546267899,1.0
+gemma2b,appending,append shift,3 + added type||adv_on_property_x1e3|orig,0.07707069366690486,-0.017948713501373417,0.1728643974474051,0.063
+gemma2b,appending,append shift,3 + added type||adv_on_property_x1e3|tbl,-0.01354487316359063,-0.043860399303116915,0.01612524883101222,0.805
+gemma2b,appending,append shift,3 + added type||share_of_general_adv|orig,0.051611091924697226,-0.014131246154820651,0.11222126090249679,0.063
+gemma2b,appending,append shift,3 + added type||share_of_general_adv|tbl,-0.028282420071286757,-0.10728255334438966,0.03809840402162603,0.805
+gemma2b,appending,append shift,4 + target x added type||behaviour_x1e3,9.6180852078006,8.123149471136825,11.172753035423298,0.0
+gemma2b,appending,append shift,4 + target x added type||share_of_general_signal,0.6936104437129733,0.6296621050481803,0.7534567245901552,0.0
+gemma2b,appending,append shift,4 + target x added type||missed_x1e3|B2,0.40123796883710056,-0.015918781466108277,0.8094126622447967,0.033
+gemma2b,appending,append shift,4 + target x added type||missed_share|B2,0.04171703204622087,-0.0018163560493160767,0.07928455701203624,0.033
+gemma2b,appending,append shift,4 + target x added type||missed_x1e3|H2,-0.26089442096972343,-0.5868099458797077,0.0740974867033623,0.935
+gemma2b,appending,append shift,4 + target x added type||missed_share|H2,-0.027125401296936844,-0.06464736187430792,0.00782128019099903,0.935
+gemma2b,appending,append shift,4 + target x added type||missed_x1e3|B2T,-0.7250666694842053,-1.0605622625536408,-0.4362450902957229,1.0
+gemma2b,appending,append shift,4 + target x added type||missed_share|B2T,-0.0753857606601521,-0.11776021925957735,-0.04309674204290242,1.0
+gemma2b,appending,append shift,4 + target x added type||missed_x1e3|H2T,-0.7720732649053536,-1.1224228718187728,-0.4760473761399943,1.0
+gemma2b,appending,append shift,4 + target x added type||missed_share|H2T,-0.08027307392527314,-0.12368027153537899,-0.04748097810122547,1.0
+gemma2b,appending,append shift,4 + target x added type||adv_on_property_x1e3|orig,0.6621323898068239,0.4307920389085674,0.9002862862725709,0.0
+gemma2b,appending,append shift,4 + target x added type||adv_on_property_x1e3|tbl,0.0470065954211483,-0.035061108537448704,0.13419471782622996,0.134
+gemma2b,appending,append shift,4 + target x added type||share_of_general_adv|orig,0.4434029851130551,0.33383893062648906,0.5579527152586151,0.0
+gemma2b,appending,append shift,4 + target x added type||share_of_general_adv|tbl,0.09815228697715708,-0.08320219925798546,0.3143116363994331,0.134
+gemma2b,appending,append shift,5 + former-last role||behaviour_x1e3,9.717436701020803,8.230386180755078,11.292045265259036,0.0
+gemma2b,appending,append shift,5 + former-last role||share_of_general_signal,0.700775199670856,0.6379585033553742,0.7607353576595683,0.0
+gemma2b,appending,append shift,5 + former-last role||missed_x1e3|B2,0.5011462431168143,0.08871688194553462,0.9082797603492179,0.0065
+gemma2b,appending,append shift,5 + former-last role||missed_share|B2,0.05157185567920083,0.009778899810583814,0.0877674821698191,0.0065
+gemma2b,appending,append shift,5 + former-last role||missed_x1e3|H2,-0.2299474385515113,-0.5514809502703649,0.09684974740867552,0.909
+gemma2b,appending,append shift,5 + former-last role||missed_share|H2,-0.023663384246933726,-0.060219099328005975,0.010488492728308343,0.909
+gemma2b,appending,append shift,5 + former-last role||missed_x1e3|B2T,-0.7782289823897218,-1.1117549111212386,-0.49060172284491405,1.0
+gemma2b,appending,append shift,5 + former-last role||missed_share|B2T,-0.0800858298678673,-0.12190906589493318,-0.04750923082320382,1.0
+gemma2b,appending,append shift,5 + former-last role||missed_x1e3|H2T,-0.8249875574779149,-1.1737700327493246,-0.5321826028529364,1.0
+gemma2b,appending,append shift,5 + former-last role||missed_share|H2T,-0.08489765180474508,-0.12820412403098563,-0.0526916365075843,1.0
+gemma2b,appending,append shift,5 + former-last role||adv_on_property_x1e3|orig,0.7310936816683256,0.5001128369019914,0.9645035586470307,0.0
+gemma2b,appending,append shift,5 + former-last role||adv_on_property_x1e3|tbl,0.04675857508819304,-0.03445288947157061,0.1338483348107867,0.13
+gemma2b,appending,append shift,5 + former-last role||share_of_general_adv|orig,0.48958354226351175,0.3802797795266739,0.605059719691643,0.0
+gemma2b,appending,append shift,5 + former-last role||share_of_general_adv|tbl,0.09763440724818945,-0.08532788010533504,0.3123567635825823,0.13
+gemma2b,appending,append shift,6 + target position||behaviour_x1e3,9.721243168080722,8.23288242386861,11.281408239081182,0.0
+gemma2b,appending,append shift,6 + target position||share_of_general_signal,0.7010497039250154,0.6390212076302477,0.7605323135254162,0.0
+gemma2b,appending,append shift,6 + target position||missed_x1e3|B2,0.5023446942298425,0.08438171180807832,0.9251501750498432,0.007
+gemma2b,appending,append shift,6 + target position||missed_share|B2,0.051674943784892596,0.009460676060669882,0.08833084872589726,0.007
+gemma2b,appending,append shift,6 + target position||missed_x1e3|H2,-0.24631549778628165,-0.5717444640561633,0.07943912638139529,0.9225
+gemma2b,appending,append shift,6 + target position||missed_share|H2,-0.025337859934935876,-0.061986817701463214,0.008495488494814013,0.9225
+gemma2b,appending,append shift,6 + target position||missed_x1e3|B2T,-0.8291785477495907,-1.1648232353724455,-0.5369675065578556,1.0
+gemma2b,appending,append shift,6 + target position||missed_share|B2T,-0.08529552583070468,-0.12740650139239443,-0.052511792297548925,1.0
+gemma2b,appending,append shift,6 + target position||missed_x1e3|H2T,-0.8771965057093629,-1.230348999163166,-0.5841160477820344,1.0
+gemma2b,appending,append shift,6 + target position||missed_share|H2T,-0.09023501321205496,-0.13367469422376677,-0.057759698402809284,1.0
+gemma2b,appending,append shift,6 + target position||adv_on_property_x1e3|orig,0.7486601920161241,0.5156041772873282,0.9865983970068367,0.0
+gemma2b,appending,append shift,6 + target position||adv_on_property_x1e3|tbl,0.048017957959772296,-0.033944745936954575,0.13452067098996312,0.1285
+gemma2b,appending,append shift,6 + target position||share_of_general_adv|orig,0.5013471159024719,0.39505024313107345,0.616896003062581,0.0
+gemma2b,appending,append shift,6 + target position||share_of_general_adv|tbl,0.10026406608473967,-0.08468183177627364,0.3200021191655341,0.1285
+gemma2b,appending,append shift,7 + added type x count||behaviour_x1e3,9.703343013721998,8.196570226967767,11.273220007301417,0.0
+gemma2b,appending,append shift,7 + added type x count||share_of_general_signal,0.6997588301451474,0.6364474847139551,0.7585301936647162,0.0
+gemma2b,appending,append shift,7 + added type x count||missed_x1e3|B2,0.46574175869037915,0.04299280746957752,0.8951534144035604,0.0155
+gemma2b,appending,append shift,7 + added type x count||missed_share|B2,0.047998072214055484,0.004697537514620573,0.08592530014656806,0.0155
+gemma2b,appending,append shift,7 + added type x count||missed_x1e3|H2,-0.28281986254406305,-0.6289943727320749,0.060038681204711425,0.9445
+gemma2b,appending,append shift,7 + added type x count||missed_share|H2,-0.029146641744408387,-0.06757279685311911,0.006021584509741747,0.9445
+gemma2b,appending,append shift,7 + added type x count||missed_x1e3|B2T,-0.8585163634724804,-1.2145324830576696,-0.5570801659989193,1.0
+gemma2b,appending,append shift,7 + added type x count||missed_share|B2T,-0.08847634905397121,-0.13311088461552906,-0.054137644647898,1.0
+gemma2b,appending,append shift,7 + added type x count||missed_x1e3|H2T,-0.9217931544494085,-1.2872536255999876,-0.6166894756718819,1.0
+gemma2b,appending,append shift,7 + added type x count||missed_share|H2T,-0.09499748211990994,-0.1412240710469366,-0.06041534593005256,1.0
+gemma2b,appending,append shift,7 + added type x count||adv_on_property_x1e3|orig,0.7485616212344421,0.5119871492135987,0.9875144148305777,0.0
+gemma2b,appending,append shift,7 + added type x count||adv_on_property_x1e3|tbl,0.06327679097692797,-0.017276692647433655,0.15048782920093234,0.063
+gemma2b,appending,append shift,7 + added type x count||share_of_general_adv|orig,0.5012811070807989,0.39567537422110893,0.6140634831386542,0.0
+gemma2b,appending,append shift,7 + added type x count||share_of_general_adv|tbl,0.13212532605938934,-0.03722302614257593,0.3553106248513699,0.063
+gemma2b,appending,append shift,alone: target type||behaviour_x1e3,1.4493356181715549,1.11174848151724,1.7892520346470042,0.0
+gemma2b,appending,append shift,alone: target type||share_of_general_signal,0.10451917398212239,0.08530931728181562,0.12246650487288822,0.0
+gemma2b,appending,append shift,alone: target type||missed_x1e3|B2,0.1251876733378158,-0.017738712841099225,0.2779782767113976,0.0455
+gemma2b,appending,append shift,alone: target type||missed_share|B2,0.08637590339203104,-0.011782042825625286,0.1949317401979049,0.0455
+gemma2b,appending,append shift,alone: target type||missed_x1e3|H2,0.10569169772480595,-0.04090957083716042,0.2557072353570462,0.0795
+gemma2b,appending,append shift,alone: target type||missed_share|H2,0.07292423949267453,-0.028626407864996286,0.1850073495715885,0.0795
+gemma2b,appending,append shift,alone: target type||missed_x1e3|B2T,-0.20380976752311508,-0.2485176286027293,-0.1610266400922924,1.0
+gemma2b,appending,append shift,alone: target type||missed_share|B2T,-0.14062289297784342,-0.19758796086112565,-0.10010388211492048,1.0
+gemma2b,appending,append shift,alone: target type||missed_x1e3|H2T,-0.19277326026357347,-0.2348602211457141,-0.1548104980853397,1.0
+gemma2b,appending,append shift,alone: target type||missed_share|H2T,-0.1330080195688362,-0.18212855275123613,-0.09749494707626703,1.0
+gemma2b,appending,append shift,alone: target type||adv_on_property_x1e3|orig,0.019495975613009857,-0.057870995322362576,0.09254440255221906,0.2955
+gemma2b,appending,append shift,alone: target type||adv_on_property_x1e3|tbl,-0.011036507259541603,-0.027445268086934798,0.005519657190516492,0.895
+gemma2b,appending,append shift,alone: target type||share_of_general_adv|orig,0.013055657626146239,-0.03995163260758798,0.0628343822329511,0.2955
+gemma2b,appending,append shift,alone: target type||share_of_general_adv|tbl,-0.02304481781883412,-0.06313237858393549,0.015249915227725062,0.895
+gemma2b,appending,append shift,alone: added type||behaviour_x1e3,1.3507783332257286,1.0057089885083852,1.7133415034933346,0.0
+gemma2b,appending,append shift,alone: added type||share_of_general_signal,0.09741169253800108,0.07712245695921845,0.11551449885663082,0.0
+gemma2b,appending,append shift,alone: added type||missed_x1e3|B2,0.0119872146395679,-0.09593439383177323,0.11535294832008236,0.41
+gemma2b,appending,append shift,alone: added type||missed_share|B2,0.008874301833774466,-0.0807666282055074,0.07881984175206191,0.41
+gemma2b,appending,append shift,alone: added type||missed_x1e3|H2,-0.06402884608315282,-0.13383583449378364,-0.0009804641388713338,0.9765
+gemma2b,appending,append shift,alone: added type||missed_share|H2,-0.04740144589841667,-0.1134108117455067,-0.0005378578134371942,0.9765
+gemma2b,appending,append shift,alone: added type||missed_x1e3|B2T,-0.10086099246385752,-0.16942573509038356,-0.03568619636129292,1.0
+gemma2b,appending,append shift,alone: added type||missed_share|B2T,-0.07466879648787099,-0.14743418849782436,-0.024775475854615876,1.0
+gemma2b,appending,append shift,alone: added type||missed_x1e3|H2T,-0.09742004107609042,-0.14944789937819367,-0.049165577929271384,1.0
+gemma2b,appending,append shift,alone: added type||missed_share|H2T,-0.07212141228490564,-0.13099486361542034,-0.03285948338395532,1.0
+gemma2b,appending,append shift,alone: added type||adv_on_property_x1e3|orig,0.07601606072272071,0.0077999682276942,0.14349140338276065,0.0105
+gemma2b,appending,append shift,alone: added type||adv_on_property_x1e3|tbl,-0.003440951387767105,-0.02912130846653181,0.02145950782795418,0.599
+gemma2b,appending,append shift,alone: added type||share_of_general_adv|orig,0.05090484736870103,0.005161025135659352,0.09444505286815763,0.0105
+gemma2b,appending,append shift,alone: added type||share_of_general_adv|tbl,-0.007184890653336182,-0.07494384010920449,0.04840033600404347,0.599
+gemma2b,appending,append shift,alone: target x added type||behaviour_x1e3,9.530109591655554,8.041085042229186,11.119875323299484,0.0
+gemma2b,appending,append shift,alone: target x added type||share_of_general_signal,0.6872660617666794,0.6222310673991002,0.7490058007634779,0.0
+gemma2b,appending,append shift,alone: target x added type||missed_x1e3|B2,0.2740602005413597,-0.14604481473684217,0.6806986156208058,0.0975
+gemma2b,appending,append shift,alone: target x added type||missed_share|B2,0.028757297899420105,-0.016822442502903087,0.065058532906586,0.0975
+gemma2b,appending,append shift,alone: target x added type||missed_x1e3|H2,-0.3881095719182953,-0.7282643326029238,-0.07960252661929501,0.996
+gemma2b,appending,append shift,alone: target x added type||missed_share|H2,-0.04072456546125337,-0.08054902344959189,-0.007952244969701837,0.996
+gemma2b,appending,append shift,alone: target x added type||missed_x1e3|B2T,-0.6316005601679379,-0.973355220963697,-0.3375646440070464,1.0
+gemma2b,appending,append shift,alone: target x added type||missed_share|B2T,-0.06627421795033285,-0.10889365991377074,-0.03400298795052832,1.0
+gemma2b,appending,append shift,alone: target x added type||missed_x1e3|H2T,-0.6817413495789303,-1.0344384560019488,-0.38118718624276526,1.0
+gemma2b,appending,append shift,alone: target x added type||missed_share|H2T,-0.07153552044940328,-0.1149783678540589,-0.0390830867462441,1.0
+gemma2b,appending,append shift,alone: target x added type||adv_on_property_x1e3|orig,0.662169772459655,0.43092587675593014,0.891950802975036,0.0
+gemma2b,appending,append shift,alone: target x added type||adv_on_property_x1e3|tbl,0.05014078941099247,-0.03139187096397767,0.13385100530711855,0.1135
+gemma2b,appending,append shift,alone: target x added type||share_of_general_adv|orig,0.4434280187469808,0.32832408961011117,0.5597756857225888,0.0
+gemma2b,appending,append shift,alone: target x added type||share_of_general_adv|tbl,0.10469665176633437,-0.0771358838189721,0.31376538029898116,0.1135
+gemma2b,appending,append shift,alone: former-last role||behaviour_x1e3,0.2890584648576442,0.146063748933447,0.43780809722521846,0.0
+gemma2b,appending,append shift,alone: former-last role||share_of_general_signal,0.020845518181341748,0.011465599407328697,0.02938766100189483,0.0
+gemma2b,appending,append shift,alone: former-last role||missed_x1e3|B2,0.11573133232128294,0.05521908253606077,0.17642273882610293,0.0
+gemma2b,appending,append shift,alone: former-last role||missed_share|B2,0.4003734413322869,0.18521144337853018,0.840427161271082,0.0
+gemma2b,appending,append shift,alone: former-last role||missed_x1e3|H2,0.017842379665968532,-0.018924347781224576,0.05974860713626095,0.2055
+gemma2b,appending,append shift,alone: former-last role||missed_share|H2,0.06172585077124645,-0.07866219710886359,0.23047086651339133,0.2055
+gemma2b,appending,append shift,alone: former-last role||missed_x1e3|B2T,-0.06471191440883255,-0.07953787876969466,-0.050216059958406827,1.0
+gemma2b,appending,append shift,alone: former-last role||missed_share|B2T,-0.22387136955391337,-0.44885379106605794,-0.14416082534667865,1.0
+gemma2b,appending,append shift,alone: former-last role||missed_x1e3|H2T,-0.060159778568231105,-0.07312426538699308,-0.046954243429228396,1.0
+gemma2b,appending,append shift,alone: former-last role||missed_share|H2T,-0.2081232203245065,-0.42701648396137926,-0.1284403552797844,1.0
+gemma2b,appending,append shift,alone: former-last role||adv_on_property_x1e3|orig,0.09788895265531442,0.06627555749623602,0.12904380826299527,0.0
+gemma2b,appending,append shift,alone: former-last role||adv_on_property_x1e3|tbl,-0.004552135840601442,-0.010664162050565298,0.001438578779223414,0.927
+gemma2b,appending,append shift,alone: former-last role||share_of_general_adv|orig,0.06555222865569234,0.042513551997790756,0.09703453010782757,0.0
+gemma2b,appending,append shift,alone: former-last role||share_of_general_adv|tbl,-0.009505103260141621,-0.02759381225313463,0.0035149006408581383,0.927
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||behaviour_x1e3,2.48353254358747,1.9608247796948743,3.0285231449352894,0.0
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_signal,0.17910052492945505,0.1519348431522102,0.20289191601633777,0.0
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|B2,0.22755115400938095,0.03562750853027747,0.42594844146915434,0.0095
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|B2,0.09162398721004181,0.015687372070120727,0.16837048657119802,0.0095
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|H2,0.08415588771128252,-0.0925948660652784,0.2618741304477202,0.183
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|H2,0.03388555866866923,-0.03953606812499001,0.10581055176504695,0.183
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|B2T,-0.34638936172202045,-0.43133135898644903,-0.26610906852880567,1.0
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|B2T,-0.13947446052857437,-0.19141601949049994,-0.09870292509462884,1.0
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|H2T,-0.3328343061540728,-0.40459994970316987,-0.2637109242439933,1.0
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|H2T,-0.13401648672309835,-0.18239476279639574,-0.0966206360424577,1.0
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||adv_on_property_x1e3|orig,0.14339526629809843,0.04953569638026379,0.23423165071834662,0.0025
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||adv_on_property_x1e3|tbl,-0.01355505556794765,-0.04351776507644376,0.01499317051922525,0.8095
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_adv|orig,0.09602594602902334,0.0346340867737516,0.1574555359638396,0.0025
+gemma2b,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_adv|tbl,-0.028303681476534545,-0.10537411946683631,0.03643107378583537,0.8095
+gemma2b,companions,swap shift,signal_general_x1e3,20.64321649029997,17.7444793320107,23.687174823633306,0.0
+gemma2b,companions,swap shift,signal_specific_x1e3,26.941126543210068,24.34240481701956,29.475658950617497,0.0
+gemma2b,companions,swap shift,adv_general_x1e3|orig,2.9823710063290076,2.283687944266231,3.6536196198527553,0.0
+gemma2b,companions,swap shift,adv_specific_x1e3|orig,0.02000756228129688,-0.40067268791207516,0.41049581789518935,0.468
+gemma2b,companions,swap shift,adv_general_x1e3|tbl,1.3299415417853555,0.8494856596482496,1.7994383230526394,0.0
+gemma2b,companions,swap shift,adv_specific_x1e3|tbl,0.1178360582120442,-0.26534452534455744,0.4899546859444485,0.2785
+gemma2b,companions,swap shift,captured_general|B2,0.45121411986362037,0.3850265681634175,0.5151763001396982,0.0
+gemma2b,companions,swap shift,captured_general|H2,0.5956863249451488,0.5241987610842134,0.6593132043105312,0.0
+gemma2b,companions,swap shift,captured_general|B2T,0.5528379426824293,0.48587891285774093,0.6167739111549859,0.0
+gemma2b,companions,swap shift,captured_general|H2T,0.6172630550388434,0.5475867465572761,0.6784916442803195,0.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||behaviour_x1e3,0.8697275465003073,0.47624469103568834,1.2962116161030768,0.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_signal,0.0421313968639036,0.02515114240189867,0.05791807843453414,0.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|B2,-0.22171240645308998,-0.372286957879391,-0.08719342949080022,0.9995
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|B2,-0.25492167903067753,-0.6182147792644218,-0.08199502215121303,0.9995
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|H2,-0.21868503270011289,-0.330523309216323,-0.11417206840071889,1.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|H2,-0.25144084901079494,-0.5978242317066007,-0.10617092792282579,1.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|B2T,-0.21644793576818516,-0.36373150153736505,-0.08279327205831187,1.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|B2T,-0.24886866770996163,-0.597531414730794,-0.07875710274629756,1.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|H2T,-0.22489397767411978,-0.3462730738107431,-0.11738406133159703,1.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|H2T,-0.25857980304184874,-0.6009359037938605,-0.11210333577228167,1.0
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||adv_on_property_x1e3|orig,-0.003027373752977091,-0.07327112266535445,0.059682102143809694,0.528
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||adv_on_property_x1e3|tbl,0.00844604190593462,-0.05173675749355054,0.06522598457109735,0.3765
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_adv|orig,-0.0010150895869603686,-0.024469764725874036,0.02079097540142351,0.528
+gemma2b,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_adv|tbl,0.0063506865832586796,-0.042474399250749556,0.05142733137521203,0.3765
+gemma2b,companions,swap shift,2 + target x companion type||behaviour_x1e3,10.437018161457289,8.746669252688584,12.315652143136797,0.0
+gemma2b,companions,swap shift,2 + target x companion type||share_of_general_signal,0.5055906944715487,0.4522270942395198,0.5531353675499722,0.0
+gemma2b,companions,swap shift,2 + target x companion type||missed_x1e3|B2,-0.804662426734703,-1.515250133911146,-0.1621640012555024,0.994
+gemma2b,companions,swap shift,2 + target x companion type||missed_share|B2,-0.07709696527176978,-0.14907777912050654,-0.015245306437866908,0.994
+gemma2b,companions,swap shift,2 + target x companion type||missed_x1e3|H2,-1.0518270080377452,-1.6883730158300803,-0.47114537754977,1.0
+gemma2b,companions,swap shift,2 + target x companion type||missed_share|H2,-0.10077849743732571,-0.16789483071321296,-0.04464366095839044,1.0
+gemma2b,companions,swap shift,2 + target x companion type||missed_x1e3|B2T,-0.8701534242977162,-1.5731466383372155,-0.23242750621498406,0.998
+gemma2b,companions,swap shift,2 + target x companion type||missed_share|B2T,-0.08337184153909909,-0.15702628481109698,-0.021841344021666383,0.998
+gemma2b,companions,swap shift,2 + target x companion type||missed_x1e3|H2T,-1.1675789435607822,-1.7982930564416013,-0.5938542172674484,1.0
+gemma2b,companions,swap shift,2 + target x companion type||missed_share|H2T,-0.11186901522050784,-0.1775843069462605,-0.05541412978831348,1.0
+gemma2b,companions,swap shift,2 + target x companion type||adv_on_property_x1e3|orig,0.24716458130304217,0.010299091848180772,0.5008998394645989,0.0195
+gemma2b,companions,swap shift,2 + target x companion type||adv_on_property_x1e3|tbl,0.2974255192630659,0.06739895621758292,0.5459612247800263,0.007
+gemma2b,companions,swap shift,2 + target x companion type||share_of_general_adv|orig,0.08287519586883202,0.0034809937288181702,0.1597631411857493,0.0195
+gemma2b,companions,swap shift,2 + target x companion type||share_of_general_adv|tbl,0.22363803965683518,0.05680464834740899,0.42209952963717634,0.007
+gemma2b,companions,swap shift,3 + side (companion before/after)||behaviour_x1e3,12.592910777431745,10.558187084442544,14.847946015957993,0.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||share_of_general_signal,0.6100265810489863,0.5521632138871501,0.6635741635700001,0.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|B2,0.8418849249121009,0.013409106191554982,1.6598244453085707,0.024
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_share|B2,0.06685387832818415,0.0011919208399931301,0.12592751359278861,0.024
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|H2,-0.9735366374596203,-1.6058259898961476,-0.36925883667626647,1.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_share|H2,-0.07730830898955734,-0.1323102145562022,-0.02925680010253359,1.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|B2T,-0.9875064343545655,-1.6888161088046068,-0.3283095732059883,0.9995
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_share|B2T,-0.07841764718323224,-0.14218369848474258,-0.026112885244118332,0.9995
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|H2T,-1.3391523898081168,-1.984077167056957,-0.7297757678793555,1.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||missed_share|H2T,-0.10634176748143603,-0.16342156964026663,-0.057526227476938085,1.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||adv_on_property_x1e3|orig,1.815421562371721,1.3832825212595783,2.3028260368742437,0.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||adv_on_property_x1e3|tbl,0.35164595545355115,0.10906122134581875,0.6136646388793153,0.0025
+gemma2b,companions,swap shift,3 + side (companion before/after)||share_of_general_adv|orig,0.6087175467167374,0.5031936531239952,0.7321846310318183,0.0
+gemma2b,companions,swap shift,3 + side (companion before/after)||share_of_general_adv|tbl,0.264407076856544,0.09145135976444682,0.47841935903130733,0.0025
+gemma2b,companions,swap shift,4 + adjacency||behaviour_x1e3,12.565149736891927,10.464892731047522,14.815793732563892,0.0
+gemma2b,companions,swap shift,4 + adjacency||share_of_general_signal,0.6086817789658001,0.5475200162491126,0.6636409296169151,0.0
+gemma2b,companions,swap shift,4 + adjacency||missed_x1e3|B2,0.7388533604511999,-0.11198067411850675,1.5774413785400927,0.0475
+gemma2b,companions,swap shift,4 + adjacency||missed_share|B2,0.058801795117641005,-0.009545616307615547,0.12072696422501054,0.0475
+gemma2b,companions,swap shift,4 + adjacency||missed_x1e3|H2,-1.1141323790843574,-1.7763218834046461,-0.4836404474806641,1.0
+gemma2b,companions,swap shift,4 + adjacency||missed_share|H2,-0.08866845222012812,-0.14776700379300145,-0.03800353051191202,1.0
+gemma2b,companions,swap shift,4 + adjacency||missed_x1e3|B2T,-1.1080793856583313,-1.8432055684762167,-0.43131834769019134,0.9995
+gemma2b,companions,swap shift,4 + adjacency||missed_share|B2T,-0.08818672350596453,-0.1550246892753314,-0.03307541464172719,0.9995
+gemma2b,companions,swap shift,4 + adjacency||missed_x1e3|H2T,-1.5462195291993037,-2.202496459681516,-0.9211937304993104,1.0
+gemma2b,companions,swap shift,4 + adjacency||missed_share|H2T,-0.12305619603238976,-0.1856397467453451,-0.07267029176410986,1.0
+gemma2b,companions,swap shift,4 + adjacency||adv_on_property_x1e3|orig,1.8529857395355571,1.3952918090495636,2.3602195929982486,0.0
+gemma2b,companions,swap shift,4 + adjacency||adv_on_property_x1e3|tbl,0.43814014354097236,0.16385419993317737,0.7384452338669448,0.001
+gemma2b,companions,swap shift,4 + adjacency||share_of_general_adv|orig,0.6213129538891247,0.5116688774359396,0.7438697929012802,0.0
+gemma2b,companions,swap shift,4 + adjacency||share_of_general_adv|tbl,0.3294431595488018,0.13733810887444028,0.5597561425409018,0.001
+gemma2b,companions,swap shift,5 + count||behaviour_x1e3,12.420892042511444,10.232235432542087,14.859178648310781,0.0
+gemma2b,companions,swap shift,5 + count||share_of_general_signal,0.6016936386026804,0.5304672175160811,0.6671067708615631,0.0
+gemma2b,companions,swap shift,5 + count||missed_x1e3|B2,0.4073106001834088,-0.6274101455571856,1.382418417240847,0.2155
+gemma2b,companions,swap shift,5 + count||missed_share|B2,0.03279237906499448,-0.0528073103022168,0.10683481288013226,0.2155
+gemma2b,companions,swap shift,5 + count||missed_x1e3|H2,-1.652234823148929,-2.496047290885371,-0.8717619195680372,1.0
+gemma2b,companions,swap shift,5 + count||missed_share|H2,-0.13302062504802636,-0.21674908785885785,-0.06630786612583149,1.0
+gemma2b,companions,swap shift,5 + count||missed_x1e3|B2T,-1.5154456202684905,-2.3882119695937964,-0.6612492334576382,1.0
+gemma2b,companions,swap shift,5 + count||missed_share|B2T,-0.12200779260312086,-0.2121480482654418,-0.050631606668631216,1.0
+gemma2b,companions,swap shift,5 + count||missed_x1e3|H2T,-2.17716471320523,-3.014874883464017,-1.4124816595407998,1.0
+gemma2b,companions,swap shift,5 + count||missed_share|H2T,-0.17528247615016046,-0.2610448133352611,-0.1073787146002201,1.0
+gemma2b,companions,swap shift,5 + count||adv_on_property_x1e3|orig,2.0595454233323376,1.516962834837522,2.657920466367429,0.0
+gemma2b,companions,swap shift,5 + count||adv_on_property_x1e3|tbl,0.6617190929367394,0.2961400576763579,1.0540094913364193,0.0
+gemma2b,companions,swap shift,5 + count||share_of_general_adv|orig,0.6905731778379331,0.5611585337148488,0.8397302415910863,0.0
+gemma2b,companions,swap shift,5 + count||share_of_general_adv|tbl,0.49755502189098233,0.24518397918426077,0.8292849533678298,0.0
+gemma2b,companions,swap shift,6 + companion in last slot||behaviour_x1e3,12.323514280868254,10.114876253792348,14.775787239895314,0.0
+gemma2b,companions,swap shift,6 + companion in last slot||share_of_general_signal,0.5969764589088596,0.5262219254719614,0.6628800126455152,0.0
+gemma2b,companions,swap shift,6 + companion in last slot||missed_x1e3|B2,0.30440348872495837,-0.7389087810036316,1.2825789900026945,0.274
+gemma2b,companions,swap shift,6 + companion in last slot||missed_share|B2,0.02470102941313844,-0.06327219958466206,0.09981354580893961,0.274
+gemma2b,companions,swap shift,6 + companion in last slot||missed_x1e3|H2,-1.756034308935525,-2.5932449518523013,-0.9734433565744612,1.0
+gemma2b,companions,swap shift,6 + companion in last slot||missed_share|H2,-0.14249460575232956,-0.22754212454486272,-0.07471172080156317,1.0
+gemma2b,companions,swap shift,6 + companion in last slot||missed_x1e3|B2T,-1.6359057819900173,-2.5117156280955615,-0.777923738385685,1.0
+gemma2b,companions,swap shift,6 + companion in last slot||missed_share|B2T,-0.13274669422258012,-0.22546331447235582,-0.059574410423896135,1.0
+gemma2b,companions,swap shift,6 + companion in last slot||missed_x1e3|H2T,-2.283410026893701,-3.1252735917430026,-1.5177179841455772,1.0
+gemma2b,companions,swap shift,6 + companion in last slot||missed_share|H2T,-0.1852888692991252,-0.2731080550611985,-0.11649539882732866,1.0
+gemma2b,companions,swap shift,6 + companion in last slot||adv_on_property_x1e3|orig,2.0604377976604833,1.5119581004117184,2.6632681214703378,0.0
+gemma2b,companions,swap shift,6 + companion in last slot||adv_on_property_x1e3|tbl,0.6475042449036834,0.283640500853832,1.0368719283480012,0.0
+gemma2b,companions,swap shift,6 + companion in last slot||share_of_general_adv|orig,0.6908723942420131,0.5584773365205198,0.8392073703137503,0.0
+gemma2b,companions,swap shift,6 + companion in last slot||share_of_general_adv|tbl,0.48686669643723834,0.23483195121006747,0.8116918514930758,0.0
+gemma2b,companions,swap shift,alone: side modifier||behaviour_x1e3,2.158315941627677,1.6747849930502514,2.6866238685579718,0.0
+gemma2b,companions,swap shift,alone: side modifier||share_of_general_signal,0.10455327747213461,0.08511291750974831,0.12438152956317096,0.0
+gemma2b,companions,swap shift,alone: side modifier||missed_x1e3|B2,1.6513728993745376,1.2450836952884137,2.0810243355503424,0.0
+gemma2b,companions,swap shift,alone: side modifier||missed_share|B2,0.7651210221470947,0.7225310196199435,0.8080996503081046,0.0
+gemma2b,companions,swap shift,alone: side modifier||missed_x1e3|H2,0.08220148922941672,-0.021338088776125294,0.19449085656554493,0.063
+gemma2b,companions,swap shift,alone: side modifier||missed_share|H2,0.038085938969354555,-0.010397437899834713,0.08627513324600188,0.063
+gemma2b,companions,swap shift,alone: side modifier||missed_x1e3|B2T,-0.1127567966738516,-0.2098284931689663,-0.022003439914731172,0.9925
+gemma2b,companions,swap shift,alone: side modifier||missed_share|B2T,-0.052242952247675535,-0.1159668055011433,-0.008765769760761951,0.9925
+gemma2b,companions,swap shift,alone: side modifier||missed_x1e3|H2T,-0.16793325854182883,-0.24655937539852754,-0.09246997216749751,1.0
+gemma2b,companions,swap shift,alone: side modifier||missed_share|H2T,-0.07780754212248614,-0.12871082988391894,-0.039441055029457966,1.0
+gemma2b,companions,swap shift,alone: side modifier||adv_on_property_x1e3|orig,1.5691714101451208,1.1960518151940693,1.9691309431912631,0.0
+gemma2b,companions,swap shift,alone: side modifier||adv_on_property_x1e3|tbl,0.05517646186797723,0.00303316638293321,0.10730219742064023,0.019
+gemma2b,companions,swap shift,alone: side modifier||share_of_general_adv|orig,0.526148962290446,0.4316207660697635,0.6420541346165175,0.0
+gemma2b,companions,swap shift,alone: side modifier||share_of_general_adv|tbl,0.04148788509448814,0.002253454121622084,0.087905921357739,0.019
+gemma2b,companions,swap shift,alone: adjacency modifier||behaviour_x1e3,1.5193988715638516,0.6991479516951183,2.421034003585999,0.0
+gemma2b,companions,swap shift,alone: adjacency modifier||share_of_general_signal,0.07360281631875543,0.03804143335304965,0.10798392042647487,0.0
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_x1e3|B2,-0.2335306922898728,-0.557440130386984,0.08775099671877319,0.9275
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_share|B2,-0.15369939826894155,-0.6412230701889765,0.04868723651637124,0.9275
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_x1e3|H2,-0.3197913161073245,-0.6163772720666273,-0.04043097986767439,0.9905
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_share|H2,-0.21047226116350679,-0.7103360728305026,-0.024693541815859154,0.9905
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_x1e3|B2T,-0.24889769041849472,-0.5755258203498085,0.06797645617694253,0.9365
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_share|B2T,-0.16381326528320708,-0.6715896972010121,0.03502325776137644,0.9365
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_x1e3|H2T,-0.44146395446301046,-0.7293250826534476,-0.17616108748047543,0.9995
+gemma2b,companions,swap shift,alone: adjacency modifier||missed_share|H2T,-0.2905517193182003,-0.8577362397175048,-0.09059684043311726,0.9995
+gemma2b,companions,swap shift,alone: adjacency modifier||adv_on_property_x1e3|orig,0.0862606238174517,-0.05944290974245341,0.2370885652727994,0.125
+gemma2b,companions,swap shift,alone: adjacency modifier||adv_on_property_x1e3|tbl,0.1925662640445157,0.04085084898245141,0.34959882414482635,0.0025
+gemma2b,companions,swap shift,alone: adjacency modifier||share_of_general_adv|orig,0.028923505370188556,-0.022051531730544607,0.07552189963015764,0.125
+gemma2b,companions,swap shift,alone: adjacency modifier||share_of_general_adv|tbl,0.144793028862012,0.035450364041113604,0.2606536771792208,0.0025
+gemma2b,companions,swap shift,alone: count modifier||behaviour_x1e3,3.3659772188288835,1.7243848877122003,5.1449764408088505,0.0
+gemma2b,companions,swap shift,alone: count modifier||share_of_general_signal,0.16305488151085953,0.09328406374396164,0.23052847896026016,0.0
+gemma2b,companions,swap shift,alone: count modifier||missed_x1e3|B2,-0.6424666641289382,-1.488455348778081,0.20221964601323908,0.9295
+gemma2b,companions,swap shift,alone: count modifier||missed_share|B2,-0.19087077016892884,-0.6949189086872838,0.05173478146352986,0.9295
+gemma2b,companions,swap shift,alone: count modifier||missed_x1e3|H2,-1.0362845174407282,-1.8158611744846258,-0.27679952176251166,0.997
+gemma2b,companions,swap shift,alone: count modifier||missed_share|H2,-0.3078703300913249,-0.9171102962880594,-0.06792457104322626,0.997
+gemma2b,companions,swap shift,alone: count modifier||missed_x1e3|B2T,-0.779088991477524,-1.6333404073533773,0.06455032094766285,0.9665
+gemma2b,companions,swap shift,alone: count modifier||missed_share|B2T,-0.23145997160033974,-0.7898598878379416,0.014930888918916042,0.9665
+gemma2b,companions,swap shift,alone: count modifier||missed_x1e3|H2T,-1.294263274406175,-2.0593888289023514,-0.5687541710241899,1.0
+gemma2b,companions,swap shift,alone: count modifier||missed_share|H2T,-0.38451337910613814,-1.033092116540817,-0.13359452798323643,1.0
+gemma2b,companions,swap shift,alone: count modifier||adv_on_property_x1e3|orig,0.39381785331179014,0.01542155748264252,0.7935878138001701,0.021
+gemma2b,companions,swap shift,alone: count modifier||adv_on_property_x1e3|tbl,0.5151742829286511,0.17937592897729718,0.881163637777793,0.0
+gemma2b,companions,swap shift,alone: count modifier||share_of_general_adv|orig,0.13204857895816907,0.005290781260570221,0.25266818866957724,0.021
+gemma2b,companions,swap shift,alone: count modifier||share_of_general_adv|tbl,0.3873661110224927,0.14815778374110922,0.6883867812689005,0.0
+gemma2b,companions,swap shift,pair + side only||behaviour_x1e3,12.592910777431745,10.558187084442544,14.847946015957993,0.0
+gemma2b,companions,swap shift,pair + side only||share_of_general_signal,0.6100265810489863,0.5521632138871501,0.6635741635700001,0.0
+gemma2b,companions,swap shift,pair + side only||missed_x1e3|B2,0.8418849249121009,0.013409106191554982,1.6598244453085707,0.024
+gemma2b,companions,swap shift,pair + side only||missed_share|B2,0.06685387832818415,0.0011919208399931301,0.12592751359278861,0.024
+gemma2b,companions,swap shift,pair + side only||missed_x1e3|H2,-0.9735366374596203,-1.6058259898961476,-0.36925883667626647,1.0
+gemma2b,companions,swap shift,pair + side only||missed_share|H2,-0.07730830898955734,-0.1323102145562022,-0.02925680010253359,1.0
+gemma2b,companions,swap shift,pair + side only||missed_x1e3|B2T,-0.9875064343545655,-1.6888161088046068,-0.3283095732059883,0.9995
+gemma2b,companions,swap shift,pair + side only||missed_share|B2T,-0.07841764718323224,-0.14218369848474258,-0.026112885244118332,0.9995
+gemma2b,companions,swap shift,pair + side only||missed_x1e3|H2T,-1.3391523898081168,-1.984077167056957,-0.7297757678793555,1.0
+gemma2b,companions,swap shift,pair + side only||missed_share|H2T,-0.10634176748143603,-0.16342156964026663,-0.057526227476938085,1.0
+gemma2b,companions,swap shift,pair + side only||adv_on_property_x1e3|orig,1.815421562371721,1.3832825212595783,2.3028260368742437,0.0
+gemma2b,companions,swap shift,pair + side only||adv_on_property_x1e3|tbl,0.35164595545355115,0.10906122134581875,0.6136646388793153,0.0025
+gemma2b,companions,swap shift,pair + side only||share_of_general_adv|orig,0.6087175467167374,0.5031936531239952,0.7321846310318183,0.0
+gemma2b,companions,swap shift,pair + side only||share_of_general_adv|tbl,0.264407076856544,0.09145135976444682,0.47841935903130733,0.0025
+gemma9b,appending,append shift,signal_general_x1e3,9.2812132569077,7.870166675852437,10.763467261904754,0.0
+gemma9b,appending,append shift,signal_specific_x1e3,10.025334362139924,8.817747143224578,11.21955742945327,0.0
+gemma9b,appending,append shift,adv_general_x1e3|orig,2.0361830288889387,1.524510913027203,2.5681542619044824,0.0
+gemma9b,appending,append shift,adv_specific_x1e3|orig,0.053445604026626944,-0.22377307856300624,0.36761046602519654,0.365
+gemma9b,appending,append shift,adv_general_x1e3|tbl,0.4299266301556735,-0.01794267637714483,0.8998597144802708,0.0335
+gemma9b,appending,append shift,adv_specific_x1e3|tbl,0.014560120273375294,-0.28434255946641057,0.31497010199424325,0.463
+gemma9b,appending,append shift,captured_general|B2,0.3617934734861843,0.3005218990697693,0.423579590048521,0.0
+gemma9b,appending,append shift,captured_general|H2,0.581181065660459,0.5095365281424571,0.6470121196996053,0.0
+gemma9b,appending,append shift,captured_general|B2T,0.5615958258214842,0.46649960526281176,0.6440384555204316,0.0
+gemma9b,appending,append shift,captured_general|H2T,0.6079180703659346,0.5264414200912649,0.6771169915988138,0.0
+gemma9b,appending,append shift,"1 common burden (level, count)||behaviour_x1e3",0.16016441453206604,0.08695272328575158,0.232139150749082,0.0
+gemma9b,appending,append shift,"1 common burden (level, count)||share_of_general_signal",0.017256840253386158,0.01002602929491788,0.023951325654205848,0.0
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_x1e3|B2",-0.0006514351676112597,-0.008557631508624269,0.007167729763936793,0.567
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_share|B2",-0.004067290287386765,-0.051500914131237197,0.05637778674065221,0.567
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_x1e3|H2",0.009734246534841525,-0.011208138638593731,0.0297868357447,0.186
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_share|H2",0.060776587379168814,-0.10631313307772561,0.1609496007561199,0.186
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_x1e3|B2T",-0.003936752045879481,-0.012258623420793632,0.003611840572882478,0.8365
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_share|B2T",-0.024579442676958156,-0.11806736235226895,0.01840870501915205,0.8365
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_x1e3|H2T",-0.00664737421999809,-0.012077916085341483,-0.0015085284867007327,0.995
+gemma9b,appending,append shift,"1 common burden (level, count)||missed_share|H2T",-0.041503440320491664,-0.11555566970881147,-0.007948517568274154,0.995
+gemma9b,appending,append shift,"1 common burden (level, count)||adv_on_property_x1e3|orig",-0.010385681702452786,-0.030534472341632445,0.010650850037065323,0.838
+gemma9b,appending,append shift,"1 common burden (level, count)||adv_on_property_x1e3|tbl",0.0027106221741186095,-0.0019407766886330759,0.006930643821024068,0.1235
+gemma9b,appending,append shift,"1 common burden (level, count)||share_of_general_adv|orig",-0.005100563925296944,-0.01569164152412912,0.005527203283721616,0.838
+gemma9b,appending,append shift,"1 common burden (level, count)||share_of_general_adv|tbl",0.006304848278733307,-0.019586572154594365,0.040436825981178294,0.134
+gemma9b,appending,append shift,2 + target type||behaviour_x1e3,0.6875357586252463,0.48918986280449084,0.8863755780116317,0.0
+gemma9b,appending,append shift,2 + target type||share_of_general_signal,0.07407822011993272,0.05871733840929775,0.08867603950862227,0.0
+gemma9b,appending,append shift,2 + target type||missed_x1e3|B2,-0.0044843513905043755,-0.06877443714259825,0.057441375097355515,0.5695
+gemma9b,appending,append shift,2 + target type||missed_share|B2,-0.006522353687422755,-0.12993004052641988,0.07035007177651642,0.5695
+gemma9b,appending,append shift,2 + target type||missed_x1e3|H2,-0.03272286267104772,-0.09384145748261874,0.02557087674528259,0.8675
+gemma9b,appending,append shift,2 + target type||missed_share|H2,-0.04759441565116311,-0.1549135207740828,0.033792840070309436,0.8675
+gemma9b,appending,append shift,2 + target type||missed_x1e3|B2T,-0.15061261248627153,-0.18382438509293272,-0.11905707199742734,1.0
+gemma9b,appending,append shift,2 + target type||missed_share|B2T,-0.21906149694297666,-0.32630360117576,-0.1553977859092599,1.0
+gemma9b,appending,append shift,2 + target type||missed_x1e3|H2T,-0.13313660838312408,-0.16312385943499785,-0.10192550351631828,1.0
+gemma9b,appending,append shift,2 + target type||missed_share|H2T,-0.19364317668267286,-0.2839270600665533,-0.13702569982181464,1.0
+gemma9b,appending,append shift,2 + target type||adv_on_property_x1e3|orig,0.02823851128054335,-0.035492446516088405,0.09145099146770777,0.195
+gemma9b,appending,append shift,2 + target type||adv_on_property_x1e3|tbl,-0.01747600410314745,-0.03895789909452069,0.003732945384893564,0.941
+gemma9b,appending,append shift,2 + target type||share_of_general_adv|orig,0.013868356076001648,-0.019117283657981952,0.04404470573835153,0.195
+gemma9b,appending,append shift,2 + target type||share_of_general_adv|tbl,-0.040648805813260525,-0.2328780608199988,0.0782002345444306,0.9175
+gemma9b,appending,append shift,3 + added type||behaviour_x1e3,1.2638297672963956,0.9237904573556651,1.6267370512616728,0.0
+gemma9b,appending,append shift,3 + added type||share_of_general_signal,0.1361707496975968,0.10892283464635835,0.1605772033356994,0.0
+gemma9b,appending,append shift,3 + added type||missed_x1e3|B2,0.09686669230597983,-0.056237375010515185,0.24307783477172118,0.095
+gemma9b,appending,append shift,3 + added type||missed_share|B2,0.07664536380813261,-0.06058494620374822,0.1564407019117405,0.095
+gemma9b,appending,append shift,3 + added type||missed_x1e3|H2,-0.06649115497488721,-0.14990981676414386,0.009472532281588127,0.9565
+gemma9b,appending,append shift,3 + added type||missed_share|H2,-0.05261084735891775,-0.14208045048404802,0.006726389236234475,0.9565
+gemma9b,appending,append shift,3 + added type||missed_x1e3|B2T,-0.20650951212900237,-0.2859933047310823,-0.1344064325941235,1.0
+gemma9b,appending,append shift,3 + added type||missed_share|B2T,-0.16339978490202106,-0.29246338147790835,-0.09141197948331271,1.0
+gemma9b,appending,append shift,3 + added type||missed_x1e3|H2T,-0.18343130731604496,-0.2397832841011609,-0.13384948863517357,1.0
+gemma9b,appending,append shift,3 + added type||missed_share|H2T,-0.14513925218618967,-0.23115506706723632,-0.09433102964199974,1.0
+gemma9b,appending,append shift,3 + added type||adv_on_property_x1e3|orig,0.16335784728086702,0.05131182955105737,0.27484049952920275,0.0025
+gemma9b,appending,append shift,3 + added type||adv_on_property_x1e3|tbl,-0.023078204812957418,-0.08087054347992903,0.031755492151183874,0.785
+gemma9b,appending,append shift,3 + added type||share_of_general_adv|orig,0.08022748690229713,0.027704656496802847,0.12835169396778645,0.0025
+gemma9b,appending,append shift,3 + added type||share_of_general_adv|tbl,-0.05367940293580083,-0.5492758061522602,0.2922488184632365,0.7655
+gemma9b,appending,append shift,4 + target x added type||behaviour_x1e3,5.521654444719523,4.495270394463839,6.610567266018691,0.0
+gemma9b,appending,append shift,4 + target x added type||share_of_general_signal,0.5949280866496564,0.5150538708667928,0.6670059740112191,0.0
+gemma9b,appending,append shift,4 + target x added type||missed_x1e3|B2,1.1080084344095207,0.5260783042257636,1.7005521392095784,0.0
+gemma9b,appending,append shift,4 + target x added type||missed_share|B2,0.20066602238557918,0.11267553131593316,0.26235067624636327,0.0
+gemma9b,appending,append shift,4 + target x added type||missed_x1e3|H2,-0.37767946545459585,-0.6700437515628402,-0.10193944073933763,0.998
+gemma9b,appending,append shift,4 + target x added type||missed_share|H2,-0.0683996923812896,-0.13983716135195323,-0.016898058292657732,0.998
+gemma9b,appending,append shift,4 + target x added type||missed_x1e3|B2T,-0.6317649591456975,-0.935065765837138,-0.3571943539708358,1.0
+gemma9b,appending,append shift,4 + target x added type||missed_share|B2T,-0.1144158812310082,-0.19573924270966211,-0.05979528434174051,1.0
+gemma9b,appending,append shift,4 + target x added type||missed_x1e3|H2T,-0.6606352751638579,-0.9644947856326077,-0.38541008677002403,1.0
+gemma9b,appending,append shift,4 + target x added type||missed_share|H2T,-0.11964444384882461,-0.20082727588454297,-0.06325097399073981,1.0
+gemma9b,appending,append shift,4 + target x added type||adv_on_property_x1e3|orig,1.4856878998641165,1.0867871097274242,1.9045223489918495,0.0
+gemma9b,appending,append shift,4 + target x added type||adv_on_property_x1e3|tbl,0.028870316018160383,-0.1493025787582363,0.21642419864568563,0.372
+gemma9b,appending,append shift,4 + target x added type||share_of_general_adv|orig,0.7296435923418905,0.5917432680200658,0.8920680968701366,0.0
+gemma9b,appending,append shift,4 + target x added type||share_of_general_adv|tbl,0.06715172774411912,-0.9616341555541253,1.2700544182067783,0.3755
+gemma9b,appending,append shift,5 + former-last role||behaviour_x1e3,5.585338038740705,4.555402105221976,6.666986399069016,0.0
+gemma9b,appending,append shift,5 + former-last role||share_of_general_signal,0.6017896458293017,0.521010856091467,0.6724991293868325,0.0
+gemma9b,appending,append shift,5 + former-last role||missed_x1e3|B2,1.1884722237092953,0.5862925446492643,1.7747946607261746,0.0
+gemma9b,appending,append shift,5 + former-last role||missed_share|B2,0.21278429621732503,0.12578817381222823,0.2744950948174444,0.0
+gemma9b,appending,append shift,5 + former-last role||missed_x1e3|H2,-0.32509573713927276,-0.6190722796785901,-0.04365330662697722,0.9885
+gemma9b,appending,append shift,5 + former-last role||missed_share|H2,-0.05820520349607529,-0.12772823472979114,-0.006860425503456191,0.9885
+gemma9b,appending,append shift,5 + former-last role||missed_x1e3|B2T,-0.6521717081692512,-0.9588235835837136,-0.37587469125290296,1.0
+gemma9b,appending,append shift,5 + former-last role||missed_share|B2T,-0.1167649484499765,-0.19764323441460538,-0.06194119586753099,1.0
+gemma9b,appending,append shift,5 + former-last role||missed_x1e3|H2T,-0.6805049393343787,-0.9877393311623699,-0.40295130029401643,1.0
+gemma9b,appending,append shift,5 + former-last role||missed_share|H2T,-0.12183773562393162,-0.20287029894763073,-0.06561467580761034,1.0
+gemma9b,appending,append shift,5 + former-last role||adv_on_property_x1e3|orig,1.5135679608485682,1.1131311461256057,1.9387828163244913,0.0
+gemma9b,appending,append shift,5 + former-last role||adv_on_property_x1e3|tbl,0.028333231165127475,-0.151149788870702,0.2153357943376452,0.374
+gemma9b,appending,append shift,5 + former-last role||share_of_general_adv|orig,0.7433359081056972,0.6056165345756768,0.9054484799411403,0.0
+gemma9b,appending,append shift,5 + former-last role||share_of_general_adv|tbl,0.06590248004611439,-0.9879257802089898,1.2512338536542795,0.3785
+gemma9b,appending,append shift,6 + target position||behaviour_x1e3,5.6021742765660365,4.568628592602955,6.684526258655891,0.0
+gemma9b,appending,append shift,6 + target position||share_of_general_signal,0.6036036584329666,0.52295065094126,0.6745643635455651,0.0
+gemma9b,appending,append shift,6 + target position||missed_x1e3|B2,1.214184635972017,0.613210368469969,1.822533997324362,0.0
+gemma9b,appending,append shift,6 + target position||missed_share|B2,0.21673453484854374,0.12983486210741071,0.2786610894527023,0.0
+gemma9b,appending,append shift,6 + target position||missed_x1e3|H2,-0.3143168823395515,-0.6149208769444049,-0.027012290031991903,0.9855
+gemma9b,appending,append shift,6 + target position||missed_share|H2,-0.05610623069231225,-0.12606340067700922,-0.004312217503808716,0.9855
+gemma9b,appending,append shift,6 + target position||missed_x1e3|B2T,-0.6676501917741332,-0.9749820547834338,-0.3919574446263661,1.0
+gemma9b,appending,append shift,6 + target position||missed_share|B2T,-0.1191769764405442,-0.20011181839787057,-0.06452691327917137,1.0
+gemma9b,appending,append shift,6 + target position||missed_x1e3|H2T,-0.6939633267307668,-1.0039519703381854,-0.41550112627079605,1.0
+gemma9b,appending,append shift,6 + target position||missed_share|H2T,-0.12387392688471402,-0.20503954176426245,-0.06753780940957249,1.0
+gemma9b,appending,append shift,6 + target position||adv_on_property_x1e3|orig,1.5285015183115684,1.124982568044863,1.954145522795512,0.0
+gemma9b,appending,append shift,6 + target position||adv_on_property_x1e3|tbl,0.026313134956633573,-0.15201380995398447,0.21479724858223975,0.386
+gemma9b,appending,append shift,6 + target position||share_of_general_adv|orig,0.7506700019720766,0.61276849988385,0.9143753791346922,0.0
+gemma9b,appending,append shift,6 + target position||share_of_general_adv|tbl,0.06120378015920011,-0.9888604772052826,1.241607594255637,0.3895
+gemma9b,appending,append shift,7 + added type x count||behaviour_x1e3,5.59801741391135,4.566139211419987,6.685528440544464,0.0
+gemma9b,appending,append shift,7 + added type x count||share_of_general_signal,0.6031557792021351,0.5234013643374315,0.6741815825786095,0.0
+gemma9b,appending,append shift,7 + added type x count||missed_x1e3|B2,1.2158260132286356,0.6169017973780544,1.8308842609619356,0.0
+gemma9b,appending,append shift,7 + added type x count||missed_share|B2,0.21718868008649775,0.12999027524732099,0.27868112104913195,0.0
+gemma9b,appending,append shift,7 + added type x count||missed_x1e3|H2,-0.32078529619087603,-0.6273734333111637,-0.02482327279431367,0.986
+gemma9b,appending,append shift,7 + added type x count||missed_share|H2,-0.057303375904781705,-0.12817393338896524,-0.003848425596130334,0.986
+gemma9b,appending,append shift,7 + added type x count||missed_x1e3|B2T,-0.6640150326406064,-0.9791665880724252,-0.38632807300746314,1.0
+gemma9b,appending,append shift,7 + added type x count||missed_share|B2T,-0.11861610701504718,-0.19999208987947564,-0.06372701794861445,1.0
+gemma9b,appending,append shift,7 + added type x count||missed_x1e3|H2T,-0.7000362063810563,-1.0153222686982786,-0.41560064801120955,1.0
+gemma9b,appending,append shift,7 + added type x count||missed_share|H2T,-0.12505073754172893,-0.20771053213586915,-0.06694950639848185,1.0
+gemma9b,appending,append shift,7 + added type x count||adv_on_property_x1e3|orig,1.5366113094195115,1.133208110359785,1.9627446701491869,0.0
+gemma9b,appending,append shift,7 + added type x count||adv_on_property_x1e3|tbl,0.03602117374044999,-0.14846297980761253,0.2408763507808286,0.352
+gemma9b,appending,append shift,7 + added type x count||share_of_general_adv|orig,0.7546528419196074,0.6211559902531674,0.9179252266728029,0.0
+gemma9b,appending,append shift,7 + added type x count||share_of_general_adv|tbl,0.08378446742740027,-1.1545571563049708,1.462943485153816,0.3555
+gemma9b,appending,append shift,alone: target type||behaviour_x1e3,0.6873291850944467,0.48892171959518543,0.8862951218838705,0.0
+gemma9b,appending,append shift,alone: target type||share_of_general_signal,0.07405596295106034,0.058684880324142014,0.08866021862031645,0.0
+gemma9b,appending,append shift,alone: target type||missed_x1e3|B2,-0.00471924429619162,-0.06913333974843955,0.0572594601208112,0.572
+gemma9b,appending,append shift,alone: target type||missed_share|B2,-0.006866061268070762,-0.13062226352926953,0.07023803375394606,0.572
+gemma9b,appending,append shift,alone: target type||missed_x1e3|H2,-0.032940330784374174,-0.09413790561670987,0.02544155860526994,0.868
+gemma9b,appending,append shift,alone: target type||missed_share|H2,-0.04792511579418501,-0.1555639490448056,0.033660985379350375,0.868
+gemma9b,appending,append shift,alone: target type||missed_x1e3|B2T,-0.15090933418370522,-0.18421058319710637,-0.11932147485278331,1.0
+gemma9b,appending,append shift,alone: target type||missed_share|B2T,-0.21955903729443496,-0.3270950188231108,-0.15573232367920187,1.0
+gemma9b,appending,append shift,alone: target type||missed_x1e3|H2T,-0.13338890041995258,-0.16337334141015222,-0.10212361863000056,1.0
+gemma9b,appending,append shift,alone: target type||missed_share|H2T,-0.1940684366569178,-0.2847159543186723,-0.13730253739458678,1.0
+gemma9b,appending,append shift,alone: target type||adv_on_property_x1e3|orig,0.028221086488182556,-0.03557643246358836,0.09151736648032353,0.1955
+gemma9b,appending,append shift,alone: target type||adv_on_property_x1e3|tbl,-0.017520433763752653,-0.03901889632652627,0.003719512177233085,0.941
+gemma9b,appending,append shift,alone: target type||share_of_general_adv|orig,0.01385979849934298,-0.01915162925077788,0.044014373353126676,0.1955
+gemma9b,appending,append shift,alone: target type||share_of_general_adv|tbl,-0.040752148238429944,-0.23349925938272703,0.07816774256102109,0.9175
+gemma9b,appending,append shift,alone: added type||behaviour_x1e3,0.7562198860764848,0.5110413696130521,0.992287394914288,0.0
+gemma9b,appending,append shift,alone: added type||share_of_general_signal,0.08147855944519487,0.060079053233063534,0.09928036015416782,0.0
+gemma9b,appending,append shift,alone: added type||missed_x1e3|B2,0.09663060592569576,-0.029151615417007348,0.21033599892220176,0.0615
+gemma9b,appending,append shift,alone: added type||missed_share|B2,0.12778109608707441,-0.054425608726993945,0.23334316855292647,0.0615
+gemma9b,appending,append shift,alone: added type||missed_x1e3|H2,-0.035822906869010795,-0.097060300191029,0.020157207307356317,0.8915
+gemma9b,appending,append shift,alone: added type||missed_share|H2,-0.04737101936696179,-0.17323386335292348,0.023288438657592458,0.8915
+gemma9b,appending,append shift,alone: added type||missed_x1e3|B2T,-0.059942388357352626,-0.14521408496564303,0.015095395240891353,0.935
+gemma9b,appending,append shift,alone: added type||missed_share|B2T,-0.07926581866069837,-0.26064432397503173,0.01759562726622389,0.935
+gemma9b,appending,append shift,alone: added type||missed_x1e3|H2T,-0.056052372541047446,-0.10908516656464426,-0.010502058329772712,0.993
+gemma9b,appending,append shift,alone: added type||missed_share|H2T,-0.0741217912581821,-0.18860937370629363,-0.012820070071984243,0.993
+gemma9b,appending,append shift,alone: added type||adv_on_property_x1e3|orig,0.13245351279470655,0.05564334280778533,0.20508276576939075,0.0015
+gemma9b,appending,append shift,alone: added type||adv_on_property_x1e3|tbl,-0.00389001581630518,-0.058027584156136035,0.045729112982602536,0.5605
+gemma9b,appending,append shift,alone: added type||share_of_general_adv|orig,0.06504990509963192,0.02907513599248078,0.10020892054848975,0.0015
+gemma9b,appending,append shift,alone: added type||share_of_general_adv|tbl,-0.009048092263781454,-0.39447525389898447,0.2642135458262996,0.548
+gemma9b,appending,append shift,alone: target x added type||behaviour_x1e3,5.519045520558685,4.477162016997061,6.609805852196639,0.0
+gemma9b,appending,append shift,alone: target x added type||share_of_general_signal,0.5946469893309522,0.5144555615908301,0.6672095627173782,0.0
+gemma9b,appending,append shift,alone: target x added type||missed_x1e3|B2,1.0816091396125231,0.496002367037277,1.682407189138748,0.0
+gemma9b,appending,append shift,alone: target x added type||missed_share|B2,0.19597757177096695,0.10757067457325611,0.25938696615785334,0.0
+gemma9b,appending,append shift,alone: target x added type||missed_x1e3|H2,-0.40128814710844174,-0.6933377632173684,-0.1300097321530628,0.999
+gemma9b,appending,append shift,alone: target x added type||missed_share|H2,-0.07270970054760843,-0.14383251095129176,-0.02018479136370716,0.999
+gemma9b,appending,append shift,alone: target x added type||missed_x1e3|B2T,-0.5795725264015955,-0.8882663424260734,-0.30209186319439174,1.0
+gemma9b,appending,append shift,alone: target x added type||missed_share|B2T,-0.1050131810369497,-0.18538723852871009,-0.05041943580750372,1.0
+gemma9b,appending,append shift,alone: target x added type||missed_x1e3|H2T,-0.613229916840984,-0.9133095544599178,-0.3346051825711804,1.0
+gemma9b,appending,append shift,alone: target x added type||missed_share|H2T,-0.11111158887106039,-0.19216705203640005,-0.05472591050628221,1.0
+gemma9b,appending,append shift,alone: target x added type||adv_on_property_x1e3|orig,1.482897286720965,1.0848248514098127,1.897507087374053,0.0
+gemma9b,appending,append shift,alone: target x added type||adv_on_property_x1e3|tbl,0.03365739043938859,-0.14332689256457998,0.21980849857283133,0.353
+gemma9b,appending,append shift,alone: target x added type||share_of_general_adv|orig,0.7282730804067851,0.5875973944474379,0.895399867372655,0.0
+gemma9b,appending,append shift,alone: target x added type||share_of_general_adv|tbl,0.07828635883104398,-1.0285418350922046,1.2730149057473346,0.3565
+gemma9b,appending,append shift,alone: former-last role||behaviour_x1e3,0.2001039609951065,0.09639534595842919,0.2971062284412552,0.0
+gemma9b,appending,append shift,alone: former-last role||share_of_general_signal,0.021560108086749945,0.011512850157707567,0.03079080014017871,0.0
+gemma9b,appending,append shift,alone: former-last role||missed_x1e3|B2,0.08606006659123303,0.018987621961188413,0.15140672744845438,0.009
+gemma9b,appending,append shift,alone: former-last role||missed_share|B2,0.43007677690766755,0.1379981204362533,0.6814616977189671,0.009
+gemma9b,appending,append shift,alone: former-last role||missed_x1e3|H2,0.035317397219288386,-0.009300130067983085,0.07904227312320643,0.061
+gemma9b,appending,append shift,alone: former-last role||missed_share|H2,0.1764952429909774,-0.0728389821768054,0.3293334146375501,0.061
+gemma9b,appending,append shift,alone: former-last role||missed_x1e3|B2T,-0.04781792869536111,-0.07143114750092784,-0.023396949756618032,1.0
+gemma9b,appending,append shift,alone: former-last role||missed_share|B2T,-0.2389654280583206,-0.42947284531668817,-0.13582826163601264,1.0
+gemma9b,appending,append shift,alone: former-last role||missed_x1e3|H2T,-0.043514626891932,-0.061641107346358456,-0.0262022559750497,1.0
+gemma9b,appending,append shift,alone: former-last role||missed_share|H2T,-0.2174600976189379,-0.40169845775314134,-0.13700745804202277,1.0
+gemma9b,appending,append shift,alone: former-last role||adv_on_property_x1e3|orig,0.05074266937194464,0.019344773153688148,0.08365240128366348,0.0005
+gemma9b,appending,append shift,alone: former-last role||adv_on_property_x1e3|tbl,-0.004303301803429114,-0.015864608531124893,0.007777026510006881,0.757
+gemma9b,appending,append shift,alone: former-last role||share_of_general_adv|orig,0.024920485365027733,0.009894585478344249,0.04397224694090382,0.0005
+gemma9b,appending,append shift,alone: former-last role||share_of_general_adv|tbl,-0.010009386489668988,-0.09319928830282587,0.05415972490266814,0.7455
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||behaviour_x1e3,1.324820582295208,0.9640245256306698,1.6900557266437286,0.0
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_signal,0.14274217665553454,0.11445188776864891,0.16853154328608091,0.0
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|B2,0.177770143424836,0.004169006013862198,0.34389182008820374,0.0225
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|B2,0.13418431582400017,0.0036484740780884954,0.21540622796259207,0.0225
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|H2,-0.012717610243697225,-0.10744593895578615,0.08619777706354757,0.628
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|H2,-0.009599496274178035,-0.09809743925779961,0.05511124188936381,0.628
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|B2T,-0.2291447018678796,-0.31353495017484934,-0.1553898493912439,1.0
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|B2T,-0.1729628184602129,-0.29836934449124386,-0.10211055113850817,1.0
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_x1e3|H2T,-0.20468479126095898,-0.2648036463875555,-0.15141483248496532,1.0
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||missed_share|H2T,-0.15450000852670126,-0.23993397009868303,-0.10180212844761885,1.0
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||adv_on_property_x1e3|orig,0.1904877536685332,0.07057984105919762,0.3093693172215797,0.0015
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||adv_on_property_x1e3|tbl,-0.02445991060692063,-0.08365158010157737,0.032385319512575415,0.796
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_adv|orig,0.09355139050170483,0.03906592325773929,0.14393438971121492,0.0015
+gemma9b,appending,append shift,burden + target + added + former-last role (no pair)||share_of_general_adv|tbl,-0.05689322058990359,-0.573521443816253,0.3132240221296482,0.7785
+gemma9b,companions,swap shift,signal_general_x1e3,10.31112874779548,8.588104607583821,12.336491457231102,0.0
+gemma9b,companions,swap shift,signal_specific_x1e3,16.286768077601508,14.678760030864279,17.785485725308757,0.0
+gemma9b,companions,swap shift,adv_general_x1e3|orig,2.29238394953267,1.518270651256356,3.194039098353679,0.0
+gemma9b,companions,swap shift,adv_specific_x1e3|orig,0.42030004769279694,0.07764877368999126,0.7564865490727486,0.007
+gemma9b,companions,swap shift,adv_general_x1e3|tbl,0.8484432565409108,0.17939867584278862,1.6096660742228666,0.0065
+gemma9b,companions,swap shift,adv_specific_x1e3|tbl,0.3619227515001995,0.020809713799806326,0.687730174146293,0.0195
+gemma9b,companions,swap shift,captured_general|B2,0.20413705167050988,0.11788969969626864,0.2961472906898719,0.0
+gemma9b,companions,swap shift,captured_general|H2,0.4264583906434891,0.34121598678670206,0.5102231628802701,0.0
+gemma9b,companions,swap shift,captured_general|B2T,0.35340566948857133,0.24958015438638997,0.4607546549714948,0.0
+gemma9b,companions,swap shift,captured_general|H2T,0.43568989629762056,0.3423703798195362,0.5264730958876258,0.0
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||behaviour_x1e3,0.40497636898641975,0.09391262649808384,0.6958522876137785,0.007
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_signal,0.03927565826127461,0.00981013412111473,0.0642846885237741,0.007
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|B2,-0.11225431857659132,-0.2979234637171973,0.061413590609759504,0.902
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|B2,-0.2771873303559487,-2.289684190000662,0.1061881258988294,0.895
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|H2,-0.11516418288360963,-0.20292089764534704,-0.027609002574142803,0.9945
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|H2,-0.28437259974413837,-1.379481682271873,-0.04008844380602378,0.9875
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|B2T,-0.11628537569298476,-0.29930002395258676,0.051082023488600706,0.9135
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|B2T,-0.28714113859044504,-2.380624365794207,0.09765055249225266,0.9065
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_x1e3|H2T,-0.10606236518561148,-0.20096704058725573,-0.010301517685166729,0.985
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||missed_share|H2T,-0.2618976644268548,-1.3255745650958788,-0.00818904035147299,0.978
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||adv_on_property_x1e3|orig,0.002909864307018312,-0.14138245834426866,0.1299794563481444,0.481
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||adv_on_property_x1e3|tbl,-0.010223010507373292,-0.1341787026218375,0.10810501397898674,0.5695
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_adv|orig,0.001269361665008832,-0.061758643080998966,0.0631397057976702,0.481
+gemma9b,companions,swap shift,1 general disruptiveness of the companion type||share_of_general_adv|tbl,-0.012049138735632525,-0.22708537339562207,0.2031955544624417,0.567
+gemma9b,companions,swap shift,2 + target x companion type||behaviour_x1e3,2.725084498284745,1.9643241640240485,3.533455337731333,0.0
+gemma9b,companions,swap shift,2 + target x companion type||share_of_general_signal,0.264285760069417,0.19760492902715746,0.33234016827984725,0.0
+gemma9b,companions,swap shift,2 + target x companion type||missed_x1e3|B2,-0.8202932858166114,-1.4208784036027473,-0.24523471868376398,0.997
+gemma9b,companions,swap shift,2 + target x companion type||missed_share|B2,-0.30101572495565926,-0.6802419599598092,-0.0766268686386842,0.997
+gemma9b,companions,swap shift,2 + target x companion type||missed_x1e3|H2,-1.0894377140805087,-1.6260995425747256,-0.5955187367325265,1.0
+gemma9b,companions,swap shift,2 + target x companion type||missed_share|H2,-0.3997812599081737,-0.7406301359518459,-0.19457544268363192,1.0
+gemma9b,companions,swap shift,2 + target x companion type||missed_x1e3|B2T,-0.905597208360895,-1.4854352623228704,-0.34901930334789016,0.999
+gemma9b,companions,swap shift,2 + target x companion type||missed_share|B2T,-0.3323189460476939,-0.7045710848268159,-0.10820475317129827,0.999
+gemma9b,companions,swap shift,2 + target x companion type||missed_x1e3|H2T,-1.0719180423661032,-1.625440538762627,-0.5849277851364028,1.0
+gemma9b,companions,swap shift,2 + target x companion type||missed_share|H2T,-0.3933522219368988,-0.7363195725987255,-0.18668040478903686,1.0
+gemma9b,companions,swap shift,2 + target x companion type||adv_on_property_x1e3|orig,0.26914442826389723,-0.08046601476393736,0.6275506378627246,0.068
+gemma9b,companions,swap shift,2 + target x companion type||adv_on_property_x1e3|tbl,0.16632083400520828,-0.17349352078540245,0.5296412760794884,0.1765
+gemma9b,companions,swap shift,2 + target x companion type||share_of_general_adv|orig,0.11740809314197369,-0.04151758660028889,0.25809983953698906,0.068
+gemma9b,companions,swap shift,2 + target x companion type||share_of_general_adv|tbl,0.19603059217335947,-0.3769671091487213,0.8411010583926126,0.18
+gemma9b,companions,swap shift,3 + side (companion before/after)||behaviour_x1e3,4.710413526938519,3.6725163398813168,5.858030725712995,0.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||share_of_general_signal,0.4568281167030918,0.36317735420791625,0.5500068058391245,0.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|B2,0.15848494144104636,-0.547122898881977,0.8458191636189916,0.3315
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_share|B2,0.0336456535152768,-0.14235399332019377,0.15558919399744067,0.3315
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|H2,-0.9381408966886305,-1.5039617981916116,-0.4282347411114739,1.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_share|H2,-0.19916317141233347,-0.36817393521079195,-0.08253442404029161,1.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|B2T,-1.0022665871980785,-1.598745237555962,-0.4483860232453639,0.999
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_share|B2T,-0.21277677245664045,-0.4070761588368921,-0.08320609384134058,0.999
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_x1e3|H2T,-1.0756675484719969,-1.6282485394427955,-0.5764708937273364,1.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||missed_share|H2T,-0.22835947254319197,-0.4012940927891884,-0.1113649427898236,1.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||adv_on_property_x1e3|orig,1.096625838129677,0.6839344653468614,1.5176000531777916,0.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||adv_on_property_x1e3|tbl,0.07340096127391826,-0.26449250384341155,0.4240964360016321,0.3295
+gemma9b,companions,swap shift,3 + side (companion before/after)||share_of_general_adv|orig,0.4783779080084893,0.3073672989262821,0.7152096441914202,0.0
+gemma9b,companions,swap shift,3 + side (companion before/after)||share_of_general_adv|tbl,0.0865125165508095,-0.5613304767570735,0.6242340209881626,0.328
+gemma9b,companions,swap shift,4 + adjacency||behaviour_x1e3,4.605815440375804,3.5481475562369957,5.747175162293483,0.0
+gemma9b,companions,swap shift,4 + adjacency||share_of_general_signal,0.4466839230729736,0.3539519183296802,0.539700614078906,0.0
+gemma9b,companions,swap shift,4 + adjacency||missed_x1e3|B2,0.02650310126786886,-0.7155183800813903,0.7678351859613867,0.4845
+gemma9b,companions,swap shift,4 + adjacency||missed_share|B2,0.005754269056362012,-0.197094536808353,0.14243127250251747,0.4845
+gemma9b,companions,swap shift,4 + adjacency||missed_x1e3|H2,-1.0971231581785132,-1.7017113951975122,-0.546318647962119,1.0
+gemma9b,companions,swap shift,4 + adjacency||missed_share|H2,-0.23820389079441606,-0.43556245507860797,-0.10675144383213526,1.0
+gemma9b,companions,swap shift,4 + adjacency||missed_x1e3|B2T,-1.1532435192905972,-1.7919814348454177,-0.5585021177622487,0.9995
+gemma9b,companions,swap shift,4 + adjacency||missed_share|B2T,-0.2503885651129131,-0.47867915862687654,-0.10558836078880333,0.9995
+gemma9b,companions,swap shift,4 + adjacency||missed_x1e3|H2T,-1.2358813522674346,-1.8414405504953513,-0.6863587477489907,1.0
+gemma9b,companions,swap shift,4 + adjacency||missed_share|H2T,-0.2683306285860631,-0.4749684949972823,-0.1344061130577681,1.0
+gemma9b,companions,swap shift,4 + adjacency||adv_on_property_x1e3|orig,1.1236262594463822,0.6876029938173761,1.5641256057799997,0.0
+gemma9b,companions,swap shift,4 + adjacency||adv_on_property_x1e3|tbl,0.08263783297683723,-0.2711270804464519,0.4602920469156925,0.324
+gemma9b,companions,swap shift,4 + adjacency||share_of_general_adv|orig,0.4901562234700897,0.32094920063356247,0.7239237441659613,0.0
+gemma9b,companions,swap shift,4 + adjacency||share_of_general_adv|tbl,0.09739936329242609,-0.5785419456867726,0.6388514124907011,0.3245
+gemma9b,companions,swap shift,5 + count||behaviour_x1e3,4.387590260559213,3.2390233065869625,5.562929271700987,0.0
+gemma9b,companions,swap shift,5 + count||share_of_general_signal,0.42551987933399427,0.33861782468126594,0.5160065304738821,0.0
+gemma9b,companions,swap shift,5 + count||missed_x1e3|B2,-0.1460148767458414,-1.1111451680573963,0.8173007853014395,0.631
+gemma9b,companions,swap shift,5 + count||missed_share|B2,-0.03327905936395058,-0.3252005443126787,0.15965035198745073,0.631
+gemma9b,companions,swap shift,5 + count||missed_x1e3|H2,-1.3988503211970138,-2.1257383459320134,-0.7270554120708531,1.0
+gemma9b,companions,swap shift,5 + count||missed_share|H2,-0.3188197252080521,-0.6109277595370879,-0.1469564679361787,1.0
+gemma9b,companions,swap shift,5 + count||missed_x1e3|B2T,-1.4245080877268648,-2.2948690739469773,-0.5812171547624674,0.9995
+gemma9b,companions,swap shift,5 + count||missed_share|B2T,-0.3246675289012303,-0.6565334541723172,-0.11566463857828578,0.9995
+gemma9b,companions,swap shift,5 + count||missed_x1e3|H2T,-1.526961958141037,-2.2623224569810887,-0.8604338136514595,1.0
+gemma9b,companions,swap shift,5 + count||missed_share|H2T,-0.3480183580192424,-0.6373502890712305,-0.17308994924286683,1.0
+gemma9b,companions,swap shift,5 + count||adv_on_property_x1e3|orig,1.2528354444511725,0.6889868357699532,1.8288775243974993,0.0
+gemma9b,companions,swap shift,5 + count||adv_on_property_x1e3|tbl,0.10245387041417234,-0.36762495418511154,0.6028684697336575,0.344
+gemma9b,companions,swap shift,5 + count||share_of_general_adv|orig,0.5465207714033149,0.32777961674524464,0.8134693856546457,0.0
+gemma9b,companions,swap shift,5 + count||share_of_general_adv|tbl,0.12075512372138483,-0.837966915458237,0.8391366363298629,0.3435
+gemma9b,companions,swap shift,6 + companion in last slot||behaviour_x1e3,4.435021855114652,3.250978080158994,5.661065336863385,0.0
+gemma9b,companions,swap shift,6 + companion in last slot||share_of_general_signal,0.4301199183516023,0.3407140610712572,0.5224855156660372,0.0
+gemma9b,companions,swap shift,6 + companion in last slot||missed_x1e3|B2,-0.03277586011478509,-1.0430232299985462,0.9800162284047027,0.533
+gemma9b,companions,swap shift,6 + companion in last slot||missed_share|B2,-0.007390236437501791,-0.2971547785522437,0.18804649446967275,0.533
+gemma9b,companions,swap shift,6 + companion in last slot||missed_x1e3|H2,-1.3850129699504614,-2.123276756298524,-0.7029207002042707,1.0
+gemma9b,companions,swap shift,6 + companion in last slot||missed_share|H2,-0.3122899988312813,-0.6075476562998728,-0.13644422468156508,1.0
+gemma9b,companions,swap shift,6 + companion in last slot||missed_x1e3|B2T,-1.4496984994107387,-2.33009251748928,-0.5821452372711369,0.9995
+gemma9b,companions,swap shift,6 + companion in last slot||missed_share|B2T,-0.32687516471624284,-0.6678666050002454,-0.11538919519333463,0.9995
+gemma9b,companions,swap shift,6 + companion in last slot||missed_x1e3|H2T,-1.546922572053639,-2.288828352714754,-0.8751917210557513,1.0
+gemma9b,companions,swap shift,6 + companion in last slot||missed_share|H2T,-0.34879705728386967,-0.646582628746943,-0.16891321078517793,1.0
+gemma9b,companions,swap shift,6 + companion in last slot||adv_on_property_x1e3|orig,1.3522371098356765,0.7677316418831301,1.9546239984702947,0.0
+gemma9b,companions,swap shift,6 + companion in last slot||adv_on_property_x1e3|tbl,0.09722407264290052,-0.3816705843278648,0.6012723633434209,0.3535
+gemma9b,companions,swap shift,6 + companion in last slot||share_of_general_adv|orig,0.5898824715254817,0.36379660036089845,0.8705628614386438,0.0
+gemma9b,companions,swap shift,6 + companion in last slot||share_of_general_adv|tbl,0.11459113133774139,-0.8533392359570517,0.8265750342620239,0.353
+gemma9b,companions,swap shift,alone: side modifier||behaviour_x1e3,1.985872679900159,1.5817181014981214,2.424925683523236,0.0
+gemma9b,companions,swap shift,alone: side modifier||share_of_general_signal,0.19259508134109354,0.15221673323446436,0.23559241670427142,0.0
+gemma9b,companions,swap shift,alone: side modifier||missed_x1e3|B2,0.9807589412073618,0.700558851215813,1.2838136301979826,0.0
+gemma9b,companions,swap shift,alone: side modifier||missed_share|B2,0.49386798616750704,0.4400866934354348,0.5317889437907335,0.0
+gemma9b,companions,swap shift,alone: side modifier||missed_x1e3|H2,0.1532447426117543,0.03538408854270161,0.2836099323051432,0.003
+gemma9b,companions,swap shift,alone: side modifier||missed_share|H2,0.07716745598185015,0.021695159110003213,0.11704958342456401,0.003
+gemma9b,companions,swap shift,alone: side modifier||missed_x1e3|B2T,-0.09491482248660249,-0.1554298520337086,-0.03502852496943478,0.9985
+gemma9b,companions,swap shift,alone: side modifier||missed_share|B2T,-0.047795019009665006,-0.09353502131026334,-0.015345481223171632,0.9985
+gemma9b,companions,swap shift,alone: side modifier||missed_x1e3|H2T,-0.0017386661606133109,-0.07730666377251455,0.07752760642973736,0.532
+gemma9b,companions,swap shift,alone: side modifier||missed_share|H2T,-0.0008755174378554438,-0.04673654155188985,0.03401551560184738,0.532
+gemma9b,companions,swap shift,alone: side modifier||adv_on_property_x1e3|orig,0.8275141985956075,0.6491235070343145,1.015968355503451,0.0
+gemma9b,companions,swap shift,alone: side modifier||adv_on_property_x1e3|tbl,-0.09317615632598918,-0.14207194209332108,-0.04344173780988776,1.0
+gemma9b,companions,swap shift,alone: side modifier||share_of_general_adv|orig,0.3609841181990069,0.244545117423585,0.5507587653456596,0.0
+gemma9b,companions,swap shift,alone: side modifier||share_of_general_adv|tbl,-0.10982013895173949,-0.4087550506002654,-0.04898465769367451,0.9935
+gemma9b,companions,swap shift,alone: adjacency modifier||behaviour_x1e3,0.06663324283611938,-0.2432860915760208,0.38646810322085073,0.3635
+gemma9b,companions,swap shift,alone: adjacency modifier||share_of_general_signal,0.006462264652680781,-0.026086603378267317,0.035449131375261574,0.3635
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_x1e3|B2,-0.3261189395485257,-0.6233042150454008,-0.017877775309999157,0.9825
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_share|B2,-4.894237855879181,-34.26879412046522,42.77241749130841,0.619
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_x1e3|H2,-0.4377398432125596,-0.7016189711457148,-0.17014522971928897,0.9995
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_share|H2,-6.569391261493239,-42.4626347045586,51.19098560597279,0.636
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_x1e3|B2T,-0.3479718606102201,-0.6371158866179435,-0.06348259428194195,0.993
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_share|B2T,-5.22219609611432,-35.113422639776495,43.38578953690754,0.6295
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_x1e3|H2T,-0.4334537125027557,-0.7142928211928767,-0.1547674327181302,0.9985
+gemma9b,companions,swap shift,alone: adjacency modifier||missed_share|H2T,-6.505067051423719,-42.550903885388045,50.06677399327198,0.635
+gemma9b,companions,swap shift,alone: adjacency modifier||adv_on_property_x1e3|orig,0.11162090366403389,-0.07663663498088386,0.32082546851399724,0.1495
+gemma9b,companions,swap shift,alone: adjacency modifier||adv_on_property_x1e3|tbl,0.08548185189253561,-0.09231003082173708,0.282437053293239,0.1825
+gemma9b,companions,swap shift,alone: adjacency modifier||share_of_general_adv|orig,0.04869206298830925,-0.041005439800737724,0.12725972985841275,0.1495
+gemma9b,companions,swap shift,alone: adjacency modifier||share_of_general_adv|tbl,0.10075140704287487,-0.20903616305767916,0.41992970434207977,0.186
+gemma9b,companions,swap shift,alone: count modifier||behaviour_x1e3,0.7621324813201973,-0.032936341105263924,1.600565282830524,0.0315
+gemma9b,companions,swap shift,alone: count modifier||share_of_general_signal,0.07391358404705606,-0.0034442934323383944,0.1379037909200868,0.0315
+gemma9b,companions,swap shift,alone: count modifier||missed_x1e3|B2,-0.41282077661758393,-1.2310699211021334,0.414677156929987,0.84
+gemma9b,companions,swap shift,alone: count modifier||missed_share|B2,-0.5416653754245965,-8.594803478525634,5.453247296337542,0.8085
+gemma9b,companions,swap shift,alone: count modifier||missed_x1e3|H2,-0.8406508534980145,-1.4324780206216783,-0.26023164413077643,0.9965
+gemma9b,companions,swap shift,alone: count modifier||missed_share|H2,-1.103024571320992,-10.584189802954398,4.98895731618628,0.965
+gemma9b,companions,swap shift,alone: count modifier||missed_x1e3|B2T,-0.553960968674805,-1.3539518214712782,0.22488637615674792,0.916
+gemma9b,companions,swap shift,alone: count modifier||missed_share|B2T,-0.7268565272473508,-9.679533684867884,5.74294030423953,0.8845
+gemma9b,companions,swap shift,alone: count modifier||missed_x1e3|H2T,-0.8002866467352067,-1.4412527839703118,-0.2025892407333753,0.9945
+gemma9b,companions,swap shift,alone: count modifier||missed_share|H2T,-1.0500623793765058,-10.473913944091416,4.960797886737428,0.963
+gemma9b,companions,swap shift,alone: count modifier||adv_on_property_x1e3|orig,0.4278300768804306,-0.044208845445020704,0.9142945376942152,0.0335
+gemma9b,companions,swap shift,alone: count modifier||adv_on_property_x1e3|tbl,0.2463256780604017,-0.1992758807215971,0.7341207766533605,0.1455
+gemma9b,companions,swap shift,alone: count modifier||share_of_general_adv|orig,0.18663107328405826,-0.022046896319121833,0.3725287061901148,0.0335
+gemma9b,companions,swap shift,alone: count modifier||share_of_general_adv|tbl,0.2903266378292255,-0.4367156456164246,1.0630013208045876,0.149
+gemma9b,companions,swap shift,pair + side only||behaviour_x1e3,4.710413526938519,3.6725163398813168,5.858030725712995,0.0
+gemma9b,companions,swap shift,pair + side only||share_of_general_signal,0.4568281167030918,0.36317735420791625,0.5500068058391245,0.0
+gemma9b,companions,swap shift,pair + side only||missed_x1e3|B2,0.15848494144104636,-0.547122898881977,0.8458191636189916,0.3315
+gemma9b,companions,swap shift,pair + side only||missed_share|B2,0.0336456535152768,-0.14235399332019377,0.15558919399744067,0.3315
+gemma9b,companions,swap shift,pair + side only||missed_x1e3|H2,-0.9381408966886305,-1.5039617981916116,-0.4282347411114739,1.0
+gemma9b,companions,swap shift,pair + side only||missed_share|H2,-0.19916317141233347,-0.36817393521079195,-0.08253442404029161,1.0
+gemma9b,companions,swap shift,pair + side only||missed_x1e3|B2T,-1.0022665871980785,-1.598745237555962,-0.4483860232453639,0.999
+gemma9b,companions,swap shift,pair + side only||missed_share|B2T,-0.21277677245664045,-0.4070761588368921,-0.08320609384134058,0.999
+gemma9b,companions,swap shift,pair + side only||missed_x1e3|H2T,-1.0756675484719969,-1.6282485394427955,-0.5764708937273364,1.0
+gemma9b,companions,swap shift,pair + side only||missed_share|H2T,-0.22835947254319197,-0.4012940927891884,-0.1113649427898236,1.0
+gemma9b,companions,swap shift,pair + side only||adv_on_property_x1e3|orig,1.096625838129677,0.6839344653468614,1.5176000531777916,0.0
+gemma9b,companions,swap shift,pair + side only||adv_on_property_x1e3|tbl,0.07340096127391826,-0.26449250384341155,0.4240964360016321,0.3295
+gemma9b,companions,swap shift,pair + side only||share_of_general_adv|orig,0.4783779080084893,0.3073672989262821,0.7152096441914202,0.0
+gemma9b,companions,swap shift,pair + side only||share_of_general_adv|tbl,0.0865125165508095,-0.5613304767570735,0.6242340209881626,0.328

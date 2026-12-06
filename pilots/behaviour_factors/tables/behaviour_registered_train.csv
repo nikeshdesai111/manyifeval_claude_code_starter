@@ -1,0 +1,229 @@
+generator,factor,quantity,est,lo,hi
+llama,position,signal_general_x1e3,7.8116322515645304,6.293432943703911,9.404992032044575
+llama,position,adv_general_x1e3,0.9700875304939081,0.5542092206978585,1.399088362242541
+llama,position,slot number (linear)||share_of_general_signal,0.40504488794552823,0.36588356662957666,0.44806986327753756
+llama,position,slot number (linear)||missed_by_text_x1e3,-0.0026398270928455086,-0.004460136102081851,-0.0007529973932496414
+llama,position,slot number (linear)||missed_by_probe_x1e3,-0.003223576654452641,-0.004456637252239912,-0.0020709844579733083
+llama,position,slot number (linear)||adv_on_property_x1e3,0.0005837495616071326,-0.0009126038891155069,0.0021219111881852254
+llama,position,slot number (linear)||share_of_general_adv,0.0006017493713272696,-0.001264350179198231,0.0018996378071818502
+llama,position,relative position (linear)||share_of_general_signal,0.30686938185766977,0.2600513171419654,0.3469104041217994
+llama,position,relative position (linear)||missed_by_text_x1e3,0.04340557443999668,0.006151774458365239,0.08394346118895077
+llama,position,relative position (linear)||missed_by_probe_x1e3,0.009283390458762612,-0.011804989237047236,0.02952853287049861
+llama,position,relative position (linear)||adv_on_property_x1e3,0.03412218398123407,0.0011350983257969684,0.06770524398064079
+llama,position,relative position (linear)||share_of_general_adv,0.03517433521061876,0.001557509973101507,0.059663331736419994
+llama,position,first / last||share_of_general_signal,0.2790847551268325,0.23167507650377794,0.3180110264025223
+llama,position,first / last||missed_by_text_x1e3,0.29311350627997074,0.11711294729114777,0.47764949668875417
+llama,position,first / last||missed_by_probe_x1e3,0.025670502243721117,-0.06129547601040429,0.11174129090202932
+llama,position,first / last||adv_on_property_x1e3,0.26744300403624965,0.12441041465826613,0.4129052599196707
+llama,position,first / last||share_of_general_adv,0.27568955958034463,0.1845287926261223,0.3688523480572608
+llama,position,every slot at every count||share_of_general_signal,0.5090800860500614,0.4661747256507569,0.5565996214871222
+llama,position,every slot at every count||missed_by_text_x1e3,0.4488871686467965,0.2580868793588357,0.6460941244120099
+llama,position,every slot at every count||missed_by_probe_x1e3,0.11023873453675762,-0.009101809975186663,0.22808668995395634
+llama,position,every slot at every count||adv_on_property_x1e3,0.3386484341100389,0.19760041552115426,0.4845317564726704
+llama,position,every slot at every count||share_of_general_adv,0.3490905959152163,0.2627710808938238,0.46258465971956947
+llama,position,which companion types come before / after||share_of_general_signal,0.6413411787056075,0.5686998824391332,0.7053303027512731
+llama,position,which companion types come before / after||missed_by_text_x1e3,0.30193611790141633,-0.03148859429199249,0.6584967261378964
+llama,position,which companion types come before / after||missed_by_probe_x1e3,-0.16117161700542817,-0.30052683859474344,-0.02763721533716188
+llama,position,which companion types come before / after||adv_on_property_x1e3,0.46310773490684454,0.21715594613062184,0.7352388642736407
+llama,position,which companion types come before / after||share_of_general_adv,0.4773875762232084,0.3243556663738075,0.6169792866267908
+llama,position,first / last + companion types before / after||share_of_general_signal,0.7017685526847164,0.6327718970853523,0.764319793876331
+llama,position,first / last + companion types before / after||missed_by_text_x1e3,0.7141276604956608,0.3044343126970777,1.1570243196684542
+llama,position,first / last + companion types before / after||missed_by_probe_x1e3,-0.059603442105245895,-0.2152781406233381,0.10079317124830398
+llama,position,first / last + companion types before / after||adv_on_property_x1e3,0.7737311026009067,0.46477649827498957,1.1022560893560904
+llama,position,first / last + companion types before / after||share_of_general_adv,0.7975889579850296,0.6582925209117787,0.9899918393668458
+llama,append,signal_general_x1e3,7.911619047619063,6.616282539682557,9.14792539682542
+llama,append,adv_general_x1e3,0.9523404666276043,0.6482797038110701,1.287982236734396
+llama,append,"1 common burden (level, count)||share_of_general_signal",0.028386204313913463,0.020331325908756057,0.03667199428423848
+llama,append,"1 common burden (level, count)||missed_by_text_x1e3",0.015422508997348757,-0.0007250780025790058,0.03129336144748588
+llama,append,"1 common burden (level, count)||missed_by_probe_x1e3",-0.0010042714128385931,-0.006397266681693716,0.004182375982532497
+llama,append,"1 common burden (level, count)||adv_on_property_x1e3",0.01642678041018735,0.00434101377759552,0.028610691333072927
+llama,append,"1 common burden (level, count)||share_of_general_adv",0.017248852680131623,0.004101438764049285,0.03669319550301937
+llama,append,2 + target type||share_of_general_signal,0.1006044921251121,0.08591929604013678,0.1161615672056487
+llama,append,2 + target type||missed_by_text_x1e3,0.015657790413276067,0.0006674089415855603,0.03010746037936753
+llama,append,2 + target type||missed_by_probe_x1e3,-0.0021665074741298185,-0.009960244533742574,0.005707400871575202
+llama,append,2 + target type||adv_on_property_x1e3,0.017824297887405884,0.00790087470785526,0.027889205348629813
+llama,append,2 + target type||share_of_general_adv,0.018716308412814468,0.0077726952816716,0.03524994652250916
+llama,append,3 + added type||share_of_general_signal,0.1637528127130217,0.14211153435782267,0.18642005872305506
+llama,append,3 + added type||missed_by_text_x1e3,0.02567820699232931,0.010325243825677224,0.04101789241111058
+llama,append,3 + added type||missed_by_probe_x1e3,0.003580912815419244,-0.007266779841084522,0.013959296170223765
+llama,append,3 + added type||adv_on_property_x1e3,0.022097294176910066,0.010173302253562111,0.03414016353885241
+llama,append,3 + added type||share_of_general_adv,0.02320314525241194,0.011566682396739785,0.0379579108915385
+llama,append,4 + target x added type||share_of_general_signal,0.6368005605031634,0.5744572369340851,0.7005936624667999
+llama,append,4 + target x added type||missed_by_text_x1e3,0.44810256256051256,0.2806997431360639,0.6183992310112156
+llama,append,4 + target x added type||missed_by_probe_x1e3,-0.03963543299903036,-0.13332527001652408,0.05323532735772054
+llama,append,4 + target x added type||adv_on_property_x1e3,0.48773799555954295,0.355627450681065,0.6248019452634295
+llama,append,4 + target x added type||share_of_general_adv,0.512146666713328,0.4201611107152172,0.646676730105052
+llama,companion,signal_general_x1e3,14.054947089947575,11.494224285714754,16.680024417990243
+llama,companion,adv_general_x1e3,1.197556510325232,0.7529266975280061,1.6795237348485264
+llama,companion,1 general disruptiveness of the companion type||share_of_general_signal,0.0752677329798652,0.06333065459065235,0.08762761104158075
+llama,companion,1 general disruptiveness of the companion type||missed_by_text_x1e3,0.019415387844588666,-0.0008616029788348758,0.03939094647367284
+llama,companion,1 general disruptiveness of the companion type||missed_by_probe_x1e3,0.018001277502699947,0.0008325544754922798,0.03653875064794302
+llama,companion,1 general disruptiveness of the companion type||adv_on_property_x1e3,0.0014141103418887195,-0.013210369045310682,0.016570119387816485
+llama,companion,1 general disruptiveness of the companion type||share_of_general_adv,0.0011808297393036391,-0.013511215148295666,0.013333955283032993
+llama,companion,2 + target x companion type||share_of_general_signal,0.6070631799237947,0.5547757815320732,0.6547108571853799
+llama,companion,2 + target x companion type||missed_by_text_x1e3,0.11703518679126876,0.027592773603416432,0.2054770448373603
+llama,companion,2 + target x companion type||missed_by_probe_x1e3,0.0413500345026202,-0.02642229331019364,0.10553043393988122
+llama,companion,2 + target x companion type||adv_on_property_x1e3,0.07568515228864854,0.00807610505677663,0.14033304388058032
+llama,companion,2 + target x companion type||share_of_general_adv,0.0631996499840279,0.00870607427460512,0.12431085898353393
+llama,companion,3 + side (before / after)||share_of_general_signal,0.6799930435756841,0.6273577900961553,0.7278718313582373
+llama,companion,3 + side (before / after)||missed_by_text_x1e3,0.269369628271191,0.14092778923392257,0.39798963843310375
+llama,companion,3 + side (before / after)||missed_by_probe_x1e3,0.05099653677571795,-0.039555986176379856,0.13435814880402822
+llama,companion,3 + side (before / after)||adv_on_property_x1e3,0.21837309149547304,0.12927102954755437,0.3102403147223564
+llama,companion,3 + side (before / after)||share_of_general_adv,0.1823488825894048,0.11635218926322023,0.27052964923357126
+llama,companion,side dependence alone||share_of_general_signal,0.07554251486778131,0.051880006592946136,0.09533652934761086
+llama,companion,side dependence alone||missed_by_text_x1e3,0.3822548629925274,0.14224288396015644,0.636739198683832
+llama,companion,side dependence alone||missed_by_probe_x1e3,-0.005667994662776596,-0.09082690170278201,0.06903485853131339
+llama,companion,side dependence alone||adv_on_property_x1e3,0.38792285765530404,0.20717717829086002,0.5906137377168549
+llama,companion,side dependence alone||share_of_general_adv,0.3239286449621923,0.19746635823349373,0.48323122885147135
+gemma2b,position,signal_general_x1e3,11.496241082517189,10.339960746931869,12.70381706031676
+gemma2b,position,adv_general_x1e3,3.148790978549543,2.6084926744276027,3.7028954040492637
+gemma2b,position,slot number (linear)||share_of_general_signal,0.3867516304016256,0.3584657351146474,0.414580914487829
+gemma2b,position,slot number (linear)||missed_by_text_x1e3,0.001908785034269545,-0.0007629869810581662,0.004504743369082324
+gemma2b,position,slot number (linear)||missed_by_probe_x1e3,-0.002498156173408695,-0.004033973800710215,-0.0011079071351656387
+gemma2b,position,slot number (linear)||adv_on_property_x1e3,0.00440694120767824,0.0024890771227255764,0.0062778235046635125
+gemma2b,position,slot number (linear)||share_of_general_adv,0.001399566131159411,0.0008552118229000091,0.0018838054045717232
+gemma2b,position,relative position (linear)||share_of_general_signal,0.4012205869957243,0.3605469199364985,0.43880459762625407
+gemma2b,position,relative position (linear)||missed_by_text_x1e3,0.3868210371593528,0.21381376541183328,0.5571295416052996
+gemma2b,position,relative position (linear)||missed_by_probe_x1e3,-0.015466494339639472,-0.08957961455730684,0.04838218327555131
+gemma2b,position,relative position (linear)||adv_on_property_x1e3,0.40228753149899227,0.2704786051048513,0.5322524003928053
+gemma2b,position,relative position (linear)||share_of_general_adv,0.12775936359049836,0.09622788801478675,0.15663395771361027
+gemma2b,position,first / last||share_of_general_signal,0.3446754621951184,0.3051139594098336,0.3800347997960694
+gemma2b,position,first / last||missed_by_text_x1e3,0.8469213658741973,0.5807953423615524,1.102505886784083
+gemma2b,position,first / last||missed_by_probe_x1e3,0.12830808854640394,0.007728743844531517,0.24782678554218093
+gemma2b,position,first / last||adv_on_property_x1e3,0.7186132773277935,0.5391910211406032,0.8954849929862452
+gemma2b,position,first / last||share_of_general_adv,0.22821879325213734,0.18662491354815589,0.2674480924068864
+gemma2b,position,every slot at every count||share_of_general_signal,0.4903715621066777,0.44952556439794306,0.5298852387680967
+gemma2b,position,every slot at every count||missed_by_text_x1e3,1.056508710570694,0.786121086782987,1.3111520263611656
+gemma2b,position,every slot at every count||missed_by_probe_x1e3,0.16372997429442523,0.03419572441375821,0.2842622357552948
+gemma2b,position,every slot at every count||adv_on_property_x1e3,0.8927787362762689,0.6994583033866825,1.0839635397027199
+gemma2b,position,every slot at every count||share_of_general_adv,0.2835306447325754,0.24102394536196725,0.3242185974714799
+gemma2b,position,which companion types come before / after||share_of_general_signal,0.632342801915886,0.5943858896787008,0.6710456622533139
+gemma2b,position,which companion types come before / after||missed_by_text_x1e3,1.9999549735868796,1.5578318726574483,2.4656687410687668
+gemma2b,position,which companion types come before / after||missed_by_probe_x1e3,0.21477601883357664,0.0004628361803416179,0.42826688119082135
+gemma2b,position,which companion types come before / after||adv_on_property_x1e3,1.7851789547533028,1.3997712793535295,2.1940109308697466
+gemma2b,position,which companion types come before / after||share_of_general_adv,0.5669410789456804,0.5116949670935719,0.6139972769666588
+gemma2b,position,first / last + companion types before / after||share_of_general_signal,0.7198561084195404,0.6829172727561044,0.7588919543698208
+gemma2b,position,first / last + companion types before / after||missed_by_text_x1e3,2.906839966438111,2.4181517165345747,3.3955113706874305
+gemma2b,position,first / last + companion types before / after||missed_by_probe_x1e3,0.44536690781017224,0.21885012218793332,0.6608999962036953
+gemma2b,position,first / last + companion types before / after||adv_on_property_x1e3,2.4614730586279387,2.0282420391060327,2.91099767535929
+gemma2b,position,first / last + companion types before / after||share_of_general_adv,0.781720055537567,0.7426055706326431,0.8246022156157786
+gemma2b,append,signal_general_x1e3,13.758984126984092,12.307034920634887,15.263738095238056
+gemma2b,append,adv_general_x1e3,1.2934024844306804,0.9776895621768422,1.5914470605460893
+gemma2b,append,"1 common burden (level, count)||share_of_general_signal",0.04938559386898759,0.03789999833887766,0.06021795813963484
+gemma2b,append,"1 common burden (level, count)||missed_by_text_x1e3",0.009891782326481356,-0.015391938038627222,0.03531335376710097
+gemma2b,append,"1 common burden (level, count)||missed_by_probe_x1e3",0.005090011057236559,-0.016113173419721332,0.024936779488764816
+gemma2b,append,"1 common burden (level, count)||adv_on_property_x1e3",0.004801771269244797,-0.0029290064315445107,0.012733997290689041
+gemma2b,append,"1 common burden (level, count)||share_of_general_adv",0.0037125112461481023,-0.002515219131742252,0.009771373624149862
+gemma2b,append,2 + target type||share_of_general_signal,0.1307617416586264,0.11505925149079604,0.1455486847707497
+gemma2b,append,2 + target type||missed_by_text_x1e3,0.10684792320119182,-0.012019419720095521,0.2145577833266215
+gemma2b,append,2 + target type||missed_by_probe_x1e3,0.03337855410804289,-0.06036142906760316,0.11709604810900297
+gemma2b,append,2 + target type||adv_on_property_x1e3,0.07346936909314891,0.0212306455242853,0.12173072700410639
+gemma2b,append,2 + target type||share_of_general_adv,0.056803176101434566,0.01865257218583613,0.09601932078280882
+gemma2b,append,3 + added type||share_of_general_signal,0.20337226273174472,0.1790472125748726,0.22686171526653326
+gemma2b,append,3 + added type||missed_by_text_x1e3,0.20432208988247222,0.09046320718356184,0.3146101441333114
+gemma2b,append,3 + added type||missed_by_probe_x1e3,0.09343737337546427,0.014565116545081825,0.1727897329783848
+gemma2b,append,3 + added type||adv_on_property_x1e3,0.11088471650700793,0.041488690244407954,0.17427685079272714
+gemma2b,append,3 + added type||share_of_general_adv,0.08573102173668413,0.03244860744446646,0.1329894938465065
+gemma2b,append,4 + target x added type||share_of_general_signal,0.6931791912152315,0.6346924902844561,0.7459991801542044
+gemma2b,append,4 + target x added type||missed_by_text_x1e3,0.6502819307795459,0.40662278245119976,0.8810693688029481
+gemma2b,append,4 + target x added type||missed_by_probe_x1e3,0.1606368511369304,0.025034517218826796,0.2918506049923234
+gemma2b,append,4 + target x added type||adv_on_property_x1e3,0.48964507964261544,0.3093291562927383,0.6598645403627234
+gemma2b,append,4 + target x added type||share_of_general_adv,0.37857131522222454,0.26751579387374175,0.48438143660436533
+gemma2b,companion,signal_general_x1e3,20.944640211641328,18.05633515873171,23.965466825397343
+gemma2b,companion,adv_general_x1e3,2.9583166184895426,2.269352264869456,3.636853628039643
+gemma2b,companion,1 general disruptiveness of the companion type||share_of_general_signal,0.04185121174836301,0.025718858413723143,0.056920967951401905
+gemma2b,companion,1 general disruptiveness of the companion type||missed_by_text_x1e3,-0.0015097079128241896,-0.0043512569805807845,0.0012756371739624593
+gemma2b,companion,1 general disruptiveness of the companion type||missed_by_probe_x1e3,-0.0024267124217728364,-0.004978257833246294,-3.992083944813856e-05
+gemma2b,companion,1 general disruptiveness of the companion type||adv_on_property_x1e3,0.0009170045089486467,-0.0012597995613417583,0.0029451243328916486
+gemma2b,companion,1 general disruptiveness of the companion type||share_of_general_adv,0.0003099751065242134,-0.0004200505136118426,0.0010137701498659113
+gemma2b,companion,2 + target x companion type||share_of_general_signal,0.505812695498799,0.45548879395171493,0.5525638716581598
+gemma2b,companion,2 + target x companion type||missed_by_text_x1e3,0.09566897958961809,-0.03018486366889878,0.21893484453143222
+gemma2b,companion,2 + target x companion type||missed_by_probe_x1e3,-0.008056212022347388,-0.1057205808946272,0.08053971748060429
+gemma2b,companion,2 + target x companion type||adv_on_property_x1e3,0.10372519161196547,0.04670369061838391,0.16276341193137328
+gemma2b,companion,2 + target x companion type||share_of_general_adv,0.035062234705940803,0.016692840397827365,0.05412906045916663
+gemma2b,companion,3 + side (before / after)||share_of_general_signal,0.6091914418780543,0.5530826571251292,0.662360903797307
+gemma2b,companion,3 + side (before / after)||missed_by_text_x1e3,1.4786917662656975,0.9583096005566359,2.0243555234566943
+gemma2b,companion,3 + side (before / after)||missed_by_probe_x1e3,-0.17150582181734267,-0.5485152875082973,0.1998529267904155
+gemma2b,companion,3 + side (before / after)||adv_on_property_x1e3,1.6501975880830402,1.3258944494756038,2.0251954030927037
+gemma2b,companion,3 + side (before / after)||share_of_general_adv,0.5578164209230579,0.47802842552240987,0.6643603670339681
+gemma2b,companion,side dependence alone||share_of_general_signal,0.10582090120056582,0.08825571912773286,0.12437778392868098
+gemma2b,companion,side dependence alone||missed_by_text_x1e3,1.71650637915855,1.3470963642403087,2.1172437815335523
+gemma2b,companion,side dependence alone||missed_by_probe_x1e3,0.1726436334777363,0.0895211958008254,0.26375479566034876
+gemma2b,companion,side dependence alone||adv_on_property_x1e3,1.5438627456808138,1.2037637233541116,1.9169265107678657
+gemma2b,companion,side dependence alone||share_of_general_adv,0.5218720457545478,0.43288476423699335,0.634851108539851
+gemma9b,position,signal_general_x1e3,8.450006785675836,7.47060326916702,9.497113007569347
+gemma9b,position,adv_general_x1e3,0.8934227980182531,0.663747943805279,1.1571501819839158
+gemma9b,position,slot number (linear)||share_of_general_signal,0.4864691690637952,0.44540784792102367,0.5250991283486404
+gemma9b,position,slot number (linear)||missed_by_text_x1e3,-0.0025243632499206427,-0.004721387272101317,-0.0007428683254952561
+gemma9b,position,slot number (linear)||missed_by_probe_x1e3,-0.0031927082170571538,-0.005092440840588274,-0.001738845617601012
+gemma9b,position,slot number (linear)||adv_on_property_x1e3,0.0006683449671365114,-0.0001312844056990171,0.0013724865452614003
+gemma9b,position,slot number (linear)||share_of_general_adv,0.0007480724340357126,-0.00013087071922419675,0.0017328915867544554
+gemma9b,position,relative position (linear)||share_of_general_signal,0.33311194473717753,0.29017688646284456,0.370642248886727
+gemma9b,position,relative position (linear)||missed_by_text_x1e3,0.02182969688210617,-0.0030855249854251873,0.04373317218833759
+gemma9b,position,relative position (linear)||missed_by_probe_x1e3,-0.0014031337293598414,-0.021521147738357907,0.015738369509864805
+gemma9b,position,relative position (linear)||adv_on_property_x1e3,0.02323283061146601,0.009362501099053096,0.03645093407573705
+gemma9b,position,relative position (linear)||share_of_general_adv,0.026004295685088785,0.009771690201730028,0.045267537562565005
+gemma9b,position,first / last||share_of_general_signal,0.20061592616321053,0.1662943852555555,0.22998542747861672
+gemma9b,position,first / last||missed_by_text_x1e3,0.22192865640308893,0.11917078600338266,0.318907723823277
+gemma9b,position,first / last||missed_by_probe_x1e3,0.05648099216124817,-0.027695792225175108,0.13499868999000678
+gemma9b,position,first / last||adv_on_property_x1e3,0.16544766424184076,0.11428043427849682,0.21375266232439855
+gemma9b,position,first / last||share_of_general_adv,0.185184063590977,0.11502640758793063,0.27924558198918015
+gemma9b,position,every slot at every count||share_of_general_signal,0.5362197679890095,0.49177108015634163,0.5769909566698497
+gemma9b,position,every slot at every count||missed_by_text_x1e3,0.3482938159795289,0.2095429649003569,0.47960337271332476
+gemma9b,position,every slot at every count||missed_by_probe_x1e3,0.13108080589402923,0.02678986398532368,0.22613836219840186
+gemma9b,position,every slot at every count||adv_on_property_x1e3,0.21721301008549967,0.15154910956197903,0.27846591397145737
+gemma9b,position,every slot at every count||share_of_general_adv,0.2431245436844806,0.1605286920224169,0.35098450450948576
+gemma9b,position,which companion types come before / after||share_of_general_signal,0.7221558197698886,0.658331078780352,0.7750065809493432
+gemma9b,position,which companion types come before / after||missed_by_text_x1e3,0.577410594811084,0.27918212616497673,0.8906946514841518
+gemma9b,position,which companion types come before / after||missed_by_probe_x1e3,0.00805096945216839,-0.19091722970272698,0.1941870370745479
+gemma9b,position,which companion types come before / after||adv_on_property_x1e3,0.5693596253589157,0.4319451836257625,0.7139482180618189
+gemma9b,position,which companion types come before / after||share_of_general_adv,0.6372790426009292,0.521082313163074,0.7868066773333477
+gemma9b,position,first / last + companion types before / after||share_of_general_signal,0.7536380737800531,0.68684047258986,0.8069336980214314
+gemma9b,position,first / last + companion types before / after||missed_by_text_x1e3,0.8903137619407975,0.5397777308025462,1.24457247178427
+gemma9b,position,first / last + companion types before / after||missed_by_probe_x1e3,0.16775727232694046,-0.058798971115076204,0.3949714953995936
+gemma9b,position,first / last + companion types before / after||adv_on_property_x1e3,0.722556489613857,0.5687702358526509,0.8798488379889509
+gemma9b,position,first / last + companion types before / after||share_of_general_adv,0.8087508973540821,0.6556315774911662,1.0169638237574923
+gemma9b,append,signal_general_x1e3,10.066666666666684,8.779323809523815,11.373150793650803
+gemma9b,append,adv_general_x1e3,2.1121685983836818,1.6796725568442794,2.501879001914016
+gemma9b,append,"1 common burden (level, count)||share_of_general_signal",0.02630428560784915,0.018118909443884928,0.03371443169201184
+gemma9b,append,"1 common burden (level, count)||missed_by_text_x1e3",0.0003943131679068648,-0.012593927700964779,0.012543705157069974
+gemma9b,append,"1 common burden (level, count)||missed_by_probe_x1e3",0.008860350772794819,-0.006191825806125849,0.023443498761532323
+gemma9b,append,"1 common burden (level, count)||adv_on_property_x1e3",-0.008466037604887953,-0.014426120123175271,-0.0024377917377651622
+gemma9b,append,"1 common burden (level, count)||share_of_general_adv",-0.0040082205612594155,-0.00731011809337193,-0.001168646093890016
+gemma9b,append,2 + target type||share_of_general_signal,0.0745039879428341,0.056271895404204436,0.09239673895201027
+gemma9b,append,2 + target type||missed_by_text_x1e3,0.028173090305850593,-0.015007050097519703,0.07613148664780309
+gemma9b,append,2 + target type||missed_by_probe_x1e3,0.022040995937756526,-0.01918909560548916,0.06545596844057658
+gemma9b,append,2 + target type||adv_on_property_x1e3,0.006132094368094067,-0.016089835335555674,0.028315554644449726
+gemma9b,append,2 + target type||share_of_general_adv,0.0029032220121000744,-0.007820868967935322,0.0130448778087546
+gemma9b,append,3 + added type||share_of_general_signal,0.13603801771696264,0.11154964727370115,0.15939120984229166
+gemma9b,append,3 + added type||missed_by_text_x1e3,0.15079107106900905,0.06003196794688708,0.23236066691756624
+gemma9b,append,3 + added type||missed_by_probe_x1e3,0.03164245232573985,-0.02798358894415779,0.08824210688616438
+gemma9b,append,3 + added type||adv_on_property_x1e3,0.11914861874326921,0.06624772694496302,0.1713720919334062
+gemma9b,append,3 + added type||share_of_general_adv,0.0564105625064432,0.03173408681770767,0.07944712246859345
+gemma9b,append,4 + target x added type||share_of_general_signal,0.6142585308605139,0.5337660355030664,0.6847030220834516
+gemma9b,append,4 + target x added type||missed_by_text_x1e3,1.2534854040771015,0.8610796708176606,1.6013800107812357
+gemma9b,append,4 + target x added type||missed_by_probe_x1e3,0.07765623111733191,-0.08281684909817343,0.22231914657687224
+gemma9b,append,4 + target x added type||adv_on_property_x1e3,1.1758291729597699,0.9196983110816531,1.4103910644172681
+gemma9b,append,4 + target x added type||share_of_general_adv,0.5566928576911723,0.4752591975655826,0.6448200086523226
+gemma9b,companion,signal_general_x1e3,10.217602116402434,8.505433915344023,12.194460608466269
+gemma9b,companion,adv_general_x1e3,2.2906175593291724,1.520263513341173,3.1791916018006097
+gemma9b,companion,1 general disruptiveness of the companion type||share_of_general_signal,0.04055951404129528,0.021713273103965532,0.05676244758803311
+gemma9b,companion,1 general disruptiveness of the companion type||missed_by_text_x1e3,0.010665687396748263,-0.017001076591499884,0.03624153436271239
+gemma9b,companion,1 general disruptiveness of the companion type||missed_by_probe_x1e3,-0.002815746914956068,-0.0173498609920033,0.013298084445624364
+gemma9b,companion,1 general disruptiveness of the companion type||adv_on_property_x1e3,0.01348143431170433,-0.008346356421257126,0.03375010629824432
+gemma9b,companion,1 general disruptiveness of the companion type||share_of_general_adv,0.00588550203712421,-0.003480663850079925,0.01717857125648258
+gemma9b,companion,2 + target x companion type||share_of_general_signal,0.2888045072594629,0.23450449658948597,0.3437651113058117
+gemma9b,companion,2 + target x companion type||missed_by_text_x1e3,0.07508993903578584,-0.06425468008773298,0.20980190009296337
+gemma9b,companion,2 + target x companion type||missed_by_probe_x1e3,-0.03373173075388574,-0.11750746185431309,0.05035073043214561
+gemma9b,companion,2 + target x companion type||adv_on_property_x1e3,0.10882166978967159,0.007595209985975775,0.20796462835068757
+gemma9b,companion,2 + target x companion type||share_of_general_adv,0.04750756814312598,0.003229004021472681,0.09550536176928097
+gemma9b,companion,3 + side (before / after)||share_of_general_signal,0.4707884828706334,0.3882238947308549,0.5526895819049465
+gemma9b,companion,3 + side (before / after)||missed_by_text_x1e3,0.41541916948869556,0.21635314102334305,0.6180239607134329
+gemma9b,companion,3 + side (before / after)||missed_by_probe_x1e3,0.016905617968291903,-0.10679386956409208,0.13040701403954336
+gemma9b,companion,3 + side (before / after)||adv_on_property_x1e3,0.3985135515204037,0.2588186960834228,0.5431707511394775
+gemma9b,companion,3 + side (before / after)||share_of_general_adv,0.17397646756759863,0.10866316690288778,0.26379675230918814
+gemma9b,companion,side dependence alone||share_of_general_signal,0.1971929183304299,0.15837449970578604,0.23840235158865916
+gemma9b,companion,side dependence alone||missed_by_text_x1e3,1.0220106845058696,0.7627765532859382,1.2996685332346405
+gemma9b,companion,side dependence alone||missed_by_probe_x1e3,0.20631314886383953,0.10311116980166728,0.3197502096468075
+gemma9b,companion,side dependence alone||adv_on_property_x1e3,0.8156975356420301,0.6502855490354061,0.9847695351429556
+gemma9b,companion,side dependence alone||share_of_general_adv,0.35610376438435853,0.24414024247793376,0.5383661988397281

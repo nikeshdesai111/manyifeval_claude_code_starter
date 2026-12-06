@@ -1,0 +1,24 @@
+{
+ "model": "gemma9b",
+ "spec": "H2+O",
+ "type": "detectable_format:title",
+ "rows": 274650,
+ "columns": 3634,
+ "widths_effective": [
+  3584,
+  0,
+  20,
+  30
+ ],
+ "objective_saved": 0.002264564165141395,
+ "max_abs_gradient_saved": 7.55258571381075e-10,
+ "gtol": 1e-09,
+ "coef_norm": 1.2082203467040709,
+ "pred_min": 1.863549945912979e-06,
+ "pred_max": 0.012185910124155097,
+ "pred_mean": 0.0002679780955521596,
+ "min_scale": 0.20107144510898411,
+ "n_scale_one_constant": 1028,
+ "coef_norm_O_block": 0.7801515897823944,
+ "coef_maxabs_O_block": 0.4040146874946665
+}

@@ -1,0 +1,1 @@
+{"model": "gemma9b", "spec": "H2+O", "blocks": [["H21", "P"], ["ER", "R"], ["S", "S"], ["O", "S"]], "setting": {"P": 1000000.0, "R": 10000000.0}, "n_fitting_groups": 50, "not_converged": ["startend:quotation"], "wall_s": 932.9}

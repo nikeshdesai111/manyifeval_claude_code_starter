@@ -73,6 +73,37 @@ where the advantage sits replicates in all three models; what overlaps with it r
    answer is organised (two models); for bullet lists the natural format reverses the effect of placement (two
    models, with the failure types from training pools). What it should not say: that the short-list reference
    explains the advantage in general, or that the bullet-list reversal holds for Llama.
+3g. **Behaviour first: what do position, appending and companions actually do, task-generally?** (TRAIN only,
+   exploratory.) One property recurs in every controlled target: what a companion type does to a target depends on
+   whether it precedes or follows it [C2.20-C2.23]. The slot number as a line, unordered type compatibility and general
+   burden are effects both predictors already have; first/last position is a smaller property on which the probe is
+   ahead; adjacency, proximity and count modifiers contribute nothing reliable.
+3h. **Does that property account for the probe's task-general advantage?** On the registered contrasts the
+   ordered-companion block of the existing table alone closes about half (position), a third to a half (appending) and a
+   quarter to a third (companions) of the task-general advantage, through the text baseline's gain; verified against
+   full refits [C2.24-C2.26].
+3i. **Is it one property?** Yes on the evidence: the table learned from appends predicts after-side swaps as well as
+   the swap experiment itself and fails on before-side swaps, and the order learned from position moves predicts swaps
+   [C2.27]; slot-fixed examples [C2.28].
+3j. **Held-out validation (frozen specification, level B).** Replicates for appending and companions in all three
+   models, for position in the two Gemma models, and both shared-property tests in all three [C2.29]. Llama has no
+   task-general positional advantage on held-out pools.
+3k. **How general is it?** On the Gemma models it is concentrated on the quotation instruction, almost entirely on
+   Gemma-9B [C2.30]. Strongly interacting pairs are in general more order-sensitive, also without quotation, but mostly
+   as a between-target relationship [C2.31]. On ordering effects the probe captures most of the effect and the text
+   about a fifth to a quarter, in strongly and weakly order-sensitive pairs alike: the probe's ABSOLUTE advantage grows
+   with ordering sensitivity, its RELATIVE skill does not measurably (corrected estimator, 2026-12-06; METHODOLOGY
+   2.18a). Wording for the paper: "the advantage is concentrated where ordering matters", never "the probe is
+   relatively better on order-sensitive pairs".
+   **Proposal for the paper (owner's question of 2026-12-05).** The task-general results for position, appending and
+   companions can be organised around the ordered type relationship as one finding, with the three experiments as
+   complementary evidence: behaviour (3g), predictive advantage and closure (3h), shared property (3i), held-out
+   validation (3j). The paper must then say, in the same place, that (a) on Gemma-9B this is essentially the quotation
+   instruction; (b) position on Llama has no task-general advantage to explain; (c) on position the ordered-companion
+   block cannot be separated from neighbours and slot; (d) a task-general advantage remains after the whole table on
+   appending and companions and is unexplained; (e) the evidence is predictive overlap. Proposed placement: one main-text
+   figure (behaviour share and advantage share by property) and one example panel; block tables, verification,
+   specificity, the quotation breakdown and strength-versus-ordering in the appendix.
 4. **Is the task effect a fixed property of the task-instruction pair, or does it depend on the list?** About half
    and half [C3.1]. The probe's edge is mostly in the fixed half [C3.2]; the list-dependent half is nearly invisible
    to text and mostly unpredicted by anyone [C3.3, C3.10].
@@ -196,3 +227,19 @@ confirmation plan is still the owner's open decision.
    sentence in the methods or limitations states that this baseline was adopted after the held-out pools had been
    seen and that the registered comparison (appendix table, side by side) gives larger gaps on position, appending
    and companions. The paper must not describe the table-augmented comparison as pre-specified.
+5. **Other-model state: scored on training pools, 2026-12-06 [C4.6-C4.8].** Another model's hidden state for the same
+   prompt recovers most of the probe's advantage: 84 to 100 percent of the pooled likelihood gain, and on the
+   context-averaged task-instruction effect (the paper's main locus) it does as well as the own state on Llama and
+   better on Gemma-2B. A model-specific part exists: the own state is ahead on position in all three models, on Llama's
+   task-specific contextual effects, and on Gemma-9B's task effect.
+   **Consequence for the central claim.** The defensible headline is that a language model's hidden state for the prompt,
+   read before generation, predicts violations better than a sentence-encoder baseline with explicit structure; the
+   generating model's own state adds a further, smaller, factor-dependent part, clearest for position. Title, abstract and
+   contributions must not say that the advantage is specific to the generating model's own representations. This also
+   changes how Question 3 is read: the context-averaged task-instruction advantage is, for two of three models, about
+   what a capable language model infers from the prompt, not about self-knowledge.
+   **Still open:** training pools only; held-out validation needs a hashed specification and six all-training fits
+   (owner's decision); "other" is confounded with model size and family.
+6. **Deferred by the owner on 2026-12-05:** nonlinear heads, explicit task-embedding interactions, a stronger text
+   encoder. The limitation section should state that the text baseline is a linear head on a frozen sentence encoder
+   plus the structure table.

@@ -1,0 +1,1 @@
+{"model": "llama", "spec": "B2+O", "blocks": [["EP", "P"], ["ER", "R"], ["S", "S"], ["O", "S"]], "setting": {"P": 1000000.0, "R": 10000000.0}, "n_fitting_groups": 50, "not_converged": [], "wall_s": 42.2}

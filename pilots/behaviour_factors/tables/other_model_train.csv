@@ -1,0 +1,433 @@
+split,generator,source,role,pair,block,factor,quantity,est,lo,hi,p_le0
+train,llama,gemma2b,second,registered,eval1,pooled NLL per response,text,0.41568321680564907,0.39309713640237104,0.4386447973829789,0.0
+train,llama,gemma2b,second,registered,eval1,pooled NLL per response,own,0.39094772103037817,0.36774183578789443,0.4141263774295001,0.0
+train,llama,gemma2b,second,registered,eval1,pooled NLL per response,other,0.3966667174197605,0.3746739418303933,0.4189907608337159,0.0
+train,llama,gemma2b,second,registered,eval1,pooled NLL per response,own_minus_text_advantage,0.0247354957752709,0.018442416985037912,0.03096556022752849,0.0
+train,llama,gemma2b,second,registered,eval1,pooled NLL per response,other_minus_text_advantage,0.019016499385888563,0.013601624099941286,0.023940158064844085,0.0
+train,llama,gemma2b,second,registered,eval1,pooled NLL per response,own_minus_other_advantage,0.005718996389382336,0.0013801458658586287,0.0099993634146928,0.006
+train,llama,gemma2b,second,registered,eval1,pooled NLL per response,share_of_own_advantage_recovered_by_other,0.7687939452946055,0.6223438274169607,0.9334110769060632,0.0
+train,llama,gemma2b,second,registered,eval1,type-macro NLL per response,text,0.4264129378166004,0.4030587489093728,0.4507754261957142,0.0
+train,llama,gemma2b,second,registered,eval1,type-macro NLL per response,own,0.40825746712851707,0.38347109036875204,0.4335197095709743,0.0
+train,llama,gemma2b,second,registered,eval1,type-macro NLL per response,other,0.40957892909704335,0.3871066525420054,0.43254080116546345,0.0
+train,llama,gemma2b,second,registered,eval1,type-macro NLL per response,own_minus_text_advantage,0.01815547068808332,0.009869583575802462,0.025973124571965205,0.0
+train,llama,gemma2b,second,registered,eval1,type-macro NLL per response,other_minus_text_advantage,0.016834008719557036,0.01147327285927921,0.022461285105867278,0.0
+train,llama,gemma2b,second,registered,eval1,type-macro NLL per response,own_minus_other_advantage,0.001321461968526283,-0.004868967097768971,0.006873040125705195,0.3175
+train,llama,gemma2b,second,registered,eval1,type-macro NLL per response,share_of_own_advantage_recovered_by_other,0.9272141168229998,0.6971892938258824,1.42555988066847,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled NLL per response,text,0.41568321680564907,0.39309713640237104,0.4386447973829789,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled NLL per response,own,0.39094772103037817,0.36774183578789443,0.4141263774295001,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled NLL per response,other,0.39499534050701224,0.371791193218527,0.4183733368152627,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled NLL per response,own_minus_text_advantage,0.0247354957752709,0.018442416985037912,0.03096556022752849,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled NLL per response,other_minus_text_advantage,0.02068787629863683,0.014015205710427848,0.02726412853071434,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled NLL per response,own_minus_other_advantage,0.004047619476634068,-0.00021054110737313143,0.008148352562505925,0.032
+train,llama,gemma9b,primary,registered,eval1,pooled NLL per response,share_of_own_advantage_recovered_by_other,0.8363639235935331,0.6721637999034754,1.0096184656976224,0.0
+train,llama,gemma9b,primary,registered,eval1,type-macro NLL per response,text,0.4264129378166004,0.4030587489093728,0.4507754261957142,0.0
+train,llama,gemma9b,primary,registered,eval1,type-macro NLL per response,own,0.40825746712851707,0.38347109036875204,0.4335197095709743,0.0
+train,llama,gemma9b,primary,registered,eval1,type-macro NLL per response,other,0.4063023807266266,0.3831382115216297,0.4303725647689309,0.0
+train,llama,gemma9b,primary,registered,eval1,type-macro NLL per response,own_minus_text_advantage,0.01815547068808332,0.009869583575802462,0.025973124571965205,0.0
+train,llama,gemma9b,primary,registered,eval1,type-macro NLL per response,other_minus_text_advantage,0.02011055708997378,0.012246511979983877,0.028458482708988424,0.0
+train,llama,gemma9b,primary,registered,eval1,type-macro NLL per response,own_minus_other_advantage,-0.00195508640189046,-0.008016169463853189,0.0033779876796407554,0.7525
+train,llama,gemma9b,primary,registered,eval1,type-macro NLL per response,share_of_own_advantage_recovered_by_other,1.1076858009070356,0.8247900608205252,1.6222368741296465,0.0
+train,llama,gemma2b,second,registered,eval1,pooled AUROC,text,0.8171979635739417,0.79961260234528,0.832407296315603,0.0
+train,llama,gemma2b,second,registered,eval1,pooled AUROC,own,0.8419617439721012,0.8252269690124427,0.8566946044294053,0.0
+train,llama,gemma2b,second,registered,eval1,pooled AUROC,other,0.8361174020263694,0.8200907578367369,0.8516632413491093,0.0
+train,llama,gemma2b,second,registered,eval1,pooled AUROC,own_minus_text_advantage,0.02476378039815952,0.019863848995722532,0.029731545535143122,0.0
+train,llama,gemma2b,second,registered,eval1,pooled AUROC,other_minus_text_advantage,0.018919438452427717,0.01445956291929657,0.02352715874324286,0.0
+train,llama,gemma2b,second,registered,eval1,pooled AUROC,own_minus_other_advantage,0.005844341945731801,0.00253011237698475,0.009271094665512779,0.0
+train,llama,gemma2b,second,registered,eval1,pooled AUROC,share_of_own_advantage_recovered_by_other,0.7639963748763431,0.6486197711537219,0.8872598066123791,0.0
+train,llama,gemma2b,second,registered,eval1,within-type AUROC (macro),text,0.6315245952196243,0.6107851187679535,0.6543652033005503,0.0
+train,llama,gemma2b,second,registered,eval1,within-type AUROC (macro),own,0.6715236291389032,0.6495126784936333,0.6919917007162397,0.0
+train,llama,gemma2b,second,registered,eval1,within-type AUROC (macro),other,0.6536102601396233,0.6338760165602946,0.6720809397043206,0.0
+train,llama,gemma2b,second,registered,eval1,within-type AUROC (macro),own_minus_text_advantage,0.03999903391927884,0.026261227735566835,0.047757132006437955,0.0
+train,llama,gemma2b,second,registered,eval1,within-type AUROC (macro),other_minus_text_advantage,0.02208566491999897,0.011636593005721821,0.032043953362552946,0.0
+train,llama,gemma2b,second,registered,eval1,within-type AUROC (macro),own_minus_other_advantage,0.017913368999279866,0.009102644705319587,0.024489665928400753,0.0
+train,llama,gemma2b,second,registered,eval1,within-type AUROC (macro),share_of_own_advantage_recovered_by_other,0.5521549586564906,0.33739797345786676,0.7582498703976973,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled AUROC,text,0.8171979635739417,0.79961260234528,0.832407296315603,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled AUROC,own,0.8419617439721012,0.8252269690124427,0.8566946044294053,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled AUROC,other,0.8394810035401407,0.8230615361371855,0.8537603695649355,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled AUROC,own_minus_text_advantage,0.02476378039815952,0.019863848995722532,0.029731545535143122,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled AUROC,other_minus_text_advantage,0.02228303996619896,0.016116342358116702,0.02850784170120016,0.0
+train,llama,gemma9b,primary,registered,eval1,pooled AUROC,own_minus_other_advantage,0.0024807404319605597,-0.0009139236170483817,0.006115366964224558,0.09666666666666666
+train,llama,gemma9b,primary,registered,eval1,pooled AUROC,share_of_own_advantage_recovered_by_other,0.8998238398146621,0.7443552512257889,1.0361439538299078,0.0
+train,llama,gemma9b,primary,registered,eval1,within-type AUROC (macro),text,0.6315245952196243,0.6107851187679535,0.6543652033005503,0.0
+train,llama,gemma9b,primary,registered,eval1,within-type AUROC (macro),own,0.6715236291389032,0.6495126784936333,0.6919917007162397,0.0
+train,llama,gemma9b,primary,registered,eval1,within-type AUROC (macro),other,0.6770153703414576,0.6548584045591157,0.7003700887798677,0.0
+train,llama,gemma9b,primary,registered,eval1,within-type AUROC (macro),own_minus_text_advantage,0.03999903391927884,0.026261227735566835,0.047757132006437955,0.0
+train,llama,gemma9b,primary,registered,eval1,within-type AUROC (macro),other_minus_text_advantage,0.045490775121833305,0.03115134997160653,0.05593360782795242,0.0
+train,llama,gemma9b,primary,registered,eval1,within-type AUROC (macro),own_minus_other_advantage,-0.005491741202554468,-0.01299827871482867,0.003364782335221749,0.8833333333333333
+train,llama,gemma9b,primary,registered,eval1,within-type AUROC (macro),share_of_own_advantage_recovered_by_other,1.137296846059763,0.9120093990283641,1.388993516332301,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position,own_minus_text_advantage,2.201113392756762,1.7074527400910968,2.7419679757478317,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position,other_minus_text_advantage,1.591873644598226,1.1352763913701023,2.0760705033695874,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position,own_minus_other_advantage,0.6092397481585361,0.3612334162876576,0.8670630908815068,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position,share_of_own_advantage_recovered_by_other,0.7232129202596419,0.6106140428992518,0.8257838605038207,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position,own_minus_text_advantage,2.201113392756762,1.7074527400910968,2.7419679757478317,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position,other_minus_text_advantage,1.4172081565526387,1.0541275578275342,1.7875691274478753,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position,own_minus_other_advantage,0.7839052362041237,0.5054775372382169,1.075425968717556,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position,share_of_own_advantage_recovered_by_other,0.6438596762966721,0.5546446645458151,0.7393915833642308,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_text_advantage,0.970087530493914,0.5600360645010815,1.428274685417783,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|other_minus_text_advantage,1.0193506957613587,0.5633903087266422,1.516416799200698,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_other_advantage,-0.049263165267444606,-0.24711970765267127,0.14687653503797193,0.675
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|share_of_own_advantage_recovered_by_other,1.0507821858532318,0.8320666220515596,1.2988620096224546,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_text_advantage,1.2310258622628516,0.959895294880129,1.5172629794436094,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|other_minus_text_advantage,0.5725229488368171,0.3655726006811558,0.7826565141820757,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_other_advantage,0.6585029134260345,0.3932479981275711,0.9563080249433222,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|share_of_own_advantage_recovered_by_other,0.4650779210961618,0.3025753212377487,0.6247534530004183,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_text_advantage,0.970087530493914,0.5600360645010815,1.428274685417783,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|other_minus_text_advantage,0.7417761485224639,0.4511885700565706,1.0425640776718208,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_other_advantage,0.22831138197145026,0.024392810176940588,0.4561826655794939,0.0165
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|share_of_own_advantage_recovered_by_other,0.7646486788102441,0.6243261011064919,0.959371552402982,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_text_advantage,1.2310258622628516,0.959895294880129,1.5172629794436094,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|other_minus_text_advantage,0.6754320080301617,0.45237648699350763,0.9094923829226187,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_other_advantage,0.5555938542326898,0.293694376063897,0.8149187207729819,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|share_of_own_advantage_recovered_by_other,0.5486741007931334,0.39206288691520946,0.7363371229451351,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,own_minus_text_advantage,4.9054888112355295,3.888010933303716,6.018114962918357,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,other_minus_text_advantage,3.004602391265217,2.154447167233282,3.9230228436484778,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,own_minus_other_advantage,1.900886419970313,1.3091001146609156,2.5612768978751226,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,share_of_own_advantage_recovered_by_other,0.6124980622488582,0.4978683315127625,0.7173908865223437,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,own_minus_text_advantage,4.9054888112355295,3.888010933303716,6.018114962918357,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,other_minus_text_advantage,2.860074133321719,2.1402580333688803,3.567805468525908,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,own_minus_other_advantage,2.045414677913811,1.2940703000854301,2.8069213632779086,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,share_of_own_advantage_recovered_by_other,0.5830355023481057,0.482595687281288,0.6956431725606645,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",append,own_minus_text_advantage,1.732028720807799,1.432913601592879,2.0311302592773965,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",append,other_minus_text_advantage,0.7521788658664472,0.4422269353563234,1.0831079096157559,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",append,own_minus_other_advantage,0.9798498549413517,0.7623497522538054,1.1866082404224616,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",append,share_of_own_advantage_recovered_by_other,0.43427620848899046,0.28586101001824216,0.5664668481133516,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",append,own_minus_text_advantage,1.732028720807799,1.432913601592879,2.0311302592773965,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",append,other_minus_text_advantage,0.8032551704728053,0.5275194311091211,1.0994307304867939,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",append,own_minus_other_advantage,0.9287735503349936,0.6668097803346096,1.2052375038573104,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",append,share_of_own_advantage_recovered_by_other,0.46376550274419004,0.32791137008171445,0.5968907041863106,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_text_advantage,0.9523404666276041,0.6328179028900831,1.2805906204794961,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|other_minus_text_advantage,0.6340827107833326,0.34767183565194665,0.9452006927459384,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_other_advantage,0.31825775584427146,0.12260453102266185,0.5063997528020266,0.0005
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|share_of_own_advantage_recovered_by_other,0.6658151501518411,0.4664982524563471,0.8574542073071731,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_text_advantage,0.7796882541801984,0.5455971548888525,1.0306533782133096,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|other_minus_text_advantage,0.11809615508311805,-0.1197878085850923,0.3611824170067482,0.171
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_other_advantage,0.6615920990970803,0.4228214122078201,0.8889991506899027,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|share_of_own_advantage_recovered_by_other,0.15146586401675374,-0.19155659182582274,0.41613163944773474,0.171
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_text_advantage,0.9523404666276041,0.6328179028900831,1.2805906204794961,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|other_minus_text_advantage,0.580026467609988,0.34365281494175975,0.8233204965152461,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_other_advantage,0.372313999017616,0.15395239394496674,0.6210277064623199,0.001
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|share_of_own_advantage_recovered_by_other,0.6090536818874853,0.43098687011574277,0.8052328799038199,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_text_advantage,0.7796882541801984,0.5455971548888525,1.0306533782133096,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|other_minus_text_advantage,0.2232287028628155,0.02568540102325934,0.43897983091120624,0.0115
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_other_advantage,0.5564595513173829,0.33700714571087526,0.7556958927860001,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|share_of_own_advantage_recovered_by_other,0.28630507342646694,0.03528971765306186,0.5052692977764641,0.0115
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",companion,own_minus_text_advantage,2.412080842878958,1.795221570808353,3.0168615272427015,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",companion,other_minus_text_advantage,0.7197935757809193,0.22739417981755516,1.2394638837761172,0.0015
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",companion,own_minus_other_advantage,1.6922872670980387,1.2697478896647219,2.095016192564949,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",companion,share_of_own_advantage_recovered_by_other,0.29841187865071883,0.1121232141173532,0.44715844859077475,0.0015
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",companion,own_minus_text_advantage,2.412080842878958,1.795221570808353,3.0168615272427015,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",companion,other_minus_text_advantage,1.4298031646766267,0.9984958508850981,1.857021234222702,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",companion,own_minus_other_advantage,0.9822776782023313,0.5334241068885569,1.442173317753237,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",companion,share_of_own_advantage_recovered_by_other,0.5927675139486925,0.45444918329165135,0.7423361139525028,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_text_advantage,1.1975565103252568,0.7480118823992872,1.6623113737411082,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|other_minus_text_advantage,0.6283717802395283,0.19786187705591252,1.1001978961103693,0.0005
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_other_advantage,0.5691847300857283,0.23387122162751472,0.9048267485254563,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|share_of_own_advantage_recovered_by_other,0.5247115896592324,0.2178591874339628,0.7878522977559556,0.0005
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_text_advantage,1.2145243325537014,0.6758053146537409,1.7252063096933112,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|other_minus_text_advantage,0.0914217955413077,-0.339836832311825,0.476150042678235,0.343
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_other_advantage,1.1231025370123937,0.699471861959497,1.5520103594644685,0.0
+train,llama,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|share_of_own_advantage_recovered_by_other,0.07527374552396247,-0.4228239582354478,0.34026687872040606,0.343
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_text_advantage,1.1975565103252568,0.7480118823992872,1.6623113737411082,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|other_minus_text_advantage,0.7950623802495514,0.45750687504032994,1.1277470943367942,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_other_advantage,0.40249413007570517,0.07835480763491422,0.7451066313408282,0.008
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|share_of_own_advantage_recovered_by_other,0.6639038520475433,0.45962074091624455,0.9182151140076886,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_text_advantage,1.2145243325537014,0.6758053146537409,1.7252063096933112,0.0
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|other_minus_text_advantage,0.6347407844270667,0.2438742593061722,1.0132892522884887,0.0005
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_other_advantage,0.5797835481266347,0.15494359190929008,0.9929249316275716,0.0025
+train,llama,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|share_of_own_advantage_recovered_by_other,0.5226250042207375,0.2664182409652078,0.8270411209219773,0.0005
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",task,own_minus_text_advantage,10.916074231353893,7.015813370885035,14.817358979573536,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",task,other_minus_text_advantage,8.71282424815742,6.222039851730872,10.882753100576599,0.0
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",task,own_minus_other_advantage,2.203249983196473,-1.0425557033957948,5.545063935418179,0.0865
+train,llama,gemma2b,second,registered,"factor, overall (x1e3)",task,share_of_own_advantage_recovered_by_other,0.7981646206776289,0.5914436669409969,1.1259547634055151,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",task,own_minus_text_advantage,10.916074231353893,7.015813370885035,14.817358979573536,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",task,other_minus_text_advantage,12.700077620009964,9.488586645687825,15.805040240522976,0.0
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",task,own_minus_other_advantage,-1.784003388656072,-4.081965071379628,0.40451543595256784,0.9325
+train,llama,gemma9b,primary,registered,"factor, overall (x1e3)",task,share_of_own_advantage_recovered_by_other,1.1634290268503247,0.9696337965662375,1.5203628030991683,0.0
+train,gemma2b,llama,second,registered,eval1,pooled NLL per response,text,0.4728038110598775,0.45095502608768995,0.4955278081030911,0.0
+train,gemma2b,llama,second,registered,eval1,pooled NLL per response,own,0.4405087123451805,0.41896840164405563,0.463056547349779,0.0
+train,gemma2b,llama,second,registered,eval1,pooled NLL per response,other,0.44443845890623046,0.42147951603993583,0.4691227053259325,0.0
+train,gemma2b,llama,second,registered,eval1,pooled NLL per response,own_minus_text_advantage,0.03229509871469699,0.028380177128422272,0.0366852535354401,0.0
+train,gemma2b,llama,second,registered,eval1,pooled NLL per response,other_minus_text_advantage,0.02836535215364705,0.020709707300389155,0.03598170744705021,0.0
+train,gemma2b,llama,second,registered,eval1,pooled NLL per response,own_minus_other_advantage,0.0039297465610499405,-0.0016553674812544675,0.009596468407496068,0.0915
+train,gemma2b,llama,second,registered,eval1,pooled NLL per response,share_of_own_advantage_recovered_by_other,0.878317555373764,0.689729317121637,1.0496951705067867,0.0
+train,gemma2b,llama,second,registered,eval1,type-macro NLL per response,text,0.48865949246832224,0.46689979326967285,0.5102167596390581,0.0
+train,gemma2b,llama,second,registered,eval1,type-macro NLL per response,own,0.4639612588400432,0.4421201365753136,0.48703634475540264,0.0
+train,gemma2b,llama,second,registered,eval1,type-macro NLL per response,other,0.46683233697744686,0.44279463149629933,0.49306933671888337,0.0
+train,gemma2b,llama,second,registered,eval1,type-macro NLL per response,own_minus_text_advantage,0.024698233628279054,0.019992575681066035,0.02921265007198737,0.0
+train,gemma2b,llama,second,registered,eval1,type-macro NLL per response,other_minus_text_advantage,0.021827155490875383,0.012181868449227726,0.030728818281460294,0.0
+train,gemma2b,llama,second,registered,eval1,type-macro NLL per response,own_minus_other_advantage,0.002871078137403671,-0.0036939797453028,0.009789197950869605,0.1975
+train,gemma2b,llama,second,registered,eval1,type-macro NLL per response,share_of_own_advantage_recovered_by_other,0.8837537056044228,0.574496666430936,1.1444572548194478,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled NLL per response,text,0.4728038110598775,0.45095502608768995,0.4955278081030911,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled NLL per response,own,0.4405087123451805,0.41896840164405563,0.463056547349779,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled NLL per response,other,0.44065273381561204,0.417435933826104,0.4661910053925287,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled NLL per response,own_minus_text_advantage,0.03229509871469699,0.028380177128422272,0.0366852535354401,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled NLL per response,other_minus_text_advantage,0.03215107724426547,0.02431638796119813,0.039802881814959716,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled NLL per response,own_minus_other_advantage,0.00014402147043152125,-0.005706607869472189,0.006413249346940276,0.4865
+train,gemma2b,gemma9b,primary,registered,eval1,pooled NLL per response,share_of_own_advantage_recovered_by_other,0.9955404542434181,0.7955694375472148,1.1783963384690967,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,type-macro NLL per response,text,0.48865949246832224,0.46689979326967285,0.5102167596390581,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,type-macro NLL per response,own,0.4639612588400432,0.4421201365753136,0.48703634475540264,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,type-macro NLL per response,other,0.4589876897882816,0.4355326729974111,0.4836324428805094,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,type-macro NLL per response,own_minus_text_advantage,0.024698233628279054,0.019992575681066035,0.02921265007198737,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,type-macro NLL per response,other_minus_text_advantage,0.02967180268004066,0.019686353513191396,0.03866667628517534,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,type-macro NLL per response,own_minus_other_advantage,-0.004973569051761606,-0.01196021752815348,0.002185098808256009,0.9165
+train,gemma2b,gemma9b,primary,registered,eval1,type-macro NLL per response,share_of_own_advantage_recovered_by_other,1.20137347174767,0.9019559863904278,1.4805718864434496,0.0
+train,gemma2b,llama,second,registered,eval1,pooled AUROC,text,0.8449743650228347,0.8287722148931979,0.8595470904984962,0.0
+train,gemma2b,llama,second,registered,eval1,pooled AUROC,own,0.8638061576459027,0.8482526508221098,0.8778275802654621,0.0
+train,gemma2b,llama,second,registered,eval1,pooled AUROC,other,0.8637583782326231,0.8485865511261415,0.8781878441701377,0.0
+train,gemma2b,llama,second,registered,eval1,pooled AUROC,own_minus_text_advantage,0.018831792623068,0.016026297160801395,0.022110528434135104,0.0
+train,gemma2b,llama,second,registered,eval1,pooled AUROC,other_minus_text_advantage,0.018784013209788397,0.014085475800903,0.02370494155085373,0.0
+train,gemma2b,llama,second,registered,eval1,pooled AUROC,own_minus_other_advantage,4.777941327960278e-05,-0.003162654953440863,0.002959825218684258,0.48333333333333334
+train,gemma2b,llama,second,registered,eval1,pooled AUROC,share_of_own_advantage_recovered_by_other,0.9974628324432017,0.8346407019893126,1.1660385962465325,0.0
+train,gemma2b,llama,second,registered,eval1,within-type AUROC (macro),text,0.6939748035034283,0.6699449470487723,0.7115154289956199,0.0
+train,gemma2b,llama,second,registered,eval1,within-type AUROC (macro),own,0.7273522750843128,0.7050888629297147,0.7432048841631794,0.0
+train,gemma2b,llama,second,registered,eval1,within-type AUROC (macro),other,0.7299985240187913,0.7038977777490587,0.7466711174742042,0.0
+train,gemma2b,llama,second,registered,eval1,within-type AUROC (macro),own_minus_text_advantage,0.033377471580884444,0.02729784336854884,0.040280143187506084,0.0
+train,gemma2b,llama,second,registered,eval1,within-type AUROC (macro),other_minus_text_advantage,0.036023720515362956,0.024243913811738797,0.0461537010655095,0.0
+train,gemma2b,llama,second,registered,eval1,within-type AUROC (macro),own_minus_other_advantage,-0.0026462489344785123,-0.00907912208103151,0.004404879202608388,0.77
+train,gemma2b,llama,second,registered,eval1,within-type AUROC (macro),share_of_own_advantage_recovered_by_other,1.0792824863341068,0.8551114938143698,1.2668419166827258,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled AUROC,text,0.8449743650228347,0.8287722148931979,0.8595470904984962,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled AUROC,own,0.8638061576459027,0.8482526508221098,0.8778275802654621,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled AUROC,other,0.8668179476045224,0.8519442561084419,0.881340225687896,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled AUROC,own_minus_text_advantage,0.018831792623068,0.016026297160801395,0.022110528434135104,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled AUROC,other_minus_text_advantage,0.021843582581687615,0.01746144721923854,0.026949473171572414,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,pooled AUROC,own_minus_other_advantage,-0.003011789958619615,-0.0064114358334337205,7.609906008251277e-05,0.9666666666666667
+train,gemma2b,gemma9b,primary,registered,eval1,pooled AUROC,share_of_own_advantage_recovered_by_other,1.1599311344863856,0.9961384398528933,1.3389127078014373,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,within-type AUROC (macro),text,0.6939748035034283,0.6699449470487723,0.7115154289956199,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,within-type AUROC (macro),own,0.7273522750843128,0.7050888629297147,0.7432048841631794,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,within-type AUROC (macro),other,0.7404735262967257,0.7172161370073364,0.7569743816257772,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,within-type AUROC (macro),own_minus_text_advantage,0.033377471580884444,0.02729784336854884,0.040280143187506084,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,within-type AUROC (macro),other_minus_text_advantage,0.046498722793297365,0.03525117853743022,0.0574942638231969,0.0
+train,gemma2b,gemma9b,primary,registered,eval1,within-type AUROC (macro),own_minus_other_advantage,-0.013121251212412921,-0.020769015144408137,-0.006031048763273062,1.0
+train,gemma2b,gemma9b,primary,registered,eval1,within-type AUROC (macro),share_of_own_advantage_recovered_by_other,1.3931169915197403,1.2019140978234082,1.6153775106436772,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position,own_minus_text_advantage,3.731146880222063,3.2015764946478074,4.295686050936235,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position,other_minus_text_advantage,2.7446890487294975,2.2436859095618202,3.2692970997732638,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position,own_minus_other_advantage,0.9864578314925654,0.7435348038166614,1.210939391900485,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position,share_of_own_advantage_recovered_by_other,0.7356153849848293,0.6735860719314128,0.793178529718849,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position,own_minus_text_advantage,3.731146880222063,3.2015764946478074,4.295686050936235,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position,other_minus_text_advantage,2.996090886686429,2.4843634971324633,3.550313636356016,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position,own_minus_other_advantage,0.735055993535634,0.4038560209427968,1.0562600262078257,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position,share_of_own_advantage_recovered_by_other,0.8029946241376897,0.7212692031726727,0.8864512354467715,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_text_advantage,3.148790978549537,2.6339184425769715,3.744081621272443,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-general|other_minus_text_advantage,2.381463095302276,1.9281046964613646,2.8706920759608487,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_other_advantage,0.7673278832472609,0.5177300937210311,1.0104470510837458,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-general|share_of_own_advantage_recovered_by_other,0.756310314506578,0.6945865346191124,0.8223527733100391,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_text_advantage,0.5823559016725245,0.4134722480593293,0.7536566370090148,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-specific|other_minus_text_advantage,0.36322595342719655,0.16710933292005012,0.5608633548158423,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_other_advantage,0.21912994824532794,0.03144864958824628,0.4096503570930822,0.0115
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",position,task-specific|share_of_own_advantage_recovered_by_other,0.6237181633843027,0.3116660469992442,0.9435238337087931,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_text_advantage,3.148790978549537,2.6339184425769715,3.744081621272443,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|other_minus_text_advantage,2.255002603129526,1.8154419856090516,2.723617527931042,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_other_advantage,0.8937883754200106,0.5618947335966088,1.1954135815736229,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-general|share_of_own_advantage_recovered_by_other,0.7161487118361453,0.6303295798608363,0.8058569540290604,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_text_advantage,0.5823559016725245,0.4134722480593293,0.7536566370090148,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|other_minus_text_advantage,0.7410882835568906,0.47382777920828223,1.0291913785420839,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_other_advantage,-0.1587323818843661,-0.44328615215038236,0.10220885320983339,0.8685
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",position,task-specific|share_of_own_advantage_recovered_by_other,1.2725693711156478,0.8361286362631781,1.9173826579426307,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position_matched,own_minus_text_advantage,8.804123571235916,7.58903760357706,10.082075749165348,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position_matched,other_minus_text_advantage,6.9086600560616525,5.832777959625279,8.02352571428235,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position_matched,own_minus_other_advantage,1.8954635151742645,1.2324430270632016,2.486370944923432,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",position_matched,share_of_own_advantage_recovered_by_other,0.7847073022274516,0.7197305205852731,0.8518941972961811,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,own_minus_text_advantage,8.804123571235916,7.58903760357706,10.082075749165348,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,other_minus_text_advantage,7.105099936519463,5.9178091192899185,8.355453895187054,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,own_minus_other_advantage,1.699023634716454,0.9767187382496979,2.3863023981681457,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",position_matched,share_of_own_advantage_recovered_by_other,0.8070195606673037,0.7308300635502765,0.8864486796128922,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",append,own_minus_text_advantage,1.3264819252935267,1.019908731358961,1.6464675957376045,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",append,other_minus_text_advantage,1.2561551124810124,0.8878740651082733,1.6417376250091018,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",append,own_minus_other_advantage,0.07032681281251424,-0.3823551395876567,0.45115962647878394,0.35
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",append,share_of_own_advantage_recovered_by_other,0.9469824567741832,0.6836265314444182,1.344277021374822,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",append,own_minus_text_advantage,1.3264819252935267,1.019908731358961,1.6464675957376045,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",append,other_minus_text_advantage,1.2724585810823115,0.9106298045563244,1.6474674321160772,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",append,own_minus_other_advantage,0.05402334421121535,-0.33263771825385935,0.44068361423604463,0.3775
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",append,share_of_own_advantage_recovered_by_other,0.9592732149748208,0.6974507571435878,1.2900361184848912,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_text_advantage,1.2934024844306804,0.9930248874543227,1.5919070267960203,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-general|other_minus_text_advantage,1.6885205281615516,1.3305936151341733,2.0560081165723543,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_other_advantage,-0.3951180437308712,-0.714873205063093,-0.1126796410090459,0.9995
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-general|share_of_own_advantage_recovered_by_other,1.3054873084651535,1.0839153827799797,1.6254715057063536,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_text_advantage,0.03307944086282377,-0.2626295487161853,0.3563139897037078,0.415
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-specific|other_minus_text_advantage,-0.43236541568054954,-0.6292050859485107,-0.21695769939995732,1.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_other_advantage,0.4654448565433733,0.18446622453551342,0.7695114525180822,0.001
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",append,task-specific|share_of_own_advantage_recovered_by_other,-13.070517650933516,-45.28877728310415,38.21942910982552,0.585
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_text_advantage,1.2934024844306804,0.9930248874543227,1.5919070267960203,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|other_minus_text_advantage,1.3492339847250427,0.9829865641498272,1.7177446554564406,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_other_advantage,-0.05583150029436247,-0.35632861650172903,0.23701562728975872,0.64
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-general|share_of_own_advantage_recovered_by_other,1.0431663778030686,0.8284952895859801,1.3018268959368,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_text_advantage,0.03307944086282377,-0.2626295487161853,0.3563139897037078,0.415
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|other_minus_text_advantage,-0.07677540364274538,-0.3146763888267918,0.16995858141154907,0.71
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_other_advantage,0.10985484450556915,-0.22447902744850562,0.4600384104690149,0.273
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",append,task-specific|share_of_own_advantage_recovered_by_other,-2.320940186417394,-9.96444419740201,11.292964751491908,0.466
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",companion,own_minus_text_advantage,3.000921517318844,2.273787920197101,3.7658381192120203,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",companion,other_minus_text_advantage,3.1420118803911907,2.254528226432086,4.105972674337382,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",companion,own_minus_other_advantage,-0.14109036307234646,-0.8391395828247805,0.5221136583067653,0.64
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",companion,share_of_own_advantage_recovered_by_other,1.0470156791032652,0.831960671220023,1.2950064857714243,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",companion,own_minus_text_advantage,3.000921517318844,2.273787920197101,3.7658381192120203,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",companion,other_minus_text_advantage,2.7494421898341947,1.7792127868849732,3.7566668285530844,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",companion,own_minus_other_advantage,0.2514793274846494,-0.46140073199413234,0.980606270065884,0.232
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",companion,share_of_own_advantage_recovered_by_other,0.9161992987709549,0.669960608386393,1.159756145195745,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_text_advantage,2.9583166184895466,2.2950224594833357,3.6637080879031116,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-general|other_minus_text_advantage,3.5264576929171647,2.6652783152920856,4.4146396097600125,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_other_advantage,-0.5681410744276181,-1.0609697189337437,-0.06550153732380251,0.989
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-general|share_of_own_advantage_recovered_by_other,1.1920487722229336,1.024540888627768,1.3723328720826782,0.0
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_text_advantage,0.04260489882920715,-0.33956661732001053,0.45192283385036824,0.394
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-specific|other_minus_text_advantage,-0.38444581252601584,-0.8442801749190334,0.10050072596524577,0.9405
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_other_advantage,0.427050711355223,-0.1971575675009149,0.98294850311978,0.076
+train,gemma2b,llama,second,registered,"factor, corrected split (x1e3)",companion,task-specific|share_of_own_advantage_recovered_by_other,-9.023511922118796,-31.352559898407083,22.406649486797438,0.5955
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_text_advantage,2.9583166184895466,2.2950224594833357,3.6637080879031116,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|other_minus_text_advantage,2.931626801541066,2.0017658232444044,3.9650430366416023,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_other_advantage,0.026689816948480966,-0.555738985233738,0.5769161418456442,0.457
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-general|share_of_own_advantage_recovered_by_other,0.9909780390707104,0.7978016447537062,1.1741120380797356,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_text_advantage,0.04260489882920715,-0.33956661732001053,0.45192283385036824,0.394
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|other_minus_text_advantage,-0.18218461170690925,-0.6051517414539421,0.23402219204600785,0.799
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_other_advantage,0.2247895105361164,-0.3091695016132425,0.790094526521595,0.214
+train,gemma2b,gemma9b,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|share_of_own_advantage_recovered_by_other,-4.276142338402065,-16.899263410957523,18.503393614404338,0.542
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",task,own_minus_text_advantage,11.64584976236617,8.225933207864115,15.353042684310976,0.0
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",task,other_minus_text_advantage,6.583062585877777,1.6863745663611391,11.747659222229256,0.005
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",task,own_minus_other_advantage,5.062787176488392,1.9584052471617122,8.019696926539886,0.001
+train,gemma2b,llama,second,registered,"factor, overall (x1e3)",task,share_of_own_advantage_recovered_by_other,0.5652711240661111,0.18561246103864254,0.8511933427233789,0.005
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",task,own_minus_text_advantage,11.64584976236617,8.225933207864115,15.353042684310976,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",task,other_minus_text_advantage,12.836978682562671,7.9900842981539775,18.083568682630858,0.0
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",task,own_minus_other_advantage,-1.191128920196502,-4.744675628429475,2.1976573381436033,0.7675
+train,gemma2b,gemma9b,primary,registered,"factor, overall (x1e3)",task,share_of_own_advantage_recovered_by_other,1.1022792620977873,0.8032733762268077,1.4191618208983745,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled NLL per response,text,0.4144471636075907,0.38409287779686924,0.4465222298379293,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled NLL per response,own,0.3813797013519788,0.3519214273285193,0.41312885291938645,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled NLL per response,other,0.38668233043431804,0.35724587593234475,0.41891633133935835,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled NLL per response,own_minus_text_advantage,0.03306746225561191,0.023395706057668626,0.04295593047106381,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled NLL per response,other_minus_text_advantage,0.027764833173272663,0.020108149835808217,0.03552195189567031,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled NLL per response,own_minus_other_advantage,0.00530262908233925,-0.00016073347808426007,0.011088514434105275,0.0315
+train,gemma9b,llama,primary,registered,eval1,pooled NLL per response,share_of_own_advantage_recovered_by_other,0.839642091632256,0.7007621885824479,1.0066195199085477,0.0
+train,gemma9b,llama,primary,registered,eval1,type-macro NLL per response,text,0.4458290195512744,0.4180032256827768,0.47590735042133875,0.0
+train,gemma9b,llama,primary,registered,eval1,type-macro NLL per response,own,0.41318167190325295,0.38661996994082426,0.4420225793966843,0.0
+train,gemma9b,llama,primary,registered,eval1,type-macro NLL per response,other,0.4267166011648309,0.3990241948225364,0.4586495651858992,0.0
+train,gemma9b,llama,primary,registered,eval1,type-macro NLL per response,own_minus_text_advantage,0.03264734764802146,0.02157327844149699,0.045178154453601085,0.0
+train,gemma9b,llama,primary,registered,eval1,type-macro NLL per response,other_minus_text_advantage,0.019112418386443508,0.01021035541039638,0.028055139671251898,0.0
+train,gemma9b,llama,primary,registered,eval1,type-macro NLL per response,own_minus_other_advantage,0.013534929261577955,0.006035123982271591,0.021523913213190353,0.0
+train,gemma9b,llama,primary,registered,eval1,type-macro NLL per response,share_of_own_advantage_recovered_by_other,0.5854202489126795,0.3830223952168848,0.7691910195688404,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled NLL per response,text,0.4144471636075907,0.38409287779686924,0.4465222298379293,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled NLL per response,own,0.3813797013519788,0.3519214273285193,0.41312885291938645,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled NLL per response,other,0.39223324081196,0.36425020434244837,0.42228923967265297,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled NLL per response,own_minus_text_advantage,0.03306746225561191,0.023395706057668626,0.04295593047106381,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled NLL per response,other_minus_text_advantage,0.022213922795630725,0.015953252427546756,0.028609765417224695,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled NLL per response,own_minus_other_advantage,0.010853539459981187,0.0026149496769354353,0.01917918561847204,0.0055
+train,gemma9b,gemma2b,second,registered,eval1,pooled NLL per response,share_of_own_advantage_recovered_by_other,0.6717758570015689,0.5045399148572651,0.8982318354118063,0.0
+train,gemma9b,gemma2b,second,registered,eval1,type-macro NLL per response,text,0.4458290195512744,0.4180032256827768,0.47590735042133875,0.0
+train,gemma9b,gemma2b,second,registered,eval1,type-macro NLL per response,own,0.41318167190325295,0.38661996994082426,0.4420225793966843,0.0
+train,gemma9b,gemma2b,second,registered,eval1,type-macro NLL per response,other,0.4279303290083009,0.40250617467447125,0.4559219022964925,0.0
+train,gemma9b,gemma2b,second,registered,eval1,type-macro NLL per response,own_minus_text_advantage,0.03264734764802146,0.02157327844149699,0.045178154453601085,0.0
+train,gemma9b,gemma2b,second,registered,eval1,type-macro NLL per response,other_minus_text_advantage,0.017898690542973494,0.010800219377438499,0.025409816429579925,0.0
+train,gemma9b,gemma2b,second,registered,eval1,type-macro NLL per response,own_minus_other_advantage,0.014748657105047969,0.005464708049255099,0.02499208922009249,0.0
+train,gemma9b,gemma2b,second,registered,eval1,type-macro NLL per response,share_of_own_advantage_recovered_by_other,0.5482433285528545,0.368178717175562,0.7659115994786214,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled AUROC,text,0.8086374691123908,0.7879022425161554,0.8308810046070263,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled AUROC,own,0.8438661494105366,0.8252012016640794,0.8634111811880277,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled AUROC,other,0.8382842547614118,0.8195353247990418,0.858558856829874,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled AUROC,own_minus_text_advantage,0.035228680298145854,0.025616656708442327,0.04540231838348714,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled AUROC,other_minus_text_advantage,0.029646785649021012,0.022811399453433585,0.03670154492114808,0.0
+train,gemma9b,llama,primary,registered,eval1,pooled AUROC,own_minus_other_advantage,0.005581894649124841,0.0010902809438109867,0.009940832643982421,0.0033333333333333335
+train,gemma9b,llama,primary,registered,eval1,pooled AUROC,share_of_own_advantage_recovered_by_other,0.8415525474731272,0.7565639842356185,0.9605761412319661,0.0
+train,gemma9b,llama,primary,registered,eval1,within-type AUROC (macro),text,0.6411367879559984,0.6134511686569174,0.66854189510902,0.0
+train,gemma9b,llama,primary,registered,eval1,within-type AUROC (macro),own,0.6988763085854518,0.6714529467169158,0.7215553175199065,0.0
+train,gemma9b,llama,primary,registered,eval1,within-type AUROC (macro),other,0.6756205309094522,0.6473477483864641,0.7004580555669185,0.0
+train,gemma9b,llama,primary,registered,eval1,within-type AUROC (macro),own_minus_text_advantage,0.05773952062945342,0.040195490417639326,0.07057272734421552,0.0
+train,gemma9b,llama,primary,registered,eval1,within-type AUROC (macro),other_minus_text_advantage,0.0344837429534538,0.02041197957424181,0.046724827045061194,0.0
+train,gemma9b,llama,primary,registered,eval1,within-type AUROC (macro),own_minus_other_advantage,0.023255777675999623,0.012757533276661046,0.03182998394205452,0.0
+train,gemma9b,llama,primary,registered,eval1,within-type AUROC (macro),share_of_own_advantage_recovered_by_other,0.5972294639360645,0.44989790978072125,0.7523131752057383,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled AUROC,text,0.8086374691123908,0.7879022425161554,0.8308810046070263,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled AUROC,own,0.8438661494105366,0.8252012016640794,0.8634111811880277,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled AUROC,other,0.8304947744681906,0.811413559819015,0.8516262586739751,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled AUROC,own_minus_text_advantage,0.035228680298145854,0.025616656708442327,0.04540231838348714,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled AUROC,other_minus_text_advantage,0.021857305355799883,0.01650436502935049,0.027129700746550463,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled AUROC,own_minus_other_advantage,0.01337137494234597,0.006314692239357581,0.020611903326057016,0.0
+train,gemma9b,gemma2b,second,registered,eval1,pooled AUROC,share_of_own_advantage_recovered_by_other,0.6204406515037769,0.49624463162054766,0.7758470773610616,0.0
+train,gemma9b,gemma2b,second,registered,eval1,within-type AUROC (macro),text,0.6411367879559984,0.6134511686569174,0.66854189510902,0.0
+train,gemma9b,gemma2b,second,registered,eval1,within-type AUROC (macro),own,0.6988763085854518,0.6714529467169158,0.7215553175199065,0.0
+train,gemma9b,gemma2b,second,registered,eval1,within-type AUROC (macro),other,0.6635449208133619,0.636455491138959,0.6864371523306138,0.0
+train,gemma9b,gemma2b,second,registered,eval1,within-type AUROC (macro),own_minus_text_advantage,0.05773952062945342,0.040195490417639326,0.07057272734421552,0.0
+train,gemma9b,gemma2b,second,registered,eval1,within-type AUROC (macro),other_minus_text_advantage,0.02240813285736354,0.011293351089129341,0.03439703984401673,0.0
+train,gemma9b,gemma2b,second,registered,eval1,within-type AUROC (macro),own_minus_other_advantage,0.035331387772089884,0.02259579799230074,0.04777080535704598,0.0
+train,gemma9b,gemma2b,second,registered,eval1,within-type AUROC (macro),share_of_own_advantage_recovered_by_other,0.38809003976962286,0.21620445907802646,0.5592715828831771,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position,own_minus_text_advantage,1.7056078396275702,1.3473947107362347,2.1030452159259805,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position,other_minus_text_advantage,0.9307552018982603,0.6700336694280472,1.2307108075919795,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position,own_minus_other_advantage,0.7748526377293098,0.5518867204718175,1.006033446471769,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position,share_of_own_advantage_recovered_by_other,0.5457029337420825,0.44782958747155677,0.649261883331536,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position,own_minus_text_advantage,1.7056078396275702,1.3473947107362347,2.1030452159259805,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position,other_minus_text_advantage,1.004742084422942,0.7309394683967264,1.3105616218784961,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position,own_minus_other_advantage,0.7008657552046281,0.402028113961959,1.020143703189868,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position,share_of_own_advantage_recovered_by_other,0.5890815350862444,0.4616563546430174,0.7383302958512408,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_text_advantage,0.8934227980182535,0.6477682999181482,1.1732360652883327,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-general|other_minus_text_advantage,0.5591385062227381,0.32397343615996155,0.8160941897275998,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_other_advantage,0.3342842917955155,0.16746964355634217,0.4863596657767593,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-general|share_of_own_advantage_recovered_by_other,0.6258386370517873,0.43676629095716857,0.795324508986871,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_text_advantage,0.8121850416093254,0.5081121532003758,1.1396384505613495,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-specific|other_minus_text_advantage,0.37161669567553796,0.16413778012792746,0.580702416978493,0.0005
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_other_advantage,0.44056834593378735,0.2593040382834527,0.6431273438681494,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",position,task-specific|share_of_own_advantage_recovered_by_other,0.4575517605436174,0.2695773698975511,0.6161495993250852,0.0005
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_text_advantage,0.8934227980182535,0.6477682999181482,1.1732360652883327,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|other_minus_text_advantage,0.8222815111604345,0.5611197479600663,1.1417214942447282,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|own_minus_other_advantage,0.07114128685781901,-0.1437121990033595,0.27989120131197487,0.295
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-general|share_of_own_advantage_recovered_by_other,0.9203722056168466,0.6953667127890991,1.1777884319289282,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_text_advantage,0.8121850416093254,0.5081121532003758,1.1396384505613495,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|other_minus_text_advantage,0.18246057326250925,0.027070905230136035,0.3460203513588049,0.011
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|own_minus_other_advantage,0.6297244683468161,0.36177913733262473,0.9330272763599082,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",position,task-specific|share_of_own_advantage_recovered_by_other,0.2246539445013269,0.03941978756695925,0.41860498786143663,0.011
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position_matched,own_minus_text_advantage,5.889376736940233,4.806242354926503,7.015796439383143,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position_matched,other_minus_text_advantage,4.782845230809476,3.8654295999673427,5.796175820452532,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position_matched,own_minus_other_advantage,1.1065315061307563,0.4277961640286189,1.7570303723614376,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",position_matched,share_of_own_advantage_recovered_by_other,0.8121139883631143,0.724152170689897,0.9217935427983711,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,own_minus_text_advantage,5.889376736940233,4.806242354926503,7.015796439383143,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,other_minus_text_advantage,3.333168577156341,2.5832559143656364,4.1426071269020115,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,own_minus_other_advantage,2.5562081597838917,1.6378642304254223,3.500466806140649,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",position_matched,share_of_own_advantage_recovered_by_other,0.5659628728197231,0.45721408491486315,0.6907273619613588,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",append,own_minus_text_advantage,2.3025561702813557,1.8443666135038594,2.7466640263052233,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",append,other_minus_text_advantage,2.373407698301022,1.873760482235429,2.8718618835725875,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",append,own_minus_other_advantage,-0.07085152801966643,-0.33478014472618794,0.18100217137126115,0.684
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",append,share_of_own_advantage_recovered_by_other,1.0307708141647676,0.9244995453843815,1.1525010117727215,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",append,own_minus_text_advantage,2.3025561702813557,1.8443666135038594,2.7466640263052233,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",append,other_minus_text_advantage,1.312629046840784,0.9075108760588161,1.703456507791725,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",append,own_minus_other_advantage,0.9899271234405718,0.6637348326247731,1.31609174915045,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",append,share_of_own_advantage_recovered_by_other,0.5700747125228177,0.4438860393321734,0.6978284608520947,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_text_advantage,2.112168598383684,1.686615733287643,2.513546412577684,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-general|other_minus_text_advantage,2.347692850105453,1.9203952179444193,2.800428440764269,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_other_advantage,-0.23552425172176927,-0.49484029855167705,-0.005010099892241912,0.978
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-general|share_of_own_advantage_recovered_by_other,1.1115082630723712,1.0021406841818474,1.2489494654529811,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_text_advantage,0.19038757189767871,-0.03839165478582646,0.4320329152393403,0.048
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-specific|other_minus_text_advantage,0.025714848195579343,-0.21748437059108489,0.27430744014253,0.4085
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_other_advantage,0.16467272370209937,-0.01609780412810653,0.380935498331079,0.0415
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",append,task-specific|share_of_own_advantage_recovered_by_other,0.13506579205390282,-5.011079607855536,3.318867970964951,0.3635
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_text_advantage,2.112168598383684,1.686615733287643,2.513546412577684,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|other_minus_text_advantage,1.5517400173081872,1.2006005686579797,1.8993469122795357,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|own_minus_other_advantage,0.5604285810754968,0.28983277154350445,0.8336816702341427,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-general|share_of_own_advantage_recovered_by_other,0.734666739433415,0.6289504419310165,0.8492962971755713,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_text_advantage,0.19038757189767871,-0.03839165478582646,0.4320329152393403,0.048
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|other_minus_text_advantage,-0.23911097046737384,-0.46844194604559447,0.0009462640481995179,0.9745
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|own_minus_other_advantage,0.4294985423650526,0.2197030273873725,0.6341536949807883,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",append,task-specific|share_of_own_advantage_recovered_by_other,-1.2559169072016994,-15.425819849386041,8.665016903435554,0.9265
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",companion,own_minus_text_advantage,2.692116660922367,1.8025231164192788,3.6878099653999485,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",companion,other_minus_text_advantage,2.050375670877486,1.428343421342909,2.7150365585323564,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",companion,own_minus_other_advantage,0.6417409900448812,0.08634998097402162,1.2636603557384558,0.008
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",companion,share_of_own_advantage_recovered_by_other,0.7616221468556235,0.6055121872844821,0.9547965084188141,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",companion,own_minus_text_advantage,2.692116660922367,1.8025231164192788,3.6878099653999485,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",companion,other_minus_text_advantage,0.8784678893783635,0.42937428031824976,1.3765606781962019,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",companion,own_minus_other_advantage,1.8136487715440033,1.1165915691737116,2.5967146573693953,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",companion,share_of_own_advantage_recovered_by_other,0.32631122645234284,0.17842545626781892,0.4732484069390162,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_text_advantage,2.2906175593291733,1.5366576040545759,3.177432855867748,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-general|other_minus_text_advantage,2.3007808486396644,1.7209822336907044,2.9526928260922505,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_other_advantage,-0.010163289310491028,-0.4523311599025047,0.4541136856105834,0.5425
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-general|share_of_own_advantage_recovered_by_other,1.0044369210692103,0.8384222171131925,1.2568848911167902,0.0
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_text_advantage,0.4014991015931779,0.06854386751775511,0.733482675793187,0.008
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|other_minus_text_advantage,-0.250405177762196,-0.6516026677357937,0.1262345364552125,0.893
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_other_advantage,0.651904279355374,0.256382513521404,1.0714127394288502,0.0005
+train,gemma9b,llama,primary,registered,"factor, corrected split (x1e3)",companion,task-specific|share_of_own_advantage_recovered_by_other,-0.6236755618345592,-4.475505784202776,0.33485569676522403,0.885
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_text_advantage,2.2906175593291733,1.5366576040545759,3.177432855867748,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|other_minus_text_advantage,1.482782315748627,1.0459567191022174,1.9355002315942351,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|own_minus_other_advantage,0.8078352435805461,0.15682096986217178,1.5252017673223468,0.006
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-general|share_of_own_advantage_recovered_by_other,0.6473286252912828,0.4687986741629732,0.9088877561321419,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_text_advantage,0.4014991015931779,0.06854386751775511,0.733482675793187,0.008
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|other_minus_text_advantage,-0.6043144263702462,-0.9762198522519648,-0.26461583420299123,1.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|own_minus_other_advantage,1.0058135279634242,0.6212671658307339,1.4035445164712403,0.0
+train,gemma9b,gemma2b,second,registered,"factor, corrected split (x1e3)",companion,task-specific|share_of_own_advantage_recovered_by_other,-1.5051451521865984,-8.89549221934802,-0.3665392967713773,0.992
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",task,own_minus_text_advantage,11.037839654278542,6.419493830606283,16.095722545241653,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",task,other_minus_text_advantage,4.506948610853698,-0.26398375156375314,9.167185519491655,0.0335
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",task,own_minus_other_advantage,6.530891043424844,3.512263798402156,10.036676832474537,0.0
+train,gemma9b,llama,primary,registered,"factor, overall (x1e3)",task,share_of_own_advantage_recovered_by_other,0.40831799990016093,-0.03375637531972516,0.6796615792357099,0.0335
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",task,own_minus_text_advantage,11.037839654278542,6.419493830606283,16.095722545241653,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",task,other_minus_text_advantage,6.240409265802799,3.451054309886588,9.142629207292611,0.0
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",task,own_minus_other_advantage,4.7974303884757425,1.264606903519889,8.675510745441903,0.0045
+train,gemma9b,gemma2b,second,registered,"factor, overall (x1e3)",task,share_of_own_advantage_recovered_by_other,0.5653650950966533,0.354323094423558,0.8324159694162481,0.0

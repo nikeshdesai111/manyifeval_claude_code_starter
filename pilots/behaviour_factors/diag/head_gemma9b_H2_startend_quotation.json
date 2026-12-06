@@ -1,0 +1,21 @@
+{
+ "model": "gemma9b",
+ "spec": "H2",
+ "type": "startend:quotation",
+ "rows": 274650,
+ "columns": 3604,
+ "widths_effective": [
+  3584,
+  0,
+  20
+ ],
+ "objective_saved": 0.34554226602407,
+ "max_abs_gradient_saved": 3.73144941291216e-10,
+ "gtol": 1e-09,
+ "coef_norm": 0.8891314996824511,
+ "pred_min": 0.0013103705898628304,
+ "pred_max": 0.9929247750824506,
+ "pred_mean": 0.3027110870928258,
+ "min_scale": 0.20464208909273382,
+ "n_scale_one_constant": 1026
+}

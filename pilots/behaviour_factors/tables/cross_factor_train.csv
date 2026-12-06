@@ -1,0 +1,91 @@
+generator,test,quantity,est,lo,hi
+llama,order: swap -> position,transfer_gain_x1e3,2.7188585335114874,1.9973872205489083,3.503313304673873
+llama,order: swap -> position,own_gain_x1e3,4.930792440859084,3.8945331836183303,6.0374213767970915
+llama,order: swap -> position,transfer_over_own,0.5514039712930576,0.49415289745280466,0.5986877486627424
+llama,order: swap -> position,slope_of_observed_on_transferred,1.5255148928057884,1.32612272795288,1.7040024042386293
+llama,order: position -> swap,transfer_gain_x1e3,1.0615286311276595,0.673313008173004,1.4924259498490227
+llama,order: position -> swap,own_gain_x1e3,1.0364198707292738,0.640302540201417,1.4731602761582792
+llama,order: position -> swap,transfer_over_own,1.024226436705346,0.9822833264024565,1.0891105640269172
+llama,order: position -> swap,slope_of_observed_on_transferred,1.071548663031506,0.8949443616055347,1.2450874186437784
+llama,after-pair: swap -> append,transfer_gain_x1e3,4.099214768033584,3.3658619650807333,4.792580703366893
+llama,after-pair: swap -> append,own_gain_x1e3,4.217836257370927,3.4435868473423827,4.950320907245318
+llama,after-pair: swap -> append,transfer_over_own,0.9718762222857644,0.9489220672039327,0.9960331017690642
+llama,after-pair: swap -> append,slope_of_observed_on_transferred,1.1033095467351595,1.0031490603732451,1.197570288532376
+llama,append -> swap of a companion after the target,transfer_gain_x1e3,9.512399079010757,7.096837915087674,12.128025779041211
+llama,append -> swap of a companion after the target,own_gain_x1e3,9.498477975551937,7.227606897431802,11.93033420822151
+llama,append -> swap of a companion after the target,transfer_over_own,1.0014656141220364,0.9706470341731516,1.0265608171273446
+llama,append -> swap of a companion after the target,slope_of_observed_on_transferred,1.055687161538968,0.9405803143213328,1.1652976664407944
+llama,append -> swap of a companion before the target,transfer_gain_x1e3,4.4862357827905655,3.2318006014984397,5.799671912584344
+llama,append -> swap of a companion before the target,own_gain_x1e3,9.468759018874437,7.531121452447248,11.501032719336399
+llama,append -> swap of a companion before the target,transfer_over_own,0.4737934267677508,0.4151683102875653,0.5276679152589276
+llama,append -> swap of a companion before the target,slope_of_observed_on_transferred,0.7620730698351538,0.7026629037420546,0.8193892508535496
+llama,swap (companion before) -> swap (companion after),transfer_gain_x1e3,5.555634436304376,4.319601184047144,6.782454429219176
+llama,swap (companion before) -> swap (companion after),own_gain_x1e3,9.498477975551937,7.227606897431802,11.93033420822151
+llama,swap (companion before) -> swap (companion after),transfer_over_own,0.5848973330889415,0.5015634288829348,0.6859766062825835
+llama,swap (companion before) -> swap (companion after),slope_of_observed_on_transferred,0.8608067825422624,0.7844923881958373,0.9337854201845497
+llama,table agreement: order D: position vs swap,correlation,0.8400054585745713,,
+llama,table agreement: order D: position vs swap,same_sign_share_large,0.675,,
+llama,table agreement: after-pair: append vs swap (row-centred),correlation,0.964773737414106,,
+llama,table agreement: after-pair: append vs swap (row-centred),same_sign_share_large,1.0,,
+llama,table agreement: presence P vs order D (swap),correlation,0.025042672758682598,,
+llama,table agreement: presence P vs order D (swap),same_sign_share_large,0.675,,
+gemma2b,order: swap -> position,transfer_gain_x1e3,4.010977768512392,3.2993243901119267,4.791443953793572
+gemma2b,order: swap -> position,own_gain_x1e3,7.148031267371536,6.344510171041837,7.963131490086619
+gemma2b,order: swap -> position,transfer_over_own,0.5611304173809668,0.5050198418945833,0.6165645621392698
+gemma2b,order: swap -> position,slope_of_observed_on_transferred,1.2977106318900804,1.196903375473536,1.4020325450949693
+gemma2b,order: position -> swap,transfer_gain_x1e3,1.9578523403715136,1.5801560222785243,2.350159435035279
+gemma2b,order: position -> swap,own_gain_x1e3,2.180552665783284,1.756629341514589,2.6508036584497896
+gemma2b,order: position -> swap,transfer_over_own,0.8978697791131893,0.8680804726708036,0.9320998403985626
+gemma2b,order: position -> swap,slope_of_observed_on_transferred,1.2515776312816869,1.1355164339553512,1.3618653474227818
+gemma2b,after-pair: swap -> append,transfer_gain_x1e3,7.442393514365831,6.492581273475597,8.335434795811922
+gemma2b,after-pair: swap -> append,own_gain_x1e3,7.629864715254187,6.735994452577612,8.493464535101964
+gemma2b,after-pair: swap -> append,transfer_over_own,0.9754292889999019,0.9564544764819829,0.9911882488014907
+gemma2b,after-pair: swap -> append,slope_of_observed_on_transferred,1.0991950531046197,1.0239917944051857,1.168823067493256
+gemma2b,append -> swap of a companion after the target,transfer_gain_x1e3,18.463782000121284,15.60992289064248,21.50493078140251
+gemma2b,append -> swap of a companion after the target,own_gain_x1e3,18.52196951449728,15.684546563091862,21.595494540111417
+gemma2b,append -> swap of a companion after the target,transfer_over_own,0.9968584596616223,0.9733252446011876,1.0219866563659339
+gemma2b,append -> swap of a companion after the target,slope_of_observed_on_transferred,1.1387328169972013,1.0699024034000668,1.210242103343741
+gemma2b,append -> swap of a companion before the target,transfer_gain_x1e3,0.07173399907673306,-1.7353075317064943,1.9601665609047834
+gemma2b,append -> swap of a companion before the target,own_gain_x1e3,6.6948201573490955,5.589879426032778,7.920844743385664
+gemma2b,append -> swap of a companion before the target,transfer_over_own,0.0107148507937123,-0.2920190459340189,0.2668867413356037
+gemma2b,append -> swap of a companion before the target,slope_of_observed_on_transferred,0.5024815533082255,0.4434257320349266,0.57108946484589
+gemma2b,swap (companion before) -> swap (companion after),transfer_gain_x1e3,8.789877879278865,7.2041597709589515,10.563754377267548
+gemma2b,swap (companion before) -> swap (companion after),own_gain_x1e3,18.52196951449728,15.684546563091862,21.595494540111417
+gemma2b,swap (companion before) -> swap (companion after),transfer_over_own,0.47456496850396845,0.4365101243651142,0.5087136138073208
+gemma2b,swap (companion before) -> swap (companion after),slope_of_observed_on_transferred,1.2578358122244102,1.127159917060941,1.3924327739820166
+gemma2b,table agreement: order D: position vs swap,correlation,0.8255657431924674,,
+gemma2b,table agreement: order D: position vs swap,same_sign_share_large,0.8,,
+gemma2b,table agreement: after-pair: append vs swap (row-centred),correlation,0.9655298280680091,,
+gemma2b,table agreement: after-pair: append vs swap (row-centred),same_sign_share_large,1.0,,
+gemma2b,table agreement: presence P vs order D (swap),correlation,-0.4256645954935999,,
+gemma2b,table agreement: presence P vs order D (swap),same_sign_share_large,0.425,,
+gemma9b,order: swap -> position,transfer_gain_x1e3,3.7192627231027715,3.0491101462377883,4.4267451144606165
+gemma9b,order: swap -> position,own_gain_x1e3,6.029489701294139,5.215715624756182,6.856252110540568
+gemma9b,order: swap -> position,transfer_over_own,0.6168453563001339,0.5715666845952232,0.6562686381539188
+gemma9b,order: swap -> position,slope_of_observed_on_transferred,1.3664415637595404,1.2621931786349507,1.4607196544828691
+gemma9b,order: position -> swap,transfer_gain_x1e3,1.8050684057549637,1.4875650092664423,2.1446076016132176
+gemma9b,order: position -> swap,own_gain_x1e3,1.986889961291094,1.622361390434807,2.3868979697203048
+gemma9b,order: position -> swap,transfer_over_own,0.9084893682698052,0.8890174702891028,0.9332402967719148
+gemma9b,order: position -> swap,slope_of_observed_on_transferred,1.3612542012646272,1.2429296683557753,1.4791756975313075
+gemma9b,after-pair: swap -> append,transfer_gain_x1e3,4.93292318618423,4.243228274397946,5.5939277582323115
+gemma9b,after-pair: swap -> append,own_gain_x1e3,5.3874977045220405,4.491846834795736,6.217748381759761
+gemma9b,after-pair: swap -> append,transfer_over_own,0.9156241833836404,0.8914122479792964,0.9487594640823113
+gemma9b,after-pair: swap -> append,slope_of_observed_on_transferred,1.3013303552146387,1.192345136658301,1.4059236731804672
+gemma9b,append -> swap of a companion after the target,transfer_gain_x1e3,8.703404656132788,6.798266274813224,10.809906644322734
+gemma9b,append -> swap of a companion after the target,own_gain_x1e3,8.613965363885274,7.0407408794508415,10.333668588287708
+gemma9b,append -> swap of a companion after the target,transfer_over_own,1.0103830568697776,0.9533541530412152,1.0530332748767466
+gemma9b,append -> swap of a companion after the target,slope_of_observed_on_transferred,0.9017631076080713,0.8234826792347533,0.9761293312131777
+gemma9b,append -> swap of a companion before the target,transfer_gain_x1e3,-8.788005657499683,-10.458337750066297,-7.245903206102621
+gemma9b,append -> swap of a companion before the target,own_gain_x1e3,1.0753442735486756,0.5408864825379529,1.6142540520346669
+gemma9b,append -> swap of a companion before the target,transfer_over_own,-8.172271777203912,-16.56182681374889,-5.012273701651638
+gemma9b,append -> swap of a companion before the target,slope_of_observed_on_transferred,0.09433157458138901,0.061695781633615374,0.13121417258123017
+gemma9b,swap (companion before) -> swap (companion after),transfer_gain_x1e3,0.3569438699566473,-0.2757770823249061,0.988460631595805
+gemma9b,swap (companion before) -> swap (companion after),own_gain_x1e3,8.613965363885274,7.0407408794508415,10.333668588287708
+gemma9b,swap (companion before) -> swap (companion after),transfer_over_own,0.041437811144814034,-0.03224147624337947,0.11205022280245124
+gemma9b,swap (companion before) -> swap (companion after),slope_of_observed_on_transferred,0.6093044496108806,0.41567781556865585,0.7969070042902432
+gemma9b,table agreement: order D: position vs swap,correlation,0.8557584230822771,,
+gemma9b,table agreement: order D: position vs swap,same_sign_share_large,0.725,,
+gemma9b,table agreement: after-pair: append vs swap (row-centred),correlation,0.9637481082809053,,
+gemma9b,table agreement: after-pair: append vs swap (row-centred),same_sign_share_large,1.0,,
+gemma9b,table agreement: presence P vs order D (swap),correlation,-0.5154757485978022,,
+gemma9b,table agreement: presence P vs order D (swap),same_sign_share_large,0.45,,

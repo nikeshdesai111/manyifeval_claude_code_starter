@@ -225,3 +225,33 @@
   Update: RUN on 2026-12-05 at the owner's go (primary 22:39Z; secondary runs, non-converged heads dropped 23:09Z and
   full design 23:38Z). Outcome in `pilots/results_page_v2/tables/explain_pos_spec_summary_test*.csv` (claim C2.19).
   The specification, scripts and coefficient files matched their frozen hashes after the runs.
+
+
+- **2026-12-06T03:33:52Z (UTC): PRESPEC_ordered_relationships frozen** (`pilots/behaviour_factors/PRESPEC_ordered_relationships.md`,
+  sha256 58105aa9df549fc00cdd8af02d7ccb0a96a420ad094570dd09bb640067c7daf6; owner's approval and instruction to freeze, 2026-12-05). Exploratory held-out validation of the
+  ordered instruction-type relationship findings: closure of the task-general advantage by the ordered-companion block
+  of the EXISTING structure table (residual augmentation primary, full refits secondary), specificity, and two
+  cross-experiment transfer tests; eight one-sided tests per model, Holm within model; original chain lists primary.
+  Scoring only for the primary analysis (saved B2 / H2 held-out predictions, training-pool coefficients in
+  `pilots/behaviour_factors/tables/coefs/`); secondary heads B2+O / H2+O fitted on training pools under
+  `pilots/behaviour_factors/refits/models/` (hashes in the .sha256 file). No held-out pool was read before the freeze;
+  `bf_guard.py` refuses held-out reads unless the hash matches. Nothing frozen earlier changes.
+
+- **2026-12-06T20:56:04Z (UTC): PRESPEC_strength_order frozen** (`pilots/behaviour_factors/PRESPEC_strength_order.md`,
+  sha256 89c35a9ad462b9eca50471b6e85d948ac7d2126d3fb97df2494358b1bc9ed0dd; owner's approval, 2026-12-06). Exploratory held-out validation of the relationship between
+  interaction strength and ordering sensitivity of instruction-type pairs: six one-sided tests per model (R1-R6), Holm
+  within model; probability scale and full held-out design primary, log-odds scale and original chain lists as
+  sensitivity analyses. Scoring only (saved B2 / H2 held-out predictions); no head is fitted. No held-out pool was read
+  for this analysis before the freeze; `bf_guard2.py` refuses held-out reads unless the hash matches. Nothing frozen
+  earlier changes.
+
+- **2026-12-06 (evening, UTC 2026-12-06/07): estimator correction for the TRAIN strength-versus-ordering analysis**
+  (METHODOLOGY 2.18a; found on the difficulty dataset). On TRAIN the four-group forecast-error products of
+  `bf_strength_order.py` cross CV folds and are biased downward; the TRAIN rows of C2.31 that involve a forecast are
+  recomputed with a fold-respecting estimator (`bf_order_folds.py`, `bf_strength_order_folds.py`;
+  `BF/strength_order_foldsafe_train*.csv`). Consequence for PRESPEC_strength_order: its section 8 training-pool
+  reference values for R3, R4 and R6 were computed with the biased estimator (reference only; nothing registered rests
+  on them). The specification, its hashed files and the held-out run are NOT changed: on held-out pools the forecasts
+  come from the 50-pool fits and the four-group estimator is unbiased. The frozen bootstrap's percentile intervals are
+  displaced upward when a relationship exists (simulation, `BF/strength_order_boot_calibration.csv`); its one-sided
+  tests are conservative under the null. Original TRAIN tables kept unchanged.

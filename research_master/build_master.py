@@ -2,7 +2,7 @@
 No number is typed here: text placeholders are filled from claims.yaml pointers, charts are drawn from the tables.
   cd ~/Documents/manyifeval_claude_code_starter && .venv/bin/python research_master/build_master.py
 Placeholders in page_src.html:  {{t:ID}} value table of a claim   {{v:ID:n}} n-th value, three models, no interval
-  {{w:ID}} the claim's defensible wording   {{chart:name}}   {{fig:stem|caption}}   {{tier:X}}   {{inventory}}   {{open}}
+  {{w:ID}} the claim's defensible wording   {{chart:name}}   {{fig:stem|caption}}   {{bfimg:file|caption}}   {{tier:X}}   {{inventory}}   {{open}}
 """
 import base64, html, re, sys
 from pathlib import Path
@@ -612,6 +612,12 @@ def fig(arg):
     b = base64.b64encode(p.read_bytes()).decode()
     return f'<figure class="pfig"><img alt="{esc(cap)}" src="data:image/png;base64,{b}"><figcaption>{esc(cap)} <span class="src">Existing paper figure <code>{stem}.png</code>, TEST pools; any predictor shown is the registered pair (B2, H2), not the table-augmented pair; uses the paper wording "rule" for "instruction".</span></figcaption></figure>'
 
+def bfimg(arg):
+    stem, _, cap = arg.partition("|")
+    p = L.ROOT / "pilots/behaviour_factors/figures" / stem
+    d = base64.b64encode(p.read_bytes()).decode()
+    return f'<figure class="pfig"><img alt="{esc(cap)}" src="data:image/png;base64,{d}"><figcaption>{esc(cap)} <span class="src">Exploratory figure <code>pilots/behaviour_factors/figures/{stem}</code>, training pools; registered pair (text B2, probe H2) unless the caption says otherwise.</span></figcaption></figure>'
+
 def inventory():
     names = {0: "The failure", 1: "RQ1 Prediction", 2: "RQ2 Four factors", 3: "RQ3 Task", 4: "RQ4 Representation", 5: "RQ5 Difficulty dataset"}
     rows = ""
@@ -654,6 +660,7 @@ def render(src):
         if k == "w": return esc(CL[a]["wording"])
         if k == "chart": return chart(a)
         if k == "fig": return fig(a)
+        if k == "bfimg": return bfimg(a)
         if k == "tier": return tier_badge(a)
         if k == "inventory": return inventory()
         if k == "open": return open_items()
