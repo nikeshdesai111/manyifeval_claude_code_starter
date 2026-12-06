@@ -1,0 +1,7 @@
+# Isolated tools for manuscript work (.venv-paper). Not used by the research code.
+pymupdf>=1.24      # render PDF pages, inspect fonts, text boxes and page geometry
+matplotlib>=3.9    # figures (same major version as the research environment)
+numpy>=1.26
+pyyaml>=6.0        # scientific-figures/figkit reads its design tokens with it
+pillow>=10.0       # contact sheets and greyscale previews
+requests>=2.31     # citation-management scripts and check_citations.py (public bibliographic APIs only)

@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Verify the claim ledger against its source tables and write LaTeX macros for the verified numbers.
+
+    python make_numbers.py WORKSPACE            # verify, then write WORKSPACE/latex/numbers.tex
+    python make_numbers.py WORKSPACE --check    # verify only; exit 1 on any mismatch
+
+For each ledger row with a `macro`: open `source_file` (CSV or TSV, path relative to the repository root),
+select the single row matching `row_filter` ("col=value;col=value"), read `column`, multiply by `scale`
+(default 1), round to the number of decimals written in `value`, and compare. Any mismatch, missing file,
+ambiguous filter or duplicate macro is an error and nothing is written. Rows without a macro are reported as
+non-numeric claims and must still name a source or carry a note.
+"""
+import argparse
+import csv
+import re
+import subprocess
+import sys
+from datetime import date
+from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation
+from pathlib import Path
+
+
+def repo_root(start):
+    try:
+        return Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=start, capture_output=True,
+                                   text=True, check=True).stdout.strip())
+    except Exception:
+        return Path.cwd()
+
+
+def read_table(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        sample = f.read(4096)
+        f.seek(0)
+        delim = "\t" if path.suffix == ".tsv" or sample.count("\t") > sample.count(",") else ","
+        return list(csv.DictReader(f, delimiter=delim))
+
+
+def same(a, b):
+    if a.strip() == b.strip():
+        return True
+    try:
+        return Decimal(a) == Decimal(b)
+    except InvalidOperation:
+        return False
+
+
+def check_row(r, root):
+    src = (root / r["source_file"]).resolve()
+    if not r["source_file"] or not src.is_file():
+        return f"source file not found: {r['source_file']!r}"
+    rows = read_table(src)
+    conds = [c.split("=", 1) for c in r["row_filter"].split(";") if c.strip()]
+    for k, _ in conds:
+        if rows and k.strip() not in rows[0]:
+            return f"filter column {k.strip()!r} not in {r['source_file']}"
+    hits = [x for x in rows if all(same(x[k.strip()], v) for k, v in conds)]
+    if len(hits) != 1:
+        return f"row_filter {r['row_filter']!r} matches {len(hits)} rows (need exactly 1)"
+    if r["column"] not in hits[0]:
+        return f"column {r['column']!r} not in {r['source_file']}"
+    try:
+        shown = Decimal(r["value"].replace(",", ""))
+        raw = Decimal(hits[0][r["column"]]) * Decimal(r.get("scale") or "1")
+    except InvalidOperation:
+        return f"non-numeric value ({r['value']!r}) or source cell ({hits[0][r['column']]!r})"
+    q = Decimal(1).scaleb(shown.as_tuple().exponent) if shown.as_tuple().exponent < 0 else Decimal(1)
+    if raw.quantize(q, rounding=ROUND_HALF_EVEN) != shown and \
+            raw.quantize(q, rounding="ROUND_HALF_UP") != shown:
+        return f"ledger says {r['value']} but source gives {raw} (rounds to {raw.quantize(q)})"
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("workspace", type=Path)
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    ledger = a.workspace / "CLAIM_LEDGER.csv"
+    root = repo_root(a.workspace)
+    rows = read_table(ledger)
+    errors, macros, seen = [], [], {}
+    vocab_e = {"predictive", "explanatory", "causal", "descriptive"}
+    vocab_s = {"prespecified_heldout", "exploratory_replicated", "exploratory", "descriptive", "post_hoc"}
+    for i, r in enumerate(rows, start=2):
+        rid = r.get("id") or f"line {i}"
+        if r.get("evidence_type") not in vocab_e:
+            errors.append(f"{rid}: evidence_type must be one of {sorted(vocab_e)}")
+        if r.get("status") not in vocab_s:
+            errors.append(f"{rid}: status must be one of {sorted(vocab_s)}")
+        if not r.get("macro"):
+            if not (r.get("source_file") or r.get("note")):
+                errors.append(f"{rid}: non-numeric claim needs a source_file or a note")
+            continue
+        if not re.fullmatch(r"[A-Za-z]+", r["macro"]):
+            errors.append(f"{rid}: macro {r['macro']!r} must be letters only")
+            continue
+        if r["macro"] in seen:
+            errors.append(f"{rid}: macro {r['macro']!r} already used by {seen[r['macro']]}")
+            continue
+        seen[r["macro"]] = rid
+        err = check_row(r, root)
+        if err:
+            errors.append(f"{rid} (\\{r['macro']}): {err}")
+        else:
+            macros.append((r["macro"], r["value"], rid, r["source_file"]))
+    print(f"{ledger}: {len(rows)} claims, {len(macros)} numbers verified against their sources, {len(errors)} errors")
+    for e in errors:
+        print("  ERROR", e)
+    if errors:
+        sys.exit(1)
+    if not a.check:
+        out = a.workspace / "latex" / "numbers.tex"
+        lines = [f"% Generated by make_numbers.py on {date.today()} from CLAIM_LEDGER.csv. Do not edit.",
+                 "% Each value was matched against its source table at generation time."]
+        lines += [f"\\newcommand{{\\{m}}}{{{v}}}  % {rid}: {src}" for m, v, rid, src in macros]
+        out.write_text("\n".join(lines) + "\n")
+        print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    main()

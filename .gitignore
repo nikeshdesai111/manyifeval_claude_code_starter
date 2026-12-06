@@ -41,3 +41,6 @@ venv/
 /results/predictions/
 /third_party/nltk_data/
 *.ipynb_checkpoints/
+
+# paper-authoring tools environment (see .claude/skills/acl-paper-authoring/scripts/setup_env.sh)
+.venv-paper/
