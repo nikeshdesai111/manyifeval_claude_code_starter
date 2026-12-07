@@ -1,0 +1,49 @@
+\section{Data and Predictors}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_design}
+\caption{Design. Each of 72 pools has three writing tasks and ten instructions, and every instruction list
+is posed with all three tasks. Five sampled responses per prompt give a violation probability for each
+instruction. Four matched contrasts change one property of the prompt. The text baseline (B2) and the
+probe (H2) differ only in how they represent the prompt; both can be given the structure table T.
+Schematic; numbers stand for instructions.}
+\label{fig:design}
+\end{figure*}
+
+\paragraph{Data.} ManyIFEval pairs writing tasks with instructions of 15 types, each verified by a
+released checker \citep{harada2025instructions}. We keep its tasks, templates, parameter generators and
+checkers and change how prompts are assembled. The unit of the design is a \emph{pool}: three tasks and
+ten instructions of ten different types. Every list built from a pool is posed with all three of its
+tasks. Lists contain one to ten instructions, as nested subsets in orderings balanced over pairs of
+positions (Appendix~\ref{app:data}); we call the other instructions in a prompt the target's
+\emph{companions}. Fifty pools (375{,}000 prompts) are for training and 22, which share no task with them,
+are held out. For each prompt we sample five responses from Llama-3.1-8B-Instruct
+\citep{grattafiori2024llama3}, Gemma-2-2B-it and Gemma-2-9B-it \citep{gemmateam2024gemma2} (Llama,
+Gemma-2B, Gemma-9B; triples of values are given in that order) and check every instruction. The quantity
+to predict is the probability that a sampled response violates a given instruction.
+
+\paragraph{Predictors.} Both predictors are ridge-penalized logistic regressions, one per instruction
+type, on the same basic features: the count, the target's slot (its index in the list), which companion
+types are present, length features, and an embedding of the target instruction. The \textbf{text
+baseline} (B2) adds a frozen BGE-M3 embedding of the whole prompt \citep{chen2024bge}; the \textbf{probe}
+(H2) adds the generating model's hidden state at the final prompt token, the \emph{pre-generation} state,
+at a layer chosen on training pools. To test whether the probe merely recovers list structure, we also
+give both a \emph{structure table} T of type-level facts: slot-by-count indicators, first and last flags,
+the types of neighboring instructions, and for each companion type whether it precedes or follows the
+target (B2+T, H2+T).
+
+\paragraph{Contrasts.} A \emph{contrast} is a pair of prompts from the same pool and task that differ in
+one factor, evaluated on a target present in both (Figure~\ref{fig:design}). The observed shift is the
+difference of the target's violation rates; a forecast is the same difference of predicted probabilities.
+We score squared error on the shift, on the probability scale ($10^{-3}$ is a root-mean-square error of
+about three points), with corrections for the sampling noise of five responses, hierarchical weights so
+that long lists do not dominate, and 95\% bootstrap intervals over pools (Appendix~\ref{app:split}).
+
+\paragraph{Evidence status.} The comparison of B2 with H2, with negative log-likelihood as primary
+metric, was registered before the held-out pools were opened, within a wider family that we report in
+full in Appendix~\ref{app:predictors}; we make no claim that the probe is the best predictor built from a
+model's internals. The table-augmented comparison was adopted afterwards. Explanatory analyses are
+\emph{frozen} (specified and hashed before their own run, on pools already opened) or \emph{post hoc};
+training-pool results are exploratory.

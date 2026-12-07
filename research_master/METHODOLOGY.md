@@ -656,6 +656,38 @@ Held-out intervals stay as frozen (percentile) and are to be read with point 4; 
 medians, which the frozen script does not save. Shared with the difficulty implementation (whose TEST draft reuses the
 four-group estimator) on 2026-12-06.
 
+
+### 2.18b Held-out validation of 2.18 (`strength_order_heldout`, level B)
+
+**Specification.** `BF/../PRESPEC_strength_order.md`, frozen and hashed 2026-12-06T20:56:04Z UTC before any held-out
+pool was read for this analysis (logged in `results/k10_paper/prespec/CHANGES.md`; `bf_guard2.py` refuses a held-out
+read without a matching hash). Hashed inputs: the specification, `bf_guard2.py`, `bf_build_test.py`,
+`bf_strength_order.py`, `bf_lib.py` and the held-out companion contrast caches. All matched after the run.
+
+**What was fixed in advance.** Six one-sided tests per model (R1 strength vs ordering; R2 the same without quotation
+targets; R3 ordering sensitivity vs the probe's advantage on ordering; R4 the same without quotation targets; R5 = R1
+within target; R6 = R4 within target), Holm within model, no pooled test. Primary: probability scale, full held-out
+design (with 22 pools the original chain lists leave most pairs in too few pools). Sensitivity, no claims: log-odds
+scale, original chain lists, without quotation on either side, pairs in nearly all pools, thirds of strength. Pairs
+kept if present together in at least 8 of 22 pools. The rule for "mainly between targets" (R1 holds and R5 does not)
+against "also within targets" (R5 holds) was written before the run.
+
+**Estimator.** The frozen four-group products of 2.18. On held-out pools the forecasts are those of the frozen 50-pool
+fits, so the products are unbiased (2.18a); the fold-respecting estimator of 2.18a is a TRAIN correction and is not
+used here.
+
+**Outcome (claim C2.34).** Llama and Gemma-2B: six of six. Gemma-9B: four of six; R2 (without quotation targets) and
+R5 (within target) do not replicate. Log-odds scale: the same pattern. Original chain lists: R5 also fails on Llama;
+R2 holds on Gemma-9B with a small estimate.
+
+**Limitations.** (1) The frozen bootstrap can place one resampled pool in two groups of the same product; at 22 pools
+its percentile intervals are displaced upward by about 1.8 sampling SD and cover about 0.75, while the one-sided p is
+conservative (2.18a, `BF/strength_order_boot_calibration.csv`). Intervals are reported as frozen with this caveat; no
+recentred rerun was made, because it would lie outside the specification. (2) R3, R4 and R6 concern the absolute
+advantage; they do not show that the probe is relatively better on order-sensitive pairs (2.18a). (3) The scope label
+"pairs present in 45+ pools" in the held-out tables is carried over from the training run; the threshold applied was
+20 of 22 pools. The hashed script was not edited to fix the label. (4) Five or six pools per group: low power.
+
 ### 2.19 Component audit of the explanatory analyses of position, appending and companions (2026-12-06)
 
 Which component each analysis measures. "Overall" = the pooled shift (task-general and task-specific together); the
@@ -701,6 +733,60 @@ vs middle by type, former-last by transition) are means over tasks and need no c
 - **Log-odds sensitivity of 2.18** (`MIFE_BF_LOGODDS=1`): every per-pool effect (strength, ordering, predictors'
   ordering forecasts) divided by m(1 - m), m = the target type's mean violation rate in that pool (lists of 3+),
   clipped to [0.02, 0.98]; a first-order log-odds scale. Table `BF/strength_order_train_logodds.csv`.
+
+### 2.21 Correction of the held-out weighting in the task split and the positional explanations (2026-12-07, post hoc)
+
+- **What was specified.** `PRESPEC_position_explanations.md`, section 3: the registered position contrasts "with the
+  registered weights (equal weight per count k, then per pool, task, list and slot pair)"; primary lists = the held-out
+  pools' original chain lists (10 lists per count).
+- **What the as-run code did.** `P/explain_l1.py` and `P/explain_p12.py` take the contrasts from `encompassing.build`,
+  whose hierarchical weights are computed over the FULL held-out design (45 / 120 / 210 / 252 / 210 / 120 / 45 / 10 / 1
+  lists at k = 2..10), then keep only the original lists WITHOUT recomputing the weights. A retained list at count k
+  kept 1 / C(10, k) of its count's weight, so the counts carried 0.08 / 0.03 / 0.017 / 0.015 / 0.017 / 0.03 / 0.08 /
+  0.36 / 0.36 of the positional weight (k = 2..10) instead of 1/9 each. Appending and companion contrasts were affected
+  in the same way. An implementation error relative to the specification; found on 2026-12-06 by an independent review
+  of the paper draft, from the code and from the by-count rows of the saved table.
+- **What was not affected.** Training-pool runs (every list is original; the restriction is a no-op). The full-design
+  secondary runs (`*_alllists`). `BF/bf_reg_build.py` and everything downstream of it (C2.24 to C2.30, C2.34), which
+  recompute the weights. The task-explanation analyses (section 3), Evaluation 1 and Evaluation 2, which use the full
+  design. `P/explain_org.py` (S5), which uses its own per-count means and no contrast weights.
+- **Correction.** `P/explain_reweight_fix.py` wraps `encompassing.build`: for a held-out run on the original lists it
+  restricts the contrasts before the scripts see them and recomputes the weights with the registered function
+  (`encompassing.hier_weights`), after asserting that this function reproduces the registered weights on the full
+  design. No frozen script, specification, coefficient file or as-run table is changed. Outputs:
+  `P/explain_l1_test_reweighted.csv`, `P/explain_l1_reconciliation_test_reweighted.csv`,
+  `P/explain_p12_test_reweighted.csv`, `P/explain_p12_by_type_test_reweighted.csv`,
+  `P/explain_pos_spec_summary_test_reweighted.csv`. Same predictions, coefficients, estimators, bootstrap and seeds.
+- **Check.** The corrected task-general advantages (B2 vs H2 and B2+T vs H2+T) equal those of
+  `BF/heldout_summary_test.csv` in all nine model-by-factor cells to the printed precision.
+- **Status.** The corrected values are POST HOC (computed after the as-run results were known). Both are reported;
+  claims that concern the held-out split or S1 to S4 lead with the corrected values (C2.35) and keep the as-run
+  values beside them (C2.19, C2.33). Logged in `results/k10_paper/prespec/CHANGES.md`.
+
+---
+
+### 2.21a Non-reproducing rows of the first corrected table, and their replacement (2026-12-07)
+
+- **Established.** `P/explain_l1_test_reweighted.csv` (run of 2026-12-06 19:32 EST) contains 160 rows that four independent
+  recomputations with the same code, inputs, weights, resamples and seed do not reproduce (two full bootstrap reruns, a
+  sensitivity rerun, a point-estimate diagnostic; `paper_acl/tools/derive_fig2_components.py`, `diag_l1_point.py`,
+  `diag_l1_byk.py`). All 160 are for Gemma-2-2B and are level / sensitivity quantities with suffix `|ti` (level_first,
+  sens_after_level, level_avgpath, sens_avgpath, level_share) in the position subsets all, k 2-9, k 5-7 and in companions. Every
+  other row of that table, every row for the other two models, the as-run table `P/explain_l1_test.csv` and the tables of
+  `explain_p12` from the same evening (7,293 rows) reproduce to 1e-9. The original run's log shows the same contrast counts and
+  weight shares as the reruns.
+- **Locus.** Only the hybrid predictor HYA2 (probe's task-instruction level plus text's profile) had a different error; the
+  sister hybrid HYB2, built from the same level estimates, and the list-level hybrids did not. The excess error lies in lists of
+  five to seven instructions, about two-thirds of it in the task-dependent component.
+- **Not established.** The cause. The pattern excludes a difference in data, code path, weights, contrasts or definitions and
+  is what a few aberrant in-memory values of that one column in that one process would produce; this is an inference.
+- **Handling.** The original table is unchanged and its 160 rows are SUPERSEDED by `P/explain_l1_test_reweighted_v2.csv`
+  (identical in the other 3,005 rows); the rows are listed side by side in `P/explain_l1_test_reweighted_v2_changes.csv`. The
+  decision table recomputed from v2 is `P/explain_pos_spec_summary_test_reweighted_v2.csv`
+  (`paper_acl/tools/pos_spec_summary_v2.py`); only S2 for Gemma-2-2B differs and no Holm decision changes. Claim C2.35 points at
+  the v2 tables. Regression check: `paper_acl/tools/check_reproducibility.py` (also `tests/test_paper_reproducibility.py`).
+  The rerun drivers now assert that every predictor column is a finite probability in (0, 1) and every forecast shift lies in
+  [-1, 1] before scoring.
 
 ---
 
@@ -1049,6 +1135,47 @@ wording about the generating model's own representations.
   same information.
 
 ---
+
+
+### 4.6 Other-model hidden state on held-out pools (`other_model_heldout`, level B, 2026-12-06)
+
+**Specification.** `pilots/behaviour_factors/PRESPEC_other_model.md`, frozen and hashed 2026-12-07T00:51:08Z UTC
+before any held-out pool was read for this analysis (logged in `results/k10_paper/prespec/CHANGES.md`; `bf_guard2.py`
+refuses a held-out read without a matching hash). Hashed: the specification, the five scripts, `bf_lib.py`,
+`explain_b2.py`, the nine heads with their records, and the training-pool slope files. All matched after the run.
+
+**Predictors.** Registered trio (primary): text B2, own state H2 (frozen all-training fits, saved held-out
+predictions), other state XH2_<src> = structure + the hidden state of model <src> at <src>'s selected layer +
+instruction embedding, one head per instruction type fitted on all 50 training pools to the TARGET model's violations
+with the target's H2 penalties (no tuning, no layer search). Other model fixed in advance: Gemma-9B for Llama and
+Gemma-2B, Llama for Gemma-9B; the remaining pairing is fitted and reported descriptively. Table trio (secondary):
+B2+T, H2+T, XH2T_<src> (the same plus the existing structure table), primary pairing only, no training-pool preview.
+
+**Cells.** (1) Evaluation 1 pooled likelihood; (2-4) position overall, task-general, task-specific; (5-7) appending;
+(8-10) companions; (11) task overall; (12) context-averaged task-instruction effect (`explain_b2.py` unchanged, with a
+substituted predictor; slopes fixed on training pools). Task-general and task-specific by the corrected three-task
+split (2.9). Registered contrasts and hierarchical weights; on the original lists the weights are recomputed on the
+retained contrasts.
+
+**Tests.** Per model, Family A (other minus text > 0) and Family B (own minus other > 0), one-sided, Holm within
+family and model: 12 cells for the registered trio, 11 for the table trio. Pool bootstrap, 10,000 resamples (cell 12:
+2,000). Counted across models, never pooled. Share recovered = (other minus text) / (own minus text), reported with
+its interval, not tested, not interpreted where the denominator's interval includes zero.
+
+**Outcome (claim C4.9).** Family A: individual violations, position (overall and task-general) and the
+context-averaged task-instruction effect hold in all three models; no task-specific cell holds in any model. Family B:
+no cell holds in all three models; Llama seven of twelve (individual violations, appending / companions / task
+overall, the three task-specific parts), Gemma-2B and Gemma-9B two each (position overall and task-general). Table
+trio, Family B: Llama eight of eleven, Gemma-2B one, Gemma-9B none.
+
+**Difference from the training-pool reading (4.5).** Training pools had the own state ahead on position in all three
+models. On held-out original lists this holds for the two Gemma models; for Llama the estimate is positive but does not
+survive the correction, and its task-general part is about zero (consistent with 2.16, where Llama's task-general
+positional advantage did not replicate). It holds for Llama under the full design (secondary).
+
+**Limitations.** Penalties of the other state not re-tuned (understates it, if anything). "Other" confounded with
+size and family. One head per XH2T fit at the iteration cap, kept as fitted and not diagnosed individually. Shares
+unstable where the own-minus-text advantage is near zero. Predictive comparison only.
 
 ## 5. Question 5: the difficulty dataset
 

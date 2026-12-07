@@ -1,0 +1,16 @@
+% Working abstract. Starts from the author's text; adjusted only for verified values and claim strength.
+% Not final: the cross-model control and the independent dataset are pending and will change the last sentences.
+Across three open-weight LLMs, the share of responses that follow every instruction falls from
+\allKoneS--\allKoneN\% with one instruction to \allKtenS--\allKtenN\% with ten. Checking a response after
+generation is costly and can come too late when an action cannot be undone. We adapt ManyIFEval into a
+controlled design and ask whether a linear probe on the model's hidden state, read before generation,
+predicts which instructions will be violated. Against a text-embedding baseline given
+explicit list structure, probes improve within-type AUROC by \wtGainTblPctS--\wtGainTblPctL{} points and
+better predict how violation risk changes with an instruction's position, the number of instructions, its
+companions, and the task. For the first three factors we separate
+effects shared across tasks from effects that vary by task. Order-dependent relationships between
+instructions account for \clShareCompL--\clShareAppN\% of the shared advantage over the plain baseline
+where one exists, concentrated on one instruction type. For the task, \ctxAdvL--\ctxAdvS\% of the advantage
+lies in how a task affects an instruction on average across lists, and much of that overlaps with the
+model's natural response tendencies and its measured compliance with the instruction given alone.
+Pre-generation probing is a promising basis for anticipating instruction failures.

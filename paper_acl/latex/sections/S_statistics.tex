@@ -1,0 +1,237 @@
+\section{Statistical Methodology}
+\label{app:stats}
+
+This appendix states the procedures as implemented. Estimators in
+\S\ref{app:stats:noise}--\S\ref{app:stats:boot} were checked against the analysis code; file names are given
+in the supplementary evidence ledger.
+
+\subsection{Targets and notation}
+\label{app:stats:targets}
+
+A \emph{pool} $g$ has three tasks and ten instructions. A prompt $c$ is a task $t$ followed by an ordered
+list of $k$ instructions. For a prompt and an instruction $r$ in it, $Z_{1},\dots,Z_{n}\in\{0,1\}$ record
+whether each of the $n=5$ sampled responses violates $r$. The target is $p=\Pr(Z=1\mid c,r)$, the
+probability over the model's sampling, and $\hat p=\frac1n\sum_i Z_i$ is its observed rate. A predictor
+returns $q\in(0,1)$ from the prompt alone. Responses to one prompt are independent draws given the prompt;
+pools share no task, instruction or prompt.
+
+\paragraph{Individual violations (Section~\ref{sec:eval1}).} With $v=\sum_i Z_i$, the negative log-likelihood is
+$-\sum[v\log q+(n-v)\log(1-q)]/\sum n$ and the Brier score $\sum[v(1-q)^2+(n-v)q^2]/\sum n$, both pooled over
+all prompt--instruction rows. AUROC ranks violated against satisfied response--instruction outcomes over the
+same rows; \emph{within-type} AUROC is computed inside each of the 15 instruction types and averaged over
+types. Expected calibration error uses ten bins whose edges are the deciles of the predictor's out-of-fold
+training predictions: $\sum_b|\sum_{b}v-\sum_{b}nq|/\sum n$. The calibration slope $\beta$ and intercept
+$\alpha$ are the maximum-likelihood fit of $\operatorname{logit}\Pr(Z=1)=\alpha+\beta\operatorname{logit}q$
+to the held-out outcomes. AUROC measures discrimination, NLL and Brier score measure probabilistic accuracy
+(they reward both discrimination and calibration), and ECE, $\alpha$ and $\beta$ measure calibration alone.
+
+\subsection{Matched contrasts}
+\label{app:stats:contrasts}
+
+A contrast compares two prompts (or two sets of prompts) of one pool that differ in one respect and scores a
+target instruction present in both. Its \emph{observed shift} is $y=\sum_{c}a_c\hat p_c$ with fixed
+coefficients $a_c$ summing to zero, and a predictor's \emph{forecast shift} is $x=\sum_c a_c q_c$.
+\textbf{Position}: for a task, an instruction set and a target, the mean rate over the orderings that put the
+target in slot $j$, minus the same mean for slot $i$. \textbf{Appending}: the list with one instruction
+added at the end, minus the list without it, for a target already present. \textbf{Companions}: two lists
+that differ in one companion at one slot, with the target and all other slots fixed. \textbf{Task}
+(registered contrast): the same ordered list under two tasks of the pool. The analyses of
+\S\ref{sec:list} exclude from appending the instruction that was last before the append and use only
+contrasts observed under all three tasks of the pool (\emph{triplets}).
+
+\subsection{Sampling-noise correction}
+\label{app:stats:noise}
+
+With $n$ responses, $\hat p$ carries binomial noise of variance $p(1-p)/n$, so a mean square of observed
+shifts overstates the mean square of the true shifts. Since
+$\mathbb{E}[\hat p(1-\hat p)]=\frac{n-1}{n}p(1-p)$,
+\[
+\hat v=\frac{\hat p(1-\hat p)}{n-1}\qquad\text{satisfies}\qquad\mathbb{E}[\hat v]=\operatorname{Var}(\hat p).
+\]
+The prompts entering a contrast are distinct, so their responses are independent and
+$V=\sum_c a_c^2\hat v_c$ is unbiased for $\operatorname{Var}(y)$. For contrasts with weights $w$
+(\S\ref{app:stats:weights}) we define
+\begin{align*}
+S&=\frac{\sum w\,(y^2-V)}{\sum w},\\
+E(P)&=\frac{\sum w\,[(y-x_P)^2-V]}{\sum w}.
+\end{align*}
+$S$ estimates the mean square of the true shifts and $E(P)$ the mean squared error of predictor $P$ against
+the true shifts, provided the forecast does not depend on the responses being scored. That holds on held-out
+pools (heads fitted on training pools) and for out-of-fold predictions on training pools. We call these
+quantities \emph{noise-corrected}; they are estimates, not noise-free values, and can be negative when the
+true quantity is near zero. We report negative estimates as they are and never truncate them, with one
+exception: the root-mean-square sizes in Table~\ref{tab:overview} are $100\sqrt{S}$, which requires
+$S\ge 0$ (it holds in every cell).
+
+\paragraph{Captured share, uncaptured share, advantage.} For a predictor $P$,
+\begin{align*}
+C(P)&=1-\frac{E(P)}{S},\qquad U(P)=\frac{E(P)}{S},\\
+A&=E(\text{text})-E(\text{probe}).
+\end{align*}
+$C(P)$ is the noise-corrected skill of $P$ relative to forecasting no change ($x=0$, for which $E=S$). It
+is not a share of responses classified correctly, it is not bounded below by zero, and it is defined by
+prediction error, never by the variance of the predictions. In the advantage $A$ the noise terms cancel, so
+$A$ is unbiased without any correction. A ratio is reported only when its denominator's interval excludes
+zero; otherwise the ratio is stated to be undefined.
+
+\paragraph{Outcomes from the same response.} The five responses to a prompt are scored on every instruction
+of the prompt, so the $\hat p$ of different instructions of one prompt are dependent. The variance formula
+above is used only for contrasts built from one target instruction across \emph{different} prompts, where
+this dependence does not enter. Quantities that combine several instructions of the same prompt, in
+particular the double-centered task--instruction effect (\S\ref{app:stats:task}), use a response-split
+product instead: with $\hat p_a$ from responses $\{1,2\}$ and $\hat p_b$ from responses $\{3,4,5\}$, any
+linear summary $L$ satisfies $\mathbb{E}[L(\hat p_a)L(\hat p_b)]=L(p)^2$, because the two halves are
+independent whatever the dependence between instructions within a response. Squared errors are estimated in
+the same way, by $(L(\hat p_a)-L(q))(L(\hat p_b)-L(q))$. One analysis multiplies across pools instead of
+response halves (\S\ref{app:stats:limits}).
+
+\subsection{Weights}
+\label{app:stats:weights}
+
+Weights split equally down a hierarchy: stratum, then pool within stratum, then each further level, then
+contrast. If a stratum has $N_g$ pools, a pool $N_1$ values of the first level, and so on, a contrast in a
+leaf with $N_\ell$ contrasts has weight $1/(N_{\text{strata}}N_gN_1\cdots N_\ell)$. For position and
+companions the stratum is the count $k$ and the levels are task, instruction set and contrast; for
+appending the stratum is the transition $k\to k+1$ and the levels are task and prompt pair. Long lists,
+which have many more contrasts, therefore do not dominate. Held-out pools contain the training
+construction (the \emph{original lists}) within a larger design. Analyses on the original lists recompute
+the weights on the retained contrasts. One frozen run kept the full-design weights after restricting to
+original lists; it was rerun with recomputed weights (post hoc), and both versions are reported
+(Table~\ref{tab:split}).
+
+\subsection{Decomposing list effects}
+\label{app:stats:split}
+
+Let $z_j$ be a contrast's value under task $j=1,2,3$ of the pool: either the shift $y_j$ or a predictor's
+error $y_j-x_j$. Write $z_j=g+s_j$, where $g$ is common to the tasks and $s_j$ is the task's deviation.
+With $\bar z$ the mean over the three tasks,
+\[
+\textstyle\frac13\sum_j z_j^2=\bar z^{\,2}+\frac13\sum_j(z_j-\bar z)^2 .
+\]
+This \emph{exact sample split} into a task-averaged and a task-dependent term is an identity. Both terms are
+noise-corrected by subtracting the noise variance of $\bar z$ and of the deviations (the three tasks'
+prompts are distinct, so their noise is independent). If the $s_j$ have variance $\sigma^2$ and pairwise
+correlation $\rho$,
+\begin{align*}
+\mathbb{E}[\bar z^{\,2}]&=g^2+\tfrac{1+2\rho}{3}\sigma^2,\\
+\mathbb{E}\big[\tfrac13\textstyle\sum_j(z_j-\bar z)^2\big]&=\tfrac{2(1-\rho)}{3}\sigma^2 .
+\end{align*}
+The \emph{corrected split} is
+\begin{align*}
+\text{task-specific}&=1.5\,D,\\
+\text{task-general}&=M-0.5\,D,
+\end{align*}
+where $M$ is the task-averaged and $D$ the task-dependent term, with expectations $(1-\rho)\sigma^2$ and $g^2+\rho\sigma^2$. It is unbiased for $\sigma^2$ and $g^2$ when
+the three tasks are independent draws ($\rho=0$). The exact sample split is the right description when the
+three tasks are regarded as the whole population of interest ($\rho=-\tfrac12$, deviations summing to
+zero). For a general $\rho$ the unbiased estimators are
+$\sigma^2=1.5\,D/(1-\rho)$ and $g^2=M-\tfrac{1+2\rho}{2(1-\rho)}D$. A pool's tasks come from three
+different task families of six. If a task's deviation were purely an effect of its family, sampling three
+families without replacement would give $\rho=-0.2$ (task-specific $=1.25\,D$, task-general $=M-0.25\,D$);
+if deviations are a family effect plus an independent within-family effect, $\rho$ lies between $-0.2$ and
+$0$. We report this design-based estimator as a sensitivity analysis (Table~\ref{tab:rhoband}). The range
+depends on that model of the sampling, which we have not tested, and is not a bound: for $\rho>0$ the
+task-general part would be smaller than under the corrected split. We report the corrected split in the
+main text and the others in Tables~\ref{tab:splitcompare} and~\ref{tab:rhoband}. Because the task-specific
+term is a fixed multiple of the task-dependent term, every statement about the sign or support of a
+task-specific quantity is identical under all of them; statements about task-general quantities and about
+shares can differ (\S\ref{app:robust}).
+
+\subsection{Decomposing task effects}
+\label{app:stats:task}
+
+For a pool, an ordered list $c$, its three tasks $t$ and its $k\ge2$ instructions $r$, the
+\emph{task--instruction effect} is the double-centered rate
+\[
+r_{tr}=p_{tr}-\bar p_{t\cdot}-\bar p_{\cdot r}+\bar p_{\cdot\cdot},
+\]
+which removes what the task does to every instruction of the list and what the list does to the instruction
+under every task. The same centering is applied to each predictor's probabilities; a predictor's forecast
+of $r_{tr}$ is its centered probability times one slope per instruction type, fitted on training pools.
+Let a \emph{cell} be a (task, instruction) pair. Group means of the two response halves and of the forecast
+are formed at nested levels: level 0 the cell (mean of its per-count means), level 1 cell by count, level
+2a cell by count and slot, level 2b cell by instruction set, level 3 cell by set and slot, level 4 the
+single list. At level $\ell$, $X_\ell=\operatorname{mean}[\bar r_a\bar r_b]$ for the effect and
+$\operatorname{mean}[(\bar r_a-\bar q)(\bar r_b-\bar q)]$ for an error, averaged within each count and then
+equally over counts $2$ to $10$. The components are
+\begin{align*}
+\text{context-averaged}&=X_0,\\
+\text{count}&=X_1-X_0,\\
+\text{slot}&=\tfrac12[(X_{2a}-X_1)\\&\quad+(X_3-X_{2b})],\\
+\text{companions}&=\tfrac12[(X_{2b}-X_1)\\&\quad+(X_3-X_{2a})],\\
+\text{arrangement}&=X_4-X_3,
+\end{align*}
+which sum to $X_4$ exactly. Unlike the first decomposition, this is a description of the designed lists
+and carries no finite-group correction. Because the centering is within a list, the task mean that is
+subtracted is over that list's $k$ instructions; a task--instruction effect that is the same in every list
+therefore still varies with the companion set, by an amount of order $1/k$ of its variance, and that
+variation is counted under \emph{companions}. A null simulation on the real design quantifies this (\S\ref{app:task},
+Table~\ref{tab:centering}); whether the observed context-averaged share understates the true one depends
+on an assumption stated there. Slot and companions are crossed, so each takes the average of its two orders
+of entry. The \emph{context-dependent} effect is the sum of the last four. Captured shares are expressed on
+one denominator, $[S_c-E_c(P)]/S_{\text{total}}$, so that they add over components.
+
+\subsection{Augmenting both predictors}
+\label{app:stats:closure}
+
+To ask whether a block of features $F$ accounts for part of an advantage, both predictors receive the same
+block and the gap $G=E(\text{text})-E(\text{probe})$ is compared before and after:
+\begin{align*}
+\text{closure}&=G_{\text{orig}}-G_{\text{aug}}\\
+&=\text{gain}_{\text{text}}(F)-\text{gain}_{\text{probe}}(F),
+\end{align*}
+with $\text{gain}_P(F)=E(P)-E(P+F)$. Closure is symmetric in the predictors and shows shared predictive
+information, not cause. It is reported as an absolute quantity with its interval; the share
+$\text{closure}/G_{\text{orig}}$ is given only where $G_{\text{orig}}$ is reliably positive, and a
+closure counts as support only if the text baseline's own gain is positive. Two implementations are used.
+\emph{Residual augmentation} (primary for ordered relationships): per instruction type, a ridge regression
+of each predictor's task-averaged residual on the change in the block's columns across the contrast, with
+coefficients estimated on training pools and applied unchanged to held-out pools. The block's columns do
+not vary across a triplet's tasks, so only the task-averaged term changes, and the absolute closure is the
+same under both estimators of \S\ref{app:stats:split}. \emph{Full refitting} (secondary): both predictors'
+heads are refitted on training pools with the block added. For the behavioral references of
+\S\ref{sec:refs}, each reference is a block of columns (feature $\times$ instruction type), double-centered
+like the target and fitted jointly with each predictor's per-type slope by ridge regression on training
+pools; ``$X$ beyond the others'' is the share with all blocks minus the share without $X$.
+
+\subsection{Uncertainty and multiple testing}
+\label{app:stats:boot}
+
+All intervals are percentile intervals (2.5th and 97.5th percentiles) of a nonparametric bootstrap that
+resamples the 22 held-out pools (50 on training pools) with replacement. Every quantity, including ratios
+and both predictors' errors, is recomputed in each resample from the same draw, so differences between
+predictors are paired. Predictor heads, slopes and augmentation coefficients are fitted once on training
+pools and held fixed: the intervals describe sampling of held-out pools, not refitting. Resample counts and
+seeds: 10{,}000 (seed 20261203) for Sections~\ref{sec:eval1} and~\ref{sec:eval2} and the first decomposition; 2{,}000 (seed
+20261203) for the task--instruction decomposition and the behavioral references; 10{,}000 (seed 20261205)
+for ordered relationships. A one-sided bootstrap $p$-value is the share of resamples at or below zero (with one added to numerator
+and denominator in the first-decomposition scripts). Percentile intervals from 22 pools can undercover; the
+registered tables also store delete-one-pool jackknife $t$ intervals, which exclude zero for the registered
+negative log-likelihood reduction and for all four registered shift comparisons in all three models.
+Where a specification names a family of statements, $p$-values are Holm-adjusted within model: eight
+statements for ordered relationships, five for the positional statements, four for the task explanation,
+six for strength against ordering, and two families of twelve cells for the cross-model control. No test
+pools the three models; we count in how many models a statement holds. Where a figure shows an equal-weight
+mean of the three models, the mean is recomputed in every resample from the same draw of pools for the
+three models (the pools and the seed are common), and its interval is the percentile interval of those
+values; interval end points are never averaged. These means are descriptive and post hoc. Registered comparisons are read
+pointwise as registered. Estimates on training pools carry no adjustment and are not called significant.
+
+\subsection{Corrections and limits}
+\label{app:stats:limits}
+
+(i) \emph{Weights} of one frozen run were corrected after the fact (\S\ref{app:stats:weights}). (ii)
+\emph{Feature scaling} of the behavioral references was corrected after the frozen run failed on one model
+(\S\ref{app:task}). (iii) \emph{Pool-split products.} The analysis of ordering effects across type pairs
+multiplies estimates from disjoint groups of pools. On training pools the first version multiplied forecast
+errors across groups although out-of-fold forecasts for one group had been fitted on pools of the other,
+which biases errors downward; the corrected estimator forms all products inside one cross-validation fold.
+Held-out estimates are unaffected. (iv) \emph{Calibration of intervals for rank correlations.} In
+simulations calibrated to the data, percentile intervals for the corrected training-pool correlations were
+displaced downward (coverage 44--68\%); intervals recentered on the point estimate reached 95--96\% and are
+the ones reported. Held-out percentile intervals for the same correlations were displaced upward (coverage
+about 75\%) while the one-sided tests were conservative; we report the frozen decisions and treat those
+interval ends as approximate. (v) \emph{Reproducibility of one saved table.} A rerun of the corrected first
+decomposition reproduced every quantity except 160 auxiliary rows for one model; those rows are marked
+superseded, the reproduced values are cited (Table~\ref{tab:position}), and the cause is not established
+(Appendix~\ref{app:repro}).

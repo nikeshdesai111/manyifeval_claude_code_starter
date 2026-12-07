@@ -1,0 +1,41 @@
+\section{Introduction}
+\label{sec:intro}
+
+A user asks a language model for a product description in under 100 words, with a title, no commas and
+exactly three bullet points. Each instruction can be checked, and each can fail on its own \citep{zhou2023ifeval}. Models follow one such instruction most of the time and several far less
+reliably \citep{harada2025instructions,jaroslawicz2025many}. In our data the rate at which an individual
+instruction is violated rises from \violKoneN--\violKoneS\% when it is given alone to
+\violKtenN--\violKtenS\% among ten, and the share of responses that satisfy every instruction falls below
+\allKtenN\%. Joint success would fall even if risks were independent; the rise in individual rates is what
+suggests that instructions affect one another.
+
+Checking a response afterwards costs a full generation per attempt and is too late when the response is an
+action that cannot be undone. A forecast made \emph{before} generation could be acted on earlier.
+
+Probes on hidden states predict compliance with a single instruction \citep{heo2025know} and other
+properties of a coming response \citep{ashok2025predict,lugoloobi2026encode}. But a representation that
+improves overall accuracy need not capture the same behavioral regularities as its comparison. We pursue
+two objectives: to forecast the violation of each instruction in a multi-instruction prompt, and to
+determine what accounts for the advantage of a hidden-state probe over a conventional representation of
+the prompt, here one frozen sentence encoder.
+
+Our approach is to change one property of a prompt at a time. We adapt ManyIFEval
+\citep{harada2025instructions} so that the same ordered instruction list is posed with three tasks, and
+lists are related by moving an instruction, appending one, or replacing one
+(Figure~\ref{fig:design}). Each matched contrast yields a real change in a target's violation probability, so
+predictors can be compared on how well they forecast \emph{changes} in behavior.
+
+We make three contributions. The first is the controlled design and two decompositions built on it, which
+separate what each predictor captures of a behavioral effect, what neither captures, and where the probe's
+advantage lies. The second concerns changes to the list (\S\ref{sec:list}). A list change has a
+\emph{task-general} effect shared across tasks and a \emph{task-specific} effect that depends on the task.
+Explicit list structure accounts for much of the probe's task-general advantage, and within it we identify
+an \emph{ordered} relationship between instructions that transfers from one intervention to another and,
+once supplied to both predictors, closes \clShareCompL--\clShareAppN\% of the original task-general
+advantage where one exists; the task-specific effect is forecast poorly by both. The third concerns the
+task (\S\ref{sec:task}). A task's effect on an instruction has a \emph{context-averaged} part, its mean
+over lists, and a \emph{context-dependent} part; most of the advantage lies in the first, and much of that
+overlaps with what the model writes with no instruction and whether it complies with the instruction
+alone. A control (\S\ref{sec:cross}) shows that a probe on another model's hidden state recovers most of
+the gain on individual violations, with a model-dependent part left to the generating model's own state.
+Throughout, the results concern predictive overlap, not mechanism.

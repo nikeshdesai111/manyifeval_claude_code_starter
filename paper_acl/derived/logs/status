@@ -1,0 +1,9 @@
+fig2 exit 0
+fig4 exit 0
+repeat exit 0
+calibration exit 0
+sim real_ca exit 0
+sim iid exit 0
+sim sparse exit 0
+repro_p12 exit 0
+sens exit 0

@@ -1,0 +1,11 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Multiple instructions.}
+In ManyIFEval \citep{harada2025instructions}, the number of instructions is varied and joint success on unseen lists is estimated from instruction identities and observed compliance. The order of constraints also affects adherence \citep{zeng2025order}, and the pairwise analysis of MOSAIC finds both positive and negative associations between constraints \citep{purpura2026mosaic}. Controlled experiments also show that task execution and constraint satisfaction can diverge \citep{qi2026interference,fu2026scaling}. These findings motivate our matched interventions on instruction position, count, companion identity, and task, which let us ask whether changes in the violation probability of each instruction can be anticipated before generation.
+
+\paragraph{Pre-generation prediction.}
+\citet{heo2025know} probe prompt activations for single-instruction compliance and examine their sensitivity to phrasing and difficulty. \citet{ashok2025predict} forecast output-format failures before generation and compare with a fine-tuned BERT classifier. \citet{lugoloobi2026encode} similarly compare activation probes with surface features of the question (length, TF-IDF) for math and coding success. \citet{rocchetti2026follow} find limited transfer between constraint-specific probes and stronger decodability of constraint satisfaction during generation. Rather than evaluating predictive accuracy alone, we investigate which contextual effects on individual instruction compliance are better anticipated by hidden-state representations than by a text baseline.
+
+\paragraph{Explaining differences between predictors.}
+\citet{hewitt2021conditional} formalize how probing can measure usable information beyond a specified baseline. Motivated by this perspective, we decompose instruction-list effects into components shared across tasks and components that vary by task, and task effects into their average influence on an instruction and their dependence on the list. The decompositions localize the predictive advantage, and we ask how much of it is accounted for by supplying both predictors with structural information or independently measured behavioral references.

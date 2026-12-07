@@ -1,0 +1,284 @@
+\section{Predicting Instruction Violations}
+\label{sec:eval1}
+
+\begin{table}[t]
+\centering
+\small
+\input{tables/eval1}
+\caption{Probe minus text baseline on the 22 held-out pools (positive favors the probe). Every 95\%
+pool-bootstrap interval of these paired differences excludes zero (Table~\ref{tab:eval1full}). NLL and
+AUROC for B2 $\rightarrow$ H2 [R]; within-type AUROC and the +T block [P].}
+\label{tab:eval1}
+\end{table}
+
+We first establish that the probe has a predictive advantage. The text baseline is already a capable
+predictor: on held-out
+pools B2 separates violations from successes with an AUROC of \three{aurocText}. The probe raises this to
+\three{aurocProbe} and lowers the negative log-likelihood, the registered primary metric
+(Table~\ref{tab:eval1}). Both predictors are close to calibrated (Table~\ref{tab:calibration}).
+
+The advantage survives the obvious alternative explanations. A predictor could score well by knowing only
+which instruction types are harder. Ranking violations against successes \emph{within} each
+type, the probe's gain is larger than overall: a violated and a satisfied instance of the same type are
+ordered correctly three to five more times in a hundred pairs. Nor is the gain only list layout: giving
+both predictors the structure table reduces every gain and removes none. Aggregate accuracy, however,
+cannot say \emph{which} changes in a prompt the probe forecasts better, or what information it adds.
+
+\section{Understanding the Probe Advantage}
+\label{sec:eval2}
+
+To find what information accounts for the advantage of Section~\ref{sec:eval1}, we use the matched
+contrasts of Figure~\ref{fig:design}: each changes one property of a prompt, so we can measure how much of
+the resulting change in behavior each predictor forecasts.
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/overview}
+\caption{The four controlled effects on the 22 held-out pools (full held-out design; original predictors).
+RMS: noise-corrected root-mean-square shift in violation probability, in percentage points. Captured: share
+(\%) of the shift's mean square forecast by the text baseline $\rightarrow$ the probe. Adv.: baseline minus
+probe squared error ($\times$0.001); every paired 95\% pool-bootstrap interval excludes zero. Matched
+contrast sets [P]; registered contrasts [R] in Table~\ref{tab:eval2}; with the structure table in
+Table~\ref{tab:overviewfull}.}
+\label{tab:overview}
+\end{table*}
+
+All four effects are substantial and mostly unforecast. Each controlled change shifts the target's
+violation probability by a root mean square of about 14 to 22 points (Table~\ref{tab:overview}), a size and
+not a direction. The last row is the \emph{task--instruction effect}: whether a task makes an instruction
+harder than their general difficulties predict. The text baseline forecasts a tenth to a third of each
+effect and the probe more in every cell, so most of every effect is forecast by neither; the probe's
+advantage is registered for all four factors in all three models (Table~\ref{tab:eval2}). Giving both
+predictors the structure table separates the factors: the advantage on the three list effects shrinks, and
+the advantage on the task--instruction effect does not (\three{tiEdgeReg} before, \three{tiEdge} after;
+\e). We therefore study relationships between instructions (\S\ref{sec:list}) and then the task-related
+advantage that explicit structure leaves untouched (\S\ref{sec:task}).
+
+\subsection{Interactions Between Instructions}
+\label{sec:list}
+
+Three contrasts change the list and keep the task: moving the target, appending an instruction and
+replacing a companion. We ask which part of these effects the probe forecasts better (\S\ref{sec:split}),
+which properties of the list carry that advantage (\S\ref{sec:ordered}), and whether they reflect one
+relationship that the three changes share (\S\ref{sec:transfer}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_list}
+\caption{Where the instruction-list advantage lies (22 held-out pools, original lists; equal-weight mean of
+the three models). \textbf{A}: the real effect of each list change and the parts forecast by the original
+predictors; each share is taken within a model before averaging; whisker: 95\% interval of the total
+captured share. \textbf{B}: the probe's advantage on each part before and after both predictors receive the
+structure table T, with 95\% intervals; $\Delta$: paired change; gray: single models. Intervals resample
+pools jointly for the three models. Corrected split; per-model results and other estimators in
+Appendix~\ref{app:split}. [F]; weights, +T and averages [P].}
+\label{fig:list}
+\end{figure*}
+
+\subsubsection{Decomposing List Effects}
+\label{sec:split}
+
+A change to the list can shift a violation
+probability by the same amount under every task, or by an amount that depends on the task. Because every
+matched list contrast is repeated under the pool's three tasks, we can separate the two. If,
+hypothetically, a move changes a violation probability by $+20$, $+15$ and $-5$ points under the three
+tasks, the \emph{task-general} effect is the mean, $+10$, and the \emph{task-specific} effects are the
+deviations. We report an estimator that corrects this sample split for the task-specific variation left in
+a mean over three tasks (Appendix~\ref{app:robust}). Task-general effects turn out to be the
+predictable ones (Figure~\ref{fig:list}A, averaged over the three models). About half of each real effect
+is task-specific, a third to two-thirds depending on the estimator, and nearly everything either predictor
+forecasts is task-general: the probe captures a third to two-fifths of the position and appending effects and
+a quarter of the companion effect, the text baseline less, and the task-specific part of what either
+captures is small (at most a tenth of the effect, for position on Llama). The task-specific part is the
+less predictable one in every model and under every estimator.
+
+Explicit structure accounts for much of the task-general advantage. As a diagnostic we give
+both predictors the structure table T and compare the probe's advantage before and after
+(Figure~\ref{fig:list}B). Averaged over models, the task-general advantage falls by \avg{avgChgGenPos} for
+position, \avg{avgChgGenApp} for appending and \avg{avgChgGenComp} for companions (\e), whereas no change of
+the task-specific advantage is established for any factor, which is not evidence that it is exactly
+unchanged. The averages hide differences between models that matter (gray marks;
+Table~\ref{tab:pairedchange}). The fall is reliable in eight of the nine model-by-factor cells; the
+exception is position on Llama, where the original task-general advantage is not reliable under the
+estimator we report, although it is under the two alternatives (Appendix~\ref{app:robust}). After the
+table, a task-general advantage remains for appending and companions in all three models and for position
+on Gemma-2B. The task-specific advantage is clearest for position, where it is supported on Llama and
+Gemma-2B; on Gemma-2B the probe is reliably worse than text on the task-specific part of appending. The
+table is a bundle of structural facts, so its effect shows that the text embedding missed list structure,
+not which facts matter.
+
+\subsubsection{Instruction Ordering}
+\label{sec:ordered}
+
+Within that structure, the advantage is carried mostly by the relative order of instructions, not by the
+target's slot. A property of a list can matter for behavior and explain none of the advantage, if the
+text baseline already has it: on training pools the slot number accounts for two-fifths to a half of the
+task-general positional shift and for none of the advantage, whereas which companion types come
+\emph{before} and \emph{after} the target accounts for about two-thirds of the shift and for half to
+two-thirds of the advantage (exploratory; the properties overlap; Appendix~\ref{app:ordered}). Reordering
+companions while the target keeps its slot isolates this relative order from slot, count and membership.
+Such reorderings change violation rates by up to tens of points, and across pairs of instruction types
+the probe captures most of these ordering effects where the text baseline captures about a fifth to a
+quarter (Figure~\ref{fig:orderingtrain}). On held-out pools the probe's absolute advantage grows with a
+pair's sensitivity to order, also without quotation targets (Appendix~\ref{app:strength}).
+
+\subsubsection{Linking List Effects}
+\label{sec:transfer}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_transfer}
+\caption{Ordered relationships between instructions. \textbf{A}: behavior only, no predictor. Tables of
+how one instruction type affects another are learned on training pools from appending and from position
+moves, then used to forecast companion replacements on the 22 held-out pools; points: gain in squared
+error over the reference forecast, with 95\% pool-bootstrap intervals [F]. \textbf{B}: share of the
+original task-general advantage (B2 $\rightarrow$ H2) closed when both predictors receive ordered-companion
+features, and the share remaining; whisker: 95\% interval; $\dagger$: a reliable advantage and closure also
+without quotation targets [P].}
+\label{fig:transfer}
+\end{figure*}
+
+If ordering reflects a relationship between instruction types, an effect learned from one change should
+forecast another. Appending C after X
+and replacing a companion that follows X by C both put C after X. A table of how each appended type
+affects each target type, estimated from training pools' behavior alone, should therefore forecast
+replacements \emph{after} the target better than before it. On held-out pools it does in all three models
+(Figure~\ref{fig:transfer}A; paired differences in Table~\ref{tab:ordered}); the before-side gain is
+smaller and, on Gemma-9B, negative. A table of order relationships learned from position moves also
+forecasts replacements in all three models. These tests involve no probe: the ordered relationship is a
+property of the models' behavior.
+
+Supplying this relationship to both predictors closes part of the gap. We give B2 and H2 the same
+ordered-companion features and
+measure how much of the gap $G=\mathrm{MSE}_{\text{text}}-\mathrm{MSE}_{\text{probe}}$ disappears. Where
+the original task-general advantage exists, order closes about a fifth to a half of it
+(Figure~\ref{fig:transfer}B); both predictors improve and the text baseline improves more. This is
+predictive overlap, not mechanism.
+
+The closure is concentrated on one instruction: quotation contributes disproportionately, about two-thirds
+of the closure on Gemma-2B and most of it on Gemma-9B. Beyond quotation, a reliable advantage and a
+reliable closure of it remain on Gemma-2B for all three factors and on Llama for appending and companions
+($\dagger$); they are not established on Gemma-9B. For position on Llama the reported task-general
+advantage is not distinguishable from zero, so no share is defined; the other 22 of 24 frozen tests hold.
+Boundary and neighbor features close a further, overlapping part (Appendix~\ref{app:ordered}).
+
+For changes to the list, the probe's advantage therefore lies largely in the task-general part,
+which explicit structure reduces in eight of nine cells, and an ordered relationship between instruction
+types, shared by the three changes, accounts for part of it. The task-specific part is forecast poorly by
+both predictors.
+
+\subsection{Task--Instruction Interactions}
+\label{sec:task}
+
+The fourth contrast changes the task and holds the exact list fixed. We ask where the task-related
+advantage lies (\S\ref{sec:tasksplit}) and what behavior overlaps with it: how the model answers the task
+without instructions (\S\ref{sec:refs}) and how it handles each instruction alone
+(\S\ref{sec:compliance}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_task_main}
+\caption{Task--instruction relationships (22 held-out pools; both predictors with the structure table).
+\textbf{A}, top: the real effect and the parts each predictor forecasts, as an equal-weight mean of the
+three models (whisker: 95\% interval of the total captured share); bottom, on a different denominator: the
+share of the probe's additional advantage that is context-averaged, per model (frozen statement for the
+original pair [F]; shown for +T [P]). \textbf{B}: share of the context-averaged advantage that disappears
+when both predictors receive natural-response properties and then single-instruction compliance; line:
+95\% interval of the total. Scaling corrected after the frozen run, which failed on Llama [P]
+(Appendix~\ref{app:task}).}
+\label{fig:task}
+\end{figure*}
+
+\subsubsection{Decomposing Task Effects}
+\label{sec:tasksplit}
+
+We study the task-related advantage against the stronger pair, B2+T and H2+T; the original pair gives the same picture (Figure~\ref{fig:taskreg}). The
+exact list is held fixed across a pool's three tasks, and general task and instruction difficulty are
+removed within each list, leaving the task--instruction effect; this is not the task-specific remainder of
+\S\ref{sec:split}. A task may make an instruction harder or easier on average, or it may change how the instruction
+responds to the list around it. We separate the \emph{context-averaged} effect, the pair's mean over all
+lists that contain it, from the \emph{context-dependent} effect, its variation with the count, the
+target's slot, the companions and their arrangement. About half of the real effect is context-averaged, and both predictors capture
+mainly that half (Figure~\ref{fig:task}A, top). The advantage is more concentrated than the behavior and lies mainly in the average relationship between a
+task and an instruction: \three{ctxAdv}\% of it is context-averaged (Figure~\ref{fig:task}A, bottom; frozen statement, for the
+original pair: \threeci{ctxAdvReg}\%).
+
+\paragraph{Sensitivity to the centering.} Because the effect is centered within each list, a
+list-invariant effect is not booked entirely as context-averaged: a null simulation on the real design
+books about seven-eighths of it as context-averaged and the rest mainly as companion-dependent
+(Table~\ref{tab:centering}). If genuinely context-dependent effects are unrelated to the term the centering
+introduces, the observed shares understate the context-averaged part, which would then be about two-thirds
+of the advantage on Llama and nine-tenths on the Gemma models. The observed decomposition is the reported
+result; both analyses place the advantage mainly in the context-averaged part, and we make no claim about
+a companion-dependent advantage.
+
+\paragraph{Sensitivity to placement.} Task-specific list effects
+(\S\ref{sec:split}) and context-dependent task effects are two views of how a task modulates what a list
+does, related but not interchangeable. Position gave the clearest task-specific advantage, supported on
+Llama and Gemma-2B. Part of it survives a control for the tasks' different starting risk levels
+(\threeci{sensPos}\e), so it reflects sensitivity to placement itself. One case is interpretable: for a
+bullet-count instruction, late placement does not hurt tasks whose natural answer is prose and tends to
+hurt tasks whose natural answer is a list (risk-adjusted slope \threeci{slopePos}, supported on the two
+Gemma models; Appendix~\ref{app:position}).
+\label{sec:taskpos}
+
+\subsubsection{Context-Averaged Effects}
+\label{sec:refs}
+
+Part of the context-averaged advantage overlaps with how the model answers the task unprompted. From
+responses to the task with no instruction we measure the model's \emph{natural} response: the answer's length, its organization and its
+propensity to show what the instruction requires or forbids. These require generated responses, so they
+are explanatory references, not pre-generation features. We give both predictors the same reference and
+measure how much of the context-averaged advantage disappears. Taken one at a time, natural length
+overlaps least (Figure~\ref{fig:refsapp}); together the natural properties account for a third to a half
+of the advantage (Figure~\ref{fig:task}B). These values use a scaling correction made after the frozen
+run, whose joint result held on the two Gemma models and failed on Llama (Appendix~\ref{app:task}).
+
+\subsubsection{Single-Instruction Compliance}
+\label{sec:compliance}
+
+Behavior under the instruction adds to this. \emph{Single-instruction compliance} is
+whether responses follow the instruction when it is the only one given. Natural behavior can show that a
+task already yields the bullets an instruction asks for; only behavior under the instruction shows whether
+the model adapts on the others. Taken alone, compliance overlaps most with the advantage in every model,
+and beyond the natural properties it removes a further seventh to a quarter (Figure~\ref{fig:task}B); all
+four references together account for \threeci{prAll}\%. Being the same pair observed without companions,
+its overlap is closer to a consistency check than to an independent explanation. Between a quarter and
+nearly half of the context-averaged advantage overlaps with none of the references, and overlap does not
+show that a hidden state encodes or uses any of them.
+
+Both analyses thus point the same way: much of the probe's advantage overlaps with
+information that can be stated explicitly: the structure and order of the instruction list, and how the
+model treats a task and an instruction with and without companions. Neither accounts for all of it: the
+task-specific part of list effects and a quarter to nearly half of the context-averaged task advantage
+remain. Section~\ref{sec:cross} asks whether what the probe reads is specific to the generating model.
+
+\section{Cross-Model Representation Control}
+\label{sec:cross}
+
+Finally, we ask whether the advantage is specific to the generator's \emph{own} hidden state. We fit the same heads on
+\emph{another} model's hidden state for the same prompt, with the target model's violations as labels
+(Table~\ref{tab:cross}; [F]). In the primary analysis (original predictors, original lists) the other
+model's state forecasts individual violations better than the text baseline in all three models and
+recovers \three{xmNllShare} of the own-state gain, a ratio we did not test. It also beats the text
+baseline on task-general position and on the context-averaged task--instruction effect in all three
+models; there the own state is not distinguishable from it, which is not evidence that they are
+equivalent. On the task-specific parts of the list effects the other state does not reliably beat the
+text baseline. No cell favors the own state in all three models: on Llama it is ahead on individual
+violations and on all task-specific parts, on the Gemma models only on position
+(Appendix~\ref{app:pending}). For individual violations, task-general position and the context-averaged
+task--instruction effect, the advantage is therefore largely that of a language model's hidden state over
+a text embedding and not of a model's knowledge of itself; for the other effects the control does not
+settle the question. Each target has one alternative, which differs from it in size or family.
+
+\section{Independent Validation}
+\label{sec:validation}
+
+A second dataset, with designed steps of task and instruction
+difficulty and no quotation instruction, will test whether the advantage and the ordered relationships
+recur and whether designed difficulty accounts for the context-averaged effect.
+
+\pending{Independent validation table: every pre-specified test on the second dataset's held-out groups,
+including failures. Specification not yet frozen; held-out groups sealed; no training-pool result is
+reported as confirmation.}

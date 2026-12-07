@@ -1,0 +1,10 @@
+# Regenerable or bulky outputs (rebuild with the commands in paper_acl/README or BUILD notes)
+build/
+derived/avg/*.npz
+reviews/*_snapshot/
+figures_proposed/gallery/pages/
+latex/*.log
+latex/*.blg
+latex/*.aux
+latex/*.out
+latex/*.bbl

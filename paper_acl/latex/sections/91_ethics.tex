@@ -1,0 +1,7 @@
+This work uses a public benchmark of writing tasks and openly released model weights; it involves no human
+participants and no personal data. A forecast of instruction violations is meant to support checking and
+correction. It could also be misused to select prompts on which a model is likely to ignore constraints
+that a deployer has imposed; our predictors cover only formatting and length instructions, which limits
+that risk. A forecast is not a guarantee: a system that relaxes verification because a probe predicts
+compliance would inherit the probe's errors, and we do not recommend using these predictors as a
+substitute for checking outputs where failures are costly.

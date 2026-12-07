@@ -1,0 +1,17 @@
+\section{Related Work}
+\label{sec:related}
+
+IFEval introduced instructions whose satisfaction a program can verify \citep{zhou2023ifeval}; later
+benchmarks vary constraint difficulty, decomposition, composition and count
+\citep{jiang2024followbench,qin2024infobench,wen2024complexbench,jaroslawicz2025many}, ManyIFEval shows
+that compliance falls as up to ten instructions accumulate \citep{harada2025instructions}, and compliance
+depends on the order and position of constraints \citep{zeng2025order,purpura2026mosaic}. These studies
+measure behavior after generation; we ask which of these effects can be forecast. Linear probes read
+properties from intermediate representations \citep{alain2016probes}, show correlation and not use
+\citep{belinkov2022probing}, and are informative only relative to a baseline
+\citep{hewitt2019control,hewitt2021conditional}. Hidden states carry information about the truthfulness of
+statements \citep{azaria2023internal,orgad2025llms} and, before generation, about later tokens
+\citep{pal2023future}. Closest to our work, \citet{heo2025know} probe the post-prompt state to predict
+compliance with a single instruction, \citet{ashok2025predict} predict several behaviors from input-token
+states, and \citet{lugoloobi2026encode} predict success from pre-generation states. We predict per-instruction probabilities in
+multi-instruction prompts and explain the difference from a text baseline.

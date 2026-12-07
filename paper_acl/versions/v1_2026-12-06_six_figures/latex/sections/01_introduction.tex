@@ -1,0 +1,35 @@
+\section{Introduction}
+\label{sec:intro}
+
+A user who asks a language model for a product description in under 100 words, with a title, no commas and
+exactly three bullet points has given it four instructions that can each be checked \citep{zhou2023ifeval}.
+Models follow one such instruction most of the time and all of several far less often
+\citep{harada2025instructions,jaroslawicz2025many}: in our data the share of responses that satisfy every
+instruction falls from \allKoneS--\allKoneN\% with one instruction to \allKtenS--\allKtenN\% with ten.
+
+Checking the response afterwards and regenerating costs a full generation per attempt and is too late
+when the response is an action that cannot be undone. A forecast made \emph{before} generation would let
+a system reorder the instructions, route the prompt elsewhere, or warn the user. We therefore ask whether the probability that a model violates each individual instruction can
+be predicted from the prompt alone.
+
+A linear probe on the generating model's hidden state at the final prompt token predicts these violations
+better than a text-embedding baseline with the same linear heads (\S\ref{sec:eval1}), in line with probes
+for single instructions \citep{heo2025know} and other properties of the coming response
+\citep{ashok2025predict,lugoloobi2026encode}. A gain in aggregate accuracy, however, does not say
+\emph{what} the probe predicts that the text baseline misses. That is the question of this paper.
+
+To answer it we adapt ManyIFEval \citep{harada2025instructions} so that prompts differ in one respect at a
+time: the same instruction list is posed with three tasks, and lists are related by moving, appending or
+replacing one instruction (Figure~\ref{fig:design}). For each change we measure how much the violation
+probability of a fixed instruction shifts, how much of that shift each predictor captures, and where the
+probe's advantage lies. Two findings result. For changes to the list, much of what the text baseline
+misses is \emph{ordered}: how an instruction fares depends on which others come before and after it, and
+supplying that order closes \clShareCompL--\clShareAppN\% of the part of the advantage that is shared
+across tasks, though mostly through one instruction type (\S\ref{sec:ordered}). For the task, about half
+of the real effect of a task on an instruction is its average over lists, yet \ctxAdvL--\ctxAdvS\% of the
+probe's advantage sits there, and much of it overlaps with what the model writes when given no instruction
+and whether it complies when given the instruction alone (\S\ref{sec:task}).
+
+We contribute a controlled adaptation of ManyIFEval, held-out evidence for three models, and two
+decompositions that locate the probe's advantage. All explanatory results are statements of predictive overlap: they do not show that the hidden state
+encodes any property, or that the advantage requires the generating model's own state (\S\ref{sec:cross}).

@@ -255,3 +255,106 @@
   come from the 50-pool fits and the four-group estimator is unbiased. The frozen bootstrap's percentile intervals are
   displaced upward when a relationship exists (simulation, `BF/strength_order_boot_calibration.csv`); its one-sided
   tests are conservative under the null. Original TRAIN tables kept unchanged.
+
+- **2026-12-07 (UTC): post-hoc correction of the held-out weighting in `explain_l1.py` and `explain_p12.py`**
+  (PRESPEC_position_explanations; owner's approval of 2026-12-07 to investigate and correct). Finding: on held-out
+  pools both scripts restrict the registered contrasts to the original chain lists but keep the hierarchical weights
+  computed on the full held-out design, so a retained list at count k carries 1/C(10,k) of its count's weight and
+  lists of nine and ten instructions carry about 73% of the total (position: 0.36 each for k = 9 and 10, 0.015 to 0.08
+  for k = 2 to 8). The specification (section 3) defines the estimand with equal weight per count.
+  `pilots/behaviour_factors/bf_reg_build.py` recomputes the weights; training-pool runs are unaffected (every list is
+  original). No frozen script, specification or as-run table was changed. Correction:
+  `pilots/results_page_v2/explain_reweight_fix.py` wraps `encompassing.build`, restricts to the original lists before
+  the scripts see the contrasts and recomputes the weights with the registered function; it asserts that the
+  registered function reproduces the registered weights on the full design. Outputs `tables/explain_l1_test_reweighted.csv`,
+  `explain_l1_reconciliation_test_reweighted.csv`, and (running at the time of writing)
+  `explain_p12_test_reweighted.csv`. Check: the corrected task-general advantages (B2 vs H2) equal those of
+  `pilots/behaviour_factors/tables/heldout_summary_test.csv` in all nine model-by-factor cells (position 0.32 / 2.89 /
+  0.71, appending 0.79 / 1.56 / 1.84, companions 1.04 / 3.42 / 1.96). Consequences for C2.19 and C2.33: S1 (task-specific
+  positional advantage after the table) is 1.08 [0.67, 1.52] / 0.56 [0.25, 0.88] / 0.39 [-0.03, 0.84] (as run 1.36 /
+  0.60 / 0.38 [0.12, 0.69]); S2 is 0.46 [0.18, 0.78] / 0.35 [0.17, 0.54] / 0.25 [-0.05, 0.56] (as run 0.46 / 0.32 /
+  0.29 [0.13, 0.45]). On Gemma-9B the intervals of S1 and S2 now include zero; Holm-adjusted decisions and S3, S4 await
+  the `explain_p12` rerun. The full-design secondary run was weighted correctly and is unchanged. Status of the
+  corrected values: post hoc. The research master (claims C2.19, C2.33, METHODOLOGY 2.12 and 2.20) has NOT yet been
+  updated; that follows the completed rerun.
+
+- **2026-12-07T00:51:08Z (UTC): PRESPEC_other_model frozen** (`pilots/behaviour_factors/PRESPEC_other_model.md`,
+  sha256 c30a74d02f320777ab9b9293b752b841746d0446df496c9f3cf6552210d17645; owner's approval, 2026-12-06). Exploratory held-out comparison of another model's hidden state with the
+  generating model's own state and the text baseline: Evaluation 1, the four controlled factors, the corrected
+  task-general / task-specific split and the context-averaged task-instruction effect; two Holm families per model
+  (other beats text; own beats other), registered trio primary, table trio secondary. Nine heads (six XH2, three XH2T)
+  fitted on the 50 training pools only under `pilots/behaviour_factors/refits/models/` (hashes in the .sha256 file). No
+  held-out pool was read for this analysis before the freeze; `bf_guard2.py` refuses held-out reads unless the hash
+  matches. Nothing frozen earlier changes.
+  Update 2026-12-07: `explain_p12` rerun complete (`tables/explain_p12_test_reweighted.csv`); decision rules reapplied
+  with `explain_pos_spec_summary.py test _reweighted` (`tables/explain_pos_spec_summary_test_reweighted.csv`;
+  `explain_org_test_reweighted.csv` is an identical copy of `explain_org_test.csv`, since S5 uses no contrast
+  weights). Corrected, Holm across five per model: S1 holds on Llama and Gemma-2B, not Gemma-9B (p 0.086; as run all
+  three); S2 the same (as run all three); S3 Llama and Gemma-2B (unchanged pattern); S4 Llama and Gemma-9B (as run
+  Llama only); S5 unchanged (Gemma-2B, Gemma-9B). Research master updated: claim C2.35, METHODOLOGY 2.21, experiment
+  `weighting_correction`; C2.19 and C2.33 marked "as run". The published master page was not republished.
+
+- **2026-12-07T02:20Z (UTC): derived, scoring-only quantities for the paper's Figures 2 and 4 (owner's authorization,
+  2026-12-06; POST HOC).** No fit, no change to any frozen script, specification, coefficient or saved table.
+  (1) `paper_acl/tools/derive_fig2_components.py` reruns the scoring of `explain_l1.py` on the held-out original lists with
+  the corrected weights (same wrapper as `explain_reweight_fix.py`, same 10,000 pool resamples and seed) and adds, inside the
+  bootstrap, each component's share of the total real effect, each predictor's captured amount on that common denominator, and
+  the uncaptured share -> `paper_acl/derived/tables/explain_l1_test_reweighted_derived.csv`.
+  (2) `paper_acl/tools/derive_fig4_components.py` executes `explain_b2.py` (table pair) with one added linear component,
+  context_dependent = total - persistent -> `paper_acl/derived/tables/explain_b2_test_tbl.csv`; all 258 saved rows reproduce
+  exactly.
+  Check (`paper_acl/tools/check_derived.py`): for (1), every saved row of `explain_l1_test_reweighted.csv` reproduces to 1e-9
+  EXCEPT 160 Gemma-2B rows, all of them level / sensitivity hybrid quantities with suffix `|ti`, in the position subsets
+  all, k 2-9, k 5-7 and in companions. A second independent rerun for Gemma-2B (`paper_acl/derived/repeat/`) agrees exactly
+  with the first and not with the saved table. Example: S2 for Gemma-2B is 0.350 [0.170, 0.541] in the saved table and
+  0.338 [0.157, 0.531] in both reruns; no decision changes. Llama and Gemma-9B reproduce in full, as do all signal,
+  captured and advantage rows for all three models (the quantities the paper's Figure 2 uses). Cause of the Gemma-2B
+  difference not identified; the saved table is unchanged and the paper cites the saved value. OPEN for the owner.
+
+- **2026-12-07T03:10Z (UTC): the 160 non-reproducing Gemma-2B rows of `explain_l1_test_reweighted.csv`: focused investigation
+  (owner's request); cause NOT identified; separately versioned table written.** Findings:
+  (a) Code and inputs are unchanged since before the saved run of 2026-12-06 19:32 EST: `explain_l1.py`, `encompassing.py`,
+  `explain_nested.py` are clean in git (last change 2026-12-05); the prediction files date from 2026-12-04.
+  (b) The AS-RUN table `explain_l1_test.csv` (2026-12-05) reproduces exactly for Gemma-2B, including its `|ti` rows
+  (`paper_acl/tools/diag_l1_point.py`, point estimates, position, subsets all / k 2-4 / k 5-7 / k 8-9).
+  (c) Three independent computations of the corrected-weight values agree with each other: two full bootstrap reruns
+  (`paper_acl/derived/tables/`, `paper_acl/derived/repeat/`) and the point-estimate diagnostic. They implement the
+  specification's weighting (registered `hier_weights` recomputed on the original lists, asserted to reproduce the registered
+  weights on the full design), the same contrasts, estimators, 10,000 resamples and seed.
+  (d) The hybrid predictions are deterministic (identical under row permutation, no missing values).
+  (e) The saved file differs only in the level / sensitivity hybrid quantities with suffix `|ti` (hybrids that exchange the
+  task-instruction risk level between text and probe), only for Gemma-2B, only in position subsets all, k 2-9, k 5-7 and in
+  companions (all); every other row of the file, and all rows for Llama and Gemma-9B, reproduce to 1e-9. In companions the
+  saved values have much wider intervals than the reruns (e.g. level_first_total: 0.106 [-0.499, 0.538] saved, 0.349 [0.104,
+  0.603] rerun), which points to a few aberrant hybrid values in that one run; what produced them is unknown.
+  New file, original untouched: `pilots/results_page_v2/tables/explain_l1_test_reweighted_v2.csv` (same schema and rows;
+  values from the first full rerun; sha256 23567175d508b0902f4f5f997e41537af4426efa9bc3bbfe8854304852ac4e55) and
+  `explain_l1_test_reweighted_v2_changes.csv` (the 160 rows, saved and rerun side by side). 15 of the 160 rows have an
+  interval that changes side of zero; none of them is cited by a claim. The one cited quantity among the 160 is S2 for
+  Gemma-2B (sensitivity to placement): 0.350 [0.170, 0.541] saved, 0.338 [0.157, 0.531] rerun, one-sided p unchanged, decision
+  unchanged. `explain_pos_spec_summary_test_reweighted.csv` (built from the saved table) and `explain_p12_test_reweighted.csv`
+  (a separate run of the same evening, not re-examined) are unchanged. Whether claims C2.35 / the paper cite v2 is the
+  owner's decision; POST HOC either way.
+  Update (owner's decision, 2026-12-06: "cite the rerun"): the paper cites `explain_l1_test_reweighted_v2.csv` for S2. The
+  decision rules were recomputed from it by `paper_acl/tools/pos_spec_summary_v2.py` (the summary script executed with the L1
+  input and the output name replaced) -> `tables/explain_pos_spec_summary_test_reweighted_v2.csv`. Only the Gemma-2B S2
+  estimate differs from `explain_pos_spec_summary_test_reweighted.csv`; all Holm-adjusted decisions and labels are identical.
+  Claim C2.35 in the research master still points at the original table (not edited by the paper thread).
+
+- **2026-12-07 (later): post-hoc sensitivity analyses for the paper (owner's request; scoring only).** Summary and all numbers in
+  `paper_acl/supplementary/SENSITIVITY_2026-12-07.md`. (1) Null simulation of the within-list centring of the task-instruction
+  decomposition (`paper_acl/tools/sim_task_centering.py`): a list-invariant effect is booked 87.3% context-averaged, 10.6%
+  companions, 2.1% count, identically for behaviour and for the probe's advantage. (2) First decomposition under task correlation
+  rho = -0.2 and paired intervals for the change of the advantage with the structure table
+  (`paper_acl/derived/sens/tables/`). (3) Further investigation of the 160 non-reproducing Gemma-2B rows: locus is one hybrid
+  predictor column (HYA2) at k 5-7; `explain_p12_test_reweighted.csv` reproduces exactly; root cause not proven. No frozen file,
+  saved table or manuscript text changed.
+
+- **2026-12-07 (UTC evening): scoring-only reruns for equal-model averages (owner's request; POST HOC, descriptive).**
+  No fit, no change to any frozen script, specification, coefficient or saved table. `paper_acl/tools/derive_model_average_l1.py`
+  reruns `derive_fig2_components.py` unchanged and `derive_model_average_b2.py` executes `explain_b2.py` (table pair) as
+  `derive_fig4_components.py` does; both keep the per-resample arrays (`paper_acl/derived/avg/draws_{l1,b2}.npz`).
+  `paper_acl/tools/model_average.py` forms the equal-weight mean of the three models inside every pool resample (the same
+  22 pools for the three models; asserted) -> `paper_acl/derived/avg/tables/model_average.csv`. Every per-model estimate
+  and interval recomputed from the draws equals the saved derived tables to 1e-9. Used only by the proposed figures in
+  `paper_acl/figures_proposed/` (not yet in the manuscript).

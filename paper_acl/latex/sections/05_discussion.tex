@@ -1,0 +1,21 @@
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+\paragraph{What we learned.} A probe on the pre-generation hidden state forecasts the violation of each
+instruction better than the tested text baseline (Section~\ref{sec:eval1}). Part of what the text baseline
+lacks is an ordered relationship between instructions that position, appending and companion changes
+share; for the task, most of the advantage lies in the average effect of a task on an instruction, much of
+which overlaps with how the model answers the task unprompted and handles the instruction alone
+(Section~\ref{sec:eval2}).
+
+\paragraph{Generator specificity.} On individual violations, most of the gain does not depend on reading the
+generating model itself: another model's hidden state recovers most of it, and it also beats text on
+task-general position and the context-averaged task effect. The generating
+model's own state adds a smaller part that differs by model, largest on Llama; where the two could not be
+distinguished, we do not conclude that they are equivalent.
+
+\paragraph{What remains unexplained.} The task-specific part of every list effect is forecast poorly by
+both predictors. The ordered-relationship account is concentrated on the quotation instruction on the
+Gemma models and absent for position on Llama. A quarter to a half of the context-averaged task advantage
+overlaps with nothing we measured, and whether the account holds on a second dataset is open
+(\S\ref{sec:validation}). These are results about predictive overlap, not mechanism.

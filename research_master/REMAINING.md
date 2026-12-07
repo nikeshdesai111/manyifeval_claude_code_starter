@@ -1,7 +1,7 @@
 # Remaining work, prioritised (K10; deadline 7 December)
 
 Created 2026-12-03. Status of running jobs at the time of writing: failure-mode audit finished;
-other-model refits running (Gemma-2B done; Llama in progress).
+other-model held-out comparison complete (C4.9).
 
 ## A. Essential before any new claim enters the paper: DONE on 2026-12-03
 
@@ -109,9 +109,9 @@ read-out (C4.5), the component audit (METHODOLOGY 2.19) and the definitions of t
 
 | Item | Status |
 |---|---|
-| 1. Other-model hidden state | Stage A DONE on training pools (C4.6-C4.8): most of the advantage is recovered by another model's state; a model-specific part remains, clearest for position. Stage B (held-out: hashed specification, six all-training fits, about 2 to 3 hours) awaits the owner's decision |
+| 1. Other-model hidden state | DONE. Training pools C4.6-C4.8; held-out C4.9 (METHODOLOGY 4.6; PRESPEC_other_model frozen 2026-12-07T00:51:08Z UTC). Another model's state beats text and recovers most of the advantage in all three models; no own-state advantage holds in all three (Llama: task-specific contextual effects and individual violations; Gemma models: position only) |
 | 2. Corrected split as primary estimator | DONE (METHODOLOGY 0.10; C2.13 labelled supporting) |
 | 3. Held-out corrected split for appending and companions | DONE from the existing frozen run (C2.33, secondary rows) |
-| 4. Strength versus ordering on held-out pools | Log-odds sensitivity DONE on training pools. Held-out specification frozen and run 2026-12-06 (PRESPEC_strength_order; tables BF/strength_order_test*.csv); its claim entry is NOT yet in claims.yaml. **Estimator correction 2026-12-06 (METHODOLOGY 2.18a):** TRAIN forecast-error rows of C2.31 recomputed fold-respecting; held-out values unaffected by the leak. After the correction the log-odds ordering-advantage relationship for Gemma-9B without quotation is not distinguishable from zero. Open: the frozen held-out bootstrap lets a resampled pool fall into two groups of one product (see 2.18a for its calibration) |
+| 4. Strength versus ordering on held-out pools | DONE (C2.34, METHODOLOGY 2.18b; PRESPEC_strength_order frozen 2026-12-06T20:56:04Z UTC). Llama and Gemma-2B replicate six of six registered statements; Gemma-9B four of six (not: without quotation targets; within target). Intervals are displaced upward by the frozen bootstrap (2.18a), reported as frozen; p-values conservative. TRAIN forecast-error rows of C2.31 were corrected the same day (2.18a) |
 | 5. Adaptation-required subset on held-out pools | Recommended against (low power; one-model result on training pools); not run |
 | 6. Consistent weighting for main-text behaviour | DONE (C2.32, registered contrasts and weights; C2.20-C2.23 kept as the equal-weight sensitivity version) |

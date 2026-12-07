@@ -1,0 +1,16 @@
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+Violations of individual instructions can be forecast before generation, and a linear probe on the
+pre-generation hidden state forecasts them better than a text-embedding baseline with the same heads.
+Two sources of that advantage stand out: ordered relationships between instructions, which recur across
+interventions and help the text baseline more than the probe once made explicit; and the average effect
+of a task on an instruction, much of which overlaps with how the model answers the task by default and
+how it handles the instruction alone.
+
+Neither is a complete account. The ordered-relationship result is concentrated on one instruction type,
+almost entirely so on one model, and does not hold for position on another. A quarter to a half of the
+context-averaged task advantage, and most of the context-dependent one, overlaps with nothing we measured.
+Every explanatory result is predictive overlap, and whether the advantage needs the generating model's own
+state is not yet settled (\S\ref{sec:cross}). Whether forecasts can be used to prevent violations is
+untested here.

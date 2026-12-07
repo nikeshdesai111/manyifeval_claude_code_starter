@@ -629,6 +629,15 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <p>It does not show that the probe is <i>relatively</i> better on strongly order-sensitive pairs: its advantage as a share of the effect is not distinguishable between the most and the middle order-sensitive thirds. Training pools only. A target whose rate is near 0 or 1 cannot move on either measure, which contributes to the between-target relationship.</p>
     <h4>Correction of 6 December</h4>
     <p>The first version estimated the predictors' errors from pool groups that crossed cross-validation folds, so an out-of-fold forecast for one group had been fitted on pools of the other group, and the errors came out too small. Every row that involves a forecast now uses a fold-respecting estimator (errors formed inside one fold); the original rows are kept, marked superseded. Rows that use observed rates only, and the figure, are unchanged. Held-out values are not affected (METHODOLOGY 2.18a).</p>
+      <h4>Held-out validation (frozen specification, 22 pools) {{tier:B}}</h4>
+    <p>The specification was frozen and hashed before the held-out pools were read for this analysis: six one-sided tests per model, corrected for multiplicity within each model; probability scale and the full held-out design are primary, the log-odds scale and the original chain lists are sensitivity analyses.</p>
+    {{t:C2.34}}
+    <ul>
+      <li><b>Replicates in all three models:</b> stronger pairs are more order-sensitive; the probe's absolute advantage on ordering effects rises with ordering sensitivity, also without quotation targets and within a target.</li>
+      <li><b>Replicates on Llama and Gemma-2B, not on Gemma-9B:</b> the strength-ordering relationship without quotation targets, and the same relationship within a target. On Gemma-9B the relationship is mainly between targets and the held-out pools give no evidence that it extends beyond quotation.</li>
+      <li><b>Size:</b> all correlations are small, about 0.1 to 0.25 overall.</li>
+    </ul>
+    <p><b>Reading the intervals.</b> The bootstrap fixed in the specification can put the same resampled pool on both sides of a product. A simulation shows that with 22 pools its intervals sit above the point estimate (about 1.8 sampling standard deviations; coverage about 0.75), which is why several estimates lie at or below the lower end of their interval. The intervals are shown as frozen. The tests are conservative, so the replications stand, and the two failures on Gemma-9B may partly reflect low power. The advantage statements are about absolute size, not relative skill.</p>
   </div>
 
   <h3 id="rq2-consistent">The same picture on the registered estimand, and the held-out task split for all three factors <span class="tier tierC">training pools</span> {{tier:B}}</h3>
@@ -639,6 +648,8 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     {{t:C2.32}}
     <h4>Corrected task split on held-out pools, all three factors</h4>
     {{t:C2.33}}
+    <p><strong>Weighting correction (7 December 2026, post hoc).</strong> The held-out values above were computed with full-design weights kept after restricting to the original chain lists. The table below gives the corrected values (equal weight per count, as the specification defines) beside the as-run values, for the task split on all three factors and for the positional statements S1 to S4. {{w:C2.35}}</p>
+    {{t:C2.35}}
     <h4>What it establishes</h4>
     <ul>
       <li>The behavioural shares are the same on the registered estimand: nothing depended on the weighting.</li>
@@ -912,7 +923,7 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     {{t:C4.4}}
     <p>The stable part is the last row: adding the task-only state to the full-prompt probe never helps, so the full-prompt state already holds what the task-only state knows about the task.</p>
   </div>
-  <h3 id="rq4-other">Is the advantage specific to the generating model? Another model's hidden state <span class="tier tierC">exploratory, training pools only</span></h3>
+  <h3 id="rq4-other">Is the advantage specific to the generating model? Another model's hidden state <span class="tier tierC">exploratory, training pools</span> {{tier:B}}</h3>
   <div class="card">
     <h4>Question and reason</h4>
     <p>The probe reads the generating model's own hidden state. A sceptic can say: any large language model reads a prompt better than a sentence encoder, so perhaps any model's state would do, and nothing here is about the model knowing itself. This decides how the central claim may be worded.</p>
@@ -933,6 +944,17 @@ tr.ho td, tr.ho th{background:#f3f7f7}
     <h4>What it does not</h4>
     <p>Training pools only, and the other state's penalty was not re-tuned. "Other" is confounded with model size and family. Equal predictive value does not mean the two states hold the same information. The first read-out that raised the question is kept below.</p>
     {{t:C4.5}}
+      <h4>Held-out validation (frozen specification, 22 pools) {{tier:B}}</h4>
+    <p>The specification was frozen and hashed before the held-out pools were read for this analysis. Two questions are tested per model, each corrected for multiplicity within the model: does the other model's state beat text, and does the own state beat the other state. Twelve cells: individual violations, the four controlled factors, the task-general and task-specific parts of the three contextual factors, and the context-averaged task-instruction effect. Original chain lists are primary.</p>
+    {{t:C4.9}}
+    <ul>
+      <li><b>Another model's state beats text in all three models</b> on individual violations, on position and on the context-averaged task-instruction effect, and recovers about four-fifths or more of the own-state advantage on individual violations.</li>
+      <li><b>No advantage of the own state holds in all three models.</b> On Llama the own state is ahead on individual violations, on the appending, companion and task shifts, and on the task-specific part of all three contextual factors. On the two Gemma models it is ahead only on position.</li>
+      <li><b>Task-specific contextual effects are not recovered by another model's state in any model</b>; on Llama they are where the own state adds value.</li>
+      <li><b>With the structure table given to all three predictors</b> the Llama pattern persists; on the Gemma models the own-state advantage on position is mostly no longer reliable.</li>
+      <li><b>Changed from the training pools:</b> the own state's positional advantage does not replicate on Llama on the original lists (it does under the full design, which is secondary).</li>
+    </ul>
+    <p><b>Consequence.</b> The paper must not say the advantage is specific to the generating model's own representations. It can say that a language model's state for the prompt carries most of it, and that the own state adds a model-dependent part.</p>
   </div>
 </section>
 

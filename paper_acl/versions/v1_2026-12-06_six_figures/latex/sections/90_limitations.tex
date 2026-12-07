@@ -1,0 +1,35 @@
+\paragraph{Scope of models, instructions and language.} We study three open-weight models of 2 to 9
+billion parameters from two families, 15 instruction types that a program can verify, English writing
+tasks, and one decoding setting with five samples per prompt. Whether the results hold for larger or
+closed models, for instructions about content or style that need a judge, or for other languages is not
+tested.
+
+\paragraph{One baseline.} The text baseline is a frozen sentence encoder with linear heads. A fine-tuned
+prompt reader, or a different encoder, might narrow the gap. Our claims are relative to the tested
+baseline, with and without the structure table, and the heads of the two predictors differ in input
+dimension.
+
+\paragraph{Evidence status.} Of the comparisons registered before the held-out pools were opened, the paper studies the one between
+the probe and the original text baseline; the rest of the registered family, in which a predictor built
+from attention features does at least as well as the probe, is reported in
+Appendix~\ref{app:predictors} and is outside the paper's question. The table-augmented baseline was adopted after held-out
+results had been seen. The explanatory analyses were run under specifications frozen before their own
+runs, but on pools that had already been opened, so they are replications of statements chosen on training
+pools and not blind tests. The behavioral-reference result uses a feature-scaling correction made after
+its frozen run failed on one model. Several supporting results use training pools only and are labeled
+exploratory.
+
+\paragraph{Heterogeneity.} The ordered-relationship result is concentrated on quotation instructions,
+almost entirely so on Gemma-2-9B. Several task-related results replicate on two models of
+three. Two analyses weight the same contrasts differently and give different estimates of the task-general
+component.
+
+\paragraph{Interpretation.} The decompositions are statistical. Closing a gap by giving a property to both
+predictors shows shared predictive information; it does not show that the hidden state encodes the
+property or that the model uses it, and the shares attributed to overlapping properties are not additive.
+The behavioral references require additional generations and are not available to a predictor at
+deployment. The task-general and task-specific split assumes that a pool's three tasks are independent
+draws, whereas they were chosen from different task families.
+
+\paragraph{No intervention.} We predict violations. We do not show that a forecast can be used to prevent
+one.

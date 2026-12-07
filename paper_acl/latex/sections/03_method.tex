@@ -1,0 +1,59 @@
+\section{Dataset and Methodology}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_design}
+\caption{Controlled design. A pool has three tasks, and every ordered instruction list built from it is
+posed with all three. Each matched contrast changes one property and scores the same target instruction X
+in both prompts; all other features of the prompt are common. Lists are illustrative; construction details
+are in Appendix~\ref{app:data}.}
+\label{fig:design}
+\end{figure*}
+
+\subsection{Controlled Adaptation of ManyIFEval}
+\label{sec:data}
+
+\paragraph{Pools and lists.} ManyIFEval pairs writing tasks with instructions of 15 types, each verified
+by a released checker \citep{harada2025instructions}. We keep its tasks, instructions and checkers and change how
+prompts are assembled. The unit is a \emph{pool}: three tasks
+and ten instructions of ten different types. Every list built from a pool is posed with all three of its
+tasks. Lists contain one to ten instructions, as nested subsets in orderings balanced over pairs of
+positions, not all permutations. There are 72 pools: 50 for training (375{,}000 prompts) and 22 held out
+(775{,}500 prompts), with no task shared between them. Held-out pools contain the training construction
+(165{,}000 prompts, the \emph{original lists}) within a wider \emph{full design}. For each prompt we sample five responses from Llama-3.1-8B-Instruct
+\citep{grattafiori2024llama3}, Gemma-2-2B-it and Gemma-2-9B-it \citep{gemmateam2024gemma2} (Llama,
+Gemma-2B, Gemma-9B; triples of values are in that order) and check every instruction.
+
+\paragraph{Four matched interventions.} Each intervention compares two prompts that differ in one respect
+(Figure~\ref{fig:design}): the target X is moved to another slot; an instruction is appended at the end;
+one of the other instructions, the target's \emph{companions}, is replaced by another in the same slot; or
+the task is changed with the exact list fixed.
+
+\subsection{Predictors and Scoring}
+\label{sec:predictors}
+
+\paragraph{Target and features.} The quantity to forecast is the probability that a sampled response
+violates a given instruction, given the whole prompt. Both predictors are ridge-penalized logistic
+regressions, one per instruction type, on the same auxiliary features: the count, the target's slot, which
+companion types are present, length features, and an embedding of the target instruction. The \textbf{text
+baseline} (B2) adds a frozen BGE-M3 embedding of the prompt \citep{chen2024bge}. The \textbf{probe} (H2)
+adds the generating model's hidden state at the final prompt token, the \emph{pre-generation} state, at a
+layer chosen on training pools. A
+\emph{structure table} T of type-level facts (slot-by-count indicators, boundary flags, neighbor types, and which
+companion types precede or follow the target) can be
+given to both (B2+T, H2+T).
+
+\paragraph{Scoring and inference.} For a matched contrast the observed shift is the difference of the
+target's violation rates and a forecast is the same difference of predicted probabilities. We score
+squared error on the shift ($10^{-3}$ is a root-mean-square error of about three points), corrected for
+the sampling noise of five responses and weighted so that long lists do not dominate. The share of an
+effect that a predictor \emph{captures} is one minus its noise-corrected error over the noise-corrected
+size of the effect: its skill relative to forecasting no change. Intervals are 95\% bootstrap intervals
+over pools. Appendix~\ref{app:stats} gives every estimator, its assumptions and the resampling procedure.
+
+\paragraph{Evidence status.} Each exhibit is marked by when its analysis was specified. [R]: registered
+before the held-out pools were opened. [F]: frozen later, that is, specified and hashed before its own run
+on held-out pools already opened. [P]: post hoc. [E]: exploratory, on training pools.
+Appendix~\ref{app:evidence} lists every analysis; corrected results appear beside the originals.
+We make no claim about text predictors other than the tested one.

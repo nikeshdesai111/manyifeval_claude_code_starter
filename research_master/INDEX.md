@@ -77,3 +77,4 @@ https://claude.ai/artifact/6ri9N6k3HQCXvm1SFNnE9Z (version 1, 2026-12-03; privat
   of Question 3.
 - The state of every master file before this audit is in `archive/pre_audit_2026-12-06/`.
 - Republished to the same link on 2026-12-06 (version 25) after this rebuild. The link is shared as "anyone with the link".
+- Republished on 2026-12-06 (version 27) with the held-out strength-versus-ordering validation (C2.34, METHODOLOGY 2.18b) and the held-out other-model comparison (C4.9, METHODOLOGY 4.6); built on the other session's version 26 edits (C2.31 correction, C2.35).

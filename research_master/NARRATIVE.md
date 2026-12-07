@@ -238,6 +238,15 @@ confirmation plan is still the owner's open decision.
    contributions must not say that the advantage is specific to the generating model's own representations. This also
    changes how Question 3 is read: the context-averaged task-instruction advantage is, for two of three models, about
    what a capable language model infers from the prompt, not about self-knowledge.
+   **Held-out validation, 2026-12-06 [C4.9], frozen specification.** Confirmed in substance and sharpened. Another
+   model's state beats text in all three models on individual violations, position and the context-averaged
+   task-instruction effect, recovering about four-fifths or more of the own-state advantage on individual violations.
+   No own-state advantage holds in all three models: on Llama it is individual violations and the task-specific parts
+   of position, appending and companions (also with the structure table); on the Gemma models it is position only, and
+   mostly not once all predictors have the table. The training-pool statement "own state ahead on position in all three
+   models" becomes "in the two Gemma models; on Llama only under the full design". Wording for the paper: the own state
+   adds a model-dependent part (task-specific contextual effects on Llama, position on the Gemma models); do not
+   generalise either across models.
    **Still open:** training pools only; held-out validation needs a hashed specification and six all-training fits
    (owner's decision); "other" is confounded with model size and family.
 6. **Deferred by the owner on 2026-12-05:** nonlinear heads, explicit task-embedding interactions, a stronger text

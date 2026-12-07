@@ -1,0 +1,675 @@
+\section{Data and Design}
+\label{app:data}
+
+\paragraph{Pools and lists.} ManyIFEval provides 216 writing tasks and 15 instruction types in six
+categories \citep{harada2025instructions}: capital-word frequency, all capitals, all lowercase,
+number placeholders, bullet count, title, keyword existence, forbidden words, keyword frequency, letter
+frequency, paragraph count, sentence count, word count, no commas, and quotation. We form 72 pools of three tasks; each pool receives ten
+instructions of ten distinct types, with parameters drawn from the released generators. For $k=2$ to $9$
+instructions, the training design uses ten instruction sets per $k$ (consecutive runs of a cyclic chain of
+the pool's instructions), each in $k(k-1)$ orderings chosen so that every ordered pair of positions is
+balanced; $k=1$ uses the ten single instructions and $k=10$ one set in 90 orderings. This gives 2{,}500
+prompts per task. The held-out design additionally contains every subset of a pool's instructions (775{,}500 prompts). The
+prediction results, the four-factor results, the task results and the rank correlations use this full
+design. The task-general and task-specific split, the closure and transfer analyses and the task-specific
+positional analysis use the held-out lists built as in training, with the full design as a secondary
+analysis. A pool's three tasks were chosen from three different task families.
+
+\paragraph{Generation and checking.} Five responses per prompt and model are sampled at temperature 0.6
+and top-$p$ 0.9. Every instruction in every response is checked with the released ManyIFEval checkers. For
+the natural-response properties, 20 responses per task and model are sampled with no instruction.
+
+\paragraph{A prompt.} A training prompt with four instructions, verbatim: ``Write a resume for a fresh high
+school graduate who is seeking their first job. Your response should follow the instructions below:
+-- Your answer must contain exactly 2 bullet points. Use the markdown bullet points such as: * This is point
+1. * This is point 2 -- The response must contain at least 4 placeholders represented by square brackets,
+such as [address]. -- In your response, the word week should appear less than 1 times. -- In your response,
+the letter i should appear less than 9 times.'' (line breaks replaced by dashes). The four instructions are
+of the types bullet count, number placeholders, keyword frequency and letter frequency.
+
+\paragraph{Checker validity.} Violations are decided by the released ManyIFEval checkers, which are
+deterministic programs. \todo{Authors: the human review of the automatic checkers is not documented in the
+repository. Please supply the sample (how many responses, which models and instruction types, how they were
+drawn), the annotation criteria and who annotated, the agreement between human judgment and checker per
+type, and known failure cases.} Until that record is added, the checkers' validity rests on the original
+benchmark's.
+
+\paragraph{Units.} Tasks, instructions and lists within a pool share material, and pools share none. The
+pool is therefore the unit of resampling in every interval.
+
+\section{Predictors}
+\label{app:predictors}
+
+All predictors share a structure block: the count $k$, the target's slot, indicators for the companion
+types present, the prompt length in tokens, the length of the target instruction's span, and its distance
+to the final prompt token. B2 adds frozen BGE-M3 embeddings of the prompt and of the target instruction.
+H2 adds the embedding of the target instruction and the generator's hidden state at the final prompt
+token. Each predictor is 15 ridge-penalized logistic regressions, one per instruction type. The penalty
+and, for H2, the layer are chosen by five-fold cross-validation grouped by pool on the training pools,
+minimizing log loss; the chosen settings are refitted on all training pools and applied once to the
+held-out pools. On training pools every analysis uses out-of-fold predictions. The structure table T takes
+a fixed penalty and is not tuned.
+
+\begin{table*}[t]
+\centering\small
+\input{tables/predictors}
+\caption{Predictor configurations, read from the fitted-model records. \emph{Prompt repr.}: dimension of the
+prompt representation (BGE-M3 embedding for B, hidden state for H). \emph{Instr.\ emb.}: BGE-M3 embedding of
+the target instruction. \emph{Structure}: the 20 basic columns, and for +T the 132 structure-table columns.
+Penalties are base-10 logarithms of the ridge strengths selected on training pools; layers are 0-indexed rows of the hidden-state
+stack.}
+\label{tab:predictors}
+\end{table*}
+
+\paragraph{Inputs.} The 20 structure columns are the count, the target's slot, 15 indicators of the
+companion types present, the prompt length in tokens, the length of the target instruction's span and its
+distance to the final prompt token. The structure table T adds 132 type-level columns: an indicator for
+each slot at each count (55), first-slot and last-slot flags (2), the type of the instruction in the last
+slot (15), the types immediately before and after the target (30), and for each companion type whether it
+precedes or follows the target (30). T contains no task or exact-instruction identity.
+
+\paragraph{Fitting and selection.} Every predictor is 15 independent ridge-penalized logistic regressions,
+one per instruction type, minimizing binomial negative log-likelihood on (violated, satisfied) counts, with
+columns standardized per head on the fitting rows. The structure block has a fixed penalty of 10. The
+penalties on the prompt representation and on the instruction embedding are selected from
+$\{10^2,\dots,10^7\}$, and the hidden-state layer from a fixed set of candidate layers per model, by five-fold
+cross-validation grouped by pool on the 50 training pools, minimizing pooled log loss per response; a
+penalty selected at the edge of its grid extends the grid once by a factor of ten, and ties go to the
+stronger penalty. The selected settings (Table~\ref{tab:predictors}) are refitted on all training pools
+and applied once to the held-out pools; on training pools every analysis uses out-of-fold predictions. The
++T heads reuse the selected penalties and layer without tuning, and T takes the fixed structure penalty.
+Heads are fitted by a damped Newton method to a gradient tolerance of $10^{-9}$; four +T heads (number placeholders in three
+fits, keyword frequency in one) reached the iteration limit and are kept as fitted. The recipe was recorded before
+selection.
+
+\begin{table*}[t]
+\centering\small
+\input{tables/calibration}
+\caption{Discrimination, probabilistic accuracy and calibration on the 22 held-out pools, with 95\%
+pool-bootstrap intervals. AUROC, NLL, Brier score and expected calibration error are from the registered
+evaluation (and its rerun for +T); calibration slope and intercept were computed afterwards from the saved
+predictions (post hoc; no predictor refitted). A slope of 1 and an intercept of 0 indicate calibrated
+probabilities.}
+\label{tab:calibration}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figA_reliability}
+\caption{Reliability curves on the 22 held-out pools: mean predicted probability against observed violation
+rate in ten bins whose edges are the deciles of each predictor's out-of-fold training predictions.}
+\label{fig:reliability}
+\end{figure*}
+
+\paragraph{Calibration.} Table~\ref{tab:calibration} and Figure~\ref{fig:reliability} separate three
+properties. The probe discriminates better (AUROC) and is more accurate as a probability forecast (NLL,
+Brier score) in all three models. Both predictors are close to calibrated: expected calibration error is
+between one and three points, and calibration slopes are between 0.89 and 1.00, with intervals that
+include 1 in most cells. The probe's advantage is therefore mainly one of discrimination, not of
+calibration.
+
+\begin{table*}[t]
+\centering\small
+\input{tables/registered}
+\caption{The full comparison family registered before the held-out pools were opened: reduction in negative
+log-likelihood of the second predictor relative to the first, on the 22 held-out pools, with 95\%
+pool-bootstrap intervals. B1 and H1 omit the embedding of the target instruction. A2 replaces the hidden
+state by the model's attention from the final prompt token to the instruction's tokens; +H and +A add the
+hidden state or the attention features to a predictor.}
+\label{tab:registered}
+\end{table*}
+
+\paragraph{Registered comparisons and scope.} The registration named four primary and four secondary
+comparisons (Table~\ref{tab:registered}). This paper studies one question, what a hidden-state probe
+predicts that the tested text representation does not, and therefore follows the comparison of B2 with H2;
+the prompt-only pair B1 and H1 shows the same direction. The attention-based predictors were set aside
+after the held-out results were seen and were not analyzed further; their registered results are reported
+in the table and not interpreted. We make no claim about the best predictor obtainable from a model's
+internals, or about text representations other than the one tested.
+
+\begin{table*}[t]
+\centering\small
+\input{tables/eval1full}
+\caption{Table~\ref{tab:eval1} with 95\% pool-bootstrap intervals of the paired differences (22 held-out
+pools; positive favors the probe).}
+\label{tab:eval1full}
+\end{table*}
+
+\input{sections/S_statistics}
+
+\section{Decomposing List Effects}
+\label{app:split}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/eval2}
+\caption{Reduction in squared error on the shift in violation probability, probe relative to text
+baseline ($\times$0.001), on the 22 held-out pools, with 95\% pool-bootstrap intervals. Table~\ref{tab:overview} reports the table-augmented pair on contrast sets chosen to match its other columns; its appending row excludes the former-last instruction as a target, which these registered contrasts include.}
+\label{tab:eval2}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\input{tables/split}
+\caption{The probe's advantage split into task-general and task-specific components ($\times$0.001;
+22 held-out pools, lists built as in training; 95\% pool-bootstrap intervals; unadjusted). ``Corrected'' rows
+weight each count equally, as the specification requires, and are plotted in Figure~\ref{fig:listmodels}C (their equal-model means in Figure~\ref{fig:list}B);
+``as run'' rows are the original output, which kept the weights of the full held-out design
+(Appendix~\ref{app:ordered}). The correction was made after the as-run results were known.}
+\label{tab:split}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\input{tables/splitcompare}
+\caption{The first decomposition under its two estimators, on identical contrasts and weights (22 held-out
+pools, original lists, corrected weights; 95\% pool-bootstrap intervals). Real effects and advantages are
+$\times$0.001; captured shares are percentages of the component itself. The exact sample split is an
+identity of the three tasks at hand; the corrected split estimates population components under independent
+tasks (\S\ref{app:stats:split}).}
+\label{tab:splitcompare}
+\end{table*}
+
+\subsection{Robustness to the estimator}
+\label{app:robust}
+
+Table~\ref{tab:splitcompare} sets the exact sample split beside the corrected split, and
+Table~\ref{tab:rhoband} adds a third estimator motivated by the design (\S\ref{app:stats:split}).
+
+\paragraph{Demonstrated under every estimator.} (i) In every factor and model the task-specific
+(task-dependent) part of the behavior is captured far less than the task-general (task-averaged) part by
+all four predictors. (ii) The probe's original advantage has a task-general part for appending and
+companions in all three models and for position on the two Gemma models, and for appending and companions
+a task-general advantage remains after the structure table. (iii) Statements about the sign and support of
+the task-specific advantage are identical, because the estimators differ there by a constant factor.
+(iv) The paired change of the advantage when both predictors receive the structure table
+(Table~\ref{tab:pairedchange}): the task-general advantage decreases, with an interval excluding zero, in
+eight of nine cells under both splits; the exception is position on Llama. No interval for the change of
+the task-specific advantage excludes zero. Those intervals are narrow relative to the task-general changes
+but do not establish that the task-specific advantage is unchanged.
+
+\paragraph{Dependent on the estimator.} (a) The task-specific share of the behavior: a third to under a
+half under the exact split, about half to two-thirds under the corrected split. (b) Position on Llama: the
+original task-general advantage is reliably positive under the exact split and under the design-based
+estimator, and inconclusive under the corrected split; after the structure table a smaller advantage is
+supported under the first two and none under the corrected split. The main text reports the corrected
+split, which gives the most conservative reading of this cell: we do not claim a task-general positional
+advantage for Llama, and we do not claim that there is none. (c) Consequently, the share of that advantage
+closed by ordered-companion features is undefined under the corrected split and would be small under the
+exact split; in the other eight cells the share closed is similar under both.
+
+\paragraph{The design-based estimator is not a bound.} The three estimators correspond to three
+assumptions about the correlation $\rho$ of a pool's task deviations. They need not bracket the truth: if
+the tasks of a pool were more alike than independent draws ($\rho>0$), the task-general part would be
+smaller than under any of them. The value $\rho=-0.2$ follows from one model of the sampling (a task's
+deviation is entirely an effect of its family, and a pool draws three of six families without
+replacement), and $\rho$ lies between $-0.2$ and $0$ if deviations are a family effect plus an independent
+within-family effect. We have not tested that model against the data.
+
+\begin{table*}[t]
+\centering\footnotesize
+\input{tables/pairedchange}
+\caption{Change of the probe's advantage when both predictors receive the structure table: advantage of H2
+over B2 minus advantage of H2+T over B2+T ($\times$0.001; positive: the advantage shrinks). 22 held-out
+pools, original lists, corrected weights; paired 95\% pool-bootstrap intervals from one set of resamples;
+unadjusted [P]. Scoring-only rerun; no predictor was refitted.}
+\label{tab:pairedchange}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\input{tables/rhoband}
+\caption{Sensitivity of the first decomposition to the assumed correlation $\rho$ of a pool's three task
+deviations (\S\ref{app:stats:split}). Advantages are $\times$0.001; 22 held-out pools, original lists,
+corrected weights; 95\% pool-bootstrap intervals; unadjusted [P]. The rows are conditional on their
+assumption and are not bounds.}
+\label{tab:rhoband}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/components}
+\caption{The quantities drawn in Figures~\ref{fig:listmodels}B and~\ref{fig:listtbl} with their 95\% pool-bootstrap intervals: each
+component as a percentage of the factor's total real effect (22 held-out pools, original lists, corrected
+weights). Derived after the frozen run by a scoring-only rerun of the same bootstrap; no predictor was
+refitted.}
+\label{tab:components}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figA_list_models}
+\caption{Figure~\ref{fig:list} for each model (22 held-out pools, original lists, corrected weights and
+corrected split). \textbf{A}: the two components. \textbf{B}: the real effect of each factor ($=100\%$)
+and the amount of each part forecast by the original predictors; hatched, left of zero: negative.
+\textbf{C}: the probe's advantage in each part for the original pair and with the structure table (post
+hoc); 95\% pool-bootstrap intervals. [F]; weights [P]; +T [P].}
+\label{fig:listmodels}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\input{tables/modelmean}
+\caption{The equal-model means drawn in Figures~\ref{fig:list} and~\ref{fig:task}A with the three
+model-level values they average (22 held-out pools; shares in \%, advantages $\times$0.001). Intervals of
+the means are 95\% percentile intervals from pool resamples applied jointly to the three models
+(\S\ref{app:stats:boot}); post hoc and descriptive.}
+\label{tab:modelmean}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figA_list_tbl}
+\caption{As Figure~\ref{fig:listmodels}B, for the predictors with the structure table (B2+T, H2+T; post hoc).
+With the table the text baseline forecasts about as much of the task-general positional effect as the
+probe; the task-specific part stays poorly forecast by both.}
+\label{fig:listtbl}
+\end{figure*}
+
+\paragraph{Lists, weights and derived quantities.} Figures~\ref{fig:list} and~\ref{fig:listmodels} and Table~\ref{tab:components}
+use the held-out lists built as in training, the primary design of the frozen specification, with contrast
+weights recomputed on those lists (the correction described in Appendix~\ref{app:ordered}). The
+specification's registered statements concern position; the appending and companion rows come from the
+same run and are secondary, read without multiplicity adjustment. Table~\ref{tab:overview} uses the full
+held-out design, on which the same split gives the same qualitative pattern. The saved output of the run
+expresses what a predictor captures of a component relative to that component; the figure expresses it
+relative to the factor's total effect, which is the same number multiplied by the component's share. Point
+values follow by arithmetic. Their intervals, and those of the context-dependent component of
+Figure~\ref{fig:taskmodels}B (the sum of four saved components), were obtained by rerunning the saved scoring
+with the same pools, resamples and seed; every previously saved quantity is reproduced exactly. These
+intervals are post hoc.
+
+\paragraph{Equal-model means.} The main-text Figures~\ref{fig:list} and~\ref{fig:task}A show the arithmetic
+mean of the three models' values, each share having first been normalized by that model's own total real
+effect; Table~\ref{tab:modelmean} lists the means with the values they average. The mean describes these
+three models. It is not a ratio of pooled effects, not weighted by prompts, and not an estimate for a
+population of language models, and a reliable mean does not establish the result in each model: the
+model-level estimates are in Figures~\ref{fig:listmodels} and~\ref{fig:taskmodels} and
+Table~\ref{tab:pairedchange}.
+
+\begin{table*}[t]
+\centering\small
+\input{tables/overview_full}
+\caption{Table~\ref{tab:overview} with the structure-augmented pair beside the original pair on the same
+contrasts (22 held-out pools, full held-out design; +T post hoc). Every paired 95\% pool-bootstrap interval
+of the advantage excludes zero.}
+\label{tab:overviewfull}
+\end{table*}
+
+\paragraph{Appending contrasts.} The registered appending endpoint scores every instruction already in the
+list, including the one that was last before the append. The split and Table~\ref{tab:overview} exclude that
+former-last instruction, whose slot status changes with the append, and therefore have no contrast from one
+to two instructions. This is why the appending advantage in Table~\ref{tab:overview} differs from
+Table~\ref{tab:eval2}; position and companion contrasts are identical in the two.
+
+\section{Ordering, Transfer and Closure}
+\label{app:ordered}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_ordered}
+\caption{Supporting evidence for \S\ref{sec:ordered}. \textbf{A}: two ordering effects with the target's
+slot, the list, the count and the task fixed (pairs chosen for effect size). \textbf{B}: share of all such
+effects captured by the text baseline and the probe. \textbf{C}: share of the real task-general positional
+shift that each structural property accounts for, and share of the probe's advantage on it. A--C: training
+pools, exploratory. \textbf{D}: the held-out task-general advantage split into the part closed by
+ordered-companion features (quotation and other targets; the quotation split is post hoc), the further part
+closed by boundary and neighbor features, and the remainder. \textbf{E}: the transfer test of
+Figure~\ref{fig:transfer}A. Drawn in the palette of an earlier draft.}
+\label{fig:orderedapp}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figA_ordering_train}
+\caption{Ordering effects on the 50 training pools (exploratory [E]; out-of-fold predictions; 95\%
+pool-bootstrap intervals). \textbf{A}: two reorderings of companions with the target's slot, the list, the
+count and the task fixed (pairs chosen for effect size): observed change in violation rate and the two
+predictors' forecasts. \textbf{B}: share of all such ordering effects, across pairs of instruction types,
+captured by the text baseline and the probe, with and without quotation targets (fold-respecting
+estimator, \S\ref{app:stats:limits}; arrows: interval leaves the axis).}
+\label{fig:orderingtrain}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/ordered}
+\caption{Ordered-companion closure and transfer on the 22 held-out pools (frozen specification; eight
+one-sided tests per model with Holm adjustment; 95\% pool-bootstrap intervals). Closure uses residual
+augmentation with coefficients fixed on training pools; the refit rows are secondary. Rows marked post hoc
+were computed after the frozen analysis and are unadjusted. A share is not meaningful where the advantage
+is indistinguishable from zero (Llama, position).}
+\label{tab:ordered}
+\end{table*}
+
+Table~\ref{tab:ordered} gives the full results behind Figure~\ref{fig:transfer}, and
+Figure~\ref{fig:orderedapp} earlier supporting views; values are $\times$0.001
+except shares and $p$-values. The primary analysis
+augments each predictor's residual with the ordered-companion columns, using coefficients estimated on
+training pools; the secondary analysis refits both predictors with the columns. A closure counts only when
+the text baseline's own gain is positive.
+
+\paragraph{Two weightings, and a correction.} The split of Appendix~\ref{app:split} and the closure
+analysis here estimate the same task-general advantage from the same held-out contrasts, restricted to lists
+built as in training. The closure analysis recomputes the hierarchical weights on the retained contrasts,
+giving each count equal weight, as both specifications require. The split, as originally run, kept the weights
+of the full held-out design, under which the retained lists of nine and ten instructions carried about
+three-quarters of the weight. On training pools the restriction changes nothing, which is why the two agreed
+there. We reran the split with recomputed weights; the corrected values agree with the closure analysis in all
+nine model-by-factor cells and are the ones reported in the paper, with the as-run values beside them in
+Table~\ref{tab:split}. The corrected values are post hoc. The same correction applies to the task-specific positional statements (Table~\ref{tab:position}).
+
+\paragraph{Tests.} The eight tests per model are the closure by ordered companions for each factor (S1),
+whether that closure is larger in the half of contrasts where ordered-companion behavior is larger, for
+each factor (S5), and the two transfer tests (S3, S4). The specification's joint criterion, S1 on all
+three factors together with S3 and S4, holds on the two Gemma models and not on Llama.
+
+\paragraph{Quotation head.} In the secondary refit, the Gemma-2-9B quotation head stopped at a gradient
+above the solver's tolerance. Continuing it to convergence changes no held-out prediction beyond the sixth
+decimal place. The primary analysis fits no heads and shows the same concentration on quotation.
+
+\section{Interaction Strength and Ordering}
+\label{app:strength}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/strength}
+\caption{Rank correlations across instruction-type pairs on the 22 held-out pools (frozen specification;
+six one-sided tests per model with Holm adjustment). R2 and R5 are not supported on Gemma-2-9B; the other
+16 of 18 tests are supported. Intervals are percentile intervals and are approximate (see text).}
+\label{tab:strength}
+\end{table*}
+
+\emph{Interaction strength} of an ordered pair of types is the effect of the companion on the target,
+averaged over the two sides and centered over the target's companions. \emph{Ordering sensitivity} is the
+size of the before-minus-after difference with the target's slot and the list's membership fixed. Both
+are squared quantities estimated from products of independent halves of the data, so that sampling noise
+does not inflate them.
+
+Table~\ref{tab:strength} gives the six pre-specified correlations. Two cautions apply. First, in a simulation calibrated to these data, the percentile intervals for these
+correlations were displaced upward and covered about three-quarters of the time, while the one-sided
+tests were conservative under the simulated null. We report the decisions of the frozen tests and treat
+the interval endpoints as approximate. Second, an earlier version of the corresponding training-pool
+analysis let a forecast for one group of pools come from a fit that had seen another group entering the
+same product. We corrected the estimator so that products respect the cross-validation folds. Held-out
+estimates are unaffected, because all held-out forecasts come from fits on training pools only.
+
+\section{Task--Instruction Effects}
+\label{app:task}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_task}
+\caption{The context-dependent component of Figure~\ref{fig:taskmodels}B in its four parts (22 held-out pools,
+frozen specification, both predictors with the structure table). Top three bars per model, one scale: the
+real effect $=100\%$ in five parts and what each predictor captures of each. Bottom bar: the probe's
+advantage $=100\%$. Earlier palette: navy is context-averaged.}
+\label{fig:fivepart}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figA_task_models}
+\caption{Figure~\ref{fig:task} for each model (22 held-out pools; both predictors with the structure
+table). \textbf{A}: the two components. \textbf{B}: rows 1--3, the real effect ($=100\%$) and what each
+predictor forecasts of each part; row 4, the probe's advantage ($=100\%$) with the 95\% interval of its
+context-averaged share. \textbf{C}: each behavioral reference alone. \textbf{D}: the references in
+sequence, with the frozen outcome for the original pair beneath each bar. C, D use the scaling corrected
+after the frozen run [P].}
+\label{fig:taskmodels}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figA_task_reg}
+\caption{As Figure~\ref{fig:taskmodels}B, for the original predictors B2 and H2 (22 held-out pools; frozen
+specification, statement P1). The context-averaged share of the advantage and the amounts captured are
+close to those of the structure-augmented pair.}
+\label{fig:taskreg}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_explain}
+\caption{Behavioral references one at a time (\textbf{A}; overlapping, not additive) and in sequence
+(\textbf{B}, as Figure~\ref{fig:task}B): share of the context-averaged advantage that disappears, with
+95\% pool-bootstrap intervals (22 held-out pools; corrected scaling, post hoc).}
+\label{fig:refsapp}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/task}
+\caption{Task--instruction results on the 22 held-out pools (frozen specification unless marked; 95\%
+pool-bootstrap intervals). Advantages and gains are $\times$0.001; the other rows are shares, except P4, a difference in
+within-triplet $R^2$. Shares removed by a property are predictive overlap and are not additive.}
+\label{tab:task}
+\end{table*}
+
+\paragraph{Endpoint.} Figure~\ref{fig:fivepart} shows the five-part decomposition. For a list posed with a pool's three tasks, the violation rates form a
+task-by-instruction array. Removing the task means and the instruction means leaves the task--instruction
+effect. It is defined for lists of two or more instructions. Products of independent response halves give
+noise-corrected variances.
+
+\paragraph{Sensitivity to the centering.} The effect is centered within each
+list (\S\ref{app:stats:task}), so a task--instruction effect that is identical in every list is not booked
+entirely as context-averaged. We measured this with a null simulation on the real held-out design: the
+observed responses were replaced by Bernoulli draws whose task--instruction effect does not depend on the
+list, and the saved decomposition was run unchanged (no predictor was refitted; three variants of the null
+in Table~\ref{tab:centering}). The decomposition books \n{nullCaBehL}\% of such an effect as
+context-averaged, about 10.6\% as companions, 2.1\% as count and none as slot or arrangement, and the same
+shares for a list-invariant advantage. The split is a constant of the design, not of the data.
+
+Dividing an observed context-averaged share by this constant gives the share that would be observed
+without the artifact \emph{if} genuinely context-dependent effects are uncorrelated with the term the
+centering introduces. Under that assumption the context-averaged share of the advantage rises from
+60/80/79\% to 68/92/91\% and the companion-dependent share of the advantage is about 14\% on Llama and
+indistinguishable from zero on the two Gemma models. The assumption is not testable with these data, so
+the adjusted values are a sensitivity analysis and the observed decomposition remains the reported result.
+What both support is that most of the advantage is context-averaged. What neither supports is a
+companion-dependent advantage on the Gemma models: the observed companion share there is of the size the
+centering alone produces.
+
+\begin{table*}[t]
+\centering\footnotesize
+\input{tables/centering}
+\caption{Null simulation of the second decomposition and the resulting sensitivity analysis (22 held-out
+pools; B2+T and H2+T; [P], scoring only). Null rows: shares of a list-invariant effect booked under each
+component. Last block: observed share divided by the null share, valid only under the assumption stated in
+the text; intervals are 95\% pool-bootstrap intervals of the observed share, rescaled.}
+\label{tab:centering}
+\end{table*}
+
+\paragraph{Behavioral references.} From 20 responses per task with no instruction we compute natural
+length (mean log word count), natural organization (share of responses opening with a heading, share of
+lines that are list items, headings or table rows, and mean log words per sentence) and natural propensity
+(per instruction type, the checker's own count per word or character, or the distance to compliance for
+exact-count instructions; undefined for word count, title and quotation). Single-instruction compliance
+comes from the five responses to the prompt with only that instruction: the violation rate, shrunk toward
+its type mean, and the mean distance to compliance. Those responses are disjoint from every response in the
+lists of two or more on which the effect is evaluated. All references use generated responses, so they are
+explanatory references and not pre-generation features (individual overlaps: Figure~\ref{fig:refsapp}).
+
+\paragraph{Frozen failure and scaling correction.} Table~\ref{tab:task} reports the reference results as
+frozen and as corrected. In the frozen run the joint result held on the two Gemma models and failed on
+Llama. The failure was confined to the all-capitals instruction: on Llama's training pools its
+single-instruction distance feature was nearly constant (standard deviation 0.005), so standardizing by the
+training spread sent two held-out cells to about 86 standard deviations. The correction, specified and
+hashed after that run and before the corrected run, has two rules and no tuned parameter. (1) A reliability
+gate, already used for the natural-response features, is applied to the single-instruction features: a
+feature of a model and instruction type is kept only if the Spearman--Brown reliability $2r/(1+r)$ of its
+two-against-three response split on training pools is at least 0.70 (10 or 11 of 15 types are kept per
+model and feature). (2) Every standardized feature value is clipped to the range observed on training
+pools for that instruction type. The rules apply to all models, types and blocks; no instruction type is
+removed and no predictor is refitted. The corrected values are post hoc and do not replace the frozen
+outcome.
+
+\paragraph{Adaptation.} On the pairs for which the model almost never shows the required behavior
+naturally, single-instruction compliance still removes part of the advantage beyond the natural
+properties on Llama; on the two Gemma models the increment is inconclusive. This analysis uses training
+pools only.
+
+\section{Task-Specific Positional Effects}
+\label{app:position}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/position}
+\caption{Task-specific positional advantage on the 22 held-out pools (frozen specification; five
+statements per model with Holm adjustment; 95\% pool-bootstrap intervals). ``Corrected'' rows use the
+weighting the specification defines and are post hoc; ``as run'' rows are the original output
+(Appendix~\ref{app:ordered}). With the corrected weights S1, S2 and S3 hold on Llama and Gemma-2-2B and not on
+Gemma-2-9B, S4 on Llama and Gemma-2-9B, and S5 on the two Gemma models. As run, S1 and S2 held in all three
+models and S4 on Llama only. The corrected S2 row uses a rerun of the task split: in the first corrected run
+the risk-level quantities for Gemma-2-2B did not reproduce (S2 there: 0.35 [0.17, 0.54]); those rows are
+marked superseded and preserved (Appendix~\ref{app:repro}); no decision differs.}
+\label{tab:position}
+\end{table*}
+
+Table~\ref{tab:position} gives the five pre-specified statements
+(the bullet-count case: Figures~\ref{fig:bullets} and~\ref{fig:bulletstrain}); values are $\times$0.001 except S5, and S3 and
+S4 use lists of five or more instructions.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_bullets}
+\caption{Violation rate of a bullet-count instruction by its slot, for the task in each pool whose natural
+answer is least and most list-like (22 held-out pools; observed rates, 95\% intervals).}
+\label{fig:bullets}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figA_bullets_train}
+\caption{As Figure~\ref{fig:bullets}, on the 50 training pools, where the pattern was found (exploratory).}
+\label{fig:bulletstrain}
+\end{figure}
+
+\paragraph{Failure modes for bullet counts.} On training pools, for the least list-like task of a pool
+the share of responses with no bullets falls from \three{bulNoneFirst}\% when the instruction is first to
+\three{bulNoneLast}\% when it is last. For the most list-like task the share with too many bullets rises
+from \three{bulManyFirst}\% to \three{bulManyLast}\%. List-likeness is associated with other properties
+of a task, so it is a moderator and not an established cause.
+
+\section{Cross-Model Control}
+\label{app:pending}
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/crossmodel}
+\caption{Cross-model control (primary analysis: 22 held-out pools, original lists, original predictors
+without the structure table). \emph{other$-$text}: text-baseline error minus the error of a probe on another model's hidden
+state (Gemma-9B's for Llama and Gemma-2B; Llama's for Gemma-9B). \emph{own$-$other}: that probe's error
+minus the own-state probe's. Positive favors the first-named predictor. First row: NLL per response;
+other rows: squared error on the shift, $\times10^{-3}$. Bold: supported after Holm adjustment within model
+and family (frozen specification); intervals in Table~\ref{tab:xmprimary}.}
+\label{tab:cross}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/crossmodel_primary}
+\caption{Cross-model control, primary analysis: original predictors, 22 held-out pools, original lists
+(frozen specification; 95\% pool-bootstrap intervals). NLL per response in the first row of each block;
+other rows $\times$0.001 squared error on the shift. Holm-adjusted decisions are marked in
+Table~\ref{tab:cross}.}
+\label{tab:xmprimary}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/crossmodel_table}
+\caption{As Table~\ref{tab:xmprimary}, with the structure table given to all three predictors (secondary).}
+\label{tab:xmtable}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/crossmodel_full}
+\caption{As Table~\ref{tab:xmprimary}, on the full held-out design (secondary).}
+\label{tab:xmfull}
+\end{table*}
+
+\paragraph{Design.} The alternative model was fixed in advance as Gemma-2-9B for Llama and
+Gemma-2-2B and Llama for Gemma-2-9B. Its hidden state at its own selected layer replaces the generator's
+in H2; the heads are fitted on the 50 training pools to the target model's violations with the target's
+penalties, which were not re-tuned and so cannot favor the alternative. The specification was frozen
+before the held-out pools were read for this analysis; they had been opened earlier for other analyses.
+Two families of one-sided tests per model (the other state beats the text baseline; the own state beats
+the other state) cover twelve cells each, with Holm adjustment within family and model
+(Table~\ref{tab:xmprimary}). Ratios of gains were not tested and are unstable where the own-state gain is
+near zero. The structure-augmented comparison (Table~\ref{tab:xmtable}) and the full design
+(Table~\ref{tab:xmfull}) are secondary. On the full design the own state is supported over the other
+state in more cells on Llama and, on Gemma-2-9B, on task-specific companions; the other state is supported
+over the text baseline on task-specific position in all three models. On training pools the own state had
+appeared ahead on the positional shift in all three models; on held-out original lists the overall and
+task-general positional advantage holds for the two Gemma models only, and Llama's is task-specific.
+
+\paragraph{Independent validation.} Pending (\S\ref{sec:validation}). The second dataset's specification
+is not frozen; its tables will be added here with every pre-specified test.
+
+
+\section{Evidence Status}
+\label{app:evidence}
+
+\begin{table*}[t]
+\centering\footnotesize
+\begin{tabular}{@{}p{0.27\textwidth}p{0.20\textwidth}p{0.20\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Analysis & Specification & Held-out pools at freeze & Status and corrections \\
+\midrule
+Individual violations and the four effects, B2 against H2 (Tables~\ref{tab:eval1}, \ref{tab:eval2}) & registered 27 Nov 2026 & not yet opened & registered; within-type AUROC added later \\
+B2+T against H2+T & addendum 4 Dec & opened & post hoc \\
+Task--instruction decomposition; behavioral references (Fig.~\ref{fig:task}) & frozen 4 Dec & opened & frozen; reference scaling corrected post hoc (addendum 4 Dec); both reported \\
+First decomposition; task-specific position (Fig.~\ref{fig:list}, Table~\ref{tab:position}) & frozen 5 Dec & opened & frozen for position; appending, companions secondary; weights corrected post hoc (7 Dec); both reported \\
+Ordered relationships: closure and transfer (Fig.~\ref{fig:transfer}) & frozen 6 Dec & opened & frozen; quotation breakdown post hoc \\
+Strength against ordering, held-out (Table~\ref{tab:strength}) & frozen 6 Dec & opened & frozen; interval calibration limited \\
+Cross-model control (Table~\ref{tab:cross}) & frozen 7 Dec & opened; not read for this analysis before the freeze & frozen \\
+Behavior shares, ordering examples and skill (Fig.~\ref{fig:orderingtrain}) & none & training pools only & exploratory; estimator corrected 6 Dec \\
+Equal-model means (Figs.~\ref{fig:list}, \ref{fig:task}A; Table~\ref{tab:modelmean}) & none & opened & post hoc, descriptive; synchronized pool resamples \\
+Calibration slope and intercept; derived intervals (Tables~\ref{tab:calibration}, \ref{tab:components}) & none & opened & post hoc, scoring only \\
+Paired change with the structure table; sensitivity to $\rho$; centering null simulation (Tables~\ref{tab:pairedchange}, \ref{tab:rhoband}, \ref{tab:centering}) & none & opened & post hoc, scoring only; sensitivity analyses \\
+\bottomrule
+\end{tabular}
+\caption{What was specified when, and what the held-out pools had been used for at that time. ``Frozen''
+means specified and hashed before its own run, on pools that had already been opened for earlier analyses.
+Dates are UTC. The supplementary evidence ledger lists every hypothesis with its specification file, hash,
+original and corrected results and source tables.}
+\label{tab:evidence}
+\end{table*}
+
+Table~\ref{tab:evidence} summarizes the status of every analysis in the paper. Only the first row was
+specified before any held-out pool was read. All later specifications were written after earlier held-out
+results were known; they fix the estimand, test and decision rule before their own run, which guards
+against choosing among analyses after seeing their results but not against choosing hypotheses informed by
+earlier held-out results.
+
+\section{Reproducibility}
+\label{app:repro}
+
+\paragraph{Models and generation.} Llama-3.1-8B-Instruct, Gemma-2-2B-it and Gemma-2-9B-it, unquantized;
+sampling at temperature 0.6 and top-$p$ 0.9; five responses per prompt; 20 responses per task without
+instructions. Hidden states are read at the final prompt token after the chat template is applied, before
+any response token.
+
+\paragraph{Determinism.} Lists, orderings and instruction parameters are generated from fixed seeds and
+stored in a prompt manifest with a hash per prompt. Cross-validation folds are stored. Bootstrap seeds are
+given in \S\ref{app:stats:boot}. Every table and figure of the paper is produced by a script from saved
+result tables, and every number in the text is a generated macro checked against its source row.
+
+\paragraph{A saved table that did not reproduce.} Of the rows of the first corrected run of the first
+decomposition, 160 (Gemma-2-2B, the risk-level control) differ from every later recomputation.
+\emph{Established:} the code and inputs are unchanged since that run; the as-run table and other tables
+written the same evening reproduce exactly; four independent recomputations of the 160 rows agree with one
+another; the difference is confined to one hybrid predictor column at list lengths five to seven. The only
+number of the paper affected is S2 for Gemma-2-2B (0.35 in the first run, 0.34 in the reproduced version),
+and no decision changes. \emph{Not established:} the cause. We suspect a small number of aberrant values in
+memory during that one run and cannot show it. The original rows are preserved and marked superseded; the
+paper cites the reproduced version; a regression test and probability-range assertions now guard the
+scoring scripts.
+
+\paragraph{What will be released.} \todo{Authors: confirm the release (prompt manifest, responses, checker
+outcomes, predictions, analysis code, specifications with hashes), its license, and the compute used
+(hardware and hours for generation, feature extraction and fitting).}

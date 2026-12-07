@@ -1,0 +1,45 @@
+\paragraph{Scope of models, instructions and language.} We study three open-weight models of 2 to 9
+billion parameters from two families, 15 instruction types that a program can verify, English writing
+tasks, and one decoding setting with five samples per prompt. Whether the results hold for larger or
+closed models, for instructions about content or style that need a judge, or for other languages is not
+tested.
+
+\paragraph{One baseline.} The text baseline is a frozen sentence encoder with linear heads. A fine-tuned
+prompt reader, or a different encoder, might narrow the gap. Our claims are relative to the tested
+baseline, with and without the structure table, and the heads of the two predictors differ in input
+dimension.
+
+\paragraph{Evidence status.} Of the comparisons registered before the held-out pools were opened, the paper studies the one between
+the probe and the original text baseline; the full registered family is reported in
+Appendix~\ref{app:predictors}, and predictors outside that comparison are outside the paper's question. The table-augmented baseline was adopted after held-out
+results had been seen. The explanatory analyses were run under specifications frozen before their own
+runs, but on pools that had already been opened, so they are replications of statements chosen on training
+pools and not blind tests. The behavioral-reference result uses a feature-scaling correction made after
+its frozen run failed on one model, and the task-general and task-specific split uses contrast weights
+corrected after its frozen run; as-run values are given beside the corrected ones. Several supporting results use training pools only and are labeled
+exploratory.
+
+\paragraph{Heterogeneity.} The ordered-relationship result is concentrated on quotation instructions on
+the two Gemma models, almost entirely so on Gemma-2-9B for appending and companions. The task--instruction
+effect is centered within each list, which books about an eighth of a list-invariant effect as context-dependent, mainly as
+companion-dependent (Appendix~\ref{app:task}); the adjusted shares rest on an untested assumption, and we
+claim no companion-dependent advantage. Several task-related results replicate on two models of
+three. With corrected weights, the task-specific positional advantage is no longer supported on Gemma-2-9B, and
+two readings of the first decomposition depend on its estimator (Appendix~\ref{app:robust}).
+
+\paragraph{Interpretation.} The decompositions are statistical. Closing a gap by giving a property to both
+predictors shows shared predictive information; it does not show that the hidden state encodes the
+property or that the model uses it, and the shares attributed to overlapping properties are not additive.
+The behavioral references require additional generations and are not available to a predictor at
+deployment. The task-general and task-specific split assumes that a pool's three tasks are independent
+draws, whereas they were chosen from different task families; alternative assumptions change the shares and
+the reading of position on Llama, and none is a bound (Appendix~\ref{app:robust}). The cause of one saved
+table's failure to reproduce is not established (Appendix~\ref{app:repro}).
+
+\paragraph{Cross-model control.} Each target model has one alternative, which differs from it in size or
+family, so \emph{other} is confounded with both; the comparison is not a crossed study of architectures.
+A difference we could not detect between own and other state is not evidence that they carry the same
+information.
+
+\paragraph{No intervention.} We predict violations. We do not show that a forecast can be used to prevent
+one.
